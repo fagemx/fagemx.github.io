@@ -1,26 +1,23 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-variant="fullstack">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex" data-baked="1">
 <link rel="icon" href="data:,">
 <title>Kai Chen — 把 AI 放進真實工作流程的應用工程師</title>
 <meta name="description" content="Kai Chen 的求職作品集：Rust agent 決策帳本 edda、Claude Code 遊戲開發審查流程 gstack-game、營運資料系統 PGS-MIS。">
+<meta property="og:title" content="Kai Chen — 把 AI 放進真實工作流程的應用工程師">
+<meta property="og:description" content="從資料庫、排程、API 到前端儀表板，一個人建好並維運一套內部營運系統。">
+<meta property="og:type" content="website">
 <script>
-// Route detection runs before first paint: /fde, /rd, /fullstack (path or #/ hash).
+// Baked static page: variant is fixed in this file. Old case anchors
+// redirect to the standalone case pages.
 (function(){
-  var m = location.pathname.match(/\/(fde|rd|fullstack)\/?$/) ||
-          location.hash.match(/^#\/(fde|rd|fullstack)\/?$/) ||
-          location.search.match(/[?&]route=(fde|rd|fullstack)(?:&|$)/);
-  if (m) {
-    document.documentElement.setAttribute('data-variant', m[1]);
-    var meta = document.createElement('meta');
-    meta.name = 'robots'; meta.content = 'noindex';
-    document.head.appendChild(meta);
-    document.documentElement.className += ' route-pending';
-    setTimeout(function(){ document.documentElement.classList.remove('route-pending'); }, 1500);
-  }
+  var c = location.hash.match(/^#case-(edda|gstack|pgs)$/);
+  if (c) { var slug = {edda:'edda', gstack:'gstack-game', pgs:'pgs-mis'}[c[1]];
+    location.replace('/cases/' + slug + '/'); }
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -248,6 +245,43 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   .case,.card,.stat,.repo,.skill,.step,.contact,.note-article,.verify{box-shadow:none;break-inside:avoid}
   section{padding-top:24px}
 }
+
+/* route blocks: static DOM per version, JS only toggles display.
+   No JS -> FDE version. */
+[data-route]{display:none}
+[data-route="fde"]{display:block}
+html[data-variant="rd"] [data-route="fde"],
+html[data-variant="fullstack"] [data-route="fde"]{display:none}
+html[data-variant="rd"] [data-route="rd"],
+html[data-variant="fullstack"] [data-route="fullstack"]{display:block}
+.hero h1{text-wrap:pretty}
+
+/* upcoming row */
+.upcoming{padding-top:44px}
+.upcoming-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:22px 26px}
+.upcoming-box h3{margin:0 0 10px;font-size:1.15rem;font-weight:900}
+.upcoming-box ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 26px}
+.upcoming-box li{color:var(--muted);font-size:.95rem}
+.upcoming-box li b{color:var(--ink)}
+@media(max-width:760px){.upcoming-box ul{grid-template-columns:1fr}}
+
+/* featured repo row */
+.repo.featured{grid-column:1/-1}
+
+/* case detail pages */
+#case-pages{display:none;padding:36px 0 8px}
+html[data-case-view] [data-route]{display:none}
+html[data-case-view] #case-pages{display:block}
+#case-pages .case{display:none}
+html[data-case-view="edda"] #case-pages .case[data-case="edda"],
+html[data-case-view="gstack-game"] #case-pages .case[data-case="gstack-game"],
+html[data-case-view="pgs-mis"] #case-pages .case[data-case="pgs-mis"]{display:block}
+.back-row{margin:0 0 18px}
+.back-row a{font-weight:700}
+.case h5{margin:20px 0 6px;font-size:1.02rem;font-weight:700}
+.summary-links{display:flex;flex-wrap:wrap;gap:8px}
+.summary-links .chip{min-height:36px;padding:5px 13px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -263,11 +297,16 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   </div>
 </nav>
 
+
+
+
+
+<div data-route="fullstack">
 <header class="hero" id="top">
   <div class="wrap">
     <p class="kicker mono">KAI CHEN — APPLICATION ENGINEER</p>
-    <h1>把 AI 放進真實工作流程的<br>應用工程師<em>：</em>從資料、排程，<br>到上線後的告警與維運。</h1>
-    <p class="sub" id="hero-sub">前遊戲公司內部 AI 系統與資料平台開發。公開作品包括用 Rust 寫的 agent 決策帳本 edda，以及 gstack-game。</p>
+    <h1>把 AI 放進真實工作流程的應用工程師<em>：</em>從資料、排程，<br>到上線後的告警與維運。</h1>
+    <p class="sub">從資料庫、排程、API 到前端儀表板，一個人建好並維運一套內部營運系統。</p>
     <ul class="hero-tags mono" aria-label="技能標籤">
       <li>Python</li><li>TypeScript</li><li>Rust</li><li>PostgreSQL</li><li>Docker</li><li>SQL</li><li>LLM API</li><li>MCP</li><li>Claude Code</li>
     </ul>
@@ -284,49 +323,45 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
     <p class="note">星數與版本數字為 2026-12-11 查詢，之後可能變動；即時數字以各 repo 為準。</p>
   </div>
 </header>
-
-<main>
-<!-- 精選案例 -->
 <section class="sec" id="cases">
   <div class="wrap">
     <div class="sec-head"><span class="no mono">01</span><h2>精選案例</h2></div>
-    <p class="reading-path" id="reading-path"><b>建議先看：</b>edda（Rust 工程底子，約 30 秒）→ gstack-game（pipeline 設計，約 30 秒）→ PGS-MIS（實際營運系統，約 30 秒）</p>
-    <div class="cards" id="cards">
-      <a class="card" data-case="edda" href="#case-edda">
-        <span class="tag mono">RUST · 開源</span>
+    <p class="reading-path"><b>建議先看：</b>PGS-MIS（實際營運系統，約 30 秒）→ edda（Rust 工程底子，約 30 秒）→ gstack-game（pipeline 設計，約 30 秒）</p>
+    <div class="cards">
+      <a class="card" id="case-pgs" data-case="pgs-mis" href="/cases/pgs-mis/">
+        <span class="tag mono">CASE 01 · 營運系統 · 前遊戲公司期間</span>
+        <h3>PGS-MIS 營運資料系統</h3>
+        <div class="rows">
+          <p><b>業務問題</b>行銷素材進度、AI 生成工具點數和交付狀態散在多個檔案與工具，人工比對容易漏，點數用完才發現已經來不及。</p>
+          <p><b>我做了什麼</b>Python 服務、Postgres 15（Docker）、React／Vite 前端、Windows 排程、編號制 SQL migration，一個人開發與維護。</p>
+          <p><b>可驗證的證據</b>正式環境在專用營運電腦運行、每次刷新都寫入執行紀錄、異常時寄告警 email。</p>
+        </div>
+        <span class="go">看案例 →</span>
+      </a>
+      <a class="card" id="case-edda" data-case="edda" href="/cases/edda/">
+        <span class="tag mono">CASE 02 · RUST · 開源</span>
         <h3>edda — agent 決策帳本</h3>
         <div class="rows">
           <p><b>業務問題</b>coding agent 換 session 就忘記之前的決策和理由，多個 agent 同時工作也查不到誰做了什麼。</p>
           <p><b>我做了什麼</b>用 Rust 做本地 append-only 防竄改帳本，下一個 session 自動帶回決策。</p>
-          <p><b>可驗證的數字</b>23 個 crate、37 顆星、crates.io 發布 10 個版本（最新 v0.6.2）。</p>
+          <p><b>可驗證的數字</b>23 個 crate、37 顆星、GitHub 發布 10 個版本（最新 v0.6.2）；crates.io 上有 7 個版本。</p>
         </div>
-        <span class="go">看案例 ↓</span>
+        <span class="go">看案例 →</span>
       </a>
-      <a class="card" data-case="gstack" href="#case-gstack">
-        <span class="tag mono">CLAUDE CODE · 開源</span>
+      <a class="card" id="case-gstack" data-case="gstack-game" href="/cases/gstack-game/">
+        <span class="tag mono">CASE 03 · CLAUDE CODE · 開源</span>
         <h3>gstack-game 審查流程</h3>
         <div class="rows">
           <p><b>業務問題</b>AI 審查遊戲設計容易附和、給不出可比較的評分，各 prompt 沒有串起來。</p>
           <p><b>我做了什麼</b>把 gstack 的工程審查方法改寫成遊戲開發版，29 個 skill 由範本產生、批次審查評分與修改分開。</p>
           <p><b>可驗證的數字</b>95 顆星、29 個 skill、30 個測試。</p>
         </div>
-        <span class="go">看案例 ↓</span>
-      </a>
-      <a class="card" data-case="pgs" href="#case-pgs">
-        <span class="tag mono">營運系統 · 前遊戲公司期間</span>
-        <h3>PGS-MIS 營運資料系統</h3>
-        <div class="rows">
-          <p><b>業務問題</b>行銷素材進度、AI 生成工具點數和交付狀態散在多個檔案與工具，人工比對容易漏，點數用完才發現已經來不及。</p>
-          <p><b>我做了什麼</b><span id="pgs-did">一個人開發與維護排程、Postgres、告警和 Trend Tool。</span></p>
-          <p><b>可驗證的證據</b>正式環境在專用營運電腦運行、每次刷新都寫入執行紀錄、異常時寄告警 email。</p>
-        </div>
-        <span class="go">看案例 ↓</span>
+        <span class="go">看案例 →</span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- 怎麼驗證 AI 產出 -->
 <section class="sec" id="verify">
   <div class="wrap">
     <div class="sec-head"><span class="no mono">02</span><h2>怎麼驗證 AI 產出</h2></div>
@@ -356,247 +391,72 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   </div>
 </section>
 
-<!-- 案例詳情 -->
-<section class="sec" id="detail" aria-label="案例詳情">
-  <div class="wrap" id="detail-wrap">
-    <div class="sec-head"><span class="no mono">03</span><h2>案例詳情</h2></div>
-    <p class="sec-lead">每個案例先給摘要卡，再寫架構、設計決策與取捨，以及遇到的問題和學到的事。</p>
-
-    <!-- edda -->
-    <article class="case" id="case-edda" data-case="edda">
-      <p class="tag mono" data-case-tag="edda">CASE 01 · RUST 開源 · 37 ★</p>
-      <h3>edda — 給 coding agent 的本地防竄改帳本</h3>
-      <p class="lede">我用 Rust 寫了 edda，把 coding agent 做過的決策和理由記在本機的 <strong>append-only 帳本</strong>，下一個 session 開始時自動帶回去。</p>
-
-      <div class="summary">
-        <dl>
-          <div><dt>解決什麼問題</dt><dd>coding agent 換一個 session，之前做的決策和理由就不見了；多個 agent 同時工作時，也查不到誰做了什麼。</dd></div>
-          <div><dt>我的角色和期間</dt><dd>個人開源專案，設計、Rust 實作、整合和發布都由我負責；2026-02 起開發，2026-09 發布 v0.6.2（共 10 個版本）。</dd></div>
-          <div><dt>技術棧</dt><dd class="mono">Rust · SQLite（WAL）· SHA-256 hash chain · MCP · 各家 agent 的 hooks</dd></div>
-          <div><dt>證據</dt><dd>GitHub 37 顆星；發布 10 個版本，最新 v0.6.2；發布在 crates.io，有 CI。</dd></div>
-        </dl>
-      </div>
-
-      <h4>架構</h4>
-      <p>Cargo workspace 共 23 個 crate，分四層，依賴只能往下：上層可以依賴下層，反向不行，讓核心保持乾淨。資料都在本機（<span class="mono">.edda/ledger.db</span>），沒有雲端、不用註冊。</p>
-      <figure class="diagram">
-        <div class="flow">
-          <div class="layer"><span class="lv mono">L4 介面</span><p><span class="mono">edda-cli</span>（CLI + TUI）· <span class="mono">edda-serve</span>（HTTP API）</p></div>
-          <div class="arrow-down" aria-hidden="true">↓</div>
-          <div class="layer"><span class="lv mono">L3 處理</span><p>bridges（Claude Code／Codex／Cursor／OpenClaw／Hermes 的 hooks）· <span class="mono">edda-mcp · edda-transcript · edda-pack · edda-ask · edda-conductor</span></p></div>
-          <div class="arrow-down" aria-hidden="true">↓</div>
-          <div class="layer hot"><span class="lv mono">L2 儲存</span><p><span class="mono">edda-ledger</span>（SQLite append-only hash chain）· <span class="mono">edda-store</span>（即時協調狀態）</p></div>
-          <div class="arrow-down" aria-hidden="true">↓</div>
-          <div class="layer"><span class="lv mono">L1 基礎</span><p><span class="mono">edda-core</span>（事件模型、schema、hash）</p></div>
-        </div>
-        <figcaption>edda 四層架構，依賴方向由上往下。另提供 Python 與 TypeScript SDK。</figcaption>
-      </figure>
-
-      <h4>設計決策與取捨</h4>
-      <ul>
-        <li><strong>hash chain 讓竄改看得出來。</strong>每筆事件的 hash 由正規化內容和前一筆 hash 算出，<span class="mono">verify_chain</span> 逐筆重算、找出第一筆有問題的事件。限制照實寫：它能證明紀錄有沒有被改，不能證明是誰寫的，身分未用密碼學強制。</li>
-        <li><strong>帳本和即時狀態分開存。</strong>決策、任務、verdict 存進 hash-chained SQLite 帳本；心跳和 claims 這類短命狀態放另外的小檔案——心跳更新頻繁，寫進帳本會塞滿短期資料。沒正常結束的 session 留下的心跳快照會被標記為 stale。</li>
-        <li><strong>核心流程不依賴 LLM。</strong>記錄、檢索、注入都是確定性的，不對外連線；LLM 加強功能要另外設定金鑰才啟用，並有每日預算上限。代價是不用 LLM 的檢索準確度有上限，換來的是結果可重現、專案內容不外送。</li>
-      </ul>
-
-      <h4>成果</h4>
-      <p>可用一行安裝腳本、Homebrew 或 <span class="mono">cargo install edda</span> 安裝，提供 macOS、Linux、Windows 預編譯檔。決策回憶有評測 <span class="mono">evals/recall</span>，用 R@1、R@5 衡量下一個 session 能不能找回正確決策。edda 自己的多 agent 開發流程，就是用 edda 管理的。</p>
-
-      <h4>遇到的問題和學到的事</h4>
-      <p>最低 Rust 版本（MSRV）是用二分法實測出來的，不是照抄工具鏈設定。現象：工具鏈文件給的版本範圍和實際能編譯的版本不一致。修法：用二分法逐版實測，找出真正能過的最低版本。學到的事：版本宣稱要用實測證據，不用文件推測。</p>
-
-      <div class="links">
-        <a class="chip" href="https://github.com/fagemx/edda" target="_blank" rel="noopener">程式碼 ↗</a>
-        <a class="chip" href="https://crates.io/crates/edda" target="_blank" rel="noopener">crates.io ↗</a>
-        <a class="chip" href="https://github.com/fagemx/edda/tree/main/evals/recall" target="_blank" rel="noopener">recall 評測 ↗</a>
-        <a class="chip" href="https://github.com/fagemx/edda/blob/main/docs/architecture/overview.md" target="_blank" rel="noopener">架構總覽 ↗</a>
-        <a class="chip" href="https://github.com/fagemx/edda/blob/main/docs/reference/ledger-event-spec.md" target="_blank" rel="noopener">帳本事件規格 ↗</a>
-      </div>
-    </article>
-
-    <!-- gstack-game -->
-    <article class="case" id="case-gstack" data-case="gstack">
-      <p class="tag mono" data-case-tag="gstack">CASE 02 · CLAUDE CODE 開源 · 95 ★</p>
-      <h3>gstack-game — 給 Claude Code 的遊戲開發審查流程</h3>
-      <p class="lede">我把 gstack 為 Web／SaaS 做的 AI 工程審查方法，改寫成遊戲開發版本：<strong>29 個 skill</strong>，從點子、設計審查、原型規劃、程式審查、QA 到發布。作者本人完成。</p>
-
-      <div class="summary">
-        <dl>
-          <div><dt>解決什麼問題</dt><dd>AI 審查遊戲設計時常常附和，也給不出可以比較的評分；各個 prompt 之間沒有串起來。</dd></div>
-          <div><dt>我的角色和期間</dt><dd>個人開源專案，範本引擎、skill 內容、測試和文件都由我負責；2026-03-22 到 2026-05-31（commit 紀錄）。</dd></div>
-          <div><dt>技術棧</dt><dd class="mono">Claude Code skills · TypeScript（Bun）· 範本引擎 · shell 工具 · bun test</dd></div>
-          <div><dt>證據</dt><dd>GitHub 95 顆星、12 個 fork；29 個 skill；30 個測試。</dd></div>
-        </dl>
-      </div>
-
-      <h4>架構</h4>
-      <p>建置面：<span class="mono">SKILL.md.tmpl</span> 範本加上分層共用前言 T1／T2／T3，經 <span class="mono">gen-skill-docs.ts</span> 範本引擎產生 <span class="mono">SKILL.md</span>。使用面：<span class="mono">/triage</span> 判斷專案狀態，依序引導設計層、銜接與製作層、驗證與發布層，前一步的產出存檔、下游自動讀取。批次審查 <span class="mono">game-autoplan</span> 則是提問 → 修改 → 獨立評分，未達門檻回到修改，達門檻產出 final.md 與 dashboard。</p>
-      <figure class="diagram">
-        <div class="flow">
-          <div class="flow-row">
-            <div class="node"><b class="mono">SKILL.md.tmpl</b><span>範本＋T1／T2／T3 分層前言</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="node hot"><b class="mono">gen-skill-docs.ts</b><span>範本引擎組合產生</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="node"><b class="mono">SKILL.md × 29</b><span>不手改產出檔</span></div>
-          </div>
-          <div class="arrow-down" aria-hidden="true">↓</div>
-          <div class="flow-row">
-            <div class="node"><b class="mono">/triage</b><span>判斷狀態、推薦下一步</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="node"><b>設計層</b><span>點子與設計審查</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="node"><b>銜接與製作層</b><span>原型規劃與實作</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="node"><b>驗證與發布層</b><span>程式審查、QA、發布</span></div>
-          </div>
-        </div>
-        <figcaption>上：skill 的產生方式。下：使用流程三層，/triage 是入口。</figcaption>
-      </figure>
-
-      <h4>設計決策與取捨</h4>
-      <ul>
-        <li><strong>skill 由範本產生，不直接手改。</strong>29 個 skill 的共用行為只寫在一份前言，由範本引擎組合；前言分 T1／T2／T3 三層，控制每個 skill 載入的 context。代價是產生檔容易和範本不一致，所以加了檢查指令，合併衝突只在範本上解決、再重新產生。</li>
-        <li><strong>評分和修改分開。</strong><span class="mono">game-autoplan</span> 的評分階段看不到修改者的推理，避免模型替自己剛改的內容打高分；迴圈在達到門檻或輪數上限時停止，取分數最高的一版。成本用到預算 80% 時會警告（目前不會因此中止，照實寫）。</li>
-        <li><strong>互動式，不做成全自動。</strong>設計原則第一條是一次只問一個問題、由使用者決定；批次處理另外做成 <span class="mono">game-autoplan</span>，不把互動 skill 改成自動。互動式比較慢，但設計判斷最後由人負責。</li>
-      </ul>
-
-      <h4>成果</h4>
-      <p>0.3.0 補上設計和實作之間的銜接層，0.4.0 加入下一步推薦，讓 skill 串成會引導使用者的流程。README 替每個 skill 標示領域判斷完成度，並公開列出還需要專家補的地方——不假裝全都做完了。安全面也做了加固：telemetry 清理、prompt injection 檔案邊界、<span class="mono">gstack-game-redact</span> 檢查憑證與個資。</p>
-
-      <h4>遇到的問題和學到的事</h4>
-      <p>commit 紀錄裡有幾次修正：zsh 相容性、非 git 目錄下的錯誤、批次審查輸出被截斷。現象：不同 shell 與非 git 目錄環境下 skill 行為不一致，批次輸出被截斷。修法：逐項修正相容性與輸出處理，並補上測試。學到的事：工具要在使用者實際的環境裡驗證，不能只在開發機上測。</p>
-
-      <div class="links">
-        <a class="chip" href="https://github.com/fagemx/gstack-game" target="_blank" rel="noopener">程式碼 ↗</a>
-        <a class="chip" href="https://github.com/fagemx/gstack-game/blob/main/README.zh-TW.md" target="_blank" rel="noopener">繁中 README ↗</a>
-        <a class="chip" href="https://github.com/fagemx/gstack-game/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG ↗</a>
-        <a class="chip" href="https://github.com/fagemx/gstack-game/blob/main/docs/DEVELOPMENT.md" target="_blank" rel="noopener">開發指南 ↗</a>
-        <a class="chip" href="https://github.com/fagemx/gstack-game/blob/main/scripts/game-autoplan.ts" target="_blank" rel="noopener">批次審查腳本 ↗</a>
-        <a class="chip" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">上游 · garrytan/gstack ↗</a>
-      </div>
-    </article>
-
-    <!-- PGS-MIS -->
-    <article class="case" id="case-pgs" data-case="pgs">
-      <p class="tag mono" data-case-tag="pgs">CASE 03 · 營運資料系統（前遊戲公司內部系統）</p>
-      <h3>PGS-MIS — 讓營運資料自己跑、異常自己留紀錄</h3>
-      <p class="demo-note">以下畫面皆使用示意資料，已移除營運數字與合作對象名稱。</p>
-      <p class="lede">一套內部營運資料系統：<strong>排程定期把散在多個檔案與工具的進度、點數與交付狀態彙整進 Postgres，發現異常就寄告警 email 並留下執行紀錄，營運同事用 Trend Tool 看趨勢</strong>。正式環境在專用的營運電腦上運行。</p>
-
-      <div class="summary">
-        <dl>
-          <div><dt>解決什麼問題</dt><dd>行銷素材進度、AI 生成工具點數和交付狀態散在多個檔案與工具，人工比對容易漏，點數用完才發現已經來不及。</dd></div>
-          <div><dt>我的角色和期間</dt><dd>一個人開發與維護；2026-07-06 到 2026-12-06，約五個月。</dd></div>
-          <div><dt>技術棧</dt><dd>Python 服務（port 3013）、Postgres 15（Docker）、Metabase、React／Vite 前端、Windows 工作排程加 PowerShell、編號制 SQL migration、唯讀 MCP 介面。</dd></div>
-          <div><dt>證據</dt><dd>正式環境在專用營運電腦運行（自 2026-10-08 起，開發機只當冷備援）；每次刷新都寫入執行紀錄；異常時寄告警 email。</dd></div>
-        </dl>
-      </div>
-
-      <div class="shot-slot">示意資料截圖整理中</div>
-
-      <h4>排程與防重複</h4>
-      <p>工作日白天每 30 分鐘一輪刷新。每輪先拿全域鎖、驗證輸入；單一步驟失敗記為 partial 並繼續跑完其他步驟，只有點數步驟失敗才算整輪失敗。每輪都寫入 <span class="mono">refresh_runs</span> 執行紀錄（狀態、耗時、錯誤訊息），出問題時可以回查是哪一步失敗。資料用去重鍵寫入，重複執行不會重複寫入、結果不變——重跑安全，失敗的下一輪自己補上。</p>
-
-      <h4>告警與資料可信度</h4>
-      <p>風險等級分綠、黃、紅與「資料風險」。核心來源逾時或降級時不做正式判斷，直接顯示資料不可信，不用舊資料算出看似正常的結果。告警用 email 通知並控制提醒頻率：警告每個工作日最多提醒一次，嚴重才每隔幾小時提醒，避免洗版。點數餘額有警告與嚴重兩段門檻，恢復時也會通知。</p>
-
-      <h4>資料來源（只寫類型）</h4>
-      <p>AI 生成工具的點數快照、雲端同步資料夾的交付檔案掃描、行銷製作表快照（CSV）、影片生成紀錄匯入（CSV）、廣告平台資料連接器。</p>
-
-      <h4>Trend Tool</h4>
-      <p>Trend Tool 做成獨立模組：獨立的前端路徑（<span class="mono">/trends/</span>）、API 邊界和資料庫 schema（<span class="mono">trendops</span>），資料不和營運資料混在一起。它每天整理台灣流行話題，提供六段式分析（這是什麼、大家在討論什麼、為什麼會紅、可延伸的核心、風險與版權、文案應用），每個事實要附證據，查不到標「未知」，不讓 AI 補完。</p>
-
-      <h4>架構</h4>
-      <figure class="diagram">
-        <div class="flow">
-          <div class="flow-row">
-            <div class="node"><b>資料來源</b><span>點數快照／交付資料夾／製作表／生成紀錄</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="node hot"><b>Windows 排程</b><span>工作日每 30 分鐘 · 全域鎖＋輸入驗證</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="node hot"><b>Postgres 15</b><span>Docker 運行</span></div>
-          </div>
-          <div class="arrow-down" aria-hidden="true">↓</div>
-          <div class="flow-row">
-            <div class="node"><b class="mono">refresh_runs</b><span>每輪執行紀錄：success／partial／failed</span></div>
-            <div class="node"><b>規則判斷</b><span>綠／黃／紅／資料風險</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="node"><b>告警 email</b><span>去重與提醒頻率控制</span></div>
-          </div>
-          <div class="arrow-down" aria-hidden="true">↓</div>
-          <div class="flow-row">
-            <div class="node"><b>PGS-MIS 服務</b><span>port 3013 · 使用者瀏覽器存取</span></div>
-            <div class="node"><b>Metabase／唯讀 MCP</b><span>報表與唯讀查詢介面</span></div>
-            <div class="node"><b>Trend Tool</b><span class="mono">trendops</span><span> 獨立 schema</span></div>
-          </div>
-          <div class="arrow-down" aria-hidden="true">↑</div>
-          <div class="flow-row">
-            <div class="node"><b>Watchdog</b><span>每 30 秒檢查存活，連續兩次失敗才重啟服務</span></div>
-            <div class="node"><b>發布流程</b><span>不可變 release、健康檢查、失敗回切</span></div>
-          </div>
-        </div>
-        <figcaption>PGS-MIS 架構流向（示意）。營收、廣告花費、代理遊戲與合作夥伴名稱不公開。</figcaption>
-      </figure>
-
-      <h4>設計決策與取捨</h4>
-      <ul>
-        <li><strong>Postgres 加 Docker。</strong>資料庫與 Metabase 跑在容器裡，唯讀檔案系統、只聽本機；ops 表與 bi 視圖分開；MCP 用唯讀角色並留稽核紀錄。取捨：Docker Desktop 登入後才啟動，恢復只保證在登入之後。</li>
-        <li><strong>Windows 排程加每步獨立。</strong>全域鎖、輸入驗證、單步失敗記 partial 繼續、每輪寫 refresh_runs、去重鍵與 advisory lock 防重複寫入。重跑安全，失敗下一輪自己補上，不需要人工介入重跑。</li>
-        <li><strong>風險等級加資料可信度先行。</strong>資料過期直接進「資料風險」，不用舊資料算出看似正常的結果；watchdog 連續兩次失敗才重啟，避免誤判重啟；報表過期即使網頁回 200 也視為故障。</li>
-      </ul>
-
-      <h4>遇到的問題和學到的事</h4>
-      <p>2026-08-26 的事件：現象是營運電腦開機後第一次刷新直接失敗，資料停擺，直到有人回報才發現。原因是 Docker 回報資料庫容器「健康」，但其實還不能查詢——健康檢查先通過、查詢指令還在競爭，建立刷新紀錄表的 SQL 立刻失敗。修法是不再相信健康檢查，改成連續兩次真的查詢成功才算準備好（最長等 180 秒）；同時修正登入過期被誤判成「資料壞掉」的問題：登入閘 session 過期會回 HTTP 200 加登入頁，前端現在認得並提示重新登入。怎麼確認修好：開機後刷新成功；失敗紅旗會在有較新成功紀錄時撤掉，但失敗紀錄保留可稽核。學到的事：探針通過不等於可以用，要用真實查詢確認；系統故障和登入過期要分開講。</p>
-    </article>
-  </div>
-</section>
-
-<!-- 技能 -->
 <section class="sec" id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="no mono">04</span><h2>技能</h2></div>
+    <div class="sec-head"><span class="no mono">03</span><h2>技能</h2></div>
     <p class="sec-lead">只列真的用過、講得出細節的，並附使用脈絡。</p>
-    <div class="skills" id="skills-grid">
-      <div class="skill" data-skill="workflow"><h4>AI 工作流程整合</h4><p>把 LLM API、MCP 與 Claude Code 接進實際流程：PGS-MIS 的唯讀 MCP 介面、gstack-game 的 29 個 skill、edda 的 agent hooks。</p></div>
+    <div class="skills">
+      <div class="skill" data-skill="react"><h4 class="mono">React／Vite</h4><p>PGS-MIS 前端；Trend Tool 有獨立前端路徑（/trends/）、API 邊界與 trendops schema。</p></div>
       <div class="skill" data-skill="datapipeline"><h4>資料串接與排程</h4><p>PGS-MIS 工作日每 30 分鐘一輪刷新：全域鎖、輸入驗證、去重鍵寫入，每輪寫入 refresh_runs 執行紀錄。</p></div>
-      <div class="skill" data-skill="alerting"><h4>告警與維運</h4><p>綠／黃／紅／資料風險等級、資料過期不做正式判斷、告警 email 去重與提醒頻率控制、watchdog 存活檢查。</p></div>
+      <div class="skill" data-skill="opsalert"><h4>維運與告警</h4><p>綠／黃／紅／資料風險等級、資料過期不做正式判斷、告警 email 去重與提醒頻率控制；Windows 工作排程加 PowerShell、watchdog 每 30 秒存活檢查、不可變 release 與健康檢查失敗回切。</p></div>
       <div class="skill" data-skill="python"><h4 class="mono">Python</h4><p>PGS-MIS 服務本體（port 3013）：排程刷新、規則判斷與告警。</p></div>
-      <div class="skill" data-skill="typescript"><h4 class="mono">TypeScript</h4><p>gstack-game 的範本引擎與 game-autoplan（Bun）；edda 的 TypeScript SDK。</p></div>
-      <div class="skill" data-skill="rust"><h4 class="mono">Rust</h4><p>edda 本體：23-crate workspace、SQLite hash chain、CLI／TUI 與 HTTP API。</p></div>
       <div class="skill" data-skill="postgres"><h4 class="mono">PostgreSQL · SQL</h4><p>PGS-MIS 營運資料儲存、編號制 migration、ops 表與 bi 視圖分離。</p></div>
       <div class="skill" data-skill="docker"><h4 class="mono">Docker</h4><p>PGS-MIS 正式環境：Postgres 15 與 Metabase 容器化部署。</p></div>
+      <div class="skill" data-skill="compose"><h4>Docker Compose 部署與容器健康檢查</h4><p>多容器部署、健康檢查與資源上限。</p></div>
+      <div class="skill" data-skill="cicd"><h4 class="mono">CI／CD（GitHub Actions）</h4><p>GitHub Actions 的測試、評測與容器演練閘門。</p></div>
+      <div class="skill" data-skill="typescript"><h4 class="mono">TypeScript</h4><p>gstack-game 的範本引擎與 game-autoplan（Bun）；edda 的 TypeScript SDK。</p></div>
+      <div class="skill" data-skill="go"><h4 class="mono">Go</h4><p>用 Go 寫過點數帳本、工作佇列與 MCP 橋接。</p></div>
+      <div class="skill" data-skill="rust"><h4 class="mono">Rust</h4><p>edda 本體：23-crate workspace、SQLite hash chain、CLI／TUI 與 HTTP API。</p></div>
+      <div class="skill" data-skill="workflow"><h4>AI 工作流程整合</h4><p>把 LLM API、MCP 與 Claude Code 接進實際流程：PGS-MIS 的唯讀 MCP 介面、gstack-game 的 29 個 skill、edda 的 agent hooks。</p></div>
+      <div class="skill" data-skill="agentllm"><h4>agent 與 LLM 工具開發</h4><p>edda 的 edda-mcp 與各家 agent hooks、選用 LLM 整合的每日預算控管；gstack-game 的 29 個 Claude Code skill。</p></div>
       <div class="skill" data-skill="llm"><h4 class="mono">LLM API · MCP · Claude Code</h4><p>edda 的 edda-mcp 與選用 LLM 整合（每日預算控管）；PGS-MIS 唯讀 MCP 介面；gstack-game 的 29 個 skill。</p></div>
-      <div class="skill" data-skill="agentllm" hidden><h4>agent 與 LLM 工具開發</h4><p>edda 的 edda-mcp 與各家 agent hooks、選用 LLM 整合的每日預算控管；gstack-game 的 29 個 Claude Code skill。</p></div>
-      <div class="skill" data-skill="eval" hidden><h4>評測設計</h4><p>edda evals/recall 用 R@1、R@5 量召回率且不用 LLM；gstack-game 評分與修改分開；wusanto 驗證指令通過才算完成。</p></div>
-      <div class="skill" data-skill="react" hidden><h4 class="mono">React／Vite</h4><p>PGS-MIS 前端；Trend Tool 有獨立前端路徑（/trends/）、API 邊界與 trendops schema。</p></div>
-      <div class="skill" data-skill="ops" hidden><h4>排程與維運</h4><p>Windows 工作排程加 PowerShell、watchdog 每 30 秒存活檢查、不可變 release 與健康檢查失敗回切。</p></div>
+      <div class="skill" data-skill="eval"><h4>評測設計</h4><p>edda evals/recall 用 R@1、R@5 量召回率且不用 LLM；gstack-game 評分與修改分開；wusanto 驗證指令通過才算完成。</p></div>
     </div>
   </div>
 </section>
 
-<!-- 開源專案 -->
+<section class="sec upcoming" aria-label="即將公開">
+  <div class="wrap">
+    <div class="upcoming-box">
+      <h3>即將公開</h3>
+      <ul>
+        <li><b class="mono">sentinel-ops</b>（本機優先的 AI 維運主控台）— 原始碼整理中，面試可展示。</li>
+        <li><b class="mono">studio-hub</b>（付費生成的點數帳本與控制面）— 原始碼整理中，面試可展示。</li>
+        <li><b class="mono">filmset</b>（AI 影片製作工作台）— 原始碼整理中，面試可展示。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="opensource">
   <div class="wrap">
-    <div class="sec-head"><span class="no mono">05</span><h2>開源專案</h2></div>
+    <div class="sec-head"><span class="no mono">04</span><h2>開源專案</h2></div>
     <p class="sec-lead">除了兩個旗艦專案，持續在做「讓 AI agent 可靠工作」這一條線的工具。星數為 2026-12-11 查詢。</p>
     <div class="repos">
+      <div class="repo featured">
+        <div class="top"><h4 class="mono">fast-jev-compaction（維護分支）</h4></div>
+        <p>fast-jev-compaction（維護分支）：給 Pi、Claude Code 和 OpenCode 用的「原文壓縮」工具。一般的上下文壓縮是請模型寫摘要，細節會掉；這個專案改成讓 Jev 判斷哪些舊的工具呼叫結果已經沒用，只把那些結果換成一行標記，其餘內容一個字都不改。原作者是 tamaratran（上游專案約 8,070 顆星，這些星數不是我的成績）。我維護的分支領先上游 20 個 commit、改動 29 個檔案：新增 Pi 擴充和 OpenCode 外掛、所有送給 Jev 的請求先遮蔽機密、被丟掉的呼叫改留標記而不是直接刪除、修正 Pi 讀錯的上下文視窗大小，並補了對應測試。其中幾項修正來自上游尚未合併的 PR，commit 裡有註明來源。MIT 授權。</p>
+        <span class="meta">
+          <a href="https://github.com/tamaratran/fast-jev-compaction" target="_blank" rel="noopener">上游 · tamaratran/fast-jev-compaction ↗</a>
+          <a href="https://github.com/fagemx/fast-jev-compaction" target="_blank" rel="noopener">維護分支 · fagemx/fast-jev-compaction ↗</a>
+        </span>
+      </div>
       <div class="repo">
         <div class="top"><h4 class="mono"><a href="https://github.com/fagemx/gstack-game" target="_blank" rel="noopener">gstack-game ↗</a></h4><span class="stars"><b class="mono">95</b> ★</span></div>
         <p>Claude Code 遊戲開發審查流程 skill 集，29 個 skill 從設計審查到發布。</p>
-        <span class="meta">旗艦案例 · 見上方 <span data-case-ref="gstack">CASE 02</span></span>
+        <span class="meta">旗艦案例 · 見上方 <span data-case-ref="gstack">CASE 03</span></span>
       </div>
       <div class="repo">
         <div class="top"><h4 class="mono"><a href="https://github.com/fagemx/edda" target="_blank" rel="noopener">edda ↗</a></h4><span class="stars"><b class="mono">37</b> ★</span></div>
         <p>coding agent 本地防竄改決策帳本，Rust 實作，crates.io v0.6.2。</p>
-        <span class="meta">旗艦案例 · 見上方 <span data-case-ref="edda">CASE 01</span></span>
+        <span class="meta">旗艦案例 · 見上方 <span data-case-ref="edda">CASE 02</span></span>
       </div>
       <div class="repo">
         <div class="top"><h4 class="mono"><a href="https://github.com/fagemx/ZeroField" target="_blank" rel="noopener">ZeroField ↗</a></h4></div>
         <p>ComfyUI 開源 AI 影片製作工作區。</p>
         <span class="meta">
           <a href="https://youtu.be/17MUH505j3s" target="_blank" rel="noopener">demo 影片 ↗</a>
-          <a href="https://fagemzerofield-studio.hf.space/projects/zerofield-showcase/" target="_blank" rel="noopener">線上 demo ↗</a>
+          <a href="https://fagem-zerofield-studio.hf.space/projects/zerofield-showcase/" target="_blank" rel="noopener">線上 demo ↗</a>
         </span>
       </div>
       <div class="repo">
@@ -630,10 +490,9 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   </div>
 </section>
 
-<!-- 工程筆記 -->
 <section class="sec" id="notes">
   <div class="wrap">
-    <div class="sec-head"><span class="no mono">06</span><h2>工程筆記</h2></div>
+    <div class="sec-head"><span class="no mono">05</span><h2>工程筆記</h2></div>
     <p class="sec-lead">寫自己做的東西哪裡出問題、改了什麼、怎麼確認。</p>
     <div class="notes">
       <article class="note-article">
@@ -653,10 +512,9 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   </div>
 </section>
 
-<!-- 關於我 -->
 <section class="sec" id="about">
   <div class="wrap">
-    <div class="sec-head"><span class="no mono">07</span><h2>關於我</h2></div>
+    <div class="sec-head"><span class="no mono">06</span><h2>關於我</h2></div>
     <div class="timeline">
       <div class="step">
         <span class="when mono">2023/02 – 2024/10</span>
@@ -671,7 +529,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
       <div class="step">
         <span class="when mono">2025/09 起</span>
         <h4>宮廷遊戲</h4>
-        <p>做了營運資料系統 PGS-MIS：排程、Postgres、異常告警與 Trend Tool，一個人開發與維護，在正式環境運行（見 <span data-case-ref="pgs">CASE 03</span>）。</p>
+        <p>做了營運資料系統 PGS-MIS：排程、Postgres、異常告警與 Trend Tool，一個人開發與維護，在正式環境運行（見 <span data-case-ref="pgs">CASE 01</span>）。</p>
       </div>
     </div>
     <div class="about-text">
@@ -681,10 +539,9 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   </div>
 </section>
 
-<!-- 聯絡 -->
 <section class="sec" id="contact" style="padding-bottom:20px">
   <div class="wrap">
-    <div class="sec-head"><span class="no mono">08</span><h2>聯絡</h2></div>
+    <div class="sec-head"><span class="no mono">07</span><h2>聯絡</h2></div>
     <div class="contact">
       <h3>程式碼都在 GitHub，<br>歡迎直接看。</h3>
       <p>edda、gstack-game 與其他開源專案的程式碼、commit 紀錄和文件都在這裡：<a href="https://github.com/fagemx" target="_blank" rel="noopener">github.com/fagemx</a></p>
@@ -695,7 +552,9 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
     </div>
   </div>
 </section>
-</main>
+</div>
+
+
 
 <footer>
   <div class="wrap">
@@ -706,179 +565,95 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 </footer>
 
 <script>
-// Three application-direction routes share one page and one set of facts.
-//   /  and  /fde   AI application / FDE version (default)
-//   /rd            AI development R&D version
-//   /fullstack     full-stack engineering version
-// Path routes work when the host serves this page at the sub-path; the same
-// versions are always reachable as #/fde, #/rd, #/fullstack. Versions are
-// deliberately not linked to each other and there is no switcher UI.
+// Display switching only: route blocks and case blocks are static DOM.
 (function(){
-  var VARIANTS = {
-    fde: {
-      sub: '前遊戲公司內部 AI 系統與資料平台開發。公開作品包括用 Rust 寫的 agent 決策帳本 edda，以及 gstack-game。',
-      order: ['edda','gstack','pgs'],
-      verifyFirst: false, opensourceBeforePgs: false,
-      skills: ['workflow','datapipeline','alerting','python','typescript','rust','postgres','docker','llm'],
-      reading: '<b>建議先看：</b>edda（Rust 工程底子，約 30 秒）→ gstack-game（pipeline 設計，約 30 秒）→ PGS-MIS（實際營運系統，約 30 秒）',
-      pgsDid: '一個人開發與維護排程、Postgres、告警和 Trend Tool。'
-    },
-    rd: {
-      sub: '重視可驗證的 AI：用評測量召回率、評分和修改分開、驗收沒過就不算完成。',
-      order: ['edda','gstack','pgs'],
-      verifyFirst: true, opensourceBeforePgs: true,
-      skills: ['rust','agentllm','eval','typescript','python','postgres','docker','llm'],
-      reading: '<b>建議先看：</b>edda（Rust 工程底子，約 30 秒）→ gstack-game（pipeline 設計，約 30 秒）→ PGS-MIS（實際營運系統，約 30 秒）',
-      pgsDid: '一個人開發與維護排程、Postgres、告警和 Trend Tool。'
-    },
-    fullstack: {
-      sub: '從資料庫、排程、API 到前端儀表板，一個人建好並維運一套內部營運系統。',
-      order: ['pgs','edda','gstack'],
-      verifyFirst: false, opensourceBeforePgs: false,
-      skills: ['python','postgres','react','docker','ops','typescript','rust','llm'],
-      reading: '<b>建議先看：</b>PGS-MIS（實際營運系統，約 30 秒）→ edda（Rust 工程底子，約 30 秒）→ gstack-game（pipeline 設計，約 30 秒）',
-      pgsDid: 'Python 服務、Postgres 15（Docker）、React／Vite 前端、Windows 排程、編號制 SQL migration，一個人開發與維護。'
-    }
-  };
-  var TAG_SUFFIX = {
-    edda: ' · RUST 開源 · 37 ★',
-    gstack: ' · CLAUDE CODE 開源 · 95 ★',
-    pgs: ' · 營運資料系統（前遊戲公司內部系統）'
-  };
-
-  var main = document.querySelector('main');
-  var casesSec = document.getElementById('cases');
-  var verifySec = document.getElementById('verify');
-  var detailSec = document.getElementById('detail');
-  var detailWrap = document.getElementById('detail-wrap');
-  var skillsSec = document.getElementById('skills');
-  var opensourceSec = document.getElementById('opensource');
-  var notesSec = document.getElementById('notes');
-  var cardsBox = document.getElementById('cards');
-  var skillsGrid = document.getElementById('skills-grid');
-
-  var cards = {}, articles = {}, skillCards = {};
-  Array.prototype.forEach.call(document.querySelectorAll('[data-case]'), function(el){
-    if (el.classList.contains('card')) cards[el.getAttribute('data-case')] = el;
-    if (el.classList.contains('case')) articles[el.getAttribute('data-case')] = el;
-  });
-  Array.prototype.forEach.call(skillsGrid.querySelectorAll('[data-skill]'), function(el){
-    skillCards[el.getAttribute('data-skill')] = el;
-  });
-
-  // Wrapper used only by /rd, where the open-source section sits before PGS-MIS.
-  var pgsWrap = document.createElement('section');
-  pgsWrap.className = 'sec';
-  pgsWrap.setAttribute('aria-label', 'PGS-MIS 案例詳情');
-  pgsWrap.innerHTML = '<div class="wrap"><div class="sec-head"><span class="no mono"></span>' +
-    '<h2>案例詳情 · PGS-MIS</h2></div></div>';
+  var CASE_ANCHOR = {'edda':'#case-edda', 'gstack-game':'#case-gstack', 'pgs-mis':'#case-pgs'};
 
   function detectRoute(){
     var m = location.pathname.match(/\/(fde|rd|fullstack)\/?$/) ||
             location.hash.match(/^#\/(fde|rd|fullstack)\/?$/) ||
             location.search.match(/[?&]route=(fde|rd|fullstack)(?:&|$)/);
-    return m ? m[1] : null;
+    return 'fullstack';
   }
-
-  var currentRoute = null;
-
-  function applyVariant(route){
-    var key = route || 'fde';
-    var v = VARIANTS[key];
-    currentRoute = route;
-    document.documentElement.setAttribute('data-variant', key);
-
-    // noindex on the three sub-routes only; the home page stays indexable.
+  function applyRoute(){
+    var route = detectRoute();
+    if (route) document.documentElement.setAttribute('data-variant', route);
+    else document.documentElement.removeAttribute('data-variant');
     var robots = document.querySelector('meta[name="robots"]');
     if (route && !robots) {
-      robots = document.createElement('meta');
-      robots.name = 'robots'; robots.content = 'noindex';
-      document.head.appendChild(robots);
-    } else if (!route && robots) {
+      var meta = document.createElement('meta');
+      meta.name = 'robots'; meta.content = 'noindex';
+      document.head.appendChild(meta);
+    } else if (!route && robots && !robots.hasAttribute('data-baked')) {
       robots.parentNode.removeChild(robots);
     }
-
-    document.getElementById('hero-sub').textContent = v.sub;
-    document.getElementById('reading-path').innerHTML = v.reading;
-    document.getElementById('pgs-did').textContent = v.pgsDid;
-
-    // Selected-case cards and case details share the variant order.
-    v.order.forEach(function(name){ cardsBox.appendChild(cards[name]); });
-    if (v.opensourceBeforePgs) {
-      v.order.slice(0, 2).forEach(function(name){ detailWrap.appendChild(articles[name]); });
-      pgsWrap.querySelector('.wrap').appendChild(articles.pgs);
+    return route;
+  }
+  function activeBlock(){
+    var route = document.documentElement.getAttribute('data-variant') || 'fde';
+    return document.querySelector('[data-route="' + route + '"]');
+  }
+  function showCase(slug){
+    document.documentElement.setAttribute('data-case-view', slug);
+    window.scrollTo({top:0, left:0, behavior:'instant'});
+  }
+  function hideCase(){
+    document.documentElement.removeAttribute('data-case-view');
+  }
+  function syncFromHash(){
+    var c = location.hash.match(/^#case-(edda|gstack|pgs)$/);
+    if (c) {
+      location.replace('/cases/' + {edda:'edda', gstack:'gstack-game', pgs:'pgs-mis'}[c[1]] + '/');
+    } else if (/^#\//.test(location.hash)) {
+      hideCase(); applyRoute(); window.scrollTo({top:0, left:0, behavior:'instant'});
     } else {
-      if (pgsWrap.parentNode) pgsWrap.parentNode.removeChild(pgsWrap);
-      v.order.forEach(function(name){ detailWrap.appendChild(articles[name]); });
+      hideCase();
     }
-
-    // Section order: verify block first on /rd; open source before PGS-MIS on /rd.
-    var sections = v.verifyFirst
-      ? [verifySec, casesSec, detailSec, skillsSec, opensourceSec]
-      : [casesSec, verifySec, detailSec, skillsSec, opensourceSec];
-    if (v.opensourceBeforePgs) sections.push(pgsWrap);
-    sections.forEach(function(sec){ main.insertBefore(sec, notesSec); });
-
-    // Skills: variant priority first, other variant-only cards hidden.
-    Object.keys(skillCards).forEach(function(name){
-      skillCards[name].hidden = v.skills.indexOf(name) === -1;
-    });
-    v.skills.forEach(function(name){ skillsGrid.appendChild(skillCards[name]); });
-
-    // Renumber cases, their references, and section headings to match order.
-    v.order.forEach(function(name, i){
-      var label = 'CASE 0' + (i + 1);
-      var tag = document.querySelector('[data-case-tag="' + name + '"]');
-      if (tag) tag.textContent = label + TAG_SUFFIX[name];
-      Array.prototype.forEach.call(
-        document.querySelectorAll('[data-case-ref="' + name + '"]'),
-        function(el){ el.textContent = label; });
-    });
-    var n = 0;
-    Array.prototype.forEach.call(main.querySelectorAll(':scope > section.sec'), function(sec){
-      var no = sec.querySelector('.sec-head .no');
-      if (no) { n += 1; no.textContent = (n < 10 ? '0' : '') + n; }
-    });
-
-    document.documentElement.classList.remove('route-pending');
   }
 
-  applyVariant(detectRoute());
-
-  // If the URL carried an in-page anchor, land on it after reordering.
-  if (/^#[^/]/.test(location.hash)) {
-    var target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
+  applyRoute();
+  if (document.documentElement.hasAttribute('data-case-view')) window.scrollTo({top:0, left:0, behavior:'instant'});
+  else if (/^#[^/]/.test(location.hash)) {
+    var block = activeBlock();
+    var t = block && block.querySelector('[id="' + location.hash.slice(1) + '"]');
+    if (t) t.scrollIntoView();
   }
 
-  window.addEventListener('hashchange', function(){
-    var route = detectRoute();
-    if (/^#\//.test(location.hash) && route !== currentRoute) {
-      applyVariant(route);
-      window.scrollTo(0, 0);
-    }
-  });
+  window.addEventListener('hashchange', syncFromHash);
+  window.addEventListener('popstate', syncFromHash);
 
-  // In-page anchors scroll without dropping the route from the URL, so a
-  // copied link still opens the same version.
   document.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    var back = e.target.closest ? e.target.closest('[data-back]') : null;
+    if (back) { e.preventDefault(); history.back(); return; }
+
+    var a = e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
-    var href = a.getAttribute('href');
-    if (/^#\//.test(href)) return;
-    var el = document.getElementById(href.slice(1));
+    var href = a.getAttribute('href') || '';
+
+    // Case cards point at /cases/<slug>/; when the case block is in this
+    // document (single-file preview), show it in place instead.
+    var cm = href.match(/^\/cases\/(edda|gstack-game|pgs-mis)\/$/);
+    if (cm && document.querySelector('#case-pages .case[data-case="' + cm[1] + '"]')) {
+      e.preventDefault();
+      if (window.history && history.pushState) history.pushState(null, '', CASE_ANCHOR[cm[1]]);
+      showCase(cm[1]);
+      return;
+    }
+
+    if (href.charAt(0) !== '#' || /^#\//.test(href)) return;
+    var id = href.slice(1);
+    var block = activeBlock();
+    var el = block && block.querySelector('[id="' + id + '"]');
     if (!el) return;
     e.preventDefault();
+    hideCase();
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    var route = detectRoute();
     var url;
-    if (/\/(fde|rd|fullstack)\/?$/.test(location.pathname)) {
-      url = location.pathname + href;
-    } else if (currentRoute) {
-      url = '#/' + currentRoute;
-    } else {
-      url = href;
-    }
+    if (/\/(fde|rd|fullstack)\/?$/.test(location.pathname)) url = location.pathname + href;
+    else if (route) url = '#/' + route;
+    else url = href;
     if (window.history && history.replaceState) history.replaceState(null, '', url);
   });
 
@@ -895,12 +670,14 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
         }
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    ['cases','opensource','notes','about','contact'].forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-route] section[id]'),
+      function(sec){ if (map[sec.id]) obs.observe(sec); });
   }
 })();
+</script>
+<script>
+try { sessionStorage.setItem('portfolio-route', 'fullstack'); } catch (e) {}
 </script>
 </body>
 </html>

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-Hant" data-case-view="gstack-game">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex" data-baked="1">
+<link rel="icon" href="data:,">
+<title>Kai Chen — 把 AI 放進真實工作流程的應用工程師</title>
+<meta name="description" content="Kai Chen 的求職作品集：Rust agent 決策帳本 edda、Claude Code 遊戲開發審查流程 gstack-game、營運資料系統 PGS-MIS。">
+<meta property="og:title" content="gstack-game — 給 Claude Code 的遊戲開發審查流程 — Kai Chen 作品集">
+<meta property="og:description" content="AI 審查遊戲設計時常常附和，也給不出可以比較的評分；各個 prompt 之間沒有串起來。">
+<meta property="og:type" content="website">
+<script>
+// Baked static page: variant is fixed in this file. Old case anchors
+// redirect to the standalone case pages.
+(function(){
+  var c = location.hash.match(/^#case-(edda|gstack|pgs)$/);
+  if (c) { var slug = {edda:'edda', gstack:'gstack-game', pgs:'pgs-mis'}[c[1]];
+    location.replace('/cases/' + slug + '/'); }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8f7; --surface:#ffffff; --surface2:#eef2f0; --ink:#14201d; --muted:#5a6b66;
+  --line:#dce4e0; --accent:#0b6e5d; --accent-ink:#ffffff; --accent-soft:#e2f0ec;
+  --amber:#9a6206; --amber-soft:#fbf0d9; --code:#0e2a25; --code-ink:#cfe8df;
+  --shadow:0 1px 2px rgba(20,32,29,.05),0 10px 30px -18px rgba(20,32,29,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1311; --surface:#151d1a; --surface2:#1b2622; --ink:#e8efec; --muted:#9db0a8;
+    --line:#27352f; --accent:#2fbfa3; --accent-ink:#06231c; --accent-soft:#17332c;
+    --amber:#e0aa4e; --amber-soft:#33270f; --code:#0a1f1a; --code-ink:#bfe6d8;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -18px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html.route-pending body{visibility:hidden}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.75;font-size:16.5px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{scroll-margin-top:76px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:56px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav .brand{font-weight:900;letter-spacing:.02em;color:var(--ink);white-space:nowrap;margin-right:auto;padding:8px 4px}
+nav .brand span{color:var(--accent)}
+nav a.nl{color:var(--muted);font-size:.92rem;font-weight:500;white-space:nowrap;padding:10px 12px;border-radius:999px}
+nav a.nl:hover{color:var(--ink);background:var(--surface2);text-decoration:none}
+nav a.nl.active{color:var(--accent);background:var(--accent-soft)}
+@media(max-width:640px){
+  nav .wrap{gap:0;padding:0 10px;overflow-x:visible}
+  nav .brand{font-size:.95rem;margin-right:2px}
+  nav a.nl{font-size:.84rem;padding:10px 6px}
+}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero .kicker{font-size:.85rem;color:var(--accent);font-weight:600;letter-spacing:.14em;margin:0 0 14px}
+.hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.28;font-weight:900;margin:0 0 18px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{font-size:clamp(1.02rem,2.4vw,1.18rem);color:var(--muted);max-width:44em;margin:0 0 24px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.hero-tags li{font-size:.84rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:3px 12px;background:var(--surface)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;
+  font-weight:700;font-size:.98rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat .n{font-size:1.9rem;font-weight:600;line-height:1.15}
+.stat .n small{font-size:.95rem;color:var(--accent);font-weight:600}
+.stat .l{color:var(--muted);font-size:.86rem;line-height:1.5;margin-top:2px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.note{color:var(--muted);font-size:.9rem;margin-top:16px}
+
+/* sections */
+.sec{padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:900;margin:0}
+.sec-head .no{color:var(--accent);font-weight:600;font-size:.95rem}
+.sec-lead{color:var(--muted);max-width:46em;margin:0 0 28px}
+.reading-path{background:var(--accent-soft);border-radius:14px;padding:14px 20px;margin:0 0 22px;font-size:.98rem}
+.reading-path b{color:var(--accent)}
+
+/* selected cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card .tag{font-size:.78rem;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+.card h3{margin:0;font-size:1.35rem;font-weight:900;line-height:1.4}
+.card .rows{flex:1;display:flex;flex-direction:column;gap:9px}
+.card .rows p{margin:0;color:var(--muted);font-size:.95rem}
+.card .rows b{display:block;color:var(--accent);font-weight:700;font-size:.84rem;letter-spacing:.06em;margin-bottom:1px}
+.card .go{font-weight:700;color:var(--accent);font-size:.94rem}
+
+/* verify table */
+.verify{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.verify table{width:100%;border-collapse:collapse;font-size:.97rem}
+.verify th{text-align:left;font-size:.84rem;letter-spacing:.08em;color:var(--accent);
+  padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.verify td{padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.verify tr:last-child td{border-bottom:none}
+.verify td:first-child{font-weight:700;white-space:nowrap}
+.verify td.proj{font-weight:600;white-space:nowrap}
+@media(max-width:700px){
+  .verify table,.verify tbody,.verify tr,.verify td{display:block}
+  .verify thead{display:none}
+  .verify tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  .verify tr:last-child{border-bottom:none}
+  .verify td{border-bottom:none;padding:5px 20px;white-space:normal}
+  .verify td::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;
+    letter-spacing:.08em;color:var(--accent)}
+}
+
+/* case detail */
+.case{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,40px);
+  box-shadow:var(--shadow);margin-bottom:22px}
+.case .tag{font-size:.8rem;font-weight:600;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+.case h3{margin:0 0 10px;font-size:clamp(1.45rem,3.6vw,2rem);font-weight:900;line-height:1.35}
+.case .lede{font-size:1.06rem;color:var(--muted);margin:0 0 22px;max-width:46em}
+.case .lede strong{color:var(--ink)}
+.case .demo-note{background:var(--amber-soft);color:var(--amber);border-radius:12px;
+  padding:10px 16px;font-size:.94rem;font-weight:600;margin:0 0 20px}
+.summary{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 24px}
+.summary dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;margin:0}
+@media(max-width:720px){.summary dl{grid-template-columns:1fr}}
+.summary dt{font-size:.82rem;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:2px}
+.summary dd{margin:0;font-size:.96rem}
+.summary dd a{font-weight:600}
+.case h4{margin:24px 0 6px;font-size:.95rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.case p{margin:0 0 10px;max-width:48em}
+.case ul{margin:0 0 10px;padding-left:1.25em;max-width:48em}
+.case li{margin-bottom:6px}
+.case li::marker{color:var(--accent)}
+.case .shot-slot{border:1.5px dashed var(--line);border-radius:16px;padding:24px 20px;
+  text-align:center;color:var(--muted);margin:18px 0 4px;background:var(--bg)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 15px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg);font-size:.92rem;font-weight:600;color:var(--ink)}
+.chip:hover{border-color:var(--accent);text-decoration:none;color:var(--accent)}
+
+/* flow diagrams (HTML, reflows on mobile) */
+.diagram{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:20px;margin:10px 0 6px}
+.diagram figcaption{color:var(--muted);font-size:.86rem;text-align:center;padding-top:14px}
+.flow{display:flex;flex-direction:column;gap:0}
+.flow-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.node{flex:1 1 180px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;text-align:center}
+.node.hot{background:var(--accent-soft);border-color:var(--accent)}
+.node b{display:block;font-size:.98rem;line-height:1.45}
+.node span{display:block;color:var(--muted);font-size:.84rem;line-height:1.55;margin-top:2px}
+.arrow{align-self:center;color:var(--accent);font-weight:700;font-size:1.1rem}
+.arrow-down{text-align:center;color:var(--accent);font-weight:700;line-height:1.9}
+.layer{display:flex;gap:14px;align-items:baseline;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:12px 18px}
+.layer.hot{background:var(--accent-soft);border-color:var(--accent)}
+.layer .lv{color:var(--accent);font-weight:600;white-space:nowrap;font-size:.9rem}
+.layer p{margin:0;font-size:.93rem}
+@media(max-width:640px){
+  .flow-row{flex-direction:column}
+  .arrow{transform:rotate(90deg)}
+  .layer{flex-direction:column;gap:2px}
+}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.skill h4{margin:0 0 4px;font-size:1rem;font-weight:700}
+.skill p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* open source */
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.repos{grid-template-columns:1fr}}
+.repo{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.repo .top{display:flex;align-items:baseline;gap:10px}
+.repo h4{margin:0;font-size:1.12rem;font-weight:700}
+.repo .stars{margin-left:auto;color:var(--muted);font-size:.92rem;white-space:nowrap}
+.repo .stars b{color:var(--ink);font-size:1.05rem}
+.repo p{margin:0;color:var(--muted);font-size:.95rem}
+.repo .meta{font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px 16px}
+.contrib{background:var(--code);color:var(--code-ink);border-radius:20px;padding:clamp(22px,4vw,34px);margin-top:18px}
+.contrib h4{margin:0 0 6px;color:#fff;font-size:1.15rem}
+@media (prefers-color-scheme: dark){.contrib h4{color:var(--ink)}}
+.contrib>p{margin:0 0 14px}
+.contrib ul{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.contrib li{border-top:1px solid color-mix(in srgb,var(--code-ink) 25%,transparent);padding-top:10px}
+.contrib a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme: dark){.contrib a{color:var(--ink)}}
+.contrib .mono{font-size:.92rem}
+
+/* engineering notes */
+.notes{display:flex;flex-direction:column;gap:16px}
+.note-article{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(22px,4vw,32px);box-shadow:var(--shadow)}
+.note-article .tag{font-size:.8rem;font-weight:600;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+.note-article h3{margin:0 0 10px;font-size:1.3rem;font-weight:900;line-height:1.45}
+.note-article p{margin:0 0 10px;max-width:48em}
+.note-article p:last-child{margin-bottom:0}
+
+/* about / timeline */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:760px){.timeline{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.step .when{font-size:.84rem;font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.step h4{margin:4px 0 6px;font-size:1.1rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.about-text{max-width:46em}
+.about-text .edu{color:var(--muted);font-size:.95rem;border-top:1px dashed var(--line);padding-top:14px;margin-top:18px}
+
+/* contact */
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  padding:clamp(26px,5vw,44px)}
+.contact h3{margin:0 0 10px;font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:900;line-height:1.4}
+.contact p{color:var(--muted);max-width:42em;margin:0 0 24px}
+footer{padding:44px 0 56px;color:var(--muted);font-size:.88rem}
+footer .wrap{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+@media print{
+  nav{display:none}
+  body{background:#fff;color:#000;font-size:12pt}
+  .case,.card,.stat,.repo,.skill,.step,.contact,.note-article,.verify{box-shadow:none;break-inside:avoid}
+  section{padding-top:24px}
+}
+
+/* route blocks: static DOM per version, JS only toggles display.
+   No JS -> FDE version. */
+[data-route]{display:none}
+[data-route="fde"]{display:block}
+html[data-variant="rd"] [data-route="fde"],
+html[data-variant="fullstack"] [data-route="fde"]{display:none}
+html[data-variant="rd"] [data-route="rd"],
+html[data-variant="fullstack"] [data-route="fullstack"]{display:block}
+.hero h1{text-wrap:pretty}
+
+/* upcoming row */
+.upcoming{padding-top:44px}
+.upcoming-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:22px 26px}
+.upcoming-box h3{margin:0 0 10px;font-size:1.15rem;font-weight:900}
+.upcoming-box ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 26px}
+.upcoming-box li{color:var(--muted);font-size:.95rem}
+.upcoming-box li b{color:var(--ink)}
+@media(max-width:760px){.upcoming-box ul{grid-template-columns:1fr}}
+
+/* featured repo row */
+.repo.featured{grid-column:1/-1}
+
+/* case detail pages */
+#case-pages{display:none;padding:36px 0 8px}
+html[data-case-view] [data-route]{display:none}
+html[data-case-view] #case-pages{display:block}
+#case-pages .case{display:none}
+html[data-case-view="edda"] #case-pages .case[data-case="edda"],
+html[data-case-view="gstack-game"] #case-pages .case[data-case="gstack-game"],
+html[data-case-view="pgs-mis"] #case-pages .case[data-case="pgs-mis"]{display:block}
+.back-row{margin:0 0 18px}
+.back-row a{font-weight:700}
+.case h5{margin:20px 0 6px;font-size:1.02rem;font-weight:700}
+.summary-links{display:flex;flex-wrap:wrap;gap:8px}
+.summary-links .chip{min-height:36px;padding:5px 13px;font-size:.88rem}
+</style>
+</head>
+<body>
+
+<nav aria-label="主要導覽">
+  <div class="wrap">
+    <a class="brand" href="#top">Kai Chen<span>.</span></a>
+    <a class="nl" href="#cases">案例</a>
+    <a class="nl" href="#opensource">開源</a>
+    <a class="nl" href="#notes">工程筆記</a>
+    <a class="nl" href="#about">關於我</a>
+    <a class="nl" href="#contact">聯絡</a>
+  </div>
+</nav>
+
+
+
+
+
+
+
+<div id="case-pages">
+  <div class="wrap">
+    
+    <section class="case" data-case="gstack-game" id="case-page-gstack-game" aria-label="gstack-game 案例詳情">
+      <p class="back-row"><a href="#" data-back onclick="history.back();return false;">← 回到上一頁</a></p>
+      <p class="tag mono">CLAUDE CODE 開源 · 95 ★</p>
+      <h3>gstack-game — 給 Claude Code 的遊戲開發審查流程</h3>
+      
+      <div class="summary">
+        <dl>
+          <div><dt>解決什麼問題</dt><dd>AI 審查遊戲設計時常常附和，也給不出可以比較的評分；各個 prompt 之間沒有串起來。</dd></div>
+          <div><dt>我的角色和期間</dt><dd>個人開源專案，範本引擎、skill 內容、測試和文件都由我負責；2026-03-22 到 2026-05-31（commit 紀錄）。</dd></div>
+          <div><dt>技術棧</dt><dd class="mono">Claude Code skills · TypeScript（Bun）· 範本引擎 · shell 工具 · bun test</dd></div>
+          <div><dt>可驗證的證據</dt><dd>GitHub 95 顆星、12 個 fork；29 個 skill；30 個測試。</dd></div>
+        <div><dt>連結</dt><dd class="summary-links"><a class="chip" href="https://github.com/fagemx/gstack-game" target="_blank" rel="noopener">程式碼 ↗</a>
+        <a class="chip" href="https://github.com/fagemx/gstack-game/blob/main/README.zh-TW.md" target="_blank" rel="noopener">繁中 README ↗</a>
+        <a class="chip" href="https://github.com/fagemx/gstack-game/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG ↗</a>
+        <a class="chip" href="https://github.com/fagemx/gstack-game/blob/main/docs/DEVELOPMENT.md" target="_blank" rel="noopener">開發指南 ↗</a>
+        <a class="chip" href="https://github.com/fagemx/gstack-game/blob/main/scripts/game-autoplan.ts" target="_blank" rel="noopener">批次審查腳本 ↗</a>
+        <a class="chip" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">上游 · garrytan/gstack ↗</a></dd></div>
+        </dl>
+      </div>
+      <h4>業務問題</h4>
+      <p>AI 審查遊戲設計時常常附和，也給不出可以比較的評分；各個 prompt 之間沒有串起來。</p>
+      <h4>我做了什麼</h4>
+      <p class="lede">我把 gstack 為 Web／SaaS 做的 AI 工程審查方法，改寫成遊戲開發版本：<strong>29 個 skill</strong>，從點子、設計審查、原型規劃、程式審查、QA 到發布。</p>
+      <h5>架構</h5>
+      <p>建置面：<span class="mono">SKILL.md.tmpl</span> 範本加上分層共用前言 T1／T2／T3，經 <span class="mono">gen-skill-docs.ts</span> 範本引擎產生 <span class="mono">SKILL.md</span>。使用面：<span class="mono">/triage</span> 判斷專案狀態，依序引導設計層、銜接與製作層、驗證與發布層，前一步的產出存檔、下游自動讀取。批次審查 <span class="mono">game-autoplan</span> 則是提問 → 修改 → 獨立評分，未達門檻回到修改，達門檻產出 final.md 與 dashboard。</p>
+      <figure class="diagram">
+        <div class="flow">
+          <div class="flow-row">
+            <div class="node"><b class="mono">SKILL.md.tmpl</b><span>範本＋T1／T2／T3 分層前言</span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="node hot"><b class="mono">gen-skill-docs.ts</b><span>範本引擎組合產生</span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="node"><b class="mono">SKILL.md × 29</b><span>不手改產出檔</span></div>
+          </div>
+          <div class="arrow-down" aria-hidden="true">↓</div>
+          <div class="flow-row">
+            <div class="node"><b class="mono">/triage</b><span>判斷狀態、推薦下一步</span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="node"><b>設計層</b><span>點子與設計審查</span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="node"><b>銜接與製作層</b><span>原型規劃與實作</span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="node"><b>驗證與發布層</b><span>程式審查、QA、發布</span></div>
+          </div>
+        </div>
+        <figcaption>上：skill 的產生方式。下：使用流程三層，/triage 是入口。</figcaption>
+      </figure>
+      <p>0.3.0 補上設計和實作之間的銜接層，0.4.0 加入下一步推薦，讓 skill 串成會引導使用者的流程。README 替每個 skill 標示領域判斷完成度，並公開列出還需要專家補的地方——不假裝全都做完了。安全面也做了加固：telemetry 清理、prompt injection 檔案邊界、<span class="mono">gstack-game-redact</span> 檢查憑證與個資。</p>
+      <h4>可驗證的數字</h4>
+      <p>GitHub 95 顆星、12 個 fork；29 個 skill；30 個測試。</p>
+      <h4>設計決策</h4>
+      <ul>
+        <li><strong>skill 由範本產生，不直接手改。</strong>29 個 skill 的共用行為只寫在一份前言，由範本引擎組合；前言分 T1／T2／T3 三層，控制每個 skill 載入的 context。代價是產生檔容易和範本不一致，所以加了檢查指令，合併衝突只在範本上解決、再重新產生。</li>
+        <li><strong>評分和修改分開。</strong><span class="mono">game-autoplan</span> 的評分階段看不到修改者的推理，避免模型替自己剛改的內容打高分；迴圈在達到門檻或輪數上限時停止，取分數最高的一版。成本用到預算 80% 時會警告（目前不會因此中止，照實寫）。</li>
+        <li><strong>互動式，不做成全自動。</strong>設計原則第一條是一次只問一個問題、由使用者決定；批次處理另外做成 <span class="mono">game-autoplan</span>，不把互動 skill 改成自動。互動式比較慢，但設計判斷最後由人負責。</li>
+      </ul>
+      <h4>遇到的問題和學到的事</h4>
+      <p>commit 紀錄裡有幾次修正：zsh 相容性、非 git 目錄下的錯誤、批次審查輸出被截斷。現象：不同 shell 與非 git 目錄環境下 skill 行為不一致，批次輸出被截斷。修法：逐項修正相容性與輸出處理，並補上測試。學到的事：工具要在使用者實際的環境裡驗證，不能只在開發機上測。</p>
+    </section>
+    
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Kai Chen · <a href="https://github.com/fagemx" target="_blank" rel="noopener">github.com/fagemx</a></span>
+    <span>星數與版本數字查詢於 2026-12-11</span>
+    <span>PGS-MIS 畫面使用示意資料，營運數字不公開</span>
+  </div>
+</footer>
+
+<script>
+// Display switching only: route blocks and case blocks are static DOM.
+(function(){
+  var CASE_ANCHOR = {'edda':'#case-edda', 'gstack-game':'#case-gstack', 'pgs-mis':'#case-pgs'};
+
+  function detectRoute(){
+    var m = location.pathname.match(/\/(fde|rd|fullstack)\/?$/) ||
+            location.hash.match(/^#\/(fde|rd|fullstack)\/?$/) ||
+            location.search.match(/[?&]route=(fde|rd|fullstack)(?:&|$)/);
+    return m ? m[1] : null;
+  }
+  function applyRoute(){
+    var route = detectRoute();
+    if (route) document.documentElement.setAttribute('data-variant', route);
+    else document.documentElement.removeAttribute('data-variant');
+    var robots = document.querySelector('meta[name="robots"]');
+    if (route && !robots) {
+      var meta = document.createElement('meta');
+      meta.name = 'robots'; meta.content = 'noindex';
+      document.head.appendChild(meta);
+    } else if (!route && robots && !robots.hasAttribute('data-baked')) {
+      robots.parentNode.removeChild(robots);
+    }
+    return route;
+  }
+  function activeBlock(){
+    var route = document.documentElement.getAttribute('data-variant') || 'fde';
+    return document.querySelector('[data-route="' + route + '"]');
+  }
+  function showCase(slug){
+    document.documentElement.setAttribute('data-case-view', slug);
+    window.scrollTo({top:0, left:0, behavior:'instant'});
+  }
+  function hideCase(){
+    document.documentElement.removeAttribute('data-case-view');
+  }
+  function syncFromHash(){
+    var c = location.hash.match(/^#case-(edda|gstack|pgs)$/);
+    if (c) {
+      location.replace('/cases/' + {edda:'edda', gstack:'gstack-game', pgs:'pgs-mis'}[c[1]] + '/');
+    } else if (/^#\//.test(location.hash)) {
+      hideCase(); applyRoute(); window.scrollTo({top:0, left:0, behavior:'instant'});
+    } else {
+      hideCase();
+    }
+  }
+
+  applyRoute();
+  if (document.documentElement.hasAttribute('data-case-view')) window.scrollTo({top:0, left:0, behavior:'instant'});
+  else if (/^#[^/]/.test(location.hash)) {
+    var block = activeBlock();
+    var t = block && block.querySelector('[id="' + location.hash.slice(1) + '"]');
+    if (t) t.scrollIntoView();
+  }
+
+  window.addEventListener('hashchange', syncFromHash);
+  window.addEventListener('popstate', syncFromHash);
+
+  document.addEventListener('click', function(e){
+    var back = e.target.closest ? e.target.closest('[data-back]') : null;
+    if (back) { e.preventDefault(); history.back(); return; }
+
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+
+    // Case cards point at /cases/<slug>/; when the case block is in this
+    // document (single-file preview), show it in place instead.
+    var cm = href.match(/^\/cases\/(edda|gstack-game|pgs-mis)\/$/);
+    if (cm && document.querySelector('#case-pages .case[data-case="' + cm[1] + '"]')) {
+      e.preventDefault();
+      if (window.history && history.pushState) history.pushState(null, '', CASE_ANCHOR[cm[1]]);
+      showCase(cm[1]);
+      return;
+    }
+
+    if (href.charAt(0) !== '#' || /^#\//.test(href)) return;
+    var id = href.slice(1);
+    var block = activeBlock();
+    var el = block && block.querySelector('[id="' + id + '"]');
+    if (!el) return;
+    e.preventDefault();
+    hideCase();
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    var route = detectRoute();
+    var url;
+    if (/\/(fde|rd|fullstack)\/?$/.test(location.pathname)) url = location.pathname + href;
+    else if (route) url = '#/' + route;
+    else url = href;
+    if (window.history && history.replaceState) history.replaceState(null, '', url);
+  });
+
+  // Highlight the nav link for the section currently in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a.nl'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && map[en.target.id]) {
+          links.forEach(function(a){ a.classList.remove('active'); });
+          map[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-route] section[id]'),
+      function(sec){ if (map[sec.id]) obs.observe(sec); });
+  }
+})();
+</script>
+<script>
+(function(){
+  var r = '';
+  try { r = sessionStorage.getItem('portfolio-route') || ''; } catch (e) {}
+  var base = (r === 'rd' || r === 'fullstack') ? '/' + r + '/' : '/';
+  document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
+    var h = a.getAttribute('href');
+    a.setAttribute('href', h === '#top' ? base : base + h);
+  });
+})();
+</script>
+</body>
+</html>
