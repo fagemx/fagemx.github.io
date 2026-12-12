@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>ZeroField Studio · 改了台詞，原本的運鏡提案還能用嗎？ ｜ Kai Chen</title>
+<meta name="description" content="在同一張分鏡表裡，製作人員可能同時審閱好幾份 AI 提案。舊規則只要發現整頁版本改變，其他待審提案也可能跟著失效，連根本沒碰到的鏡頭都得重看。">
+<meta property="og:title" content="ZeroField Studio · 改了台詞，原本的運鏡提案還能用嗎？ ｜ Kai Chen">
+<meta property="og:description" content="在同一張分鏡表裡，製作人員可能同時審閱好幾份 AI 提案。舊規則只要發現整頁版本改變，其他待審提案也可能跟著失效，連根本沒碰到的鏡頭都得重看。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-view="zerofield" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#about" data-return="#about">經歷</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story" id="top">
+<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+<p class="line">ZeroField Studio　/　開源專案</p>
+<h1>改了台詞，原本的運鏡提案還能用嗎？</h1>
+<p class="lede">在同一張分鏡表裡，製作人員可能同時審閱好幾份 AI 提案。舊規則只要發現整頁版本改變，其他待審提案也可能跟著失效，連根本沒碰到的鏡頭都得重看。</p>
+<div class="info">
+  <p><b>我的角色</b>這是我的開源影片製作工作台。我把分鏡、角色、生成結果與審稿流程放在一起，讓人能逐項決定要採用哪些修改。</p>
+  <p><b>技術</b>Python、ComfyUI、Ollama、MCP、PostgreSQL</p>
+</div>
+<section>
+  <h2>先看這次會改到哪一格</h2>
+  <p>假設提案要把運鏡從「固定」改成「推近」。在送審期間，同事把台詞「等等」改成「先別走」。套用提案時，系統讀取最新版，核對準備修改的格子。運鏡仍然是「固定」，就能套用「推近」，保留新台詞。</p><p>如果同事也改了運鏡，把它改成「拉遠」，系統就停下來列出原值、目前值與提案值，交給人判斷。這需要保留原值，也要檢查目標列是否被刪除。</p>
+</section>
+<section>
+  <h2>從預演到成片</h2>
+  <figure><img src="../../assets/updraft-previs-to-render.jpg" alt="Updraft 左側為熱氣球與角色的預演，右側是對應的最終畫面" width="1280" height="1056"><figcaption>Updraft　/　左為鏡頭預演，右為生成結果。<a href="https://youtu.be/RbmwLYLcuCA" target="_blank" rel="noopener noreferrer">觀看短片 ↗</a></figcaption></figure>
+</section>
+<section>
+  <h2>怎麼確認沒蓋掉別人的修改？</h2>
+  <p>測試涵蓋三種結果。未編輯的欄位要保留，衝突時整批不能只寫入一半，已刪除的列也不能被舊提案重新建立。以下連結指向同一版程式碼與測試。</p>
+</section>
+<div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/table_edits.py" target="_blank" rel="noopener noreferrer">合併邏輯 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py" target="_blank" rel="noopener noreferrer">衝突測試 ↗</a><a href="https://github.com/fagemx/ZeroField" target="_blank" rel="noopener noreferrer">專案首頁 ↗</a><a href="https://youtu.be/17MUH505j3s" target="_blank" rel="noopener noreferrer">操作影片 ↗</a></div>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a></nav>
+</div></footer>
+</body>
+</html>
