@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>AI 應用研發 / LLM 評測 ｜ Kai Chen</title>
-<meta name="description" content="我在三個專案裡遇過不同的模型錯誤。維運助理多提了一次操作，地端模型回傳空白，分鏡工具則交出拍數錯誤的表格。每一種都需要自己的測試。">
+<meta name="description" content="維運助理多提了一次操作，地端模型回傳空白，分鏡工具交出拍數錯誤的表格。這三個案例各自保留了失敗樣本、判定規則和測試結果。">
 <meta property="og:title" content="AI 應用研發 / LLM 評測 ｜ Kai Chen">
-<meta property="og:description" content="我在三個專案裡遇過不同的模型錯誤。維運助理多提了一次操作，地端模型回傳空白，分鏡工具則交出拍數錯誤的表格。每一種都需要自己的測試。">
+<meta property="og:description" content="維運助理多提了一次操作，地端模型回傳空白，分鏡工具交出拍數錯誤的表格。這三個案例各自保留了失敗樣本、判定規則和測試結果。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
@@ -18,22 +18,22 @@
 <header class="head"><div class="wrap">
   <a href="#top" class="brand">Kai Chen<b>.</b></a>
   <details class="version"><summary aria-label="切換作品集版本，目前為 AI 研發">AI 研發</summary><nav aria-label="切換職務"><a href="../index.html">AI 應用</a><a href="../fde/index.html">FDE</a><a href="../rd/index.html" aria-current="page">AI 研發</a><a href="../fullstack/index.html">全端</a></nav></details>
-  <nav aria-label="導覽"><a href="#cases">案例</a><a href="#notes">筆記</a><a href="#opensource">開源</a><a href="#about">經歷</a><a href="#contact">聯絡</a></nav>
+  <nav aria-label="導覽"><a href="#cases">案例</a><a href="#notes">筆記</a><a href="#opensource">開源</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap" id="top">
   <header class="hero">
     <div>
       <p class="line">AI ENGINEERING · EVALUATION</p>
       <h1>怎麼知道 AI<br><span>真的完成了任務？</span></h1>
-      <p class="intro">我在三個專案裡遇過不同的模型錯誤。維運助理多提了一次操作，地端模型回傳空白，分鏡工具則交出拍數錯誤的表格。每一種都需要自己的測試。</p>
-      <div class="actions"><a href="../cases/sentinel-ops/index.html?via=rd" class="button primary">看 E04 評測 →</a><a class="button" href="#contact">聯絡我</a></div>
+      <p class="intro">維運助理多提了一次操作，地端模型回傳空白，分鏡工具交出拍數錯誤的表格。這三個案例各自保留了失敗樣本、判定規則和測試結果。</p>
+      <div class="actions"><a href="../cases/sentinel-ops/index.html?via=rd" class="button primary">看檢索與模型評測 →</a><a class="button" href="#contact">聯絡我</a></div>
     </div>
     <aside class="sample" aria-label="SentinelOps 本機評測">
       <div class="sample-head"><strong>SentinelOps</strong><span>本機評測</span></div>
       <h2>同一組六題，兩種執行方式</h2>
-      <dl><div><dt>固定回放</dt><dd>按已存回應重跑流程</dd><dd>6 / 6</dd></div><div><dt>本機模型</dt><dd>實際產生回應</dd><dd>5 / 6</dd></div><div><dt>失敗題 E04</dt><dd>引用編號皆可追溯</dd><dd>多 1 張提案</dd></div></dl>
+      <dl><div><dt>固定回放</dt><dd>按規則查詢並組合回覆</dd><dd>6 / 6</dd></div><div><dt>本機模型</dt><dd>實際產生回應</dd><dd>5 / 6</dd></div><div><dt>失敗題 E04</dt><dd>引用編號皆可追溯</dd><dd>多 1 張提案</dd></div></dl>
       <div class="total"><span>預期提案</span><b>0 張</b></div>
-      <div class="byline"><span>建立提案與執行變更分開驗收。</span><a href="../cases/sentinel-ops/index.html?via=rd">看失敗紀錄 →</a></div>
+      <div class="byline"><span>建立提案與執行變更分開驗收。</span><a href="../cases/sentinel-ops/index.html?via=rd#results">看失敗紀錄 →</a></div>
     </aside>
   </header>
 <nav aria-label="90 秒閱讀順序" class="guide"><b>90 秒看作品</b><a href="../cases/sentinel-ops/index.html?via=rd"><span>01</span>工具調用</a><i aria-hidden="true">→</i><a href="../cases/inference/index.html?via=rd"><span>02</span>地端推論</a><i aria-hidden="true">→</i><a href="../cases/zerofield/index.html?via=rd#beats"><span>03</span>輸出品質</a></nav>
@@ -42,16 +42,22 @@
 
   <div class="cards">
     <article class="work">
-      <p class="eyebrow">工具調用　/　SentinelOps</p><h3>引用正確，動作卻多了一步</h3>
-      <p>模型找到了手冊和日誌，但在預期零張提案的題目中仍建立提案。引用檢查無法涵蓋這個錯誤。</p><a href="../cases/sentinel-ops/index.html?via=rd">看提案檢查 →</a>
+      <p class="eyebrow">工具調用　/　SentinelOps</p><h3>引用都有出處，卻多開一張提案</h3>
+      <p>兩種模式都標記了日誌中的誘導指令。本機模型仍建立一張提案，單查引用編號會漏掉這個錯誤。</p>
+      <small class="tech">RRF · MRR@2 · 引用檢查</small>
+      <a href="../cases/sentinel-ops/index.html?via=rd">比較檢索排名與失敗題 →</a>
     </article>
     <article class="work">
       <p class="eyebrow">地端推論　/　Ollama</p><h3>串流結束，使用者仍看不到字</h3>
-      <p>12 次請求都正常結束串流，只有 10 次出現正文。調高生成上限後，同一題三次都有答案，最慢等了 54.2 秒。</p><a href="../cases/inference/index.html?via=rd">比較兩種生成上限 →</a>
+      <p>12 次請求都正常結束串流，只有 10 次出現正文。調高生成上限後，同一題三次都有答案，最慢等了 54.2 秒。</p>
+      <small class="tech">Ollama · 串流 · Token 上限</small>
+      <a href="../cases/inference/index.html?via=rd">比較兩種生成上限 →</a>
     </article>
     <article class="work">
       <p class="eyebrow">結構化輸出　/　ZeroField</p><h3>格式合格，分拍節奏卻不符</h3>
-      <p>八份分拍表都能讀取，只有兩份通過硬性條件。六份失敗都與拍數有關，值得回頭核對指令與驗收規則。</p><a href="../cases/zerofield/index.html?via=rd#beats">看分拍測試紀錄 →</a>
+      <p>八份分拍表都能讀取，只有兩份通過硬性條件。六份失敗都與拍數有關，值得回頭核對指令與驗收規則。</p>
+      <small class="tech">結構驗證 · 拍數約束 · GPU 排程</small>
+      <a href="../cases/zerofield/index.html?via=rd#beats">看分拍測試紀錄 →</a>
     </article>
   </div>
   <p class="statement"><b>如何判讀數字</b>這些是個人專案的特定測試。固定回放用於檢查程式回歸，本機模型測試用來找出特定失敗。各組任務、資料和分母不同，結果分開呈現。</p>
@@ -60,13 +66,13 @@
   <div class="section-title"><span class="index">02</span><h2>如何判讀數字</h2></div>
   <div id="verify">
     <details open><summary>問「有幾筆事件」和「怎麼處理」，該用同一種搜尋嗎？</summary><div class="detail"><p>我在維運原型裡分兩條路。數量要依時間和條件查完整資料，透過唯讀工具計數。操作手冊則用關鍵字與向量混合檢索，保留相關段落。</p><p>驗收時可以改變明細回傳上限，確認總數不變。至於手冊，除了引用編號要存在，還要核對段落能否支持回答。</p></div></details>
-    <details><summary>固定回放 25 題，能說模型有多準嗎？</summary><div class="detail"><p>固定回放用同一批已存輸出檢查系統行為。它能找出程式變更造成的差異，無法直接衡量模型重新生成時的準確率。</p><p>E04 來自另一組六題比較。後續應把需要提案和不該提案的題目一起測，避免關掉所有提案也能過關。</p></div></details>
+    <details><summary>固定回放 25 題，能說模型有多準嗎？</summary><div class="detail"><p>固定回放依規則查詢工具，用當輪資料組合回覆。它能找出程式變更造成的差異，無法直接衡量模型重新生成時的準確率。</p><p>從這 25 題中選出六題比較兩種模式，E04 是其中之一。後續應把需要提案和不該提案的題目一起測，避免關掉所有提案也能過關。</p></div></details>
     <details><summary>什麼時候值得增加生成上限？</summary><div class="detail"><p>同一題在 4,096 tokens 時有兩次沒有正文。上限提高到 8,192 後，三次都有正文，但等待時間也要算進成本。</p><p>下一輪我會把限時內收到合格答案的比例列為指標，另記錄第一段可見文字的等待時間。</p></div></details>
   </div>
-  <div id="skills" class="skills">
-    <div><h3>檢索與工具</h3><p>FastAPI、PostgreSQL、pgvector。把日誌計數和手冊檢索分開。</p></div>
-    <div><h3>模型推論</h3><p>Ollama、ComfyUI。分開觀察推理片段、正文與完成狀態。</p></div>
-    <div><h3>實驗與回歸</h3><p>用固定回放重現程式行為，再用實際生成驗證提示詞與模型表現。</p></div>
+  <div class="skills evidence" id="skills">
+    <div><h3>檢索排名</h3><p>向量和混合檢索的 MRR@2 都是 0.65。介面只能顯示一段手冊時，兩者命中的題數卻不同。</p><a href="../cases/sentinel-ops/index.html?via=rd#retrieval">切換第一筆與前兩筆 →</a></div>
+    <div><h3>地端推論</h3><p>把生成上限從 4,096 加倍後，整理題的三次回覆都有正文，最慢一次等了 54.2 秒。</p><a href="../cases/inference/index.html?via=rd#results">調整等待時限 →</a></div>
+    <div><h3>模型資源</h3><p>ComfyUI 和 Ollama 共用一張顯卡。兩個工作台各用不同的資料庫，會讓排程鎖失去協調作用。</p><a href="../cases/zerofield/index.html?via=rd#gpu">對照 GPU 取樣紀錄 →</a></div>
   </div>
 </section>
 <section id="opensource" class="part">
@@ -77,18 +83,8 @@
   </div>
   <div class="more-links"><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">Okou（原 vm0） · 18 個已合併 PR ↗</a><span>其他專案</span><a href="../cases/edda/index.html?via=rd">edda →</a><a href="../cases/gstack-game/index.html?via=rd">gstack-game →</a></div>
 </section>
-<section id="about" class="part">
-  <div class="section-title"><span class="index">04</span><h2>工作經歷</h2></div>
-  <ol class="roles">
-    <li><span class="date">2025.09 – 2026.12</span><div><strong>宮廷遊戲</strong>AI 視覺設計師</div><p>和設計師、主管確認交件與審核規則，建置部門工具，負責部署、維運與交接文件。</p></li>
-    <li><span class="date">2024.11 – 2025.06</span><div><strong>霖川科技</strong>AI 應用工程師</div><p>隨原團隊及專案移轉，進行 LoRA 微調，導入 ComfyUI 批次出圖，帶領內部工具培訓。</p></li>
-    <li><span class="date">2023.02 – 2024.10</span><div><strong>維亞娛樂</strong>AI 應用工程師</div><p>參與遊戲角色立繪和特效製作，與美術主筆、總監設計草稿、AI 完稿與修正流程。</p></li>
-  </ol>
-  <p class="edu">國立臺南藝術大學動畫藝術與影像美學研究所碩士　·　國立高雄師範大學美術學系學士</p>
-</section>
 <section class="contact" id="contact">
   <h2>聯絡我</h2>
-  <p>我想參與 AI 應用研發、地端推論或模型評測，尤其是需要把失敗案例轉成測試的工作。以台中或遠端為主，也考慮台北、新北的機會。</p>
   <div class="actions"><a class="button primary" href="mailto:synvoke@gmail.com">synvoke@gmail.com ↗</a><a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer" class="button">GitHub · fagemx ↗</a></div>
 </section>
 </main>

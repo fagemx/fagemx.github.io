@@ -17,7 +17,7 @@
 <body data-view="okou" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#about" data-return="#about">經歷</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
@@ -26,26 +26,80 @@
 <p class="lede">每天先算好一份總表，可以省下重複讀取明細的工作。但如果使用者只查半天，直接拿當天總數，就會把範圍外的用量一起算進去。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
-    <div><dt>我的角色</dt><dd>我在既有專案修改用量 API、加入每日彙總與測試，也參與日誌頁的前端更新。</dd></div>
-    <div><dt>設計取捨</dt><dd>整天沿用彙總，半天查明細。時間邊界更準確，缺少彙總時，第一筆查詢仍可能慢。</dd></div>
+    <div><dt>實作範圍</dt><dd>我修改用量 API 和清單查詢，加入每日彙總、日誌頁自動更新與測試。</dd></div>
+    <div><dt>設計取捨</dt><dd>整天沿用彙總，部分日期查明細。遇到缺漏，第一次查詢要多花時間補算。</dd></div>
     <div><dt>如何驗證</dt><dd>早上 3 秒、下午 5 秒。從下午兩點起查，API 應回傳一筆、5,000 毫秒。</dd></div>
   </dl>
   <div class="byline"><span>TypeScript、SQL、HTTP API、整合測試</span><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311" target="_blank" rel="noopener noreferrer">查看 API 測試 ↗</a></div>
 </aside>
-<section>
+<nav class="outline" aria-label="本文目錄">
+  <a href="#range"><span aria-hidden="true">01</span>分段查詢</a>
+  <a href="#boundary"><span aria-hidden="true">02</span>邊界測試</a>
+  <a href="#cache"><span aria-hidden="true">03</span>每日彙總</a>
+  <a href="#polling"><span aria-hidden="true">04</span>日誌輪詢</a>
+  <a href="#joins"><span aria-hidden="true">05</span>合併查詢</a>
+</nav>
+<section id="range">
   <h2>把查詢範圍切開</h2>
-  <p>假設要看前天下午兩點到現在的用量。前天只查下午兩點以後的執行紀錄，昨天可用整天的彙總，今天還在變動，就再查明細。所有時間都以 UTC 為準。</p><p>完整日期若缺彙總，這次請求就要先計算並儲存，第一次查詢仍可能比較慢。</p>
+  <p>原本每次開用量報表，API 都會讀取指定期間的執行紀錄，按日期計算次數和總耗時。即使同一個人反覆查上週的用量，資料庫也得重新算一遍。</p>
+  <p>我在 #2587 加入每日彙總表 <code>usage_daily</code>。能不能沿用一列日報，取決於查詢有沒有涵蓋那一整天。以「前天下午兩點到現在」為例，時間以 UTC 計算。</p>
+  <figure class="flowchart">
+    <ol>
+      <li><b>前天下午兩點起</b><span>查明細，排除早上建立的任務。</span></li>
+      <li><b>昨天一整天</b><span>先讀這位使用者的日報，缺資料就補算。</span></li>
+      <li><b>今天零點到現在</b><span>查明細，納入今天已結束的任務。</span></li>
+    </ol>
+    <figcaption>如果查詢區間裡沒有完整的歷史日期，就直接查整段明細，省下一次讀取日報的工作。</figcaption>
+  </figure>
+  <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/c18ed1b1407a1240c3aa79e6eda9eb547b95323a/turbo/apps/web/app/api/usage/route.ts#L128-L149" target="_blank" rel="noopener noreferrer">原查詢 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/route.ts#L175-L275" target="_blank" rel="noopener noreferrer">分段查詢與合併 ↗</a></div>
 </section>
-<section>
+<section id="boundary">
   <h2>用兩筆資料驗收</h2>
-  <div class="info"><p><b>08:00 UTC</b>一筆任務執行 3 秒。</p><p><b>14:00 UTC</b>另一筆任務執行 5 秒。</p><p><b>從 14:00 起查</b>預期當天回傳一筆，耗時 5,000 毫秒。若用整天的彙總，會誤報兩筆、8,000 毫秒。</p></div><p><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311" target="_blank" rel="noopener noreferrer">查看原提交的 API 測試 ↗</a></p>
+  <p>測試刻意讓一筆任務剛好落在查詢起點。起點要算，終點留給下一段，這樣午夜建立的同一筆任務只會算一次。</p>
+  <div class="data-grid">
+    <table>
+      <thead><tr><th scope="col">建立時間（UTC）</th><th scope="col">執行時間</th><th scope="col">從下午兩點起查</th></tr></thead>
+      <tbody>
+        <tr><td>上午八點</td><td>3 秒</td><td>排除</td></tr>
+        <tr><td>下午兩點整</td><td>5 秒</td><td>計入</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>API 回傳的前天用量應為<b>一筆、5,000 毫秒</b>。如果拿到兩筆、8,000 毫秒，就先查是否誤用了整天的彙總。若兩筆都沒算到，則要檢查起點條件是否漏了等號。</p>
+  <div class="lab slider" id="usage-lab" hidden>
+    <div class="lab-head"><b>移動起點，哪幾筆會計入？</b><span>兩筆測試資料 · 本機試算</span></div>
+    <div class="scale"><label for="usage-value">起始時間（UTC）</label><span class="reading"></span></div>
+    <input id="usage-value" type="range" min="0" max="23" value="14" step="1">
+    <div class="ticks" aria-hidden="true"><span>0:00</span><span>23:00</span></div>
+    <div class="breakdown"></div>
+    <p class="explain" role="status"></p>
+  </div>
+  <p>這份報表按任務建立時間歸日，只納入有結束時間的紀錄。假設一筆任務跨過午夜，完整耗時會歸在建立當天。若要看每天實際占用幾秒，就得計算任務執行期間與當天重疊的秒數。</p>
+  <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/route.ts#L38-L77" target="_blank" rel="noopener noreferrer">時間條件與耗時計算 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311" target="_blank" rel="noopener noreferrer">查看原提交的 API 測試 ↗</a></div>
 </section>
-<section>
+<section id="cache">
+  <h2>只缺一天，為什麼還會重算整週？</h2>
+  <p>每日排程把昨天的用量按使用者彙總。資料表限制每人每天只有一列，重跑時直接更新總數。測試先建立一筆耗時五秒的任務，再連跑兩次排程，確認資料表仍記錄一次、五秒。</p>
+  <p>如果查七個完整日期，卻只讀到六列日報，這版會從明細重算七天，合併時只採用缺少的日期。這樣能沿用原本的查詢，但若第七天根本沒有用量，就不會產生彙總列，下次開報表還會再算。</p>
+  <p>要改善這點，我會先量有多少次補算來自空白日期，再評估記下零用量的日期。這也牽涉晚到的資料，例如昨天建立的任務在排程後才完成，就需要安排重算。</p>
+  <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/cron/aggregate-usage/route.ts#L21-L69" target="_blank" rel="noopener noreferrer">每日排程 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/cron/aggregate-usage/__tests__/route.test.ts#L111-L132" target="_blank" rel="noopener noreferrer">排程重跑測試 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L313-L354" target="_blank" rel="noopener noreferrer">補算寫回測試 ↗</a></div>
+</section>
+<section id="polling">
   <h2>在前端，如何顯示持續增加的日誌？</h2>
-  <p>另一個已合併的改動讓執行中的日誌頁面自動更新。畫面先載入歷史紀錄，再以最後一筆事件的時間為起點，透過既有 API 取得後續事件。預設每三秒檢查一次，使用者離開頁面時就停止輪詢。</p><p><a href="https://github.com/okou-ai/okou/blob/aad0134608f0d8af1f55bbe6cda6bcac8972d451/turbo/apps/platform/src/signals/logs-page/log-detail-signals.ts#L128-L204" target="_blank" rel="noopener noreferrer">查看前端輪詢程式 ↗</a></p>
+  <p>原本日誌頁在切換任務時載入既有事件。要讓使用者留在同一頁看進度，還得追蹤新事件。我在 #2716 沿用既有 API，保留畫面上已經讀到的事件，再用最後一筆的建立時間當作 <code>since</code>，只向後取新資料。</p>
+  <p>預設每隔三秒先確認任務狀態，仍在執行才查新事件。連續出錯時，等待時間逐次加倍，最長三十秒。任務結束或離開頁面就停止輪詢。這樣不用反覆下載整份日誌，但畫面會比實際進度晚一些。</p>
+  <p>畫面測試先回傳第一筆事件，再模擬收到第二筆，驗證頁面顯示兩筆。還要補測第一批為空的情況。此時，這版找不到最後一筆時間，會跳過後續事件查詢。我會讓空清單繼續請求第一頁，直到收到事件或任務結束。</p>
+  <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/aad0134608f0d8af1f55bbe6cda6bcac8972d451/turbo/apps/platform/src/signals/logs-page/log-detail-signals.ts#L128-L204" target="_blank" rel="noopener noreferrer">查看前端輪詢程式 ↗</a><a href="https://github.com/okou-ai/okou/blob/aad0134608f0d8af1f55bbe6cda6bcac8972d451/turbo/apps/platform/src/signals/logs-page/log-detail-signals.ts#L190-L218" target="_blank" rel="noopener noreferrer">停止與重試條件 ↗</a><a href="https://github.com/okou-ai/okou/blob/aad0134608f0d8af1f55bbe6cda6bcac8972d451/turbo/apps/platform/src/views/logs-page/__tests__/log-detail-page.test.tsx#L1037-L1119" target="_blank" rel="noopener noreferrer">日誌畫面測試 ↗</a></div>
 </section>
-<div class="linkrow"><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 用量彙總 ↗</a><a href="https://github.com/okou-ai/okou/pull/2716" target="_blank" rel="noopener noreferrer">#2716 日誌更新 ↗</a><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">已合併 PR ↗</a></div>
-<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
+<section id="joins">
+  <h2>列出一百筆任務，要查幾次資料庫？</h2>
+  <p>執行清單要顯示代理名稱，得先透過版本編號找到對應的代理。#2501 的標題用了 N+1，實際看舊程式，它已經會把編號去重後整批查。即使列出一百筆，取得清單、版本和名稱這段最多也只查三次。</p>
+  <p>我改用兩個 <code>LEFT JOIN</code> 把三張表放進同一次查詢。即使某筆執行找不到對應名稱，清單仍會保留這一列，顯示 <code>unknown</code>。若用內部聯結，使用者可能連那筆任務都看不到。</p>
+  <p>這次改動省下資料庫往返，也移除了程式裡手動配對名稱的步驟。原有的命令列測試用模擬回應核對列表顯示，沒有執行這段 SQL。這個 PR 沒有新增測試或附上測速結果，實際延遲仍需用相同資料量比較。</p>
+  <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/f63ae575aff0b7d4549abdf141af5ebe05086a7d/turbo/apps/web/app/api/agent/runs/route.ts#L59-L113" target="_blank" rel="noopener noreferrer">原本的批次查詢 ↗</a><a href="https://github.com/okou-ai/okou/blob/e426b595771fc6348a45d5fe843e68c2134af358/turbo/apps/web/app/api/agent/runs/route.ts#L59-L92" target="_blank" rel="noopener noreferrer">兩個左外部聯結 ↗</a><a href="https://github.com/okou-ai/okou/blob/e426b595771fc6348a45d5fe843e68c2134af358/turbo/apps/cli/src/commands/run/__tests__/list.test.ts#L36-L74" target="_blank" rel="noopener noreferrer">既有命令列測試 ↗</a></div>
+</section>
+<div class="linkrow"><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 用量彙總 ↗</a><a href="https://github.com/okou-ai/okou/pull/2716" target="_blank" rel="noopener noreferrer">#2716 日誌更新 ↗</a><a href="https://github.com/okou-ai/okou/pull/2501" target="_blank" rel="noopener noreferrer">#2501 清單查詢 ↗</a><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">已合併 PR ↗</a></div>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>

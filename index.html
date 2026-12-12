@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 
 <title>AI 應用工程師 ｜ Kai Chen</title>
-<meta name="description" content="我最早用生成式 AI 做遊戲角色。出圖快了，設計師還是得逐一核對檔案、回報進度。後來我和設計師、主管訂出交件規則，把檔案檢查和進度追蹤做成部門工具，並負責上線維護。">
+<meta name="description" content="設計師還在改表，儀表板該讀哪一版？AI 建議改運鏡時，怎麼保住編劇剛改的台詞？我用三個系統，展示資料怎麼進來、提案怎麼寫回，以及模型做錯時怎麼查。">
 <meta property="og:title" content="AI 應用工程師 ｜ Kai Chen">
-<meta property="og:description" content="我最早用生成式 AI 做遊戲角色。出圖快了，設計師還是得逐一核對檔案、回報進度。後來我和設計師、主管訂出交件規則，把檔案檢查和進度追蹤做成部門工具，並負責上線維護。">
+<meta property="og:description" content="設計師還在改表，儀表板該讀哪一版？AI 建議改運鏡時，怎麼保住編劇剛改的台詞？我用三個系統，展示資料怎麼進來、提案怎麼寫回，以及模型做錯時怎麼查。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./assets/site.css">
@@ -18,14 +18,14 @@
 <header class="head"><div class="wrap">
   <a href="#top" class="brand">Kai Chen<b>.</b></a>
   <details class="version"><summary aria-label="切換作品集版本，目前為 AI 應用">AI 應用</summary><nav aria-label="切換職務"><a href="./index.html" aria-current="page">AI 應用</a><a href="./fde/index.html">FDE</a><a href="./rd/index.html">AI 研發</a><a href="./fullstack/index.html">全端</a></nav></details>
-  <nav aria-label="導覽"><a href="#cases">案例</a><a href="#opensource">開源</a><a href="#notes">筆記</a><a href="#about">經歷</a><a href="#contact">聯絡</a></nav>
+  <nav aria-label="導覽"><a href="#cases">案例</a><a href="#opensource">開源</a><a href="#notes">筆記</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap" id="top">
   <header class="hero">
     <div>
       <p class="line">AI APPLICATION ENGINEER</p>
-      <h1>從遊戲美術到<br><span>AI 應用開發</span></h1>
-      <p class="intro">我最早用生成式 AI 做遊戲角色。出圖快了，設計師還是得逐一核對檔案、回報進度。後來我和設計師、主管訂出交件規則，把檔案檢查和進度追蹤做成部門工具，並負責上線維護。</p>
+      <h1>AI 應用開發<br><span>從資料到驗收</span></h1>
+      <p class="intro">設計師還在改表，儀表板該讀哪一版？AI 建議改運鏡時，怎麼保住編劇剛改的台詞？我用三個系統，展示資料怎麼進來、提案怎麼寫回，以及模型做錯時怎麼查。</p>
       <div class="actions">
         <a class="button primary" href="./cases/pgs-mis/index.html">看交件系統 <span>→</span></a>
         <a class="button" href="#contact">聯絡我</a>
@@ -36,7 +36,7 @@
       <figcaption class="byline"><span>ZeroField Studio　/　開源 AI 影片工作台</span><a href="./cases/zerofield/index.html">看專案 →</a></figcaption>
     </figure>
   </header>
-<nav aria-label="90 秒閱讀順序" class="guide"><b>90 秒看作品</b><a href="./cases/pgs-mis/index.html"><span>01</span>公司導入</a><i aria-hidden="true">→</i><a href="./cases/zerofield/index.html"><span>02</span>開源協作</a><i aria-hidden="true">→</i><a href="./cases/sentinel-ops/index.html"><span>03</span>模型評測</a></nav>
+<nav aria-label="90 秒閱讀順序" class="guide"><b>90 秒看作品</b><a href="./cases/pgs-mis/index.html"><span>01</span>資料同步</a><i aria-hidden="true">→</i><a href="./cases/zerofield/index.html"><span>02</span>分鏡協作</a><i aria-hidden="true">→</i><a href="./cases/sentinel-ops/index.html"><span>03</span>模型評測</a></nav>
 <section id="cases" class="part">
   <div class="section-title"><span class="index">01</span><h2>精選案例</h2></div>
   <div class="cards">
@@ -44,18 +44,21 @@
       <p class="eyebrow">公司內部系統　/　PGS-MIS</p>
       <h3>讓製作表自動更新交件進度</h3>
       <p>同事照常在 OneDrive 填表。我提出用排程整理一份共用資料，讓儀表板和 AI 代理查詢，不必每次重讀原檔。</p>
+      <small class="tech">PowerShell · Python · PostgreSQL</small>
       <a href="./cases/pgs-mis/index.html">試試看資料怎麼更新 →</a>
     </article>
     <article class="work">
       <p class="eyebrow">開源專案　/　ZeroField</p>
       <h3>讓分鏡提案能分開採用</h3>
       <p>同事改了台詞，AI 提出的運鏡建議仍可採用。工作台會比對準備修改的欄位，如果兩邊改到同一格，就請人確認。</p>
+      <small class="tech">Python · MCP · 逐格衝突檢查</small>
       <a href="./cases/zerofield/index.html">看分鏡表與衝突測試 →</a>
     </article>
     <article class="work">
       <p class="eyebrow">個人原型　/　SentinelOps</p>
       <h3>測試 AI 維運助理何時該停手</h3>
-      <p>六道測試題裡，本機模型通過五題。剩下一題引用正確，卻產生了多餘的操作提案。我把這兩項行為分開檢查。</p>
+      <p>本機模型在六題中通過五題。失敗那題的十個引用編號都找得到，卻多開了一張提案。怎麼驗收模型該停手的時機？</p>
+      <small class="tech">RAG · Ollama · 併發測試</small>
       <a href="./cases/sentinel-ops/index.html">看模型失敗案例 →</a>
     </article>
   </div>
@@ -68,11 +71,12 @@
     <p><a href="https://github.com/okou-ai/okou/pull/2501" target="_blank" rel="noopener noreferrer">#2501 ↗</a><b>清單查詢</b>用兩個 LEFT JOIN 把最多三次批次查詢合成一次。即使找不到代理名稱，清單仍保留該筆執行紀錄。</p>
     <p><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 ↗</a><b>用量統計</b>完整日期沿用每日彙總，時間範圍只涵蓋半天時改查明細，避免把範圍外的用量也算進來。</p>
     <p><a href="https://github.com/okou-ai/okou/pull/2529" target="_blank" rel="noopener noreferrer">#2529 ↗</a><b>重送測試</b>補上儲存服務的整合測試。存檔後沒收到回應，再送同一版本時要能辨識重複提交。</p>
+    <div class="byline"><a href="./cases/okou/index.html#boundary">用兩筆任務試算 API 的時間邊界 →</a></div>
   </div>
   <h3 class="check-title">我怎麼檢查 AI 的工作</h3>
   <div class="skills reliability">
     <div><h3>找得到決策嗎？</h3><p>用一批固定問題，查目標決策有沒有排進前五名。</p><a href="./cases/edda/index.html">edda · 檢索評測 →</a></div>
-    <div><h3>修改後有進步嗎？</h3><p>評分者只看新稿和評分標準，修改者的解釋不交給它。</p><a href="./cases/gstack-game/index.html">gstack-game · 獨立評分 →</a></div>
+    <div><h3>7.5 分算過關嗎？</h3><p>把門檻調到 8 分，7.5 分的稿件仍然過關。用固定回應重現流程的判定落差。</p><a href="./cases/gstack-game/index.html">gstack-game · 門檻實驗 →</a></div>
     <div><h3>真的通過驗收了嗎？</h3><p>先指定要跑的驗證指令。即使代理說完成，指令沒通過就不算交付。</p><a href="https://github.com/fagemx/wusanto" target="_blank" rel="noopener noreferrer">wusanto · 驗收工具 ↗</a></div>
   </div>
 </section>
@@ -89,24 +93,14 @@
     <div class="detail"><p>SentinelOps 的嵌入式測試對同一張提案同時送十個核准請求。內容與冪等鍵相同時，預期只套用一次，另外九次回傳先前的結果。</p><p>換成不同鍵競爭同一張提案，應該只有一個請求成功，其餘九個收到衝突。這兩種情境都要查最後寫入和稽核紀錄的筆數。這是 SQLite 測試情境，尚未用正式流量驗證。</p></div>
   </details>
   </div>
-  <div class="skills" id="skills">
-    <div><h3>AI 應用與評測</h3><p>用 ComfyUI 串接影像製作流程，在個人專案用 Ollama 比較模型輸出，以 RAG 檢索手冊、用 MCP 串接工具。</p></div>
-    <div><h3>系統開發</h3><p>用 Python 做資料處理與 API，以 React 和 TypeScript 開發操作介面，用 PostgreSQL 儲存與查詢資料。</p></div>
-    <div><h3>部署與維護</h3><p>在 WSL 和 Docker 部署內部服務，以排程、告警與備份支援維護。開源專案用 GitHub Actions 執行測試。</p></div>
+  <div class="skills evidence" id="skills">
+    <div><h3>地端推論</h3><p>同一題把生成上限加倍，多拿到兩次有正文的回覆。若只願等 30 秒，改善還剩多少？</p><a href="./cases/inference/index.html#results">試算 12 次量測 →</a></div>
+    <div><h3>React 串流</h3><p>查詢 A、切到 B、再回到 A。只比對設備代號，第一次查詢的舊答案也可能被接受。</p><a href="./cases/sentinel-ops/index.html#stream">看請求序號怎麼用 →</a></div>
+    <div><h3>GPU 排程</h3><p>ComfyUI 和 Ollama 共用顯卡。兩套工作台各用一個資料庫時，鎖還能協調算圖和推論嗎？</p><a href="./cases/zerofield/index.html#gpu">看兩次顯卡取樣 →</a></div>
   </div>
-</section>
-<section id="about" class="part">
-  <div class="section-title"><span class="index">04</span><h2>工作經歷</h2></div>
-  <ol class="roles">
-    <li><span class="date">2025.09 – 2026.12</span><div><strong>宮廷遊戲</strong>AI 視覺設計師</div><p>和設計師、主管確認交件與審核規則，建置部門工具，負責部署、維運與交接文件。</p></li>
-    <li><span class="date">2024.11 – 2025.06</span><div><strong>霖川科技</strong>AI 應用工程師</div><p>隨原團隊及專案移轉，進行 LoRA 微調，導入 ComfyUI 批次出圖，帶領內部工具培訓。</p></li>
-    <li><span class="date">2023.02 – 2024.10</span><div><strong>維亞娛樂</strong>AI 應用工程師</div><p>參與遊戲角色立繪和特效製作，與美術主筆、總監設計草稿、AI 完稿與修正流程。</p></li>
-  </ol>
-  <p class="edu">國立臺南藝術大學動畫藝術與影像美學研究所碩士　·　國立高雄師範大學美術學系學士</p>
 </section>
 <section class="contact" id="contact">
   <h2>聯絡我</h2>
-  <p>我正在找 AI 應用開發、導入工程師（FDE）與全端職務。以台中或遠端為主，也考慮台北、新北的機會。</p>
   <div class="actions"><a class="button primary" href="mailto:synvoke@gmail.com">synvoke@gmail.com ↗</a><a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer" class="button">GitHub · fagemx ↗</a></div>
 </section>
 </main>

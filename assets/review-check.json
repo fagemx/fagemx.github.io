@@ -1,0 +1,35 @@
+{
+  "source_commit": "7259ab9782fa9c17e45c16f1fb8347823ddb4379",
+  "date": "2026-12-12",
+  "scope": "Offline fixture, first run, no model call. Replaced only the model adapter. One synthetic design document. Fixed six scores, intentionally incorrect model average and pass flag.",
+  "input": {
+    "dimension_scores": [
+      8,
+      8,
+      8,
+      7,
+      7,
+      7
+    ],
+    "average": 10,
+    "passed": false,
+    "max_loops": 3,
+    "resume": false
+  },
+  "results": [
+    {
+      "threshold": 7,
+      "computed": 7.5,
+      "rounds": 1,
+      "result": "pass",
+      "meets_threshold": true
+    },
+    {
+      "threshold": 8,
+      "computed": 7.5,
+      "rounds": 1,
+      "result": "pass",
+      "meets_threshold": false
+    }
+  ]
+}

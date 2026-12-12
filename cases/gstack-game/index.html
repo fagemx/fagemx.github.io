@@ -17,7 +17,7 @@
 <body data-view="gstack-game" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#about" data-return="#about">經歷</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
@@ -26,22 +26,46 @@
 <p class="lede">設計工具如果每次都同意作者，團隊很難比較兩份提案。我把互動討論與批次審查分開，讓設計者能保留決策權，也能回頭比較修改結果。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
-    <div><dt>我的角色</dt><dd>我把 gstack 的審查方式用在遊戲設計、原型規劃與測試。</dd></div>
+    <div><dt>實作範圍</dt><dd>我把 gstack 的審查方式用在遊戲設計、原型規劃與測試。</dd></div>
     <div><dt>設計取捨</dt><dd>修改與評分分開進行。多一次模型呼叫，可以降低修改者的解釋對評分的影響。</dd></div>
-    <div><dt>如何驗證</dt><dd>批次流程檢查分數門檻和輪數上限。模型評分只供比較，玩法仍需由人試玩。</dd></div>
+    <div><dt>如何驗證</dt><dd>用相同六項分數，只改通過門檻。離線測試發現設成 8 分，7.5 分仍會提前通過。</dd></div>
   </dl>
-  <div class="byline"><span>Claude Code、TypeScript、Bun、範本產生器</span><a href="https://github.com/fagemx/gstack-game/blob/main/scripts/game-autoplan.ts" target="_blank" rel="noopener noreferrer">查看批次審查 ↗</a></div>
+  <div class="byline"><span>Claude Code、TypeScript、Bun、範本產生器</span><a href="#threshold">看門檻測試 ↓</a></div>
 </aside>
-<section>
-  <h2>修改和評分使用不同的上下文</h2>
-  <p>在批次審查中，修改階段先產出新稿。評分階段看得到要評的內容，拿不到修改者替自己辯護的理由。達到門檻或輪數上限時，流程選出得分最高的一版。分開評分能減少干擾，仍然需要人判斷玩法是否值得實作。</p>
+<nav class="outline" aria-label="本文目錄">
+  <a href="#workflow"><span aria-hidden="true">01</span>審查流程</a>
+  <a href="#scoring"><span aria-hidden="true">02</span>評分依據</a>
+  <a href="#threshold"><span aria-hidden="true">03</span>門檻實驗</a>
+  <a href="#templates"><span aria-hidden="true">04</span>範本驗證</a>
+</nav>
+<section id="workflow">
+  <h2>先找出缺口，再決定要改哪裡</h2>
+  <p>一份企劃寫著「玩家每天回來解任務」。設計者可能已經知道下一步該做什麼，接手的人卻無法判斷，玩家第二天為什麼還想重複做。這類問題很容易被流暢的文案掩蓋。</p>
+  <p>我把互動討論和批次審稿分開。互動時逐題追問，讓設計者決定方向。批次時讓不同階段各自產生一份可檢查的文件。這樣即使最終分數變高，也能回頭看實際改了哪一段。</p>
+  <figure class="flowchart"><ol><li><b>找缺口</b><span>哪些決定缺少依據</span></li><li><b>修訂企劃</b><span>依缺口和前次分數修改</span></li><li><b>重新評分</b><span>六項分數各附證據</span></li><li><b>保留版本</b><span>留下每輪稿件與評語</span></li></ol><figcaption>每次修訂和分數都配對存放。批次流程結束後，選平均分數最高的一稿。</figcaption></figure>
 </section>
-<section>
-  <h2>讓共同規則只改一次</h2>
-  <p>共同規則與各階段的專屬問題寫在範本裡，再由程式產生各份 SKILL.md。這能讓不同階段沿用同一份規則，代價是要檢查輸出和範本有沒有不同步。</p>
+<section id="scoring">
+  <h2>讓評分者看見企劃本身</h2>
+  <p>評分提示要求分別檢查核心玩法、玩家留存、目標玩家、範圍可行性、試玩證據和差異化。評分呼叫拿到當輪稿件，沒有直接收到上一階段的缺口報告或先前分數。</p>
+  <p>這種隔離仍有限制。兩次呼叫可以使用同一個模型，修稿提示也要求在文件中保留修改註解。若內容中帶著註解，評分者仍看得見一部分修改理由。若要做更嚴格的盲評，我會移除註解，隨機打亂新舊稿順序，再和設計者的評分比較。</p>
+  <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/prompts.ts#L142" target="_blank" rel="noopener noreferrer">修訂註解 ↗</a>　<a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/prompts.ts#L170-L244" target="_blank" rel="noopener noreferrer">六項評分標準 ↗</a></p>
+</section>
+<section id="threshold">
+  <h2>為什麼 7.5 分也能通過 8 分門檻？</h2>
+  <p>模型回傳的總分可能算錯，評分程式因此會用各項分數重算平均。查程式時發現，評分階段直接用 7 分決定通過與否，外層流程另外允許設定門檻。預設值剛好都是 7，一直用預設值測，很難看出這個落差。</p>
+  <p>我在隔離目錄保留原有的流程和評分程式，只用固定回應替代模型呼叫。六項分數依序為 8、8、8、7、7、7，刻意把模型總分填成 10。兩次執行都重算出 7.5，最高輪數都設為三輪。</p>
+  <div class="data-grid"><table aria-label="離線固定回應測試"><thead><tr><th scope="col">設定門檻</th><th scope="col">重算平均</th><th scope="col">第一輪應有行為</th><th scope="col">實際狀態</th></tr></thead><tbody><tr><th scope="row">7 分</th><td>7.5</td><td>通過</td><td>第 1 輪通過</td></tr><tr><th scope="row">8 分</th><td>7.5</td><td>繼續修改</td><td>第 1 輪通過</td></tr></tbody></table></div>
+  <p>門檻設為 8 時，紀錄顯示這輪未達標，最終結果卻是 <code>pass</code>。原因是記錄訊息讀取設定值，停止條件則讀取評分程式算出的通過旗標。這是固定版本下的可重現結果。測試沒有呼叫真實模型，也沒有修改上游程式。</p>
+  <p>修正方向是只在一處判斷分數門檻，讓當輪訊息、停止條件、最終結果和中斷續跑使用相同規則。回歸測試要同時涵蓋低於、等於和高於門檻的分數。</p>
+  <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/stage-score.ts#L19-L33" target="_blank" rel="noopener noreferrer">平均分數判定 ↗</a>　<a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/runner.ts#L124-L166" target="_blank" rel="noopener noreferrer">停止條件 ↗</a>　<a download href="../../assets/review-check.json">下載測試摘要 JSON ↓</a></p>
+</section>
+<section id="templates">
+  <h2>範本一致與設計品質分開驗收</h2>
+  <p>共用前言放在範本裡，修改一次即可重新產生各階段的指令。代價是產物可能和範本不同步。這次重跑 15 項檢查，涵蓋必要欄位、版本一致、未替換的變數和重新產生時是否有差異，全部通過。</p>
+  <p>這些檢查保證的是文件產生規則。評分門檻仍要另做上面的行為測試。至於玩家願不願意再玩一次，最後還得拿原型去試玩。<a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/test/gen-skill-docs.test.ts" target="_blank" rel="noopener noreferrer">檢查程式 ↗</a></p>
 </section>
 <div class="linkrow"><a href="https://github.com/fagemx/gstack-game/blob/main/scripts/game-autoplan.ts" target="_blank" rel="noopener noreferrer">批次審查 ↗</a><a href="https://github.com/fagemx/gstack-game/blob/main/scripts/gen-skill-docs.ts" target="_blank" rel="noopener noreferrer">範本產生器 ↗</a><a href="https://github.com/fagemx/gstack-game/blob/main/README.zh-TW.md" target="_blank" rel="noopener noreferrer">繁中說明 ↗</a><a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">上游專案 ↗</a></div>
-<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>

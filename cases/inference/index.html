@@ -17,7 +17,7 @@
 <body data-view="inference" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#about" data-return="#about">經歷</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
@@ -26,25 +26,80 @@
 <p class="lede">一個測試問題讓使用者等了近半分鐘，串流也回傳結束訊號，使用者卻連一個字都看不到。排查時得先分清楚模型回傳了哪些內容。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
-    <div><dt>我的角色</dt><dd>我用個人專案的地端量測紀錄，核對模型結束原因與使用者實際看到的內容。</dd></div>
+    <div><dt>實作範圍</dt><dd>我用個人專案的地端量測紀錄，核對模型結束原因與使用者實際看到的內容。</dd></div>
     <div><dt>設計取捨</dt><dd>提高生成上限能讓這題有機會答完，卻可能得等更久。這組測試最慢的一次達 54.2 秒。</dd></div>
     <div><dt>如何驗證</dt><dd>12 次串流都結束，只有 10 次有正文。這項量測只看是否有字，答案正確性另評。</dd></div>
   </dl>
   <div class="byline"><span>Ollama、RTX 4090、Python、串流事件</span><a href="#results">比較兩種上限 ↓</a></div>
 </aside>
-<section>
-  <h2>先把三件事分開</h2>
-  <p>兩個問題、兩種生成上限，每組各試三次，共 12 次。12 次串流都結束了，只有 10 次有可見正文。至於內容是否正確，還需要另外評分。</p>
+<nav class="outline" aria-label="本文目錄">
+  <a href="#setup"><span aria-hidden="true">01</span>空白回覆</a>
+  <a href="#fields"><span aria-hidden="true">02</span>欄位比對</a>
+  <a href="#results"><span aria-hidden="true">03</span>耗時實驗</a>
+  <a href="#reply"><span aria-hidden="true">04</span>錯誤處理</a>
+  <a href="#heartbeat"><span aria-hidden="true">05</span>逾時判斷</a>
+  <a href="#limits"><span aria-hidden="true">06</span>後續量測</a>
+</nav>
+<section id="setup">
+  <h2>先查那兩次空白，模型到底送了什麼？</h2>
+  <p>這次對話實驗用 RTX 4090 和 Ollama 0.33.3 執行 Gemma 4 26B。請模型整理前面的對話時，有兩次等了約 27 秒，只收到空白回覆。</p>
+  <p>只看請求狀態，這兩次都會算進成功次數。排查時我把判斷拆成三步。</p>
+  <figure class="flowchart">
+    <ol>
+      <li><b>串流怎麼結束？</b><span>分辨模型主動停止、達到長度上限，或中途斷線。</span></li>
+      <li><b>回傳了哪些片段？</b><span>分開計算推理片段與正文片段。</span></li>
+      <li><b>畫面上有字嗎？</b><span>排除內部標記後，再看有多少可見文字、第一個字何時出現。</span></li>
+    </ol>
+    <figcaption>有正文才能進一步評估內容。這輪實驗沒有評分答案的正確性。</figcaption>
+  </figure>
+</section>
+<section id="fields">
+  <h2>工具顯示推理片段為零，漏看了哪個欄位？</h2>
+  <p>舊工具把 12 次請求的推理片段數都記為零。比對原始串流才發現，工具只讀 <code>reasoning_content</code>，這次 Ollama 卻把推理放在 <code>reasoning</code>，同一段裡的 <code>content</code> 仍然是空字串。</p>
+  <p>重新計數後，兩次空白回覆分別有 3,484 和 3,549 個推理片段，正文片段都是零。兩次的 <code>finish_reason</code> 都是 <code>length</code>，顯示模型還在推理就碰到生成上限。其餘十次都以 <code>stop</code> 收尾，而且有正文。</p>
+  <p>現在工具會讀取兩欄。若同一段的兩個欄位都有文字，就只計一個片段，採用第一欄的字元數，另外標記兩欄同時出現，方便日後核對。這批串流未提供 token 用量，無法從片段數推算消耗比例。</p>
 </section>
 <section id="results">
-  <h2>同一題，兩種上限</h2>
-  <div class="info"><p><b>4,096 tokens</b>三次有兩次空白。模型在推理階段用完生成額度，尚未輸出正文。</p><p><b>8,192 tokens</b>三次都有正文，最慢的一次等了 54.2 秒。</p></div><p>增加額度能讓這一題有機會答完，但也可能拉長等待時間。這組小樣本不足以決定所有請求的預設值。</p>
+  <h2>把生成上限加倍，值得多等嗎？</h2>
+  <p>A 是整理題，B 是前一輪有正常回覆的對照題。每題固定輸入，只改 <code>max_tokens</code>，每組各跑三次，四組交錯執行。</p>
+  <div class="data-grid">
+    <table>
+      <caption>2026 年 9 月 9 日量測，各組依執行順序排列</caption>
+      <thead><tr><th scope="col">題目</th><th scope="col">上限（tokens）</th><th scope="col">可見字元數</th><th scope="col">全程耗時（秒）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A</th><td>4,096</td><td>0 ／ 0 ／ 47</td><td>27.5 ／ 27.4 ／ 17.3</td></tr>
+        <tr><th scope="row">A</th><td>8,192</td><td>55 ／ 51 ／ 68</td><td>25.7 ／ 26.2 ／ 54.2</td></tr>
+        <tr><th scope="row">B</th><td>4,096</td><td>48 ／ 45 ／ 28</td><td>20.8 ／ 15.9 ／ 17.2</td></tr>
+        <tr><th scope="row">B</th><td>8,192</td><td>44 ／ 39 ／ 40</td><td>12.0 ／ 8.4 ／ 14.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="lab slider" id="deadline-lab" hidden>
+    <div class="lab-head"><b>多等幾秒，能多拿到幾份回覆？</b><span>依上表 12 次量測試算</span></div>
+    <div class="scale"><label for="deadline-value">有正文且在時限內結束</label><span class="reading"></span></div>
+    <input id="deadline-value" type="range" min="10" max="60" value="30" step="1">
+    <div class="ticks" aria-hidden="true"><span>10 秒</span><span>60 秒</span></div>
+    <div class="breakdown"></div>
+    <p class="explain" role="status"></p>
+  </div>
+  <p>A 題提高上限後，三次都有正文。全程耗時中位數從 27.4 秒降到 26.2 秒，最慢的一次卻花了 54.2 秒。假設要求 30 秒內結束且有正文，達標比例從 1／3 變成 2／3。全程耗時無法反映首字要等多久。</p>
 </section>
-<section>
-  <h2>服務端該怎麼回應？</h2>
-  <p>只有推理片段卻沒有正文時，服務記錄這次生成失敗，不把空白訊息寫進對話。若有正文但被長度上限截斷，就保留已有的文字並標記不完整。</p><p>下一步我會先訂可接受的等待時間，再用一批沒試過的題目比較「限時內收到合格答案」的比例。</p>
+<section id="reply">
+  <h2>空白與寫到一半，該留下什麼紀錄？</h2>
+  <p>後續的服務端測試重現了這種串流。預算用完且沒有正文時，服務保留模型請求的結束原因，將該輪對話標為生成失敗，略過後續動作，不寫入空白訊息。同樣的額度再送一次可能又等半分鐘，因此這種情況不自動重送。</p>
+  <p>如果已經送出半句才遇到長度上限，服務保留使用者看過的文字，並記下截斷原因。診斷紀錄只統計推理片段與字元數，不存推理原文。</p>
 </section>
-<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
+<section id="heartbeat">
+  <h2>長答案還在輸出，服務怎麼知道它沒卡住？</h2>
+  <p>原本只在開始輸出時記一次時間，超過五分鐘仍在寫的答案可能被誤判為停滯。若靠計時器定時更新，模型停了、服務還在跑，這筆請求又會一直看似正常。</p>
+  <p>現有設計在正文片段抵達時才檢查時間，預設至少隔 30 秒才更新一次心跳，減少資料庫寫入。模擬測試縮短時間尺度，驗證持續輸出的請求能保留，程序中止或程序仍在但模型停止輸出時，請求都能被回收。這組測試無法判斷首字前的長時間等待是否正常。</p>
+</section>
+<section id="limits">
+  <h2>還要量什麼，才能決定預設值？</h2>
+  <p>暖機時 A 題在 4,096 上限下也曾回傳 68 個字元，這次暖機未併入 12 次量測。每組只有三次，兩題的指令和對話歷史也不同，無法據此估計日常使用的失敗率。</p>
+  <p>本文整理既有紀錄，沒有重新跑模型。下一輪我會挑未測過的題目，分別訂出首字與完整回覆的等待上限，再比較有多少次能在時限內給出內容正確的答案。</p>
+</section>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
