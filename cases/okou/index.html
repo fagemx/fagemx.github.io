@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Okou（原 vm0） · 用量報表從下午兩點起算，怎麼避免多算早上的用量？ ｜ Kai Chen</title>
+<meta name="description" content="每天先算好一份總表，可以省下重複讀取明細的工作。但如果使用者只查半天，直接拿當天總數，就會把範圍外的用量一起算進去。">
+<meta property="og:title" content="Okou（原 vm0） · 用量報表從下午兩點起算，怎麼避免多算早上的用量？ ｜ Kai Chen">
+<meta property="og:description" content="每天先算好一份總表，可以省下重複讀取明細的工作。但如果使用者只查半天，直接拿當天總數，就會把範圍外的用量一起算進去。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-view="okou" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#about" data-return="#about">經歷</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story" id="top">
+<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+<p class="line">Okou（原 vm0）　/　已合併的開源貢獻</p>
+<h1>用量報表從下午兩點起算，怎麼避免多算早上的用量？</h1>
+<p class="lede">每天先算好一份總表，可以省下重複讀取明細的工作。但如果使用者只查半天，直接拿當天總數，就會把範圍外的用量一起算進去。</p>
+<aside class="brief" aria-label="案例摘要">
+  <dl>
+    <div><dt>我的角色</dt><dd>我在既有專案修改用量 API、加入每日彙總與測試，也參與日誌頁的前端更新。</dd></div>
+    <div><dt>設計取捨</dt><dd>整天沿用彙總，半天查明細。時間邊界更準確，缺少彙總時，第一筆查詢仍可能慢。</dd></div>
+    <div><dt>如何驗證</dt><dd>早上 3 秒、下午 5 秒。從下午兩點起查，API 應回傳一筆、5,000 毫秒。</dd></div>
+  </dl>
+  <div class="byline"><span>TypeScript、SQL、HTTP API、整合測試</span><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311" target="_blank" rel="noopener noreferrer">查看 API 測試 ↗</a></div>
+</aside>
+<section>
+  <h2>把查詢範圍切開</h2>
+  <p>假設要看前天下午兩點到現在的用量。前天只查下午兩點以後的執行紀錄，昨天可用整天的彙總，今天還在變動，就再查明細。所有時間都以 UTC 為準。</p><p>完整日期若缺彙總，這次請求就要先計算並儲存，第一次查詢仍可能比較慢。</p>
+</section>
+<section>
+  <h2>用兩筆資料驗收</h2>
+  <div class="info"><p><b>08:00 UTC</b>一筆任務執行 3 秒。</p><p><b>14:00 UTC</b>另一筆任務執行 5 秒。</p><p><b>從 14:00 起查</b>預期當天回傳一筆，耗時 5,000 毫秒。若用整天的彙總，會誤報兩筆、8,000 毫秒。</p></div><p><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311" target="_blank" rel="noopener noreferrer">查看原提交的 API 測試 ↗</a></p>
+</section>
+<section>
+  <h2>在前端，如何顯示持續增加的日誌？</h2>
+  <p>另一個已合併的改動讓執行中的日誌頁面自動更新。畫面先載入歷史紀錄，再以最後一筆事件的時間為起點，透過既有 API 取得後續事件。預設每三秒檢查一次，使用者離開頁面時就停止輪詢。</p><p><a href="https://github.com/okou-ai/okou/blob/aad0134608f0d8af1f55bbe6cda6bcac8972d451/turbo/apps/platform/src/signals/logs-page/log-detail-signals.ts#L128-L204" target="_blank" rel="noopener noreferrer">查看前端輪詢程式 ↗</a></p>
+</section>
+<div class="linkrow"><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 用量彙總 ↗</a><a href="https://github.com/okou-ai/okou/pull/2716" target="_blank" rel="noopener noreferrer">#2716 日誌更新 ↗</a><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">已合併 PR ↗</a></div>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a></nav>
+</div></footer>
+</body>
+</html>

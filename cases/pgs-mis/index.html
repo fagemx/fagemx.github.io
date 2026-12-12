@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>PGS-MIS · 同事照常改製作表，主管怎麼追進度？ ｜ Kai Chen</title>
-<meta name="description" content="設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。我的選擇是讓同事保留原本的工作方式，把資料更新與報表查詢分開。">
+<meta name="description" content="設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。要怎麼讓兩邊都拿到相同版本，又不打斷同事的工作？">
 <meta property="og:title" content="PGS-MIS · 同事照常改製作表，主管怎麼追進度？ ｜ Kai Chen">
-<meta property="og:description" content="設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。我的選擇是讓同事保留原本的工作方式，把資料更新與報表查詢分開。">
+<meta property="og:description" content="設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。要怎麼讓兩邊都拿到相同版本，又不打斷同事的工作？">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -23,18 +23,23 @@
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
 <p class="line">PGS-MIS　/　公司內部系統</p>
 <h1>同事照常改製作表，主管怎麼追進度？</h1>
-<p class="lede">設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。我的選擇是讓同事保留原本的工作方式，把資料更新與報表查詢分開。</p>
-<div class="info">
-  <p><b>我的角色</b>我負責部門工具的流程設計、導入與維運。定時整理、讓兩個讀取端共用資料，是我提出的做法。我用自然語言說明架構與限制，和 AI 程式代理協作開發。</p>
-  <p><b>技術</b>PowerShell、Python、PostgreSQL、React、Docker、唯讀 MCP</p>
-</div>
+<p class="privacy">以下畫面皆使用示意資料，已移除營運數字與合作對象名稱。</p>
+<p class="lede">設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。要怎麼讓兩邊都拿到相同版本，又不打斷同事的工作？</p>
+<aside class="brief" aria-label="案例摘要">
+  <dl>
+    <div><dt>我的角色</dt><dd>我提出把更新和查詢分開，與 AI 程式代理協作開發，負責部門導入與維運。</dd></div>
+    <div><dt>設計取捨</dt><dd>我選擇定時整理共用資料。設計師照常改表，查詢不必重讀原檔，但最新修改要等下一輪更新。</dd></div>
+    <div><dt>如何驗證</dt><dd>兩份表曾停更兩天。恢復後用同事反映缺少的素材編號逐筆核對。</dd></div>
+  </dl>
+  <div class="byline"><span>PowerShell、Python、PostgreSQL、React、Docker、唯讀 MCP</span><a href="#results">試看三種更新狀況 ↓</a></div>
+</aside>
 <section>
   <h2>為什麼多留一份資料？</h2>
   <p>工作日白天，腳本每半小時擷取製作表，保留當次快照，再解析成週任務和素材對照資料。儀表板和代理都讀整理過的版本，查詢再多次，也不用重新讀原檔。</p><p>代價是更新有時間差。若這次讀檔失敗，系統還能用上次的快照，但畫面能打開不代表內容夠新。</p>
 </section>
-<section>
+<section id="results">
   <h2>試試看，資料在哪一站停下來？</h2>
-  <p>這是用假資料重建的三個時點。版本號代表各環節實際讀到的內容。假設同事在第 8 版補了素材編號，主管何時看得到？</p>
+  <p>以下是同一份表格的三種情境。版本號代表各環節實際讀到的內容。假設同事在第 8 版補了素材編號，主管何時看得到？</p>
   <div class="sim">
     <p class="caption">交件進度　/　版本示意，未連接公司資料</p>
     <div class="actions" role="group" aria-label="切換資料更新情境" hidden>
@@ -56,7 +61,8 @@
   <h2>排程每次都成功，兩份表卻停更兩天</h2>
   <p>同事發現新編號沒出現，排程紀錄卻顯示每次都複製成功。比對編輯端與執行排程的電腦後，才發現本機的兩份製作表已經兩個工作天沒更新。排程每次都成功複製了同一份舊檔。</p><p>重啟同步程式沒有解決問題。重新取得完整副本、再跑一次整理後，先前缺少的編號才出現。這次的驗收依據是能否查到那幾筆編號。同步程式為何停更，當時沒有查到確切原因。</p>
 </section>
-<section>
+<section id="count"><h2>先跟使用者說清楚「一件」怎麼算</h2><p>同一個專案、廣告編號及動靜態類型，有可交付檔案才列入。同一張圖交三個尺寸，或隔週修稿重傳，只算第一次。若另有一支影片，動態與靜態分開計件。這份報表回答新增成品有多少，修稿工時需要另外追蹤。</p></section>
+<section id="handover">
   <h2>哪些事情仍由人決定？</h2>
   <p>在廣告素材的交付流程裡，系統檢查檔名、檔案規格與歸檔位置，AI 協助初審。設計師完成自檢後，投放前最後一關仍由主管判斷。我也把服務清單、排程、還原順序與檢查方式整理成交接文件。</p><p>此頁僅用示意資料說明設計。內部程式、原始素材與營運數字不公開。</p>
 </section>

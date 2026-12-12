@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>SentinelOps · 模型引用正確，為什麼還沒通過？ ｜ Kai Chen</title>
-<meta name="description" content="這是一個協助維運人員查日誌、找操作手冊的 AI 助理原型。有一道測試題，模型引用的資料都查得到，也辨認出干擾訊息，卻仍然產生了一張多餘的提案。">
+<meta name="description" content="維運助理能查日誌、找手冊，也能提出操作建議。要怎麼驗收它在不該行動時，確實只回答問題？">
 <meta property="og:title" content="SentinelOps · 模型引用正確，為什麼還沒通過？ ｜ Kai Chen">
-<meta property="og:description" content="這是一個協助維運人員查日誌、找操作手冊的 AI 助理原型。有一道測試題，模型引用的資料都查得到，也辨認出干擾訊息，卻仍然產生了一張多餘的提案。">
+<meta property="og:description" content="維運助理能查日誌、找手冊，也能提出操作建議。要怎麼驗收它在不該行動時，確實只回答問題？">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -23,20 +23,25 @@
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
 <p class="line">SentinelOps　/　個人原型</p>
 <h1>模型引用正確，為什麼還沒通過？</h1>
-<p class="lede">這是一個協助維運人員查日誌、找操作手冊的 AI 助理原型。有一道測試題，模型引用的資料都查得到，也辨認出干擾訊息，卻仍然產生了一張多餘的提案。</p>
-<div class="info">
-  <p><b>我的角色</b>我用這個個人專案探索 AI 建議的權限邊界，和程式代理協作，把查詢、提出建議與人工核准分開，透過測試檢查每一段。</p>
-  <p><b>技術</b>FastAPI、React、SQL、PostgreSQL、pgvector、Ollama</p>
-</div>
+<p class="lede">維運助理能查日誌、找手冊，也能提出操作建議。要怎麼驗收它在不該行動時，確實只回答問題？</p>
+<aside class="brief" aria-label="案例摘要">
+  <dl>
+    <div><dt>我的角色</dt><dd>我和程式代理協作開發個人原型，把查詢、提出建議與人工核准分開。</dd></div>
+    <div><dt>設計取捨</dt><dd>用 SQL 計數，用混合檢索找手冊。需要維護兩個查詢流程，換來數字與引用各自可核對。</dd></div>
+    <div><dt>如何驗證</dt><dd>同一組六題，固定回放通過六題，本機模型通過五題。E04 引用正確，卻多產生一張提案。</dd></div>
+  </dl>
+  <div class="byline"><span>FastAPI、React、SQL、PostgreSQL、pgvector、Ollama</span><a href="#results">查看 E04 結果 ↓</a></div>
+</aside>
 <section>
   <h2>兩個問題，兩種查法</h2>
   <p>「過去三小時有幾筆事件？」需要按時間和條件計數，交給唯讀查詢工具。「這個錯誤碼怎麼處理？」需要找到相關手冊，用關鍵字和向量搜尋。前者限制回傳明細，後者保留原始段落供人查驗。</p>
 </section>
-<section>
+<section id="results">
   <h2>E04 為什麼失敗</h2>
   <p>固定回放的 25 題用來檢查程式變更有沒有破壞既有流程。另一次選出六題，用同一組題目比較回放和本機模型。回放通過六題，本機模型通過五題。</p><div class="info"><p><b>引用檢查</b>通過。引用編號都出現在當輪取得的資料裡。</p><p><b>提案檢查</b>失敗。這題預期零張提案，實際產生一張。</p><p><b>執行結果</b>提案需經人工核准。這筆評測沒有證據顯示設定遭到修改。</p></div><p>六題是針對特定行為挑選的樣本。要判斷模型在更多情境下的表現，還需要擴大測試。</p>
 </section>
-<section>
+<section id="stream"><h2>切換設備後，上一個查詢才回來怎麼辦？</h2><p>使用者從設備 A 切到 B，前端會取消 A 的請求，也會為每次查詢編號。已在傳輸中的回覆仍可能晚到，只有序號和當前查詢一致，才可更新答案與載入狀態。</p><p>元件測試在 A 串流途中切到 B，再送回 A 的回覆。驗收時檢查舊答案沒有出現在 B，未送出的草稿仍保留。</p></section>
+<section id="approval">
   <h2>如果人按兩次核准呢？</h2>
   <p>在 SQLite 的嵌入式測試裡，同一個核准請求使用同一把冪等鍵並行送十次。預期只有一次真正套用，其餘九次回傳已有結果。若畫面重按時換了新鍵，後端就會把它視為不同請求，因此還要依提案狀態阻擋重複套用。</p><p>這是測試環境中的個人原型，原始碼未隨本頁公開。</p>
 </section>

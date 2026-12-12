@@ -5,9 +5,11 @@ Static HTML for GitHub Pages. Open index.html directly or serve the repository r
 | Page | Emphasis |
 | --- | --- |
 | / | AI applications and internal delivery workflows |
-| /fde/ | Adoption, acceptance and handover |
-| /rd/ | Model evaluation and failure analysis |
-| /fullstack/ | Data refresh, conflicting updates and idempotency |
+| /fde/ | Delivery rules, acceptance, deployment and handover |
+| /rd/ | Tool usage, model evaluation and local inference |
+| /fullstack/ | Usage API, frontend events, conflicting edits and idempotency |
+
+Role pages use the via parameter to preserve their return links even across tabs. The four entry points have their own static HTML and can also be opened through the role selector next to the name.
 
 Project pages live under cases/. The HTML remains readable without JavaScript. Shared styles and optional interactions live in assets/. Legacy hash links redirect to the corresponding static pages.
 

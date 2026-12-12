@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>AI 導入工程師 / FDE ｜ Kai Chen</title>
-<meta name="description" content="設計師想保留熟悉的製作表，主管想掌握交付進度。我和兩邊確認計件方式，把可自動檢查的規格交給系統，保留主管放行的步驟，並負責部署與交接。">
+<meta name="description" content="設計師想照常填表，主管想知道本週交了幾件。我和兩邊確認計件規則，把製作表接進部門系統，再處理上線、告警和交接。">
 <meta property="og:title" content="AI 導入工程師 / FDE ｜ Kai Chen">
-<meta property="og:description" content="設計師想保留熟悉的製作表，主管想掌握交付進度。我和兩邊確認計件方式，把可自動檢查的規格交給系統，保留主管放行的步驟，並負責部署與交接。">
+<meta property="og:description" content="設計師想照常填表，主管想知道本週交了幾件。我和兩邊確認計件規則，把製作表接進部門系統，再處理上線、告警和交接。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
@@ -17,79 +17,65 @@
 <body data-view="fde" data-root="../">
 <header class="head"><div class="wrap">
   <a href="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="#cases">案例</a><a href="#opensource">開源</a><a href="#notes">筆記</a><a href="#about">經歷</a><a href="#contact">聯絡</a></nav>
+  <details class="version"><summary aria-label="切換作品集版本，目前為 FDE">FDE</summary><nav aria-label="切換職務"><a href="../index.html">AI 應用</a><a href="../fde/index.html" aria-current="page">FDE</a><a href="../rd/index.html">AI 研發</a><a href="../fullstack/index.html">全端</a></nav></details>
+  <nav aria-label="導覽"><a href="#cases">案例</a><a href="#notes">筆記</a><a href="#opensource">開源</a><a href="#about">經歷</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap" id="top">
   <header class="hero">
     <div>
-      <p class="line">AI IMPLEMENTATION · FDE</p>
-      <h1>做 AI 導入，<br><span>從同事怎麼交件開始</span></h1>
-      <p class="intro">設計師想保留熟悉的製作表，主管想掌握交付進度。我和兩邊確認計件方式，把可自動檢查的規格交給系統，保留主管放行的步驟，並負責部署與交接。</p>
-      <div class="actions">
-        <a class="button primary" href="../cases/pgs-mis/index.html">看導入案例 <span>→</span></a>
-        <a class="button" href="#contact">聯絡我</a>
-      </div>
+      <p class="line">FORWARD DEPLOYED ENGINEER</p>
+      <h1>從交件現場開始，<br><span>把 AI 工具交給團隊</span></h1>
+      <p class="intro">設計師想照常填表，主管想知道本週交了幾件。我和兩邊確認計件規則，把製作表接進部門系統，再處理上線、告警和交接。</p>
+      <div class="actions"><a href="../cases/pgs-mis/index.html?via=fde" class="button primary">看導入過程 →</a><a class="button" href="#contact">聯絡我</a></div>
     </div>
-    <figure>
-      <a class="screen" href="../cases/zerofield/index.html"><img width="1600" height="900" src="../assets/studio-shot-stage.jpg" alt="ZeroField Studio 分鏡工作台，逐鏡查看熱氣球短片的角色、場景與生成版本"></a>
-      <figcaption class="byline"><span>ZeroField Studio　/　開源 AI 影片工作台</span><a href="../cases/zerofield/index.html">看專案 →</a></figcaption>
-    </figure>
+    <aside class="sample" aria-label="交件報表 計件示意">
+      <div class="sample-head"><strong>交件報表</strong><span>計件示意</span></div>
+      <h2>同一個素材編號，該算幾件？</h2>
+      <dl><div><dt>靜態圖</dt><dd>同一張圖，三個尺寸</dd><dd>1 件</dd></div><div><dt>隔週修稿</dt><dd>同一份成品重新上傳</dd><dd>0 件</dd></div><div><dt>影片</dt><dd>同編號的動態素材</dd><dd>1 件</dd></div></dl>
+      <div class="total"><span>有效交件</span><b>2 件</b></div>
+      <div class="byline"><span>按首次交件週計入，修稿工時另計。</span><a href="../cases/pgs-mis/index.html?via=fde#count">看計件規則 →</a></div>
+    </aside>
   </header>
+<nav aria-label="90 秒閱讀順序" class="guide"><b>90 秒看作品</b><a href="../cases/pgs-mis/index.html?via=fde"><span>01</span>釐清需求</a><i aria-hidden="true">→</i><a href="../cases/zerofield/index.html?via=fde#conflict"><span>02</span>約定驗收</a><i aria-hidden="true">→</i><a href="../cases/pgs-mis/index.html?via=fde#handover"><span>03</span>維運交接</a></nav>
 <section id="cases" class="part">
-  <div class="section-title"><span class="index">01</span><h2>精選案例</h2></div>
+  <div class="section-title"><span class="index">01</span><h2>導入流程與驗收</h2></div>
+
   <div class="cards">
     <article class="work">
-      <p class="eyebrow">公司內部系統　/　PGS-MIS</p>
-      <h3>讓製作表自動更新交件進度</h3>
-      <p>同事照常在 OneDrive 填表。我提出用排程整理一份共用資料，讓儀表板和 AI 代理查詢，不必每次重讀原檔。</p>
-      <a href="../cases/pgs-mis/index.html">試試看資料怎麼更新 →</a>
+      <p class="eyebrow">內部導入　/　交件追蹤</p><h3>保留同事原本的填表方式</h3>
+      <p>同事繼續編輯 OneDrive 製作表。排程整理出共用資料，儀表板和 AI 代理都讀這份資料。新資料要等下次更新才會出現。</p><a href="../cases/pgs-mis/index.html?via=fde">試看版本差異 →</a>
     </article>
     <article class="work">
-      <p class="eyebrow">開源專案　/　ZeroField</p>
-      <h3>讓分鏡提案能分開採用</h3>
-      <p>同事改了台詞，AI 提出的運鏡建議仍可採用。工作台會比對準備修改的欄位，如果兩邊改到同一格，就請人確認。</p>
-      <a href="../cases/zerofield/index.html">看分鏡表與衝突測試 →</a>
+      <p class="eyebrow">開源工具　/　協作驗收</p><h3>把「別覆蓋我的修改」變成測試</h3>
+      <p>同事改台詞時，應保留新台詞並採用運鏡提案。如果兩人都改運鏡，系統就列出衝突，交給人處理。</p><a href="../cases/zerofield/index.html?via=fde#conflict">看衝突驗收 →</a>
     </article>
     <article class="work">
-      <p class="eyebrow">個人原型　/　SentinelOps</p>
-      <h3>測試 AI 維運助理何時該停手</h3>
-      <p>六道測試題裡，本機模型通過五題。剩下一題引用正確，卻產生了多餘的操作提案。我把這兩項行為分開檢查。</p>
-      <a href="../cases/sentinel-ops/index.html">看模型失敗案例 →</a>
+      <p class="eyebrow">上線交接　/　維運</p><h3>讓接手者知道先恢復什麼</h3>
+      <p>我整理服務、排程、還原順序和恢復前檢查。排查時，除了看服務能不能啟動，還要拿已知的編號核對報表。</p><a href="../cases/pgs-mis/index.html?via=fde#handover">看交接範圍 →</a>
     </article>
   </div>
-  <p class="statement"><b>我和 AI 怎麼分工</b>我用自然語言說明架構與驗收條件，與 AI 程式代理協作開發。以素材平台為例，我和團隊把檔名、格式列為自動檢查項目，畫面適不適合投放，留給主管做最後判斷。</p>
-</section>
-<section id="opensource" class="part">
-  <div class="section-title"><span class="index">02</span><h2>開源協作</h2></div>
-  <div class="pr">
-    <div class="byline"><h3>Okou <small>（原 vm0）</small></h3><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer" class="all">查看 18 個已合併 PR ↗</a></div>
-    <p><a href="https://github.com/okou-ai/okou/pull/2501" target="_blank" rel="noopener noreferrer">#2501 ↗</a><b>清單查詢</b>用兩個 LEFT JOIN 把最多三次批次查詢合成一次。即使找不到代理名稱，清單仍保留該筆執行紀錄。</p>
-    <p><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 ↗</a><b>用量統計</b>完整日期沿用每日彙總，時間範圍只涵蓋半天時改查明細，避免把範圍外的用量也算進來。</p>
-    <p><a href="https://github.com/okou-ai/okou/pull/2529" target="_blank" rel="noopener noreferrer">#2529 ↗</a><b>重送測試</b>補上儲存服務的整合測試。存檔後沒收到回應，再送同一版本時要能辨識重複提交。</p>
-  </div>
-  <div class="projects">
-    <article><h3>edda</h3><p>讓程式代理跨對話找回專案決策。用 Rust 和 SQLite 保存決定、理由與後續變更。</p><div class="byline"><div class="meta-links"><a href="../cases/edda/index.html">設計與評測 →</a><a href="https://github.com/fagemx/edda" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
-    <article><h3>gstack-game</h3><p>把遊戲設計審查、原型規劃與測試串成 Claude Code 工作流程，讓修改與評分分開進行。</p><div class="byline"><div class="meta-links"><a href="../cases/gstack-game/index.html">審查方法 →</a><a href="https://github.com/fagemx/gstack-game" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
-  </div>
+  <p class="statement"><b>我負責的範圍</b>這段經驗的合作對象是公司內部的設計師和主管。我提出更新和查詢分開的架構，以自然語言說明規則與例外，和 AI 程式代理協作開發。</p>
 </section>
 <section id="notes" class="part">
-  <div class="section-title"><span class="index">03</span><h2>工程筆記</h2></div>
+  <div class="section-title"><span class="index">02</span><h2>我負責的範圍</h2></div>
   <div id="verify">
-  <details open><summary>一張素材做三個尺寸，隔週修改，怎麼計件？</summary>
-    <div class="detail"><p>要回答「本週新增幾件成品」，先定義一件是什麼。這份報表依專案、廣告編號和動靜態類型辨識素材，成品區有可交付的檔案才算，按最早交件日歸週。</p><p>同一張靜態圖做三種尺寸、隔週改字再交，算一件。相同編號另交一支影片，就有第二件。這個數字能說明新增交付量，修稿工時要另外記。</p></div>
-  </details>
-  <details><summary>模型八次都有輸出，為什麼只有兩次合格？</summary>
-    <div class="detail"><p>ZeroField 的一次本機分拍評測中，八份分拍表都能讀取，六份卻不符合拍數要求。即使四段各一秒剛好填滿四秒，也可能違反這個鏡頭的拍數限制。</p><p>所以我會把資料格式、時間連續、拍數要求和實際節奏分開看。這次的八題用來找失敗原因，不能代表整體成功率。<a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json" target="_blank" rel="noopener noreferrer">量測紀錄 ↗</a></p></div>
-  </details>
-  <details><summary>十次核准都回傳成功，應該寫入幾次？</summary>
-    <div class="detail"><p>SentinelOps 的嵌入式測試對同一張提案同時送十個核准請求。內容與冪等鍵相同時，預期只套用一次，另外九次回傳先前的結果。</p><p>換成不同鍵競爭同一張提案，應該只有一個請求成功，其餘九個收到衝突。這兩種情境都要查最後寫入和稽核紀錄的筆數。這是 SQLite 測試情境，尚未用正式流量驗證。</p></div>
-  </details>
+    <details open><summary>同事說「我填了，為什麼看不到」？</summary><div class="detail"><p>有一次排程每半小時都複製成功，可是一直拿到舊檔。先用同事剛填的素材編號，一路對照編輯端、本機副本、快照與報表，就能找到資料從哪裡開始不同。</p><p>那次重新取得本機完整副本，再執行整理，才找回缺少的編號。來源時效值得另外監控，排程紀錄只說明這輪跑完了。</p></div></details>
+    <details><summary>怎麼跟設計主管確認 AI 可以做到哪一步？</summary><div class="detail"><p>先讓檔名、格式和歸檔位置交給系統檢查，AI 協助初審。設計師自檢完成後，投放前保留主管放行。</p><p>上線時可以挑一份格式正確、內容仍不符合品牌需求的素材來驗收。它能通過規格檢查，還是必須交給主管判斷。</p></div></details>
+    <details><summary>要把公開專案的做法帶進其他團隊，會先確認什麼？</summary><div class="detail"><p>我會先問清楚可讀的資料範圍、誰能批准寫入、哪些操作會花錢，再挑一個高頻任務試行。</p><p>例如 ZeroField 允許外部助手在授權範圍內送修改建議。遇到付費生成，仍要交由製作人員審查。這是開源專案的設計。</p></div></details>
   </div>
-  <div class="skills" id="skills">
-    <div><h3>AI 應用與評測</h3><p>用 ComfyUI 串接影像製作流程，在個人專案用 Ollama 比較模型輸出，以 RAG 檢索手冊、用 MCP 串接工具。</p></div>
-    <div><h3>系統開發</h3><p>用 Python 做資料處理與 API，以 React 和 TypeScript 開發操作介面，用 PostgreSQL 儲存與查詢資料。</p></div>
-    <div><h3>部署與維護</h3><p>在 WSL 和 Docker 部署內部服務，以排程、告警與備份支援維護。開源專案用 GitHub Actions 執行測試。</p></div>
+  <div id="skills" class="skills">
+    <div><h3>需求與驗收</h3><p>和設計師、主管確認成品怎麼算、哪一步要由人核准。</p></div>
+    <div><h3>資料接入</h3><p>用 PowerShell 排程、Python 解析製作表，用 PostgreSQL 整理報表資料。</p></div>
+    <div><h3>導入與維護</h3><p>以 Docker 和 WSL 部署，整理告警、備份和還原順序。曾帶領內部工具培訓。</p></div>
   </div>
+</section>
+<section id="opensource" class="part">
+  <div class="section-title"><span class="index">03</span><h2>開源實作與測試</h2></div>
+  <div class="projects">
+    <article><h3>ZeroField</h3><p>外部助手可以提交提案，付費服務保留人工審查。</p><div class="byline"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_zerofield_mcp.py" target="_blank" rel="noopener noreferrer">MCP 整合測試 ↗</a></div></article>
+    <article><h3>Okou · #2529</h3><p>當對方重送同一份檔案，服務怎麼辨識已存好的版本？</p><div class="byline"><a href="https://github.com/okou-ai/okou/pull/2529" target="_blank" rel="noopener noreferrer">檔案重送測試 ↗</a></div></article>
+  </div>
+  <div class="more-links"><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">Okou（原 vm0） · 18 個已合併 PR ↗</a><span>其他專案</span><a href="../cases/edda/index.html?via=fde">edda →</a><a href="../cases/gstack-game/index.html?via=fde">gstack-game →</a></div>
 </section>
 <section id="about" class="part">
   <div class="section-title"><span class="index">04</span><h2>工作經歷</h2></div>
@@ -102,7 +88,7 @@
 </section>
 <section class="contact" id="contact">
   <h2>聯絡我</h2>
-  <p>我正在找 AI 應用開發、導入工程師（FDE）與全端職務。以台中或遠端為主，也考慮台北、新北的機會。</p>
+  <p>希望和需要需求訪談、資料串接、技術驗收與上線交付的團隊聊聊。以台中或遠端為主，也考慮台北、新北的機會。</p>
   <div class="actions"><a class="button primary" href="mailto:synvoke@gmail.com">synvoke@gmail.com ↗</a><a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer" class="button">GitHub · fagemx ↗</a></div>
 </section>
 </main>

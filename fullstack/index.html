@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>全端工程師 / AI 應用 ｜ Kai Chen</title>
-<meta name="description" content="我把排程、PostgreSQL、API 與 React 報表串成部門工具，處理重複計件和資料更新。開源協作裡，我也改過清單查詢，為檔案重送補上整合測試。">
-<meta property="og:title" content="全端工程師 / AI 應用 ｜ Kai Chen">
-<meta property="og:description" content="我把排程、PostgreSQL、API 與 React 報表串成部門工具，處理重複計件和資料更新。開源協作裡，我也改過清單查詢，為檔案重送補上整合測試。">
+<title>全端工程師 / 內部系統與 API ｜ Kai Chen</title>
+<meta name="description" content="我做過部門交件平台，也在開源專案改過用量統計 API 和日誌頁面。報表從下午兩點起算，就得排除早上那一筆。這種容易漏掉的條件，最適合寫成測試。">
+<meta property="og:title" content="全端工程師 / 內部系統與 API ｜ Kai Chen">
+<meta property="og:description" content="我做過部門交件平台，也在開源專案改過用量統計 API 和日誌頁面。報表從下午兩點起算，就得排除早上那一筆。這種容易漏掉的條件，最適合寫成測試。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
@@ -17,78 +17,64 @@
 <body data-view="fullstack" data-root="../">
 <header class="head"><div class="wrap">
   <a href="#top" class="brand">Kai Chen<b>.</b></a>
+  <details class="version"><summary aria-label="切換作品集版本，目前為 全端">全端</summary><nav aria-label="切換職務"><a href="../index.html">AI 應用</a><a href="../fde/index.html">FDE</a><a href="../rd/index.html">AI 研發</a><a href="../fullstack/index.html" aria-current="page">全端</a></nav></details>
   <nav aria-label="導覽"><a href="#cases">案例</a><a href="#opensource">開源</a><a href="#notes">筆記</a><a href="#about">經歷</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap" id="top">
   <header class="hero">
     <div>
-      <p class="line">FULL-STACK ENGINEERING</p>
-      <h1>從製作表到<br><span>團隊共用的儀表板</span></h1>
-      <p class="intro">我把排程、PostgreSQL、API 與 React 報表串成部門工具，處理重複計件和資料更新。開源協作裡，我也改過清單查詢，為檔案重送補上整合測試。</p>
-      <div class="actions">
-        <a class="button primary" href="../cases/pgs-mis/index.html">看資料流程 <span>→</span></a>
-        <a class="button" href="#contact">聯絡我</a>
-      </div>
+      <p class="line">FULL-STACK ENGINEER</p>
+      <h1>從前端互動，<br><span>一路追到資料庫</span></h1>
+      <p class="intro">我做過部門交件平台，也在開源專案改過用量統計 API 和日誌頁面。報表從下午兩點起算，就得排除早上那一筆。這種容易漏掉的條件，最適合寫成測試。</p>
+      <div class="actions"><a href="../cases/okou/index.html?via=fullstack" class="button primary">看 API 與前端實作 →</a><a class="button" href="#contact">聯絡我</a></div>
     </div>
-    <figure>
-      <a class="screen" href="../cases/zerofield/index.html"><img width="1600" height="900" src="../assets/studio-shot-stage.jpg" alt="ZeroField Studio 分鏡工作台，逐鏡查看熱氣球短片的角色、場景與生成版本"></a>
-      <figcaption class="byline"><span>ZeroField Studio　/　開源 AI 影片工作台</span><a href="../cases/zerofield/index.html">看專案 →</a></figcaption>
-    </figure>
+    <aside class="sample" aria-label="Okou · #2587 API 測試">
+      <div class="sample-head"><strong>Okou · #2587</strong><span>API 測試</span></div>
+      <h2>從 14:00 起算的用量</h2>
+      <dl><div><dt>08:00 UTC</dt><dd>執行 3 秒</dd><dd>排除</dd></div><div><dt>14:00 UTC</dt><dd>執行 5 秒</dd><dd>計入</dd></div><div><dt>當日彙總</dt><dd>含早上的用量</dd><dd>8 秒</dd></div></dl>
+      <div class="total"><span>預期回傳</span><b>1 筆 · 5,000 ms</b></div>
+      <div class="byline"><span>起始時間本身也要算進查詢範圍。</span><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311" target="_blank" rel="noopener noreferrer">看原始測試 ↗</a></div>
+    </aside>
   </header>
+<nav aria-label="90 秒閱讀順序" class="guide"><b>90 秒看作品</b><a href="../cases/okou/index.html?via=fullstack"><span>01</span>報表查詢</a><i aria-hidden="true">→</i><a href="../cases/sentinel-ops/index.html?via=fullstack#stream"><span>02</span>串流介面</a><i aria-hidden="true">→</i><a href="../cases/zerofield/index.html?via=fullstack#conflict"><span>03</span>多人寫入</a></nav>
 <section id="cases" class="part">
-  <div class="section-title"><span class="index">01</span><h2>精選案例</h2></div>
+  <div class="section-title"><span class="index">01</span><h2>從畫面到資料庫</h2></div>
+
   <div class="cards">
     <article class="work">
-      <p class="eyebrow">公司內部系統　/　PGS-MIS</p>
-      <h3>讓製作表自動更新交件進度</h3>
-      <p>同事照常在 OneDrive 填表。我提出用排程整理一份共用資料，讓儀表板和 AI 代理查詢，不必每次重讀原檔。</p>
-      <a href="../cases/pgs-mis/index.html">試試看資料怎麼更新 →</a>
+      <p class="eyebrow">已合併 PR　/　Okou</p><h3>用量報表怎麼算半天？</h3>
+      <p>完整日期可以沿用每日彙總。跨到不完整的日期，就回明細查詢。另一個改動讓前端能接續載入執行日誌。</p><a href="../cases/okou/index.html?via=fullstack">看查詢與輪詢程式 →</a>
     </article>
     <article class="work">
-      <p class="eyebrow">開源專案　/　ZeroField</p>
-      <h3>讓分鏡提案能分開採用</h3>
-      <p>同事改了台詞，AI 提出的運鏡建議仍可採用。工作台會比對準備修改的欄位，如果兩邊改到同一格，就請人確認。</p>
-      <a href="../cases/zerofield/index.html">看分鏡表與衝突測試 →</a>
+      <p class="eyebrow">前端　/　React 串流</p><h3>切換設備後，舊回覆才抵達</h3>
+      <p>使用者從 A 切到 B 時，前端取消舊請求，再用請求序號擋掉遲到的回覆。測試同時檢查草稿是否保留。</p><a href="../cases/sentinel-ops/index.html?via=fullstack#stream">看元件測試情境 →</a>
     </article>
     <article class="work">
-      <p class="eyebrow">個人原型　/　SentinelOps</p>
-      <h3>測試 AI 維運助理何時該停手</h3>
-      <p>六道測試題裡，本機模型通過五題。剩下一題引用正確，卻產生了多餘的操作提案。我把這兩項行為分開檢查。</p>
-      <a href="../cases/sentinel-ops/index.html">看模型失敗案例 →</a>
+      <p class="eyebrow">資料一致性　/　ZeroField</p><h3>同一張表有多個人改稿</h3>
+      <p>採用提案時讀取最新版，逐格對照原值。只要其中一格衝突，整批都不寫入，避免留下改到一半的表格。</p><a href="../cases/zerofield/index.html?via=fullstack#conflict">看合併邏輯與測試 →</a>
     </article>
   </div>
-  <p class="statement"><b>我和 AI 怎麼分工</b>我用自然語言說明架構與驗收條件，與 AI 程式代理協作開發。以素材平台為例，我和團隊把檔名、格式列為自動檢查項目，畫面適不適合投放，留給主管做最後判斷。</p>
+  <p class="statement"><b>我的開發方式</b>我用自然語言和程式代理討論方案，再把例外情況寫成可檢查的條件。例如把「同一批資料不要算兩次」拆成時間範圍、重送與並行請求三種測試。</p>
 </section>
 <section id="opensource" class="part">
-  <div class="section-title"><span class="index">02</span><h2>開源協作</h2></div>
-  <div class="pr">
-    <div class="byline"><h3>Okou <small>（原 vm0）</small></h3><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer" class="all">查看 18 個已合併 PR ↗</a></div>
-    <p><a href="https://github.com/okou-ai/okou/pull/2501" target="_blank" rel="noopener noreferrer">#2501 ↗</a><b>清單查詢</b>用兩個 LEFT JOIN 把最多三次批次查詢合成一次。即使找不到代理名稱，清單仍保留該筆執行紀錄。</p>
-    <p><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 ↗</a><b>用量統計</b>完整日期沿用每日彙總，時間範圍只涵蓋半天時改查明細，避免把範圍外的用量也算進來。</p>
-    <p><a href="https://github.com/okou-ai/okou/pull/2529" target="_blank" rel="noopener noreferrer">#2529 ↗</a><b>重送測試</b>補上儲存服務的整合測試。存檔後沒收到回應，再送同一版本時要能辨識重複提交。</p>
-  </div>
+  <div class="section-title"><span class="index">02</span><h2>開源實作與測試</h2></div>
   <div class="projects">
-    <article><h3>edda</h3><p>讓程式代理跨對話找回專案決策。用 Rust 和 SQLite 保存決定、理由與後續變更。</p><div class="byline"><div class="meta-links"><a href="../cases/edda/index.html">設計與評測 →</a><a href="https://github.com/fagemx/edda" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
-    <article><h3>gstack-game</h3><p>把遊戲設計審查、原型規劃與測試串成 Claude Code 工作流程，讓修改與評分分開進行。</p><div class="byline"><div class="meta-links"><a href="../cases/gstack-game/index.html">審查方法 →</a><a href="https://github.com/fagemx/gstack-game" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
+    <article><h3>Okou · #2501</h3><p>執行清單合併查詢，缺少名稱時仍要保留主紀錄。</p><div class="byline"><a href="https://github.com/okou-ai/okou/pull/2501" target="_blank" rel="noopener noreferrer">SQL 改動 ↗</a></div></article>
+    <article><h3>Okou · #2529</h3><p>儲存成功後重送同一份請求，應辨識出已存在的版本。</p><div class="byline"><a href="https://github.com/okou-ai/okou/pull/2529" target="_blank" rel="noopener noreferrer">整合測試 ↗</a></div></article>
   </div>
+  <div class="more-links"><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">Okou（原 vm0） · 18 個已合併 PR ↗</a><span>其他專案</span><a href="../cases/edda/index.html?via=fullstack">edda →</a><a href="../cases/gstack-game/index.html?via=fullstack">gstack-game →</a></div>
 </section>
 <section id="notes" class="part">
-  <div class="section-title"><span class="index">03</span><h2>工程筆記</h2></div>
+  <div class="section-title"><span class="index">03</span><h2>我的開發方式</h2></div>
   <div id="verify">
-  <details open><summary>十次核准都回傳成功，應該寫入幾次？</summary>
-    <div class="detail"><p>SentinelOps 的嵌入式測試對同一張提案同時送十個核准請求。內容與冪等鍵相同時，預期只套用一次，另外九次回傳先前的結果。</p><p>換成不同鍵競爭同一張提案，應該只有一個請求成功，其餘九個收到衝突。這兩種情境都要查最後寫入和稽核紀錄的筆數。這是 SQLite 測試情境，尚未用正式流量驗證。</p></div>
-  </details>
-  <details><summary>一張素材做三個尺寸，隔週修改，怎麼計件？</summary>
-    <div class="detail"><p>要回答「本週新增幾件成品」，先定義一件是什麼。這份報表依專案、廣告編號和動靜態類型辨識素材，成品區有可交付的檔案才算，按最早交件日歸週。</p><p>同一張靜態圖做三種尺寸、隔週改字再交，算一件。相同編號另交一支影片，就有第二件。這個數字能說明新增交付量，修稿工時要另外記。</p></div>
-  </details>
-  <details><summary>模型八次都有輸出，為什麼只有兩次合格？</summary>
-    <div class="detail"><p>ZeroField 的一次本機分拍評測中，八份分拍表都能讀取，六份卻不符合拍數要求。即使四段各一秒剛好填滿四秒，也可能違反這個鏡頭的拍數限制。</p><p>所以我會把資料格式、時間連續、拍數要求和實際節奏分開看。這次的八題用來找失敗原因，不能代表整體成功率。<a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json" target="_blank" rel="noopener noreferrer">量測紀錄 ↗</a></p></div>
-  </details>
+    <details open><summary>十次核准都回傳成功，應該寫入幾次？</summary><div class="detail"><p>SentinelOps 的嵌入式測試對同一張提案同時送十個核准請求。內容與冪等鍵相同時，預期只套用一次，另外九次回傳先前的結果。</p><p>換成不同鍵競爭同一張提案，應該只有一個請求成功，其餘九個收到衝突。這兩種情境都要查最後寫入和稽核紀錄的筆數。這是 SQLite 測試情境，尚未用正式流量驗證。</p></div></details>
+    <details><summary>資料庫容器啟動了，何時才能跑第一輪排程？</summary><div class="detail"><p>部門系統遇過容器回報健康，第一個資料庫查詢仍失敗。後續改成連續兩次實際查詢成功，才開始整理資料。</p><p>部署與維運時，我會分別檢查程序是否存活、資料庫能否查詢、最新一筆資料有沒有出現在報表。</p></div></details>
+    <details><summary>三個查詢合成一個，就能說快三倍嗎？</summary><div class="detail"><p>原本先抓執行清單，再分批查版本和名稱。用兩個 LEFT JOIN 能省去資料庫往返，但實際時間還受索引、資料量與執行計畫影響。</p><p>這次能確定的是查詢次數從最多三次變成一次。缺少名稱時也要保留那筆執行紀錄。</p></div></details>
   </div>
-  <div class="skills" id="skills">
-    <div><h3>AI 應用與評測</h3><p>用 ComfyUI 串接影像製作流程，在個人專案用 Ollama 比較模型輸出，以 RAG 檢索手冊、用 MCP 串接工具。</p></div>
-    <div><h3>系統開發</h3><p>用 Python 做資料處理與 API，以 React 和 TypeScript 開發操作介面，用 PostgreSQL 儲存與查詢資料。</p></div>
-    <div><h3>部署與維護</h3><p>在 WSL 和 Docker 部署內部服務，以排程、告警與備份支援維護。開源專案用 GitHub Actions 執行測試。</p></div>
+  <div id="skills" class="skills">
+    <div><h3>前端</h3><p>React、TypeScript。處理伺服器串流、過期回覆與資料更新。</p></div>
+    <div><h3>後端與儲存</h3><p>Python、Express、PostgreSQL。處理 API、批次查詢和重複提交。</p></div>
+    <div><h3>測試與維運</h3><p>用 pytest、Vitest 驗證行為，透過 GitHub Actions 執行測試。工作環境曾使用 WSL 和 Docker。</p></div>
   </div>
 </section>
 <section id="about" class="part">
@@ -102,7 +88,7 @@
 </section>
 <section class="contact" id="contact">
   <h2>聯絡我</h2>
-  <p>我正在找 AI 應用開發、導入工程師（FDE）與全端職務。以台中或遠端為主，也考慮台北、新北的機會。</p>
+  <p>我想加入需要串接前端、API 與資料庫的全端團隊，持續維護使用者每天操作的工具。以台中或遠端為主，也考慮台北、新北的機會。</p>
   <div class="actions"><a class="button primary" href="mailto:synvoke@gmail.com">synvoke@gmail.com ↗</a><a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer" class="button">GitHub · fagemx ↗</a></div>
 </section>
 </main>

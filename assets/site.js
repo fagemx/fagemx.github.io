@@ -21,6 +21,21 @@
       location.replace(path(role) + (legacy ? '' : hash));
     }
   }
+  const selector = document.querySelector('.version');
+  if (selector) {
+    document.addEventListener('click', e => {
+      if (!selector.contains(e.target)) selector.open = false;
+    });
+    selector.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        selector.open = false;
+        selector.querySelector('summary').focus();
+      }
+    });
+    selector.addEventListener('focusout', e => {
+      if (e.relatedTarget && !selector.contains(e.relatedTarget)) selector.open = false;
+    });
+  }
   redirect();
   window.addEventListener('hashchange', redirect);
   const isLanding = view === 'home' || landings.includes(view);
@@ -29,6 +44,8 @@
   } else {
     let last = '';
     try { last = sessionStorage.getItem('portfolio-route'); } catch {}
+    const origin = new URLSearchParams(location.search).get('via');
+    if (landings.includes(origin)) last = origin;
     if (landings.includes(last)) {
       document.querySelectorAll('[data-return]').forEach(link => {
         link.href = path(last) + link.dataset.return;

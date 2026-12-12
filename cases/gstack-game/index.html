@@ -24,10 +24,14 @@
 <p class="line">gstack-game　/　開源專案</p>
 <h1>AI 剛改完一份遊戲設計，誰來評分？</h1>
 <p class="lede">設計工具如果每次都同意作者，團隊很難比較兩份提案。我把互動討論與批次審查分開，讓設計者能保留決策權，也能回頭比較修改結果。</p>
-<div class="info">
-  <p><b>我的角色</b>我把上游 gstack 的審查方法轉用到遊戲製作，整理從玩法提案、設計審查、原型規劃到測試的流程。</p>
-  <p><b>技術</b>Claude Code、TypeScript、Bun、範本產生器</p>
-</div>
+<aside class="brief" aria-label="案例摘要">
+  <dl>
+    <div><dt>我的角色</dt><dd>我把 gstack 的審查方式用在遊戲設計、原型規劃與測試。</dd></div>
+    <div><dt>設計取捨</dt><dd>修改與評分分開進行。多一次模型呼叫，可以降低修改者的解釋對評分的影響。</dd></div>
+    <div><dt>如何驗證</dt><dd>批次流程檢查分數門檻和輪數上限。模型評分只供比較，玩法仍需由人試玩。</dd></div>
+  </dl>
+  <div class="byline"><span>Claude Code、TypeScript、Bun、範本產生器</span><a href="https://github.com/fagemx/gstack-game/blob/main/scripts/game-autoplan.ts" target="_blank" rel="noopener noreferrer">查看批次審查 ↗</a></div>
+</aside>
 <section>
   <h2>修改和評分使用不同的上下文</h2>
   <p>在批次審查中，修改階段先產出新稿。評分階段看得到要評的內容，拿不到修改者替自己辯護的理由。達到門檻或輪數上限時，流程選出得分最高的一版。分開評分能減少干擾，仍然需要人判斷玩法是否值得實作。</p>

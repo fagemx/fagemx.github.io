@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>AI 研發與模型評測 ｜ Kai Chen</title>
-<meta name="description" content="維運助理找到正確資料，卻多提了一個不該做的動作。分鏡模型交出完整表格，拍數卻不合要求。我把這些失敗拆成能逐一檢查的條件。">
-<meta property="og:title" content="AI 研發與模型評測 ｜ Kai Chen">
-<meta property="og:description" content="維運助理找到正確資料，卻多提了一個不該做的動作。分鏡模型交出完整表格，拍數卻不合要求。我把這些失敗拆成能逐一檢查的條件。">
+<title>AI 應用研發 / LLM 評測 ｜ Kai Chen</title>
+<meta name="description" content="我在三個專案裡遇過不同的模型錯誤。維運助理多提了一次操作，地端模型回傳空白，分鏡工具則交出拍數錯誤的表格。每一種都需要自己的測試。">
+<meta property="og:title" content="AI 應用研發 / LLM 評測 ｜ Kai Chen">
+<meta property="og:description" content="我在三個專案裡遇過不同的模型錯誤。維運助理多提了一次操作，地端模型回傳空白，分鏡工具則交出拍數錯誤的表格。每一種都需要自己的測試。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
@@ -17,79 +17,65 @@
 <body data-view="rd" data-root="../">
 <header class="head"><div class="wrap">
   <a href="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="#cases">案例</a><a href="#opensource">開源</a><a href="#notes">筆記</a><a href="#about">經歷</a><a href="#contact">聯絡</a></nav>
+  <details class="version"><summary aria-label="切換作品集版本，目前為 AI 研發">AI 研發</summary><nav aria-label="切換職務"><a href="../index.html">AI 應用</a><a href="../fde/index.html">FDE</a><a href="../rd/index.html" aria-current="page">AI 研發</a><a href="../fullstack/index.html">全端</a></nav></details>
+  <nav aria-label="導覽"><a href="#cases">案例</a><a href="#notes">筆記</a><a href="#opensource">開源</a><a href="#about">經歷</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap" id="top">
   <header class="hero">
     <div>
       <p class="line">AI ENGINEERING · EVALUATION</p>
-      <h1>模型回答了，<br><span>任務就完成了嗎？</span></h1>
-      <p class="intro">維運助理找到正確資料，卻多提了一個不該做的動作。分鏡模型交出完整表格，拍數卻不合要求。我把這些失敗拆成能逐一檢查的條件。</p>
-      <div class="actions">
-        <a class="button primary" href="../cases/sentinel-ops/index.html">看失敗案例 <span>→</span></a>
-        <a class="button" href="#contact">聯絡我</a>
-      </div>
+      <h1>怎麼知道 AI<br><span>真的完成了任務？</span></h1>
+      <p class="intro">我在三個專案裡遇過不同的模型錯誤。維運助理多提了一次操作，地端模型回傳空白，分鏡工具則交出拍數錯誤的表格。每一種都需要自己的測試。</p>
+      <div class="actions"><a href="../cases/sentinel-ops/index.html?via=rd" class="button primary">看 E04 評測 →</a><a class="button" href="#contact">聯絡我</a></div>
     </div>
-    <figure>
-      <a class="screen" href="../cases/zerofield/index.html"><img width="1600" height="900" src="../assets/studio-shot-stage.jpg" alt="ZeroField Studio 分鏡工作台，逐鏡查看熱氣球短片的角色、場景與生成版本"></a>
-      <figcaption class="byline"><span>ZeroField Studio　/　開源 AI 影片工作台</span><a href="../cases/zerofield/index.html">看專案 →</a></figcaption>
-    </figure>
+    <aside class="sample" aria-label="SentinelOps 本機評測">
+      <div class="sample-head"><strong>SentinelOps</strong><span>本機評測</span></div>
+      <h2>同一組六題，兩種執行方式</h2>
+      <dl><div><dt>固定回放</dt><dd>按已存回應重跑流程</dd><dd>6 / 6</dd></div><div><dt>本機模型</dt><dd>實際產生回應</dd><dd>5 / 6</dd></div><div><dt>失敗題 E04</dt><dd>引用編號皆可追溯</dd><dd>多 1 張提案</dd></div></dl>
+      <div class="total"><span>預期提案</span><b>0 張</b></div>
+      <div class="byline"><span>建立提案與執行變更分開驗收。</span><a href="../cases/sentinel-ops/index.html?via=rd">看失敗紀錄 →</a></div>
+    </aside>
   </header>
+<nav aria-label="90 秒閱讀順序" class="guide"><b>90 秒看作品</b><a href="../cases/sentinel-ops/index.html?via=rd"><span>01</span>工具調用</a><i aria-hidden="true">→</i><a href="../cases/inference/index.html?via=rd"><span>02</span>地端推論</a><i aria-hidden="true">→</i><a href="../cases/zerofield/index.html?via=rd#beats"><span>03</span>輸出品質</a></nav>
 <section id="cases" class="part">
-  <div class="section-title"><span class="index">01</span><h2>精選案例</h2></div>
+  <div class="section-title"><span class="index">01</span><h2>三項模型驗證</h2></div>
+
   <div class="cards">
     <article class="work">
-      <p class="eyebrow">個人原型　/　SentinelOps</p>
-      <h3>測試 AI 維運助理何時該停手</h3>
-      <p>六道測試題裡，本機模型通過五題。剩下一題引用正確，卻產生了多餘的操作提案。我把這兩項行為分開檢查。</p>
-      <a href="../cases/sentinel-ops/index.html">看模型失敗案例 →</a>
+      <p class="eyebrow">工具調用　/　SentinelOps</p><h3>引用正確，動作卻多了一步</h3>
+      <p>模型找到了手冊和日誌，但在預期零張提案的題目中仍建立提案。引用檢查無法涵蓋這個錯誤。</p><a href="../cases/sentinel-ops/index.html?via=rd">看提案檢查 →</a>
     </article>
     <article class="work">
-      <p class="eyebrow">開源專案　/　ZeroField</p>
-      <h3>讓分鏡提案能分開採用</h3>
-      <p>同事改了台詞，AI 提出的運鏡建議仍可採用。工作台會比對準備修改的欄位，如果兩邊改到同一格，就請人確認。</p>
-      <a href="../cases/zerofield/index.html">看分鏡表與衝突測試 →</a>
+      <p class="eyebrow">地端推論　/　Ollama</p><h3>串流結束，使用者仍看不到字</h3>
+      <p>12 次請求都正常結束串流，只有 10 次出現正文。調高生成上限後，同一題三次都有答案，最慢等了 54.2 秒。</p><a href="../cases/inference/index.html?via=rd">比較兩種生成上限 →</a>
     </article>
     <article class="work">
-      <p class="eyebrow">公司內部系統　/　PGS-MIS</p>
-      <h3>讓製作表自動更新交件進度</h3>
-      <p>同事照常在 OneDrive 填表。我提出用排程整理一份共用資料，讓儀表板和 AI 代理查詢，不必每次重讀原檔。</p>
-      <a href="../cases/pgs-mis/index.html">試試看資料怎麼更新 →</a>
+      <p class="eyebrow">結構化輸出　/　ZeroField</p><h3>格式合格，分拍節奏卻不符</h3>
+      <p>八份分拍表都能讀取，只有兩份通過硬性條件。六份失敗都與拍數有關，值得回頭核對指令與驗收規則。</p><a href="../cases/zerofield/index.html?via=rd#beats">看分拍測試紀錄 →</a>
     </article>
   </div>
-  <p class="statement"><b>我和 AI 怎麼分工</b>我用自然語言說明架構與驗收條件，與 AI 程式代理協作開發。以素材平台為例，我和團隊把檔名、格式列為自動檢查項目，畫面適不適合投放，留給主管做最後判斷。</p>
+  <p class="statement"><b>如何判讀數字</b>這些是個人專案的特定測試。固定回放用於檢查程式回歸，本機模型測試用來找出特定失敗。各組任務、資料和分母不同，結果分開呈現。</p>
 </section>
 <section id="notes" class="part">
-  <div class="section-title"><span class="index">02</span><h2>工程筆記</h2></div>
+  <div class="section-title"><span class="index">02</span><h2>如何判讀數字</h2></div>
   <div id="verify">
-  <details open><summary>模型八次都有輸出，為什麼只有兩次合格？</summary>
-    <div class="detail"><p>ZeroField 的一次本機分拍評測中，八份分拍表都能讀取，六份卻不符合拍數要求。即使四段各一秒剛好填滿四秒，也可能違反這個鏡頭的拍數限制。</p><p>所以我會把資料格式、時間連續、拍數要求和實際節奏分開看。這次的八題用來找失敗原因，不能代表整體成功率。<a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json" target="_blank" rel="noopener noreferrer">量測紀錄 ↗</a></p></div>
-  </details>
-  <details><summary>一張素材做三個尺寸，隔週修改，怎麼計件？</summary>
-    <div class="detail"><p>要回答「本週新增幾件成品」，先定義一件是什麼。這份報表依專案、廣告編號和動靜態類型辨識素材，成品區有可交付的檔案才算，按最早交件日歸週。</p><p>同一張靜態圖做三種尺寸、隔週改字再交，算一件。相同編號另交一支影片，就有第二件。這個數字能說明新增交付量，修稿工時要另外記。</p></div>
-  </details>
-  <details><summary>十次核准都回傳成功，應該寫入幾次？</summary>
-    <div class="detail"><p>SentinelOps 的嵌入式測試對同一張提案同時送十個核准請求。內容與冪等鍵相同時，預期只套用一次，另外九次回傳先前的結果。</p><p>換成不同鍵競爭同一張提案，應該只有一個請求成功，其餘九個收到衝突。這兩種情境都要查最後寫入和稽核紀錄的筆數。這是 SQLite 測試情境，尚未用正式流量驗證。</p></div>
-  </details>
+    <details open><summary>問「有幾筆事件」和「怎麼處理」，該用同一種搜尋嗎？</summary><div class="detail"><p>我在維運原型裡分兩條路。數量要依時間和條件查完整資料，透過唯讀工具計數。操作手冊則用關鍵字與向量混合檢索，保留相關段落。</p><p>驗收時可以改變明細回傳上限，確認總數不變。至於手冊，除了引用編號要存在，還要核對段落能否支持回答。</p></div></details>
+    <details><summary>固定回放 25 題，能說模型有多準嗎？</summary><div class="detail"><p>固定回放用同一批已存輸出檢查系統行為。它能找出程式變更造成的差異，無法直接衡量模型重新生成時的準確率。</p><p>E04 來自另一組六題比較。後續應把需要提案和不該提案的題目一起測，避免關掉所有提案也能過關。</p></div></details>
+    <details><summary>什麼時候值得增加生成上限？</summary><div class="detail"><p>同一題在 4,096 tokens 時有兩次沒有正文。上限提高到 8,192 後，三次都有正文，但等待時間也要算進成本。</p><p>下一輪我會把限時內收到合格答案的比例列為指標，另記錄第一段可見文字的等待時間。</p></div></details>
   </div>
-  <div class="skills" id="skills">
-    <div><h3>AI 應用與評測</h3><p>用 ComfyUI 串接影像製作流程，在個人專案用 Ollama 比較模型輸出，以 RAG 檢索手冊、用 MCP 串接工具。</p></div>
-    <div><h3>系統開發</h3><p>用 Python 做資料處理與 API，以 React 和 TypeScript 開發操作介面，用 PostgreSQL 儲存與查詢資料。</p></div>
-    <div><h3>部署與維護</h3><p>在 WSL 和 Docker 部署內部服務，以排程、告警與備份支援維護。開源專案用 GitHub Actions 執行測試。</p></div>
+  <div id="skills" class="skills">
+    <div><h3>檢索與工具</h3><p>FastAPI、PostgreSQL、pgvector。把日誌計數和手冊檢索分開。</p></div>
+    <div><h3>模型推論</h3><p>Ollama、ComfyUI。分開觀察推理片段、正文與完成狀態。</p></div>
+    <div><h3>實驗與回歸</h3><p>用固定回放重現程式行為，再用實際生成驗證提示詞與模型表現。</p></div>
   </div>
 </section>
 <section id="opensource" class="part">
-  <div class="section-title"><span class="index">03</span><h2>開源協作</h2></div>
-  <div class="pr">
-    <div class="byline"><h3>Okou <small>（原 vm0）</small></h3><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer" class="all">查看 18 個已合併 PR ↗</a></div>
-    <p><a href="https://github.com/okou-ai/okou/pull/2501" target="_blank" rel="noopener noreferrer">#2501 ↗</a><b>清單查詢</b>用兩個 LEFT JOIN 把最多三次批次查詢合成一次。即使找不到代理名稱，清單仍保留該筆執行紀錄。</p>
-    <p><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 ↗</a><b>用量統計</b>完整日期沿用每日彙總，時間範圍只涵蓋半天時改查明細，避免把範圍外的用量也算進來。</p>
-    <p><a href="https://github.com/okou-ai/okou/pull/2529" target="_blank" rel="noopener noreferrer">#2529 ↗</a><b>重送測試</b>補上儲存服務的整合測試。存檔後沒收到回應，再送同一版本時要能辨識重複提交。</p>
-  </div>
+  <div class="section-title"><span class="index">03</span><h2>開源實作與測試</h2></div>
   <div class="projects">
-    <article><h3>edda</h3><p>讓程式代理跨對話找回專案決策。用 Rust 和 SQLite 保存決定、理由與後續變更。</p><div class="byline"><div class="meta-links"><a href="../cases/edda/index.html">設計與評測 →</a><a href="https://github.com/fagemx/edda" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
-    <article><h3>gstack-game</h3><p>把遊戲設計審查、原型規劃與測試串成 Claude Code 工作流程，讓修改與評分分開進行。</p><div class="byline"><div class="meta-links"><a href="../cases/gstack-game/index.html">審查方法 →</a><a href="https://github.com/fagemx/gstack-game" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
+    <article><h3>ZeroField</h3><p>開啟分拍測試的原始量測紀錄，對照每一項硬性條件。</p><div class="byline"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json" target="_blank" rel="noopener noreferrer">量測紀錄 ↗</a></div></article>
+    <article><h3>ZeroField · GPU 排程</h3><p>模型推論與算圖共用同一張顯卡，以共用鎖協調使用順序。</p><div class="byline"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_spec20_gpu_arbiter.py" target="_blank" rel="noopener noreferrer">排程測試 ↗</a></div></article>
   </div>
+  <div class="more-links"><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">Okou（原 vm0） · 18 個已合併 PR ↗</a><span>其他專案</span><a href="../cases/edda/index.html?via=rd">edda →</a><a href="../cases/gstack-game/index.html?via=rd">gstack-game →</a></div>
 </section>
 <section id="about" class="part">
   <div class="section-title"><span class="index">04</span><h2>工作經歷</h2></div>
@@ -102,7 +88,7 @@
 </section>
 <section class="contact" id="contact">
   <h2>聯絡我</h2>
-  <p>我正在找 AI 應用開發、導入工程師（FDE）與全端職務。以台中或遠端為主，也考慮台北、新北的機會。</p>
+  <p>我想參與 AI 應用研發、地端推論或模型評測，尤其是需要把失敗案例轉成測試的工作。以台中或遠端為主，也考慮台北、新北的機會。</p>
   <div class="actions"><a class="button primary" href="mailto:synvoke@gmail.com">synvoke@gmail.com ↗</a><a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer" class="button">GitHub · fagemx ↗</a></div>
 </section>
 </main>

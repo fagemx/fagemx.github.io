@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Ollama · 模型已經回報完成，對話框怎麼還是空的？ ｜ Kai Chen</title>
+<meta name="description" content="一個測試問題讓使用者等了近半分鐘，串流也回傳結束訊號，使用者卻連一個字都看不到。排查時得先分清楚模型回傳了哪些內容。">
+<meta property="og:title" content="Ollama · 模型已經回報完成，對話框怎麼還是空的？ ｜ Kai Chen">
+<meta property="og:description" content="一個測試問題讓使用者等了近半分鐘，串流也回傳結束訊號，使用者卻連一個字都看不到。排查時得先分清楚模型回傳了哪些內容。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-view="inference" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#about" data-return="#about">經歷</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story" id="top">
+<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+<p class="line">Ollama　/　地端模型實驗</p>
+<h1>模型已經回報完成，對話框怎麼還是空的？</h1>
+<p class="lede">一個測試問題讓使用者等了近半分鐘，串流也回傳結束訊號，使用者卻連一個字都看不到。排查時得先分清楚模型回傳了哪些內容。</p>
+<aside class="brief" aria-label="案例摘要">
+  <dl>
+    <div><dt>我的角色</dt><dd>我用個人專案的地端量測紀錄，核對模型結束原因與使用者實際看到的內容。</dd></div>
+    <div><dt>設計取捨</dt><dd>提高生成上限能讓這題有機會答完，卻可能得等更久。這組測試最慢的一次達 54.2 秒。</dd></div>
+    <div><dt>如何驗證</dt><dd>12 次串流都結束，只有 10 次有正文。這項量測只看是否有字，答案正確性另評。</dd></div>
+  </dl>
+  <div class="byline"><span>Ollama、RTX 4090、Python、串流事件</span><a href="#results">比較兩種上限 ↓</a></div>
+</aside>
+<section>
+  <h2>先把三件事分開</h2>
+  <p>兩個問題、兩種生成上限，每組各試三次，共 12 次。12 次串流都結束了，只有 10 次有可見正文。至於內容是否正確，還需要另外評分。</p>
+</section>
+<section id="results">
+  <h2>同一題，兩種上限</h2>
+  <div class="info"><p><b>4,096 tokens</b>三次有兩次空白。模型在推理階段用完生成額度，尚未輸出正文。</p><p><b>8,192 tokens</b>三次都有正文，最慢的一次等了 54.2 秒。</p></div><p>增加額度能讓這一題有機會答完，但也可能拉長等待時間。這組小樣本不足以決定所有請求的預設值。</p>
+</section>
+<section>
+  <h2>服務端該怎麼回應？</h2>
+  <p>只有推理片段卻沒有正文時，服務記錄這次生成失敗，不把空白訊息寫進對話。若有正文但被長度上限截斷，就保留已有的文字並標記不完整。</p><p>下一步我會先訂可接受的等待時間，再用一批沒試過的題目比較「限時內收到合格答案」的比例。</p>
+</section>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a></nav>
+</div></footer>
+</body>
+</html>

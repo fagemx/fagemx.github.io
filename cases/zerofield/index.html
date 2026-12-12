@@ -24,10 +24,14 @@
 <p class="line">ZeroField Studio　/　開源專案</p>
 <h1>改了台詞，原本的運鏡提案還能用嗎？</h1>
 <p class="lede">在同一張分鏡表裡，製作人員可能同時審閱好幾份 AI 提案。舊規則只要發現整頁版本改變，其他待審提案也可能跟著失效，連根本沒碰到的鏡頭都得重看。</p>
-<div class="info">
-  <p><b>我的角色</b>這是我的開源影片製作工作台。我把分鏡、角色、生成結果與審稿流程放在一起，讓人能逐項決定要採用哪些修改。</p>
-  <p><b>技術</b>Python、ComfyUI、Ollama、MCP、PostgreSQL</p>
-</div>
+<aside class="brief" aria-label="案例摘要">
+  <dl>
+    <div><dt>我的角色</dt><dd>我開發影片製作工作台，把分鏡、角色、生成結果與審稿放在同一個流程。</dd></div>
+    <div><dt>設計取捨</dt><dd>只核對要改的儲存格，避免一人改稿就讓整頁提案失效。系統因此得保留原值，也要處理刪列。</dd></div>
+    <div><dt>如何驗證</dt><dd>測試分別檢查保留其他改動、衝突時整批不寫入、刪除的列不會被舊提案復原。</dd></div>
+  </dl>
+  <div class="byline"><span>Python、ComfyUI、Ollama、MCP、PostgreSQL</span><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py" target="_blank" rel="noopener noreferrer">查看衝突測試 ↗</a></div>
+</aside>
 <section>
   <h2>先看這次會改到哪一格</h2>
   <p>假設提案要把運鏡從「固定」改成「推近」。在送審期間，同事把台詞「等等」改成「先別走」。套用提案時，系統讀取最新版，核對準備修改的格子。運鏡仍然是「固定」，就能套用「推近」，保留新台詞。</p><p>如果同事也改了運鏡，把它改成「拉遠」，系統就停下來列出原值、目前值與提案值，交給人判斷。這需要保留原值，也要檢查目標列是否被刪除。</p>
@@ -36,7 +40,8 @@
   <h2>從預演到成片</h2>
   <figure><img src="../../assets/updraft-previs-to-render.jpg" alt="Updraft 左側為熱氣球與角色的預演，右側是對應的最終畫面" width="1280" height="1056"><figcaption>Updraft　/　左為鏡頭預演，右為生成結果。<a href="https://youtu.be/RbmwLYLcuCA" target="_blank" rel="noopener noreferrer">觀看短片 ↗</a></figcaption></figure>
 </section>
-<section>
+<section id="beats"><h2>分拍表能打開，拍數卻不合用</h2><p>一次本機測試的八份分拍表都能讀取，但只有兩份通過硬性條件。其他六份都卡在拍數。四秒鏡頭就算能切成四段各一秒，也不符合這組評測的兩到三拍要求。</p><p>這時值得先核對提示詞和評分標準，再找剪接師確認節奏需求。<a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json" target="_blank" rel="noopener noreferrer">檢視既有測試紀錄 ↗</a></p></section>
+<section id="conflict">
   <h2>怎麼確認沒蓋掉別人的修改？</h2>
   <p>測試涵蓋三種結果。未編輯的欄位要保留，衝突時整批不能只寫入一半，已刪除的列也不能被舊提案重新建立。以下連結指向同一版程式碼與測試。</p>
 </section>

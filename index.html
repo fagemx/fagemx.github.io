@@ -17,6 +17,7 @@
 <body data-view="home" data-root="./">
 <header class="head"><div class="wrap">
   <a href="#top" class="brand">Kai Chen<b>.</b></a>
+  <details class="version"><summary aria-label="切換作品集版本，目前為 AI 應用">AI 應用</summary><nav aria-label="切換職務"><a href="./index.html" aria-current="page">AI 應用</a><a href="./fde/index.html">FDE</a><a href="./rd/index.html">AI 研發</a><a href="./fullstack/index.html">全端</a></nav></details>
   <nav aria-label="導覽"><a href="#cases">案例</a><a href="#opensource">開源</a><a href="#notes">筆記</a><a href="#about">經歷</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap" id="top">
@@ -35,6 +36,7 @@
       <figcaption class="byline"><span>ZeroField Studio　/　開源 AI 影片工作台</span><a href="./cases/zerofield/index.html">看專案 →</a></figcaption>
     </figure>
   </header>
+<nav aria-label="90 秒閱讀順序" class="guide"><b>90 秒看作品</b><a href="./cases/pgs-mis/index.html"><span>01</span>公司導入</a><i aria-hidden="true">→</i><a href="./cases/zerofield/index.html"><span>02</span>開源協作</a><i aria-hidden="true">→</i><a href="./cases/sentinel-ops/index.html"><span>03</span>模型評測</a></nav>
 <section id="cases" class="part">
   <div class="section-title"><span class="index">01</span><h2>精選案例</h2></div>
   <div class="cards">
@@ -67,9 +69,11 @@
     <p><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 ↗</a><b>用量統計</b>完整日期沿用每日彙總，時間範圍只涵蓋半天時改查明細，避免把範圍外的用量也算進來。</p>
     <p><a href="https://github.com/okou-ai/okou/pull/2529" target="_blank" rel="noopener noreferrer">#2529 ↗</a><b>重送測試</b>補上儲存服務的整合測試。存檔後沒收到回應，再送同一版本時要能辨識重複提交。</p>
   </div>
-  <div class="projects">
-    <article><h3>edda</h3><p>讓程式代理跨對話找回專案決策。用 Rust 和 SQLite 保存決定、理由與後續變更。</p><div class="byline"><div class="meta-links"><a href="./cases/edda/index.html">設計與評測 →</a><a href="https://github.com/fagemx/edda" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
-    <article><h3>gstack-game</h3><p>把遊戲設計審查、原型規劃與測試串成 Claude Code 工作流程，讓修改與評分分開進行。</p><div class="byline"><div class="meta-links"><a href="./cases/gstack-game/index.html">審查方法 →</a><a href="https://github.com/fagemx/gstack-game" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
+  <h3 class="check-title">我怎麼檢查 AI 的工作</h3>
+  <div class="skills reliability">
+    <div><h3>找得到決策嗎？</h3><p>用一批固定問題，查目標決策有沒有排進前五名。</p><a href="./cases/edda/index.html">edda · 檢索評測 →</a></div>
+    <div><h3>修改後有進步嗎？</h3><p>評分者只看新稿和評分標準，修改者的解釋不交給它。</p><a href="./cases/gstack-game/index.html">gstack-game · 獨立評分 →</a></div>
+    <div><h3>真的通過驗收了嗎？</h3><p>先指定要跑的驗證指令。即使代理說完成，指令沒通過就不算交付。</p><a href="https://github.com/fagemx/wusanto" target="_blank" rel="noopener noreferrer">wusanto · 驗收工具 ↗</a></div>
   </div>
 </section>
 <section id="notes" class="part">
