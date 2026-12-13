@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>ZeroField Studio · 改了台詞，原本的運鏡提案還能用嗎？ ｜ Kai Chen</title>
-<meta name="description" content="在同一張分鏡表裡，製作人員可能同時審閱好幾份 AI 提案。舊規則只要發現整頁版本改變，其他待審提案也可能跟著失效，連根本沒碰到的鏡頭都得重看。">
-<meta property="og:title" content="ZeroField Studio · 改了台詞，原本的運鏡提案還能用嗎？ ｜ Kai Chen">
-<meta property="og:description" content="在同一張分鏡表裡，製作人員可能同時審閱好幾份 AI 提案。舊規則只要發現整頁版本改變，其他待審提案也可能跟著失效，連根本沒碰到的鏡頭都得重看。">
+<title>ZeroField Studio · 只換一段原片，重看三個鏡頭 ｜ Kai Chen</title>
+<meta name="description" content="一集短劇最後三鏡的站位接不起來。比對兩版原片和剪輯表後，發現只換了 W13，卻有三鏡要重看。另附 ZeroField 的分鏡修改示範、短片預演與單卡實測。">
+<meta property="og:title" content="ZeroField Studio · 只換一段原片，重看三個鏡頭 ｜ Kai Chen">
+<meta property="og:description" content="一集短劇最後三鏡的站位接不起來。比對兩版原片和剪輯表後，發現只換了 W13，卻有三鏡要重看。另附 ZeroField 的分鏡修改示範、短片預演與單卡實測。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -16,82 +16,99 @@
 </head>
 <body data-view="zerofield" data-root="../../">
 <header class="head"><div class="wrap">
-  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">ZeroField Studio　/　開源專案</p>
-<h1>改了台詞，原本的運鏡提案還能用嗎？</h1>
-<p class="lede">一份提案把鏡頭從「固定」改成「推近」。等導演打開它，編劇已經把台詞從「等等」改成「先別走」。運鏡那一格沒人碰過，提案能安全寫回去嗎？寫得回去，還適合這句新台詞嗎？</p>
-<aside class="brief" aria-label="案例摘要">
+<p class="line">短劇剪輯與 ZeroField Studio</p>
+<h1>只換一段原片，重看三個鏡頭</h1>
+<p class="lede">短劇快結束時，畫面從第 28 鏡切到第 29 鏡，兩個人的左右位置對調了。修完再看，前一鏡也多停了 0.3 秒。光看輸出的 MP4，很難分辨哪裡重做了畫面、哪裡只動了剪接點。</p>
+<aside class="brief" aria-label="這次修改的範圍">
   <dl>
-    <div><dt>實作範圍</dt><dd>我開發影片製作工作台，把分鏡、角色、生成結果與審稿放在同一個流程。</dd></div>
-    <div><dt>設計取捨</dt><dd>套用提案前，逐格比對要修改的內容。能合併的編輯就保留，鏡頭是否合用留給製作人員決定。</dd></div>
-    <div><dt>如何驗證</dt><dd>用衝突測試看資料有沒有被覆蓋，用八題分拍評測看剪接節奏，再從單卡實測找出兩套服務共用顯卡時的限制。</dd></div>
+    <div><dt>原片</dt><dd>第八、九版各有 14 段。逐檔比對 SHA-256，13 段完全相同，只有 W13 換了。</dd></div>
+    <div><dt>時間軸</dt><dd>W13 剪成兩鏡，用在 C27 和 C28。C29 仍用原來的 W14，但切進來的時間晚了 0.3 秒。</dd></div>
   </dl>
-  <div class="byline"><span>Python、ComfyUI、Ollama、MCP、PostgreSQL</span><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py" target="_blank" rel="noopener noreferrer">查看衝突測試 ↗</a></div>
+  <div class="byline"><span>短劇第三集，片長從 76.08 秒改為 76.38 秒</span><a href="#remake">對照兩版剪輯表 ↓</a></div>
 </aside>
 <nav class="outline" aria-label="本文目錄">
-  <a href="#merge"><span aria-hidden="true">01</span>逐格合併</a>
-  <a href="#conflict"><span aria-hidden="true">02</span>整批衝突</a>
-  <a href="#preview"><span aria-hidden="true">03</span>預演畫面</a>
-  <a href="#beats"><span aria-hidden="true">04</span>分拍評測</a>
-  <a href="#gpu"><span aria-hidden="true">05</span>GPU 排程</a>
+  <a href="#remake">短劇剪輯表</a>
+  <a href="#merge">分鏡修改</a>
+  <a href="#conflict">同時改兩列</a>
+  <a href="#preview">預演與成片</a>
+  <a href="#beats">分拍測試</a>
+  <a href="#gpu">共用顯卡</a>
 </nav>
+<section id="remake">
+  <h2>最後三鏡，從第 69.9 秒看起</h2>
+  <p>我會從兩人換邊的前一鏡開始看。第 27 鏡和第 28 鏡出自同一段新原片，得一起看表演。再往後接到沒換過的第 29 鏡，才看得出站位有沒有接上。</p>
+  <div tabindex="0" role="region" aria-label="短劇兩版最後三鏡的剪輯時間，單位為秒" class="data-grid">
+    <table>
+      <thead><tr><th scope="col">鏡頭</th><th scope="col">原片</th><th scope="col">第八版起訖時間</th><th scope="col">第九版起訖時間</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">C27</th><td>W13，換新</td><td>69.90 至 71.90 秒</td><td>69.90 至 <b>72.20 秒</b></td></tr>
+        <tr><th scope="row">C28</th><td>同一段 W13</td><td>71.90 至 73.40 秒</td><td>72.20 至 73.70 秒</td></tr>
+        <tr><th scope="row">C29</th><td>W14，沿用</td><td>73.40 至 76.08 秒</td><td>73.70 至 76.38 秒</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>C27 的尾巴多留了 0.3 秒，後面兩鏡就跟著往後移。對白表裡，C29 那句回話也從第 75.09 秒改到第 75.39 秒。只對原片檔案，會漏掉這些改動。</p>
+  <p>還有一個容易算錯的地方。素材夾雖然有 14 段，兩版都沒剪進 W7。實際用到的 13 段裡，12 段沿用，1 段換新。</p>
+</section>
 <section id="merge">
-  <h2>同一張分鏡表，哪些修改能一起留下？</h2>
-  <p>舊版用整頁版本判斷提案是否過期。劇組一次替多個鏡頭提出修改，導演只要採用第一份，整頁版本就會往前走。其餘提案即使各改不同鏡頭，也可能全部失效。</p>
-  <p>現在，修改既有列的提案會保留當時的列內容，並記下要改的欄位。等導演按下採用，伺服器才鎖住頁面、讀取最新版，依表格和列的識別碼找到原來的鏡頭。以下用同一份「固定改推近」的提案，示範三種審稿結果。</p>
+  <h2>在 ZeroField 裡，台詞和運鏡可以分開改</h2>
+  <p>另一個專案 ZeroField 是開源的分鏡工作台。假設有人建議鏡頭從「固定」改成「推近」，編劇同時把台詞改成「先別走」。兩個人改的是不同欄位，兩筆都該留下來。</p>
+  <p>舊版只看整頁的版本號。第一份修改一採用，其他提案就可能全過期，連不同鏡頭都受影響。現在每份提案會記下原來那一列的內容和要改的欄位，採用時才比對。</p>
   <div class="lab" id="edit-lab" hidden>
-    <div class="lab-head"><b>運鏡提案 · 固定 → 推近</b><span>逐格合併示意</span></div>
-    <div class="options" role="group" aria-label="送審時其他人做了什麼修改">
+    <div class="lab-head"><b>把固定鏡頭改成推近</b><span>分鏡表操作示範</span></div>
+    <div class="options" role="group" aria-label="審稿期間，編劇做了哪一項修改">
       <button type="button">只改台詞</button><button type="button">也改運鏡</button><button type="button">刪除鏡頭</button>
     </div>
     <div class="breakdown"></div><p class="explain" role="status"></p>
   </div>
-  <div class="data-grid"><table aria-label="運鏡提案在三種修改下的合併結果">
-    <thead><tr><th scope="col">送審期間的變動</th><th scope="col">採用時的判斷</th><th scope="col">分鏡表結果</th></tr></thead>
+  <div class="data-grid"><table aria-label="三種修改下的運鏡提案">
+    <thead><tr><th scope="col">審稿期間的變動</th><th scope="col">現在的運鏡</th><th scope="col">採用結果</th></tr></thead>
     <tbody>
-      <tr><th scope="row">台詞改成「先別走」</th><td>運鏡仍為「固定」</td><td>保留新台詞，運鏡改為「推近」</td></tr>
-      <tr><th scope="row">運鏡改成「拉遠」</th><td>目標格已變動</td><td>回傳 409，保留「拉遠」</td></tr>
-      <tr><th scope="row">整個鏡頭被刪除</th><td>找不到原列</td><td>回傳 409，不重建鏡頭</td></tr>
+      <tr><th scope="row">台詞改成「先別走」</th><td>仍是「固定」</td><td>保留「先別走」，運鏡改成「推近」</td></tr>
+      <tr><th scope="row">運鏡改成「拉遠」</th><td>同一格已經改過</td><td>回傳 409，保留「拉遠」</td></tr>
+      <tr><th scope="row">整個鏡頭被刪除</th><td>找不到原來那一列</td><td>回傳 409，不把刪掉的鏡頭加回來</td></tr>
     </tbody>
   </table></div>
-  <p>這裡用的是欄位層級的樂觀並行控制。送審期間允許別人編輯，採用時才比對原值。合併時先複製最新的一列，再換掉提案指定的格子。若同一格被改過，回應會列出原值「固定」、提案值「推近」和現值「拉遠」，供審稿人比較。</p>
+  <p>送審期間大家照常編輯。按下採用時，伺服器鎖住頁面，依表格和列的識別碼找到最新的一列。只要運鏡那格還是「固定」，就能在最新台詞旁填入「推近」。遇到衝突，畫面可以並排列出原值、提案和現值，讓導演決定。</p>
   <div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/specs/SPEC_20_PLANNING_AGENT_LAYER_AND_PROVIDER_PRINCIPLES.md#L72" target="_blank" rel="noopener noreferrer">舊版失效情境 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/table_edits.py#L139-L178" target="_blank" rel="noopener noreferrer">逐格合併邏輯 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/table_edits.py#L271-L297" target="_blank" rel="noopener noreferrer">鎖定頁面與衝突處理 ↗</a></div>
 </section>
 <section id="conflict">
-  <h2>同時改兩列，第二列被鎖住怎麼辦？</h2>
-  <p>有一個測試把衝突安排在最後一刻。提案同時修改兩列，第一次檢查時兩列都能寫入。真正儲存前，第二列已由另一位編輯鎖定。測試要求整份提案回傳 409，並確認儲存函式一次也沒被呼叫，避免第一列先寫進去。</p>
-  <p>縮小衝突判斷的範圍，代價是要保留原值、檢查列結構和欄位順序。提案指定的其他參照頁仍要核對版本。至於「先別走」是否還適合推近，若提案沒把台詞列為依據，單看運鏡格就無從判斷。導演仍要看過新台詞再決定。</p>
+  <h2>一份提案改兩列，要一起存</h2>
+  <p>逐格比對還有一個例外。假如提案一次改兩列，兩列第一次檢查都能寫入，但存檔前有人鎖住了第二列，只存第一列就會留下一半的修改。測試特地把衝突安排在這個時候，確認整份提案回傳 409，儲存函式一次也沒執行。</p>
+  <p>這種做法要多存一份原值，還要核對欄位順序和提案參照的其他頁面。至於改成「先別走」以後，鏡頭該推近，還是留在原地多等一拍，得讓導演讀過新台詞再選。</p>
   <div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py#L72-L92" target="_blank" rel="noopener noreferrer">同格與不同列測試 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py#L126-L146" target="_blank" rel="noopener noreferrer">刪列與整批寫入測試 ↗</a></div>
 </section>
 <section id="preview">
-  <h2>從預演到成片</h2>
-  <figure><img src="../../assets/updraft-previs-to-render.jpg" alt="Updraft 左側為熱氣球與角色的預演，右側是對應的最終畫面" width="1280" height="1056"><figcaption>Updraft　/　左為鏡頭預演，右為生成結果。<a href="https://youtu.be/RbmwLYLcuCA" target="_blank" rel="noopener noreferrer">觀看短片 ↗</a></figcaption></figure>
+  <h2>《Updraft》的預演與成片</h2>
+  <figure><img src="../../assets/updraft-previs-to-render.jpg" alt="Updraft 左側為熱氣球與角色的預演，右側是對應的最終畫面" width="1280" height="1056"><figcaption>左邊是預演，右邊是生成畫面。可以沿著同一列看角色和熱氣球的位置。<a href="https://youtu.be/RbmwLYLcuCA" target="_blank" rel="noopener noreferrer">看短片 ↗</a></figcaption></figure>
 </section>
 <section id="beats">
-  <h2>八份分拍表都能讀取，為什麼只過兩題？</h2>
-  <p>分拍表把一個鏡頭拆成幾段動作，標出各段從第幾秒開始、在哪裡結束。假設四秒的鏡頭分成四拍，每拍一秒。時間剛好接得起來，卻超過這組評測允許的兩到三拍。</p>
+  <h2>四秒鐘的鏡頭，切了四拍卻被扣分</h2>
+  <p>分拍表會列出一個鏡頭裡的幾段動作，各從哪一秒開始、在哪一秒結束。有次用本機模型試了八題，八份表都能讀，卻只有兩題通過。其餘六題栽在同一個地方，拍數跟評分規則對不上。</p>
+  <p>提示詞建議模型每拍安排一秒到一秒半。四秒的鏡頭切成四拍，每拍一秒，完全說得通。偏偏測試只收兩到三拍。</p>
   <figure class="flowchart">
     <ol>
-      <li><b>讀取模型回答</b><span>解析 JSON，確認分拍欄位齊全。</span></li>
-      <li><b>核對鏡頭</b><span>檢查時間空檔、重疊、總長和角色標記。</span></li>
-      <li><b>給一次修正機會</b><span>把具體錯誤交給模型，例如第二拍晚了半秒才開始。</span></li>
-      <li><b>保留草稿來源</b><span>兩次都不合格才用規則產生草稿，仍須通過相同檢查。</span></li>
+      <li><b>讀分拍表</b><span>解析 JSON，檢查欄位有沒有漏。</span></li>
+      <li><b>對時間</b><span>核對總長、角色標記，找出重疊和空檔。</span></li>
+      <li><b>請模型改一次</b><span>指出哪裡有問題，例如第二拍晚了半秒才開始。</span></li>
+      <li><b>留下草稿</b><span>兩次回答都不合格，才由程式照規則排一份，註明來源後再檢查。</span></li>
     </ol>
-    <figcaption>若模型中途斷線，工作會標記失敗。規則稿只用於回答內容不合格的情況。</figcaption>
+    <figcaption>這次有一題讓模型重改，八題都沒用到規則稿。模型若中途斷線，工作直接記為失敗。</figcaption>
   </figure>
-  <p>一次本機模型評測中，八題都有模型回答，其中一題經過修正，沒有使用規則稿。<b>只有兩題通過所有硬性要求，六題都在拍數上失分。</b>回頭看提示詞，它建議每拍約一到一點五秒，四秒切成四拍完全符合指示。</p>
-  <p>下一輪值得先確認剪接師希望動作在哪裡停留。若四秒鏡頭確實只要兩到三拍，就把這項限制寫進提示詞，保留原題和評分方式做對照，再用新鏡頭檢查效果。這份紀錄只涵蓋調整前的結果。</p>
+  <p>下次我會先確認這個動作該在哪裡停。如果確實需要兩到三拍，就把拍數寫進分鏡要求，用同一批題目重跑，再換新鏡頭試。這裡記的是改前的結果。</p>
   <div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/crew_planning.py#L263-L325" target="_blank" rel="noopener noreferrer">分拍規則與提示詞 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/crew_jobs.py#L275-L308" target="_blank" rel="noopener noreferrer">修正流程 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_crew_jobs.py#L206-L233" target="_blank" rel="noopener noreferrer">錯誤分流測試 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json#L142-L151" target="_blank" rel="noopener noreferrer">八題評測紀錄 ↗</a></div>
 </section>
 <section id="gpu">
-  <h2>算圖和評分共用一張顯卡，誰先用？</h2>
-  <p>ComfyUI 算圖、Ollama 載入模型評分，都需要顯示記憶體。兩個程序各自排隊，仍可能同時開始。ZeroField 讓共用同一個 PostgreSQL 資料庫的工作，依顯卡所在的主機取得同一把鎖。連續評分時可以保留模型，切換到算圖才卸載，省下反覆載入的時間。代價是長時間算圖會讓臨時提問等到逾時。</p>
-  <p>測試讓持有鎖的子程序突然結束，確認資料庫連線中斷後，等待中的程序能接手。連不上資料庫時，程式只能退回程序內的鎖。那麼，兩套工作台都連線成功，卻各用不同資料庫呢？</p>
-  <p>在一張 RTX 4090 上，第一次每五秒取樣，共 344 次，沒觀察到算圖時仍載著語言模型。另一次有兩套工作台同時運作，<b>88 個算圖樣本中，有 23 個同時載著另一套工作台叫用的模型。</b>兩套資料庫各自發放鎖，彼此看不到對方。要在同一台機器上部署多套服務，得先讓它們共用顯卡排程，再重做這項驗證。</p>
+  <h2>兩套工作台，各自以為顯卡是空的</h2>
+  <p>ComfyUI 算圖和 Ollama 評分共用同一張 RTX 4090。兩邊都吃顯示記憶體。ZeroField 在 PostgreSQL 裡用顯卡所在的主機識別同一把鎖，讓兩邊輪流用。</p>
+  <p>連著評幾次分，模型可以留著，輪到算圖時再卸載。代價是遇到一段很長的算圖工作，臨時問模型一句話也可能等到逾時。測試讓持有鎖的程序突然結束，確認資料庫連線斷了，下一個工作還能接手。</p>
+  <p>第一次每五秒取樣，344 次都沒看到算圖時還載著語言模型。另一次開了兩套工作台，<b>88 個算圖樣本裡，23 個還載著另一套工作台叫用的模型。</b></p>
+  <p>兩套工作台連的是不同資料庫，各自都拿得到鎖。資料庫斷線時也有類似限制，程序內的鎖只能管到自己。要在這台機器上同時跑兩套，還得共用一份顯卡排程，再量一次。</p>
   <div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/gpu_arbiter.py#L264-L302" target="_blank" rel="noopener noreferrer">資料庫鎖與等待上限 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/gpu_arbiter.py#L333-L375" target="_blank" rel="noopener noreferrer">切換模型 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_spec20_gpu_arbiter.py#L297-L323" target="_blank" rel="noopener noreferrer">程序中止測試 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json#L167" target="_blank" rel="noopener noreferrer">第一次取樣 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json#L272" target="_blank" rel="noopener noreferrer">兩套工作台取樣 ↗</a></div>
 </section>
 <div class="linkrow"><a href="https://github.com/fagemx/ZeroField" target="_blank" rel="noopener noreferrer">專案首頁 ↗</a><a href="https://youtu.be/17MUH505j3s" target="_blank" rel="noopener noreferrer">操作影片 ↗</a></div>
@@ -99,7 +116,7 @@
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a></nav>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
 </div></footer>
 </body>
 </html>

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>edda · 接手一段工作，怎麼找回當初的決定？ ｜ Kai Chen</title>
-<meta name="description" content="程式代理換一段對話後，往往只看到目前的程式碼。團隊當初為什麼這樣做、排除過哪些方案，都得重新找一次。">
-<meta property="og:title" content="edda · 接手一段工作，怎麼找回當初的決定？ ｜ Kai Chen">
-<meta property="og:description" content="程式代理換一段對話後，往往只看到目前的程式碼。團隊當初為什麼這樣做、排除過哪些方案，都得重新找一次。">
+<title>edda · 換了對話，找回當初的決定 ｜ Kai Chen</title>
+<meta name="description" content="edda 用 SQLite 在本機保存決定和理由。以一條交件規則為例，看看程式代理怎麼找回舊紀錄，還有評測裡容易算錯的分母。">
+<meta property="og:title" content="edda · 換了對話，找回當初的決定 ｜ Kai Chen">
+<meta property="og:description" content="edda 用 SQLite 在本機保存決定和理由。以一條交件規則為例，看看程式代理怎麼找回舊紀錄，還有評測裡容易算錯的分母。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -16,58 +16,58 @@
 </head>
 <body data-view="edda" data-root="../../">
 <header class="head"><div class="wrap">
-  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">edda　/　開源專案</p>
-<h1>接手一段工作，怎麼找回當初的決定？</h1>
-<p class="lede">程式代理換一段對話後，往往只看到目前的程式碼。團隊當初為什麼這樣做、排除過哪些方案，都得重新找一次。</p>
+<p class="line">edda</p>
+<h1>換了對話，找回當初的決定</h1>
+<p class="lede">看週報的程式碼，可以知道一張圖只算一次。至於當初為什麼連隔週改稿都不算新件，就得回去翻討論紀錄。我做了 edda，讓接手的程式代理也查得到這段理由。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
-    <div><dt>實作範圍</dt><dd>我開發本機決策帳本，讓程式代理換對話後仍能找回先前的決定和理由。</dd></div>
-    <div><dt>設計取捨</dt><dd>只把需要追溯的事件寫進帳本，心跳另外保存。這樣歷史紀錄比較好讀，卻得獨立處理過期狀態。</dd></div>
-    <div><dt>如何驗證</dt><dd>固定問題與目標紀錄，分別查正確決定是否排在第一名或前五名。</dd></div>
+    <div><dt>寫入</dt><dd>把最後採用的做法和原因一起存進本機的 SQLite。往後改了主意，就多留一筆。</dd></div>
+    <div><dt>查詢</dt><dd>換個說法問同一件事，看看舊決定排在第幾筆。</dd></div>
+    <div><dt>評測</dt><dd>用事件 ID 比對結果。即使搜出一篇很像的討論，也得找到當初定案的那一筆。</dd></div>
   </dl>
   <div class="byline"><span>Rust、SQLite、MCP、CLI、Agent hooks</span><a href="https://github.com/fagemx/edda/tree/main/evals/recall" target="_blank" rel="noopener noreferrer">查看檢索評測 ↗</a></div>
 </aside>
 <nav class="outline" aria-label="本文目錄">
-  <a href="#ledger"><span aria-hidden="true">01</span>決策帳本</a>
-  <a href="#evaluation"><span aria-hidden="true">02</span>目標解析</a>
-  <a href="#metrics"><span aria-hidden="true">03</span>評分示例</a>
-  <a href="#tests"><span aria-hidden="true">04</span>單元測試</a>
+  <a href="#ledger"><span aria-hidden="true">01</span>留下決定</a>
+  <a href="#evaluation"><span aria-hidden="true">02</span>比對紀錄</a>
+  <a href="#metrics"><span aria-hidden="true">03</span>算一次分數</a>
+  <a href="#tests"><span aria-hidden="true">04</span>測試範圍</a>
 </nav>
 <section id="ledger">
-  <h2>決策和心跳需要不同的保存時間</h2>
-  <p>假設兩個程式代理同時維護報表。一個決定「跨週修改仍算第一次交件」，另一個每隔幾秒更新自己是否還在執行。兩者都能幫助下一個工作階段，保存需求卻完全不同。</p>
-  <p>決策、原因和後續變更值得長期追溯。edda 把這類事件留在本機 SQLite 帳本，以追加方式保存。心跳與目前由誰占用任務則單獨維護。否則查一次歷史決策就得穿過大量已過時的狀態更新。</p>
-  <figure class="flowchart"><ol><li><b>記錄決策</b><span>內容與原因寫成事件</span></li><li><b>追加帳本</b><span>保存事件與前一筆摘要</span></li><li><b>後續檢索</b><span>按問題找回決策和脈絡</span></li></ol><figcaption>跨工作階段需要的是當時選擇的理由。短期協作狀態另外處理。</figcaption></figure>
-  <p>拆開後，讀者不會把昨天的心跳當成今天仍在工作的證據，但程式必須另行處理過期狀態。帳本每筆摘要也帶入前一筆摘要，重新計算能找出鏈條不一致的位置。這項檢查本身不能證明作者身分。</p>
+  <h2>哪些紀錄值得留到下週？</h2>
+  <p>拿素材週報舉個例子。星期五交圖，星期一改了尺寸。要是週報把這次修改也算進去，同一件作品就會在兩週各記一次。</p>
+  <p>這條規則值得留著。至於昨天整理週報的代理每幾秒回報一次「還在跑」，接手時只要知道它現在還有沒有占著工作。edda 另外存心跳訊號和工作分配，過期的資料還要另行處理。</p>
+  <figure class="flowchart"><ol><li><b>當時的決定</b><span>改尺寸沿用第一次交件日。</span></li><li><b>留下的理由</b><span>週報統計新交件，修稿不再算一件。</span></li><li><b>下次的問法</b><span>「上週那張圖，今天改完要列進這週嗎？」</span></li></ol><figcaption>這個例子裡，接手的人只記得改圖，不一定知道當時用「交件日」這個詞。</figcaption></figure>
+  <p>決策帳本只追加紀錄。每一筆算雜湊時，都會帶入前一筆的雜湊。哪一段接不起來，重算一次就能定位。至於這些字是誰寫的，光靠雜湊查不出來。</p>
 </section>
 <section id="evaluation">
-  <h2>先找出要比對的事件，再替自然語言問題評分</h2>
-  <p>只靠目測「這段回答好像有關」很難做回歸測試。題庫每一筆都有問題與預期的決策鍵。評測程式先用鍵找到目標事件 ID，再用自然語言提問。查詢結果先列決策，再接上時間軸，依事件 ID 去重，保留第一次出現的位置。</p>
-  <p>順序很重要。假設決策清單先回傳甲和乙，時間軸又回傳甲和丙。若目標是丙，去重後丙排第三，才不會因甲重複出現讓其他結果往後掉。<a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/run.mjs#L70-L95" target="_blank" rel="noopener noreferrer">查詢與合併程式 ↗</a></p>
+  <h2>同一筆決定，有時會出現兩次</h2>
+  <p>評測的每一題都配了一個決策鍵。程式先用鍵查出正確的事件 ID，記下來當答案。實際搜尋時只拿問題去問，再找這個 ID 排在第幾筆。</p>
+  <p>麻煩的是，搜尋結果有決策清單，也有時間軸。假設清單列出甲、乙，時間軸接著列出甲、丙。甲是同一筆，所以程式按 ID 只留第一次出現的位置。要找的丙就排第三，沒有被擠到第四。 <a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/run.mjs#L70-L95" target="_blank" rel="noopener noreferrer">查詢與合併程式 ↗</a></p>
 </section>
 <section id="metrics">
-  <h2>跳過、沒找到、排在第六名，分數有何不同？</h2>
-  <p>下面是用來講清楚分母的示例，並非工作區的實測成績。R@1 問的是第一筆是否命中，R@5 則看前五筆是否包含目標。</p>
+  <h2>排第六和沒找到，都拿不到分</h2>
+  <p>排在第一筆就能找到，算進 R@1。往下翻五筆才找得到，則只算進 R@5。下面用六題示範計分，數字只用來演算。</p>
   <div class="data-grid"><table aria-label="六筆評分示意"><thead><tr><th scope="col">目標狀態</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">計入分母</th></tr></thead><tbody><tr><th scope="row">第 1 名</th><td>命中</td><td>命中</td><td>是</td></tr><tr><th scope="row">第 3 名</th><td>未命中</td><td>命中</td><td>是</td></tr><tr><th scope="row">第 5 名</th><td>未命中</td><td>命中</td><td>是</td></tr><tr><th scope="row">第 6 名</th><td>未命中</td><td>未命中</td><td>是</td></tr><tr><th scope="row">查詢沒回傳目標</th><td>未命中</td><td>未命中</td><td>是</td></tr><tr><th scope="row">無法解析目標事件</th><td>跳過</td><td>跳過</td><td>否</td></tr></tbody></table></div>
-  <p>六題中只有五題能評分，所以 R@1 是 1/5，R@5 是 3/5。第六名已出現在結果中，因此不算完全沒找到。若全部題目都無法解析目標，兩個比率都回傳 <code>null</code>。這樣讀者能區分沒有有效樣本和有效樣本全錯。</p>
-  <p>比較版本時也要看跳過幾題。新版本若少了幾筆難找的決策，分母就跟著改變，單看比率會誤判檢索有進步。<a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/scoring.mjs" target="_blank" rel="noopener noreferrer">評分函式 ↗</a></p>
+  <p><b>六題裡，有五題能評分。</b> 第一筆就找到的只有一題，R@1 是 1/5。把範圍放到前五筆，就有三題，R@5 是 3/5。排第六和完全沒找到都拿不到分，但前者至少知道要從排序查起。</p>
+  <p>最後一題得另外看。評測程式連標準答案的事件 ID 都找不到，所以跳過。要是新版剛好少了幾筆難找的決定，比率就可能變好看。比較兩版時，先核對跳過了哪些題。全數跳過時，程式回傳 <code>null</code>，以免跟整批都沒命中的 0 混在一起。 <a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/scoring.mjs" target="_blank" rel="noopener noreferrer">評分函式 ↗</a></p>
 </section>
 <section id="tests">
-  <h2>測試能確認哪一部分？</h2>
-  <p>本次重跑九項評分單元測試，涵蓋第一、第五、第六名、未命中、跳過及沒有可評分題目。九項都通過。它們驗證計分程式，沒有替任何特定工作區的檢索品質背書。</p>
-  <p>要做實際比較，還得固定帳本與題庫。設計問題時先看決策鍵，避免照抄當時的理由。否則測到的很可能只是題目和原文有多少相同字。<a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/scoring.test.mjs" target="_blank" rel="noopener noreferrer">查看九項測試 ↗</a></p>
+  <h2>把答案放在第五筆和第六筆</h2>
+  <p>九項單元測試都通過了。其中幾題特別把答案放在第一、第五和第六筆，看計分有沒有差一位。還有找不到、跳過，以及整批沒有一題能評的情況。</p>
+  <p>至於換一種問法能不能找回決定，得拿同一份帳本和題庫跑兩版才知道。出題時可以只看決策鍵，先遮住原來的理由。照著舊紀錄抄一遍，很難看出搜尋能不能應付「上週那張圖」這種問法。 <a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/scoring.test.mjs" target="_blank" rel="noopener noreferrer">查看九項測試 ↗</a></p>
 </section>
 <div class="linkrow"><a href="https://github.com/fagemx/edda/tree/main/evals/recall" target="_blank" rel="noopener noreferrer">檢索評測 ↗</a><a href="https://github.com/fagemx/edda/blob/main/docs/reference/ledger-event-spec.md" target="_blank" rel="noopener noreferrer">事件規格 ↗</a><a href="https://github.com/fagemx/edda/blob/main/docs/architecture/overview.md" target="_blank" rel="noopener noreferrer">架構 ↗</a><a href="https://github.com/fagemx/edda" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a></nav>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
 </div></footer>
 </body>
 </html>

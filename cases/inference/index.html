@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Ollama · 模型已經回報完成，對話框怎麼還是空的？ ｜ Kai Chen</title>
-<meta name="description" content="一個測試問題讓使用者等了近半分鐘，串流也回傳結束訊號，使用者卻連一個字都看不到。排查時得先分清楚模型回傳了哪些內容。">
-<meta property="og:title" content="Ollama · 模型已經回報完成，對話框怎麼還是空的？ ｜ Kai Chen">
-<meta property="og:description" content="一個測試問題讓使用者等了近半分鐘，串流也回傳結束訊號，使用者卻連一個字都看不到。排查時得先分清楚模型回傳了哪些內容。">
+<title>Ollama · 等了 27 秒的空白回覆 ｜ Kai Chen</title>
+<meta name="description" content="用同一個問題反覆測試，兩次串流都正常結束，正文卻是空的。對照原始欄位，才看出模型把額度全用在推理上。">
+<meta property="og:title" content="Ollama · 等了 27 秒的空白回覆 ｜ Kai Chen">
+<meta property="og:description" content="用同一個問題反覆測試，兩次串流都正常結束，正文卻是空的。對照原始欄位，才看出模型把額度全用在推理上。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -16,52 +16,47 @@
 </head>
 <body data-view="inference" data-root="../../">
 <header class="head"><div class="wrap">
-  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">Ollama　/　地端模型實驗</p>
-<h1>模型已經回報完成，對話框怎麼還是空的？</h1>
-<p class="lede">一個測試問題讓使用者等了近半分鐘，串流也回傳結束訊號，使用者卻連一個字都看不到。排查時得先分清楚模型回傳了哪些內容。</p>
-<aside class="brief" aria-label="案例摘要">
-  <dl>
-    <div><dt>實作範圍</dt><dd>我用個人專案的地端量測紀錄，核對模型結束原因與使用者實際看到的內容。</dd></div>
-    <div><dt>設計取捨</dt><dd>提高生成上限能讓這題有機會答完，卻可能得等更久。這組測試最慢的一次達 54.2 秒。</dd></div>
-    <div><dt>如何驗證</dt><dd>12 次串流都結束，只有 10 次有正文。這項量測只看是否有字，答案正確性另評。</dd></div>
-  </dl>
-  <div class="byline"><span>Ollama、RTX 4090、Python、串流事件</span><a href="#results">比較兩種上限 ↓</a></div>
+<p class="line">Ollama</p>
+<h1>等了 27 秒，一個字都沒有</h1>
+<p class="lede">我請本機的 Gemma 4 26B 整理前面的對話。第一次等了 27.5 秒，第二次等了 27.4 秒。兩次串流都收到了結束訊號，對話框裡卻是空的。</p>
+<aside class="brief" aria-label="原始量測">
+  <div class="byline"><span>RTX 4090，Ollama 0.33.3</span><a href="#results">用 12 次紀錄試算等待時間</a></div>
 </aside>
 <nav class="outline" aria-label="本文目錄">
-  <a href="#setup"><span aria-hidden="true">01</span>空白回覆</a>
-  <a href="#fields"><span aria-hidden="true">02</span>欄位比對</a>
-  <a href="#results"><span aria-hidden="true">03</span>耗時實驗</a>
-  <a href="#reply"><span aria-hidden="true">04</span>錯誤處理</a>
-  <a href="#heartbeat"><span aria-hidden="true">05</span>逾時判斷</a>
-  <a href="#limits"><span aria-hidden="true">06</span>後續量測</a>
+  <a href="#setup">串流紀錄</a>
+  <a href="#fields">漏讀的欄位</a>
+  <a href="#results">等待時間</a>
+  <a href="#reply">空白與截斷</a>
+  <a href="#heartbeat">長回答</a>
+  <a href="#limits">樣本限制</a>
 </nav>
 <section id="setup">
-  <h2>先查那兩次空白，模型到底送了什麼？</h2>
-  <p>這次對話實驗用 RTX 4090 和 Ollama 0.33.3 執行 Gemma 4 26B。請模型整理前面的對話時，有兩次等了約 27 秒，只收到空白回覆。</p>
-  <p>只看請求狀態，這兩次都會算進成功次數。排查時我把判斷拆成三步。</p>
+  <h2>先看串流裡有什麼</h2>
+  <p>當時的 Python 量測工具顯示，兩次都沒有推理片段，也沒有正文。要是模型真的什麼都沒送，這半分鐘花在哪裡？</p>
+  <p>把這兩次和另外十次有回答的紀錄並排，差異就出來了。</p>
   <figure class="flowchart">
     <ol>
-      <li><b>串流怎麼結束？</b><span>分辨模型主動停止、達到長度上限，或中途斷線。</span></li>
-      <li><b>回傳了哪些片段？</b><span>分開計算推理片段與正文片段。</span></li>
-      <li><b>畫面上有字嗎？</b><span>排除內部標記後，再看有多少可見文字、第一個字何時出現。</span></li>
+      <li><b>結束原因</b><span>模型自己停下來、碰到長度上限，或連線中斷。</span></li>
+      <li><b>收到的片段</b><span>推理和正文分開計數。</span></li>
+      <li><b>看得到的字</b><span>扣除內部標記，計算對話框裡的字元數。</span></li>
     </ol>
-    <figcaption>有正文才能進一步評估內容。這輪實驗沒有評分答案的正確性。</figcaption>
+    <figcaption>這裡只查有沒有文字送到畫面，沒有替內容打分數。</figcaption>
   </figure>
 </section>
 <section id="fields">
-  <h2>工具顯示推理片段為零，漏看了哪個欄位？</h2>
-  <p>舊工具把 12 次請求的推理片段數都記為零。比對原始串流才發現，工具只讀 <code>reasoning_content</code>，這次 Ollama 卻把推理放在 <code>reasoning</code>，同一段裡的 <code>content</code> 仍然是空字串。</p>
-  <p>重新計數後，兩次空白回覆分別有 3,484 和 3,549 個推理片段，正文片段都是零。兩次的 <code>finish_reason</code> 都是 <code>length</code>，顯示模型還在推理就碰到生成上限。其餘十次都以 <code>stop</code> 收尾，而且有正文。</p>
-  <p>現在工具會讀取兩欄。若同一段的兩個欄位都有文字，就只計一個片段，採用第一欄的字元數，另外標記兩欄同時出現，方便日後核對。這批串流未提供 token 用量，無法從片段數推算消耗比例。</p>
+  <h2>工具少讀了一欄</h2>
+  <p>原來 12 次推理片段全都記成零，是工具只看了 <code>reasoning_content</code>。這版 Ollama 把推理放在 <code>reasoning</code>，同一段裡的正文 <code>content</code> 還是空字串。</p>
+  <p>把漏掉的欄位算回去，那兩次分別收到 <b>3,484</b> 和 <b>3,549</b> 個推理片段。正文還是零。兩次的 <code>finish_reason</code> 都是 <code>length</code>，模型還在推理就用完了生成額度。其餘十次都有正文，最後收到的是 <code>stop</code>。</p>
+  <p>工具改成兩欄都讀。如果同一片段的兩欄都有字，計一次、取第一欄的字元數，另外標記兩欄同時出現。這批串流沒附 token 用量，不能拿片段數當 token 數。</p>
 </section>
 <section id="results">
-  <h2>把生成上限加倍，值得多等嗎？</h2>
-  <p>A 是整理題，B 是前一輪有正常回覆的對照題。每題固定輸入，只改 <code>max_tokens</code>，每組各跑三次，四組交錯執行。</p>
+  <h2>把上限從 4,096 調到 8,192</h2>
+  <p>A 是剛才的對話整理題。B 是先前能正常回答的另一題，用來對照。每題的輸入固定，只改 <code>max_tokens</code>。兩題各有兩種設定，每組跑三次，四組穿插著跑。</p>
   <div class="data-grid">
     <table>
       <caption>2026 年 9 月 9 日量測，各組依執行順序排列</caption>
@@ -75,35 +70,36 @@
     </table>
   </div>
   <div class="lab slider" id="deadline-lab" hidden>
-    <div class="lab-head"><b>多等幾秒，能多拿到幾份回覆？</b><span>依上表 12 次量測試算</span></div>
-    <div class="scale"><label for="deadline-value">有正文且在時限內結束</label><span class="reading"></span></div>
+    <div class="lab-head"><b>試著改變等待秒數</b><span>用上表 12 次紀錄計算</span></div>
+    <div class="scale"><label for="deadline-value">在時限內答完且有字</label><span class="reading"></span></div>
     <input id="deadline-value" type="range" min="10" max="60" value="30" step="1">
     <div class="ticks" aria-hidden="true"><span>10 秒</span><span>60 秒</span></div>
     <div class="breakdown"></div>
     <p class="explain" role="status"></p>
   </div>
-  <p>A 題提高上限後，三次都有正文。全程耗時中位數從 27.4 秒降到 26.2 秒，最慢的一次卻花了 54.2 秒。假設要求 30 秒內結束且有正文，達標比例從 1／3 變成 2／3。全程耗時無法反映首字要等多久。</p>
+  <p>上限加倍後，A 題三次都有字。耗時中位數從 27.4 秒降到 26.2 秒，看起來還快一點。可是第三次等了 <b>54.2 秒</b>。如果畫面只等 30 秒，三次裡就只能收到兩次完整回覆，比原來多一次。</p>
 </section>
 <section id="reply">
-  <h2>空白與寫到一半，該留下什麼紀錄？</h2>
-  <p>後續的服務端測試重現了這種串流。預算用完且沒有正文時，服務保留模型請求的結束原因，將該輪對話標為生成失敗，略過後續動作，不寫入空白訊息。同樣的額度再送一次可能又等半分鐘，因此這種情況不自動重送。</p>
-  <p>如果已經送出半句才遇到長度上限，服務保留使用者看過的文字，並記下截斷原因。診斷紀錄只統計推理片段與字元數，不存推理原文。</p>
+  <h2>空白回覆不寫進對話紀錄</h2>
+  <p>一旦額度用完、正文仍是空的，伺服器就把這輪標成失敗，記下結束原因，停掉後續動作。用一樣的上限重送，很可能又讓人白等半分鐘，所以這種情況不自動重試。</p>
+  <p>如果使用者已經看了半句，就保留那半句，另外記下截斷原因。診斷紀錄只留推理片段數和字元數，不存推理原文。</p>
 </section>
 <section id="heartbeat">
-  <h2>長答案還在輸出，服務怎麼知道它沒卡住？</h2>
-  <p>原本只在開始輸出時記一次時間，超過五分鐘仍在寫的答案可能被誤判為停滯。若靠計時器定時更新，模型停了、服務還在跑，這筆請求又會一直看似正常。</p>
-  <p>現有設計在正文片段抵達時才檢查時間，預設至少隔 30 秒才更新一次心跳，減少資料庫寫入。模擬測試縮短時間尺度，驗證持續輸出的請求能保留，程序中止或程序仍在但模型停止輸出時，請求都能被回收。這組測試無法判斷首字前的長時間等待是否正常。</p>
+  <h2>模型還在打字，就讓它繼續</h2>
+  <p>服務原本只在開始輸出時記一次時間。答案寫了五分鐘還在繼續，可能被判成卡住。改用定時器也有問題，模型停了，定時器卻會繼續更新。</p>
+  <p>後來改成每收到一段正文才看時間，距離上次寫入滿 30 秒就更新一次心跳。這樣不用每段都寫資料庫。</p>
+  <p>模擬測試把時間縮短，持續輸出的請求保留，程式中止或模型停止輸出都能回收。但在第一個字出現前，這套方法還沒辦法分辨模型想得久，還是真的卡住。</p>
 </section>
 <section id="limits">
-  <h2>還要量什麼，才能決定預設值？</h2>
-  <p>暖機時 A 題在 4,096 上限下也曾回傳 68 個字元，這次暖機未併入 12 次量測。每組只有三次，兩題的指令和對話歷史也不同，無法據此估計日常使用的失敗率。</p>
-  <p>本文整理既有紀錄，沒有重新跑模型。下一輪我會挑未測過的題目，分別訂出首字與完整回覆的等待上限，再比較有多少次能在時限內給出內容正確的答案。</p>
+  <h2>這 12 次還不夠決定預設值</h2>
+  <p>暖機那次，A 題用 4,096 的上限也寫出了 68 個字元。這筆沒算進上表。每組才三次，A 和 B 的指令和對話歷史也不同，要用它們估平常遇到空白的機率，樣本還太少。</p>
+  <p>表中 54.2 秒是從送出到全部結束的時間，看不出使用者等多久才看到第一個字。下次得分開記這兩個時間，再拿沒測過的問題檢查回答是否正確。</p>
 </section>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a></nav>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
 </div></footer>
 </body>
 </html>

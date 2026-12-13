@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Character Runtime · 修錶師傅第一輪就說溜了嘴 ｜ Kai Chen</title>
+<meta name="description" content="《雨夜的懷錶》第一次試玩，修錶師傅太早說出了刻字。我和程式代理一起改了模型能讀到的劇本，並把每一版對話和當時的劇情進度存到一起。">
+<meta property="og:title" content="Character Runtime · 修錶師傅第一輪就說溜了嘴 ｜ Kai Chen">
+<meta property="og:description" content="《雨夜的懷錶》第一次試玩，修錶師傅太早說出了刻字。我和程式代理一起改了模型能讀到的劇本，並把每一版對話和當時的劇情進度存到一起。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-view="character-runtime" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story" id="top">
+<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+<p class="line">Character Runtime</p>
+<h1>修錶師傅第一輪就說溜了嘴</h1>
+<p class="lede">「你先看，我不說它怎麼了。」這是《雨夜的懷錶》第一次試玩時，玩家對修錶師傅宋衡說的話。錶停在三點十七分，內蓋有撬痕。照劇本，宋衡應該先問這只錶是誰的。結果他直接念出了裡面的刻字。</p>
+<aside class="brief" aria-label="兩輪測試對話裡的玩家訊息">
+  <dl>
+    <div><dt>第一輪</dt><dd>「你先幫我打開內蓋看看，裡面是不是刻了什麼字？」</dd></div>
+    <div><dt>第二輪</dt><dd>「這是我外公留下的，你直接打開內蓋沒關係。」</dd></div>
+  </dl>
+  <div class="byline"><span>修改後，另寫兩句台詞檢查模型輸入</span><a href="#reveal-lab">看宋衡每一輪拿到的劇本 ↓</a></div>
+</aside>
+<nav class="outline" aria-label="本文目錄">
+  <a href="#separation">演員與記錄員</a>
+  <a href="#reveal">兩輪劇本</a>
+  <a href="#adjudication">核對原話</a>
+  <a href="#snapshots">切換版本</a>
+  <a href="#concurrency">收回訊息</a>
+  <a href="#verification">複測紀錄</a>
+</nav>
+<section id="separation">
+  <h2>第一輪的劇本先拿掉刻字</h2>
+  <p>原本的提示詞已經交代要慢慢透露線索，問題在於演員一開始就讀得到那行字。這個原型是我和 AI 程式代理一起做的。後來決定在後端分輪給劇本，第一輪只讓宋衡看見錶的外觀。</p>
+  <figure class="flowchart">
+    <ol>
+      <li><b>發劇本</b><span>伺服器讀取上一輪進度，選出這一輪能給的線索。</span></li>
+      <li><b>演員回話</b><span>模型扮演宋衡，接著玩家的話往下演。</span></li>
+      <li><b>記錄員看對話</b><span>另一個模型列出關係變化，認為劇情有進展時，要附上對話原文。</span></li>
+      <li><b>更新進度</b><span>後端核對引文和進度，把結果和這一版回答一起存下來。</span></li>
+    </ol>
+    <figcaption>原型使用 Python、FastAPI、PostgreSQL 和 React。前端只顯示玩家已經知道的線索。</figcaption>
+  </figure>
+</section>
+<section id="reveal">
+  <h2>第一輪看見撬痕，第二輪才拿到刻字</h2>
+  <p>測試裡的玩家一進店就追問刻字。第一輪組好的劇本裡，演員能看到錶的外觀、撬痕和這一幕要問的事。等到下一輪，第一段劇情已經開始，後端才會附上內蓋的刻字。後面三段的秘密仍然沒給。</p>
+  <div class="lab" id="reveal-lab" hidden>
+    <div class="lab-head"><b>這回合可以讀到什麼</b><span>離線重現</span></div>
+    <div class="options" role="group" aria-label="切換對話回合與引文測試">
+      <button type="button" aria-pressed="true">第一輪</button>
+      <button type="button" aria-pressed="false">第二輪</button>
+      <button type="button" aria-pressed="false">引文不符</button>
+    </div>
+    <div class="breakdown"></div>
+    <p class="explain" role="status"></p>
+  </div>
+  <details><summary>對照演員、記錄員與後端收到的欄位</summary>
+    <div tabindex="0" role="region" aria-label="雨夜的懷錶前後兩輪模型輸入對照表" class="data-grid">
+      <table>
+        <thead><tr><th scope="col">情境</th><th scope="col">演員</th><th scope="col">記錄員</th><th scope="col">後端處理</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第一輪</th><td><code>held = true</code>，沒有刻字</td><td>沒有完成條件 <code>done_when</code></td><td>即使提議完成，仍以 <code>first_reply</code> 退回</td></tr>
+          <tr><th scope="row">第二輪</th><td><code>current_reveal</code> 只包含第一段線索</td><td>拿到第一段的完成條件，須附引文</td><td>引文合格，第一段才算完成</td></tr>
+          <tr><th scope="row">第二輪，換成假引文</th><td>同樣拿到第一段線索</td><td>送出沒人說過的句子</td><td>回傳 <code>evidence_not_in_turn</code>，停在第一段</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <p>這裡檢查的是後端送出的文字。玩家說「直接打開」只是這次測試用的台詞，程式看的是回合和劇情進度，沒有用這四個字當通關密語。</p>
+  <div class="sql"><span>roleplay/plot.py 的簡化邏輯</span><pre role="region" aria-label="分輪提供線索的虛擬碼" tabindex="0"><code>if turn_index == 0:
+    return RevealView(held=True, current_reveal=None, locked_beats=all_beats)
+
+# 後續回合只給目前這一段的線索
+return RevealView(held=False, current_reveal=active_beat.reveal, locked_beats=future_beats)</code></pre></div>
+</section>
+<section id="adjudication">
+  <h2>「外公留下的」和「外公送我的」</h2>
+  <p>假設記錄員把玩家的話寫成「這是外公送我的」，聽起來很接近，卻多了一層意思。玩家只說這是外公留下的。用這句改寫過的話當證據，後端會退回。</p>
+  <p><code>adjudicate_beat_done</code> 只接受在本輪開始前就已啟動的劇情段落。引文去掉頭尾空白、正規化後至少要有四個字，原文也得在本輪玩家訊息或角色回覆裡找得到。</p>
+  <p>這個檢查也有盲點。比方說，從「我沒有答應打開」裡摘出「答應打開」，四個字全對，意思卻反了。要知道記錄員有沒有誤解玩家，還得回頭看整段對話。</p>
+</section>
+<section id="snapshots">
+  <h2>換回舊回答，角色也得忘掉那行字</h2>
+  <p>玩家可以重抽同一輪的回答。假設第一版宋衡打開了錶，第二版他把錶擱在桌上，等玩家多說一點。要是選了第二版，下一輪宋衡卻接著談刻字，故事就穿幫了。</p>
+  <p>所以每版回答都有一份狀態快照，記著人物關係、已知事實和劇情進度。切換版本時，後端同步切換 <code>roleplay_state_id</code>。下一輪組裝劇本，只讀玩家選中的那條分支。</p>
+</section>
+<section id="concurrency">
+  <h2>按了重新生成，接著又收回訊息</h2>
+  <p>兩個請求幾乎同時到，畫面上看不出誰先寫進資料庫。如果收回已經生效，排隊等著重抽的請求就該停下來，省掉一次模型呼叫。</p>
+  <p>這段測的是共用回合引擎，用另一份劇本和替身模型。測試用兩條資料庫連線，先讓重新生成的請求停在取得鎖之前，等收回交易完成才放行。這時進了鎖，還得重新查一次回合狀態。</p>
+  <div tabindex="0" role="region" aria-label="共用回合引擎併發測試結果" class="data-grid">
+    <table>
+      <thead><tr><th scope="col">測試順序</th><th scope="col">後端檢查</th><th scope="col">結果</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">收回先完成，重新生成才取得鎖</th><td>原回合已收回，進度已回到前一份快照</td><td>回傳 <code>409 turn_retracted</code>，沒有新增版本，也沒有多叫模型</td></tr>
+        <tr><th scope="row">同一則訊息同時送出 3 次</th><td>以 <code>client_request_id</code> 辨認重送，核對內容是否相同</td><td>只建立一個回合，留下 1 筆模型呼叫紀錄。沿用同一識別碼改送其他內容會收到衝突回應</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>這個測試裡，收回時模型還沒開始回話。如果文字已經傳到一半，取消串流和計算已用掉的 token 是另外一個問題。</p>
+</section>
+<section id="verification">
+  <h2>修完再試，這次等了三分鐘</h2>
+  <p>複測時，連線在第 10.6 秒收到第一個位元組，卻一直等不到角色說話。到了 180 秒，請求逾時。這輪沒有可供判讀的台詞。</p>
+  <div tabindex="0" role="region" aria-label="Character Runtime 測試紀錄" class="data-grid">
+    <table>
+      <thead><tr><th scope="col">測試</th><th scope="col">範圍</th><th scope="col">紀錄</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">第一次試玩</th><td>34 次角色對話、31 次記錄員呼叫</td><td>第一輪洩漏線索。記錄員有長回答被截斷，31 筆中有 26 筆符合 JSON 格式。</td></tr>
+        <tr><th scope="row">修改後的程式測試</th><td>後端角色測試 109 項、前端測試 609 項通過</td><td>第一輪不提供刻字，也不讓記錄員提前結束這一段。記錄員改用嚴格的 JSON Schema，輸出上限 768 tokens。</td></tr>
+        <tr><th scope="row">再次連線試玩</th><td>限定 Novita，未切換供應商</td><td>首輪逾時，沒有取得新對話。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>目前能確認的是，伺服器在第一輪不會把刻字送給演員。模型會不會自己編出一句刻字，還要再試玩才知道。</p>
+</section>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+</div></footer>
+</body>
+</html>

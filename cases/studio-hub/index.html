@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>studio-hub · 50 筆任務分 100 點 ｜ Kai Chen</title>
+<meta name="description" content="用 Go 和 PostgreSQL 測試生成任務的預扣、結算和退款。50 筆請求同時從同一個錢包預扣，每筆 7 點，最後只有 14 筆成功。">
+<meta property="og:title" content="studio-hub · 50 筆任務分 100 點 ｜ Kai Chen">
+<meta property="og:description" content="用 Go 和 PostgreSQL 測試生成任務的預扣、結算和退款。50 筆請求同時從同一個錢包預扣，每筆 7 點，最後只有 14 筆成功。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-view="studio-hub" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story" id="top">
+<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+<p class="line">studio-hub</p>
+<h1>50 筆任務分 100 點</h1>
+<p class="lede">每支影片先預留 7 點，帳戶裡有 100 點。前 14 支可以排進去，第 15 支就該停了。麻煩的是，50 筆請求幾乎同時到，誰都可能讀到同一個餘額。</p>
+<p>studio-hub 是我和 AI 程式代理一起做的個人專案。算圖、做影片都要排隊等背景程式處理。等影片算完才扣點，前面排隊的任務可能早就把錢花光了。預扣的點數會先凍結，等成品回來再結帳，失敗就還給使用者。</p>
+<aside class="brief" aria-label="預扣結果">
+  <div class="byline"><span>14 筆成功，36 筆餘額不足。凍結 98 點，剩 2 點可用。</span><a href="#ledger-lab">看錢包怎麼變</a></div>
+</aside>
+<nav class="outline" aria-label="本文目錄">
+  <a href="#ledger">預扣與退款</a>
+  <a href="#settlement">帳本對帳</a>
+  <a href="#lease">任務接手</a>
+  <a href="#mcp">代理權限</a>
+  <a href="#scope">測試環境</a>
+</nav>
+<section id="ledger">
+  <h2>把點數留給排隊中的任務</h2>
+  <p>同一個工作區共用一個錢包。每次預扣，<code>ReserveCredits</code> 都會先鎖住錢包那一列，確認餘額足夠，把點數從「可用」移到「凍結」，再補一筆帳。錢包和帳本在同一筆 PostgreSQL 交易裡更新。代價是，同一個錢包的下一筆預扣得等前一筆做完。</p>
+  <p>下方用四個例子重現 Go 測試裡的金額。切換按鈕只會改畫面，實際同時送出請求的是測試程式。</p>
+  <div class="lab" id="ledger-lab" hidden>
+    <div class="lab-head"><b>錢包餘額試算</b><span>取自 billing/service_test.go</span></div>
+    <div class="options" role="group" aria-label="切換帳本併發測試情境">
+      <button type="button" aria-pressed="true">同時預扣 50 筆</button>
+      <button type="button" aria-pressed="false">同一筆送 20 次</button>
+      <button type="button" aria-pressed="false">按報價上限結算</button>
+      <button type="button" aria-pressed="false">同一筆申請退款 10 次</button>
+    </div>
+    <div class="breakdown"></div>
+    <p class="explain" role="status"></p>
+  </div>
+  <div tabindex="0" role="region" aria-label="studio-hub 點數帳本併發測試結果對照表" class="data-grid">
+    <table>
+      <caption>前三列各從 100 點開始，第四列接著第三列測。</caption>
+      <thead><tr><th scope="col">情境</th><th scope="col">送出的請求</th><th scope="col">最後餘額</th><th scope="col">核對結果</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">同時預扣</th><td>50 個 goroutine 各預扣 7 點</td><td>可用 <b>2</b> 點，凍結 <b>98</b> 點</td><td>14 筆成功，36 筆回傳餘額不足。逐筆加總帳本，剛好對得上錢包。</td></tr>
+        <tr><th scope="row">重複送出</th><td>同一筆 30 點的預扣，同時送出 20 次</td><td>可用 <b>70</b> 點，凍結 <b>30</b> 點</td><td>只寫一筆，另外 19 次都拿到原來的結果。沿用同一把鍵，改扣 40 點就會被拒絕。</td></tr>
+        <tr><th scope="row">兩筆結算</th><td>第一筆預扣 50，第二筆預扣 20，各花了 35 點</td><td>可用 <b>45</b> 點，凍結 <b>0</b> 點</td><td>第一筆收 35 點，退 15 點。第二筆超出報價，只向使用者收 20 點。</td></tr>
+        <tr><th scope="row">失敗退款</th><td>接續上一列，再預扣 25 點。同一筆退款同時送出 10 次</td><td>可用 <b>45</b> 點，凍結 <b>0</b> 點</td><td>25 點只退一次。已經完成結算的單，不能再走這條退款流程。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="settlement">
+  <h2>錢包剩 2 點，帳上也得算出 2 點</h2>
+  <p>假設最後一筆預扣成功，錢包扣了 7 點，帳本卻漏了這筆。測試只檢查餘額，照樣會過。等到對帳才發現，明細加起來還有 9 點能花。</p>
+  <p>所以 50 筆跑完後，測試會從頭讀一次這個工作區的 <code>ledger_entries</code>。把 <code>CreditsDelta</code> 加起來要等於可用的 2 點，再把 <code>FrozenDelta</code> 加起來，要正好是凍結的 98 點。</p>
+  <p>重送時，後端靠 <code>IdempotencyKey</code> 認出同一筆請求。金額改了卻沿用舊鍵，會收到 <code>ErrIdempotencyConflict</code>。已經結算的訂單再申請退回預扣款，則會收到 <code>ErrReservationAlreadyFinalized</code>。</p>
+</section>
+<section id="lease">
+  <h2>同一支影片，兩台機器都傳回了成品</h2>
+  <p>假設 A 領到任務後斷線，租約到期，B 接手把影片做完。過一陣子 A 又連上了。即使後端不接受 A 的完工通知，只要上傳網址還有效，A 仍然可能把 B 的檔案蓋掉。</p>
+  <figure class="flowchart">
+    <ol>
+      <li><b>領取任務</b><span>按優先順序選一筆，跳過別人鎖住的任務。</span></li>
+      <li><b>發新租約</b><span>每次領取都會拿到不同的 UUID。</span></li>
+      <li><b>分開上傳</b><span>A 和 B 各寫入自己租約下的目錄。</span></li>
+      <li><b>確認成品</b><span>鎖住任務，核對租約和檔案路徑後才更新鏡頭。</span></li>
+    </ol>
+    <figcaption>領取時依序鎖定 <code>project_jobs → shot_takes → projects</code>。完成時還要在鎖定專案前鎖住對應的鏡頭。</figcaption>
+  </figure>
+  <div class="sql"><span>internal/project/service.go 節錄，省略錯誤處理</span><pre role="region" aria-label="Go 任務租約領取與路徑隔離程式碼摘錄" tabindex="0"><code>SELECT * FROM project_jobs
+WHERE status = 'QUEUED' AND available_at &lt;= NOW() AND capability IN ?
+ORDER BY priority DESC, available_at ASC, created_at ASC
+FOR UPDATE SKIP LOCKED LIMIT 1;
+
+// 每次領取都用新的上傳路徑
+job.LeaseToken = uuid.NewString()
+base := prefix + job.ID.String() + "/" + job.LeaseToken
+job.ExpectedMediaKey = base + "/video.mp4"</code></pre></div>
+  <p>所以我把租約編號 <code>LeaseToken</code> 放進 MinIO 路徑。就算 A 真的傳完了，檔案也只會留在 A 的目錄。A 再呼叫 <code>CompleteProjectJob</code>，因為租約已經換成 B 的，會收到 <code>ErrLeaseMismatch</code>，鏡頭仍然指向 B 的影片。</p>
+</section>
+<section id="mcp">
+  <h2>代理可以送單，不能自行核准花費</h2>
+  <p><code>studio-bridge</code> 用 Go 的 MCP SDK 做成單一執行檔。外部代理可以從 13 個工具裡選擇列出範本、同步素材、建立訂單或查進度。工具裡沒有直接改點數、執行 SQL 或核准花費的選項。</p>
+</section>
+<section id="scope">
+  <h2>這些數字怎麼測的</h2>
+  <p>測試環境用 Docker Compose 啟動 PostgreSQL、Redis、MinIO、Go API 和背景程式。測試用 <code>go test -race</code> 偵測資料競爭，另外核對成功筆數、餘額和帳本。50 筆是測試程式同時發出的預扣請求，沒有經過信用卡金流，也沒測跨機房交易。</p>
+</section>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+</div></footer>
+</body>
+</html>

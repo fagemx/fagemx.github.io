@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>PGS-MIS · 同事照常改製作表，主管怎麼追進度？ ｜ Kai Chen</title>
-<meta name="description" content="設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。要怎麼讓兩邊都拿到相同版本，又不打斷同事的工作？">
-<meta property="og:title" content="PGS-MIS · 同事照常改製作表，主管怎麼追進度？ ｜ Kai Chen">
-<meta property="og:description" content="設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。要怎麼讓兩邊都拿到相同版本，又不打斷同事的工作？">
+<title>廣告素材交件表 ｜ Kai Chen</title>
+<meta name="description" content="設計師繼續填 OneDrive 上的製作表。我讓儀表板和 AI 助理共用一份快照，也訂了規則，避免不同尺寸和跨週修稿重複計件。">
+<meta property="og:title" content="廣告素材交件表 ｜ Kai Chen">
+<meta property="og:description" content="設計師繼續填 OneDrive 上的製作表。我讓儀表板和 AI 助理共用一份快照，也訂了規則，避免不同尺寸和跨週修稿重複計件。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -16,47 +16,42 @@
 </head>
 <body data-view="pgs-mis" data-root="../../">
 <header class="head"><div class="wrap">
-  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen<b>.</b></a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">案例</a><a href="../../index.html#opensource" data-return="#opensource">開源</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">PGS-MIS　/　公司內部系統</p>
-<h1>同事照常改製作表，主管怎麼追進度？</h1>
-<p class="privacy">以下畫面皆使用示意資料，已移除營運數字與合作對象名稱。</p>
-<p class="lede">設計師和行銷同事一直在改製作表，主管需要用它看進度，AI 代理也需要查資料。要怎麼讓兩邊都拿到相同版本，又不打斷同事的工作？</p>
-<aside class="brief" aria-label="案例摘要">
-  <dl>
-    <div><dt>實作範圍</dt><dd>我提出把更新和查詢分開，與 AI 程式代理協作開發，負責部門導入與維運。</dd></div>
-    <div><dt>設計取捨</dt><dd>我選擇定時整理共用資料。設計師照常改表，查詢不必重讀原檔，但最新修改要等下一輪更新。</dd></div>
-    <div><dt>如何驗證</dt><dd>兩份表的本機副本停在舊版兩天，排程仍逐次複製成功。恢復後用同事反映缺少的素材編號逐筆核對。</dd></div>
-  </dl>
-  <div class="byline"><span>PowerShell、Python、PostgreSQL、React、Docker、唯讀 MCP</span><a href="#results">試看三種更新狀況 ↓</a></div>
+<h1>廣告素材交件表</h1>
+<p class="lede">一張廣告做了三種尺寸，下週又改了一行字。設計師交了四個檔案，主管的週報只算一件。</p>
+<p>這是以前在遊戲公司美術部門做的週報。設計師和行銷每天都在改 OneDrive 上的製作表。主管開儀表板、同事問 AI 助理，兩邊得查到同一批資料。</p>
+<aside class="brief" aria-label="資料說明">
+  <p class="privacy">以下畫面皆使用示意資料。原始表格和部門交件量未公開。</p>
+  <div class="byline"><a href="#count">看這四筆怎麼算</a><a href="#results">試著更新一筆交件</a></div>
 </aside>
 <nav class="outline" aria-label="本文目錄">
-  <a href="#pipeline"><span aria-hidden="true">01</span>資料流</a>
-  <a href="#results"><span aria-hidden="true">02</span>版本模擬</a>
-  <a href="#incident"><span aria-hidden="true">03</span>停更排查</a>
-  <a href="#count"><span aria-hidden="true">04</span>計件規則</a>
-  <a href="#time"><span aria-hidden="true">05</span>時間欄位</a>
-  <a href="#handover"><span aria-hidden="true">06</span>回滾演練</a>
+  <a href="#pipeline">共用快照</a>
+  <a href="#results">版本比對</a>
+  <a href="#incident">同步異常</a>
+  <a href="#count">每週件數</a>
+  <a href="#time">補縮圖</a>
+  <a href="#handover">版本還原</a>
 </nav>
 <section id="pipeline">
-  <h2>整理一份資料，讓儀表板和代理共用</h2>
-  <p>設計師和行銷人員在 OneDrive 編輯製作表。若每次開啟儀表板、代理每次提問都重新讀一次原檔，兩邊都得理解試算表的欄位和例外。更麻煩的是，同事正在改表的時候，兩次查詢可能讀到不同版本。</p>
-  <p>我提出把擷取資料的時間和查詢時間分開，做成批次資料管線（ETL）。工作日白天，排程每半小時擷取一次，在本機保存當次快照，再解析成每週任務與廣告編號對照。下游只依賴整理後的欄位，報表計算和代理查詢可以各自執行。</p>
-  <figure class="flowchart"><ol><li><b>同事編輯</b><span>OneDrive 持續同步</span></li><li><b>排程擷取</b><span>保留當次檔案快照</span></li><li><b>解析與整理</b><span>週任務、編號對照</span></li><li><b>共用讀取</b><span>儀表板計算、代理查詢</span></li></ol><figcaption>資料流示意。同步和排程各自運作，因此半小時是排程間隔，無法保證每筆更新都在半小時內出現。</figcaption></figure>
-  <p>多留一份快照占用空間，卻能回頭確認出錯那一輪到底讀到什麼。若這次複製失敗，腳本會尋找上一份可用快照，並將狀態記成 <code>fallback_snapshot</code>。這能維持報表可用，卻不能保證資料新鮮度。即使每輪都成功，來源本身也可能停在舊版。</p>
+  <h2>兩邊都讀同一份快照</h2>
+  <p>最直接的做法是查一次就開一次原檔。但設計師隨時會改表，兩邊查到的版本可能不同。碰到欄位調整，儀表板和助理還得各改一次。</p>
+  <p>我決定讓排程定時整理一份快照，兩邊都讀這份。工作日白天，PowerShell 每半小時複製一份檔案。Python 再把每週任務對到廣告編號，儀表板負責計算，助理透過唯讀 MCP 查詢。</p>
+  <figure class="flowchart"><ol><li><b>同事編輯</b><span>OneDrive 持續同步</span></li><li><b>排程擷取</b><span>保留當次檔案快照</span></li><li><b>解析與整理</b><span>週任務、編號對照</span></li><li><b>共用讀取</b><span>儀表板計算、代理查詢</span></li></ol><figcaption>同事剛填的內容要等 OneDrive 先同步，再等下一輪排程。就算每半小時都跑，報表也可能落後更久。</figcaption></figure>
+  <p>這套工具是和 AI 程式代理一起開發的。從找設計師試用到上線後維護，都由我負責。留快照會占硬碟空間，好處是出了問題，可以打開當次的檔案看排程讀到了什麼。複製失敗時，腳本會找上一份可用的快照，記下 <code>fallback_snapshot</code>。這時報表還能用，但得留意資料是哪一版。</p>
 </section>
 <section id="results">
-  <h2>試試看，資料在哪一站停下來？</h2>
-  <p>以下是同一份表格的三種情境。版本號代表各環節實際讀到的內容。假設同事在第 8 版補了素材編號，主管何時看得到？</p>
+  <h2>新編號在第 8 版才出現</h2>
+  <p>原本四處都讀第 7 版。同事補上新編號後，先看本機有沒有收到第 8 版，再看排程讀了哪一版。</p>
   <div class="sim">
-    <p class="caption">交件進度　/　版本示意，未連接公司資料</p>
+    <p class="caption">同一張表的三種更新情況</p>
     <div class="actions" role="group" aria-label="切換資料更新情境" hidden>
       <button type="button">同事剛改完</button>
       <button type="button">排程已更新</button>
-      <button type="button">同步停更</button>
+      <button type="button">同步停住</button>
     </div>
     <dl class="path">
       <div><dt>OneDrive 原檔</dt><dd>v8</dd></div>
@@ -65,44 +60,47 @@
       <div><dt>儀表板與代理</dt><dd>v7</dd></div>
     </dl>
     <p id="outcome" role="status">同事剛改完製作表，報表仍讀到前一次整理的內容。下一次成功更新後才會看到新編號。</p>
-    <noscript>正常更新後，四個環節都會讀到第 8 版。若同步停更，本機副本和下游會一直停在第 7 版。</noscript>
+    <noscript>正常更新後，四個環節都會讀到第 8 版。若同步停住，本機副本和下游會一直停在第 7 版。</noscript>
   </div>
 </section>
 <section id="incident">
-  <h2>本機副本停更兩天，為什麼排程一直成功？</h2>
-  <p>同事回報新填的素材編號沒有出現在畫面。排程每輪都標示 <code>copied</code>。這個狀態只代表腳本成功複製了它拿到的檔案。</p>
-  <div class="data-grid"><table aria-label="示意排查流程"><thead><tr><th scope="col">核對哪一站</th><th scope="col">發現的線索</th><th scope="col">下一個判斷</th></tr></thead><tbody><tr><th scope="row">同事的原檔</th><td>查得到新編號</td><td>先排除未填寫</td></tr><tr><th scope="row">排程讀的本機副本</th><td>還停在舊版</td><td>往同步程序查</td></tr><tr><th scope="row">同一輪的快照</th><td>與本機副本相同</td><td>複製成功也會帶入舊值</td></tr><tr><th scope="row">重新整理後的報表</th><td>缺少的編號已出現</td><td>用實際紀錄驗收</td></tr></tbody></table></div>
-  <p>重啟同步程式後，兩份本機檔案仍然沒換新。重新取得完整副本，再跑一次整理，原先缺漏的編號才出現。修復期間還遇到修改時間異常的檔案，因此不能只看時間戳就宣布恢復。同步程式為何停更，當時沒有查到確切原因。</p>
-  <p>事後提出的改進是把「排程最後成功時間」和「來源內容多久沒變」分開監控。若一份表平日頻繁更新、週末很少改，提醒條件就得配合工作日。這是後續方案，當次事故紀錄只確認了資料恢復。</p>
+  <h2>排程跑了兩天，複製的都是舊檔</h2>
+  <p>有一次，同事填了新編號，報表卻一直沒顯示。當時的紀錄裡，兩份本機副本都停在兩天前，排程每輪卻都寫著 <code>copied</code>。腳本確實複製了檔案，只是檔案早就沒更新了。</p>
+  <div class="data-grid"><table aria-label="用一個新編號比對版本的例子"><thead><tr><th scope="col">核對哪一站</th><th scope="col">發現的線索</th><th scope="col">下一個判斷</th></tr></thead><tbody><tr><th scope="row">同事的原檔</th><td>查得到新編號</td><td>確認已經填過</td></tr><tr><th scope="row">排程讀的本機副本</th><td>還停在舊版</td><td>往同步程序查</td></tr><tr><th scope="row">同一輪的快照</th><td>與本機副本相同</td><td>複製成功也會帶入舊值</td></tr><tr><th scope="row">重新整理後的報表</th><td>缺少的編號已出現</td><td>再與原檔核對</td></tr></tbody></table></div>
+  <p>當時重啟同步程式也沒用。重新取得完整副本，再跑一次整理，缺的編號才補回來。紀錄裡還有幾個檔案的修改時間異常，光看日期容易誤判，得拿剛填的編號核對。資料恢復了，至於同步為什麼停住，當時沒查出來。</p>
+  <p>如果再做一次，我會分開記錄排程上次成功的時間，以及原檔上次有新內容的時間。平日兩天沒動靜就值得看一下，週末可以放寬。</p>
 </section>
 <section id="count">
-  <h2>一件成品的定義，決定報表回答什麼問題</h2>
-  <p>交件報表要回答「這週新增了幾件可交付的素材」。如果直接算檔案數，多輸出一個尺寸就多算一件。若只看廣告編號，同一編號下的影片和靜態圖又會被合併。</p>
-  <p>這一版統計以專案、廣告編號和動靜態類型共同辨識一件素材。先確認成品區有可交付檔，再按最早交件日歸週。以下是同一個專案的假資料，示意如何將資料整理到報表。</p>
+  <h2>同一張圖改尺寸，週報只算一次</h2>
+  <p>主管要看這週多了幾件成品。直接數檔案會把不同尺寸都算進去，只看廣告編號又會把同一案的影片和靜態圖算成一件。</p>
+  <p>週報按專案、廣告編號和動靜態類型分組。成品區得先有可交付的檔案，才按第一次交件的日期歸到那一週。拿同一個專案的 A12 和 B20 當例子。</p>
   <div class="data-grid"><table aria-label="四筆假資料的計算結果"><thead><tr><th scope="col">輸入</th><th scope="col">交付內容</th><th scope="col">本次新增</th></tr></thead><tbody><tr><th scope="row">第 1 週 · A12</th><td>靜態圖三種尺寸</td><td>1 件</td></tr><tr><th scope="row">第 1 週 · A12</th><td>同一編號另交一支影片</td><td>1 件</td></tr><tr><th scope="row">第 2 週 · A12</th><td>改字後重傳靜態圖</td><td>0 件</td></tr><tr><th scope="row">第 2 週 · B20</th><td>建立資料夾，還沒有成品</td><td>0 件</td></tr></tbody></table></div>
   <div class="sql"><span>統計邏輯示意 · 欄位已改名</span><pre><code>SELECT project, ad_id, media_type,
        MIN(delivered_on) AS first_delivery
 FROM eligible_files
 GROUP BY project, ad_id, media_type</code></pre></div>
-  <p>上游只把合格成品放進 <code>eligible_files</code>。先跨週取第一次，再篩報表期間。如果一開始只撈第 2 週，查詢就看不到第 1 週的 A12，會把改字重傳誤算成新件。計件結果也不能拿來估算修稿工時。</p>
-  <p>成品能否投放是另一個判斷。系統檢查檔名和規格，AI 協助初審，最後由主管決定是否採用。</p>
+  <p><code>eligible_files</code> 只收合格成品。這段 SQL 得先查過去所有週次，取出最早那天，最後才篩選報表週。如果先挑第 2 週，A12 上週交過的紀錄就不見了，改字重傳也會算成新件。</p>
+  <p>修稿花多少時間，這個數字看不出來。至於能不能投放，系統只檢查檔名和規格，AI 協助初審，設計師自檢後還要由主管放行。</p>
+  <h3>用中文查週報的延伸實驗</h3>
+  <p>後來的中文查詢實驗改用合成資料。計件沿用上面的規則，每週從台北時間星期一開始。模型只負責辨認要查的指標、條件和日期。伺服器先核對允許的欄位和工作區權限，再組成參數化 SQL，透過唯讀帳號在唯讀交易裡執行。</p>
+  <p>固定回放的 24 題都通過，包括遇到條件不清時要追問、超出權限時要拒絕。本機模型能不能把中文問句轉對，還要另測。</p>
 </section>
 <section id="time">
-  <h2>為什麼補縮圖會讓這週的資料夾暴增？</h2>
-  <p>一次補建舊素材縮圖後，系統找到大量「本週有活動」的資料夾。下載動作碰到了資料夾修改時間，舊資料跟著進入掃描範圍。有效交件數沒有一起變多，因為後續還有成品和去重條件。</p>
-  <p>後來的掃描優先參考檔案時間，空資料夾另看建立時間，並在發布報表前檢查異常大量的候選清單。這次讓我特別注意，檔案系統記下的最近異動，和團隊認定的交件日，代表兩件不同的事。</p>
+  <h2>補縮圖也會改到資料夾的日期</h2>
+  <p>有次替舊素材補縮圖，這週要掃的資料夾突然多了一大批。下載縮圖改了資料夾的修改時間，舊案全被挑了出來。好在後面還會核對成品、排除重複，週報件數沒跟著增加。</p>
+  <p>後來掃描時優先看檔案時間。遇到空資料夾才看建立日期。發布報表前，也會先看這一批待掃的資料夾有沒有多得不尋常。</p>
 </section>
 <section id="handover">
-  <h2>重新部署同一版，還能回到上一版嗎？</h2>
-  <p>部署演練有一次回傳成功，卻把「上一版」覆蓋成當前版本。用 A、B 兩個版本就能重現。先部署 A，升級到 B，接著再部署一次 B。若程式一律把現有版本推進歷史，兩個欄位最後都會變成 B。</p>
-  <figure class="flowchart"><ol><li><b>首次部署 A</b><span>目前 A，尚無上一版</span></li><li><b>升級到 B</b><span>目前 B，上一版 A</span></li><li><b>重新部署 B</b><span>保留 A 作為回滾目標</span></li></ol><figcaption>相同版本的操作視為重啟。若回滾目標等於目前版本，監督程式會排除它。</figcaption></figure>
-  <p>交接文件整理了服務清單、排程、還原順序和恢復前檢查。服務恢復後仍要用已知的新編號確認報表內容。</p>
+  <h2>交接演練時，上一版不見了</h2>
+  <p>部署 A，再升到 B，接著重部署一次 B。三次都成功，最後目前版本和上一版卻都變成 B。每次部署都把手上的版本往前推一格，第二次部署 B 就把 A 擠掉了。</p>
+  <figure class="flowchart"><ol><li><b>首次部署 A</b><span>目前 A，尚無上一版</span></li><li><b>升級到 B</b><span>目前 B，上一版 A</span></li><li><b>重新部署 B</b><span>保留 A 作為回滾目標</span></li></ol><figcaption>修正後，重複部署同一版只算重啟。還原時也會跳過目前正在跑的版本。</figcaption></figure>
+  <p>交接文件裡列了服務和排程，也寫了還原的順序。要確認報表也恢復了，最簡單的做法是回到那張製作表，找一筆剛新增的編號，在報表裡查一次。</p>
 </section>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a></nav>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
 </div></footer>
 </body>
 </html>

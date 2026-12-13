@@ -3,38 +3,30 @@
   const body = document.body;
   const root = body.dataset.root;
   const view = body.dataset.view;
-  const landings = ['fde','rd','fullstack'];
+  const landings = ['fde','rd','fullstack','creative'];
   function path(name) {
     return root + (name ? name + '/' : '') + (location.protocol === 'file:' ? 'index.html' : '');
   }
   function redirect() {
     const hash = location.hash;
-    const oldCase = hash.match(/^#case-(edda|gstack|pgs)$/);
+    const oldCase = hash.match(/^#case-(edda|gstack|pgs|character|channel|studio)$/);
     if (oldCase) {
-      const slug = {edda:'edda', gstack:'gstack-game', pgs:'pgs-mis'}[oldCase[1]];
+      const slug = {
+        edda:'edda',
+        gstack:'gstack-game',
+        pgs:'pgs-mis',
+        character:'character-runtime',
+        channel:'channel-studio',
+        studio:'studio-hub'
+      }[oldCase[1]];
       if (view !== slug) location.replace(path('cases/' + slug));
       return;
     }
-    const legacy = hash.match(/^#\/(fde|rd|fullstack)\/?$/);
+    const legacy = hash.match(/^#\/(fde|rd|fullstack|creative)\/?$/);
     const role = legacy ? legacy[1] : new URLSearchParams(location.search).get('route');
     if (landings.includes(role) && view !== role) {
       location.replace(path(role) + (legacy ? '' : hash));
     }
-  }
-  const selector = document.querySelector('.version');
-  if (selector) {
-    document.addEventListener('click', e => {
-      if (!selector.contains(e.target)) selector.open = false;
-    });
-    selector.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        selector.open = false;
-        selector.querySelector('summary').focus();
-      }
-    });
-    selector.addEventListener('focusout', e => {
-      if (e.relatedTarget && !selector.contains(e.relatedTarget)) selector.open = false;
-    });
   }
   redirect();
   window.addEventListener('hashchange', redirect);
@@ -45,20 +37,70 @@
     let last = '';
     try { last = sessionStorage.getItem('portfolio-route'); } catch {}
     const origin = new URLSearchParams(location.search).get('via');
-    if (landings.includes(origin)) last = origin;
+    if (origin === 'home' || landings.includes(origin)) {
+      last = origin;
+      try { sessionStorage.setItem('portfolio-route', origin); } catch {}
+    }
+    // Keep the selected section on links opened in another tab as well.
+    if (last === 'home' || landings.includes(last)) {
+      document.querySelectorAll('a[href^="../"]').forEach(a => {
+        const url = new URL(a.href);
+        if (url.pathname.includes('/cases/')) {
+          url.searchParams.set('via', last);
+          a.href = url.href;
+        }
+      });
+    }
     if (landings.includes(last)) {
       document.querySelectorAll('[data-return]').forEach(link => {
         link.href = path(last) + link.dataset.return;
       });
     }
   }
+  // Each poster is also a regular clip link if the dialog API is unavailable.
+  const player = document.querySelector('#player');
+  if (player && typeof player.showModal === 'function') {
+    const films = [...document.querySelectorAll('.still')];
+    const video = player.querySelector('video');
+    const heading = player.querySelector('h2');
+    let selected = 0;
+    function play(index) {
+      selected = (index + films.length) % films.length;
+      const film = films[selected];
+      heading.textContent = film.dataset.film;
+      video.setAttribute('aria-label', film.dataset.film + '，前八秒，含中文字幕');
+      video.poster = film.querySelector('img').src;
+      video.src = film.href;
+      if (!player.open) player.showModal();
+      // Native controls stay visible if the browser declines automatic playback.
+      video.play().catch(() => {});
+    }
+    films.forEach((film, i) => {
+      film.setAttribute('aria-haspopup', 'dialog');
+      film.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        play(i);
+      });
+    });
+    player.querySelector('[data-next]').addEventListener('click', () => play(selected + 1));
+    player.querySelector('[data-prev]').addEventListener('click', () => play(selected - 1));
+    player.addEventListener('click', e => {
+      if (e.target === player) player.close();
+    });
+    player.addEventListener('close', () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+  }
   const sim = document.querySelector('.sim');
   if (!sim) return;
   // Example revisions, independent of the actual source files or schedule.
   const examples = [
-    [[8,8,7,7],'同事改完製作表，本機也收到第 8 版。儀表板還在讀第 7 版，按重新整理也一樣。下一次排程才會把新內容整理進去。'],
-    [[8,8,8,8],'排程讀到第 8 版，整理後發布。儀表板和代理現在都能查到新編號。'],
-    [[8,7,7,7],'排程複製成功，讀到的卻是舊版。第一個差異出現在本機副本，先核對同步狀態，再用新增的素材編號驗收。']
+    [[8,8,7,7],'同事改完製作表，本機也收到第 8 版。儀表板還在讀第 7 版，按重新整理也看不到新編號。等下一輪排程跑完再查。'],
+    [[8,8,8,8],'這輪排程讀到第 8 版。現在打開儀表板，或直接問助理，都查得到新編號。'],
+    [[8,7,7,7],'原檔已經到第 8 版，本機還停在第 7 版。先讓 OneDrive 同步，再查一次那筆新編號。']
   ];
   const buttons = sim.querySelectorAll('button');
   function select(index) {
@@ -121,7 +163,7 @@
     selectOption(edit, i => {
       const [change, check, result] = [...rows[i].cells].map(cell => cell.textContent);
       showRows(edit, [['送審後', change], ['逐格檢查', check]]);
-      edit.querySelector('.explain').textContent = result + '。';
+      edit.querySelector('.explain').textContent = /[。！？]$/.test(result) ? result : result + '。';
     });
     grid.classList.add('print-table');
   }
@@ -161,7 +203,7 @@
       const [task, limit, sizes, times] = [...tr.cells].map(cell => cell.textContent);
       const lengths = sizes.split('／').map(Number);
       const samples = times.split('／').map((time, n) => ({time: Number(time), size: lengths[n]}));
-      return {label: task + ' · ' + limit + ' tokens', samples};
+      return {label: task + '，' + limit + ' tokens', samples};
     });
     slider(deadline, seconds => {
       let total = 0, count = 0;
@@ -174,8 +216,100 @@
       return {
         reading: seconds + ' 秒',
         rows,
-        text: total + ' 次中有 ' + count + ' 次達標。只計算完成時間與正文有無，答案品質需另外評估。'
+        text: total + ' 次裡有 ' + count + ' 次在時限內寫出了正文。這裡只看有沒有等到回答，還沒評對錯。'
       };
     });
   }
+  // Labels, output fields and explanations stay together for each sample.
+  function scenarios(id, states) {
+    const lab = document.getElementById(id);
+    if (!lab) return;
+    selectOption(lab, i => {
+      showRows(lab, states[i].rows);
+      lab.querySelector('.explain').textContent = states[i].text;
+    });
+  }
+  scenarios('reveal-lab', [
+    {
+      rows: [
+        ['修錶師傅看得到', '錶停在三點十七分，內蓋有撬痕'],
+        ['還沒給他的資料', '內蓋的刻字和後面三段線索'],
+        ['劇情進度', '留在開場（first_reply）']
+      ],
+      text: '玩家一進門就問刻字，這時模型手上只有錶的外觀。'
+    },
+    {
+      rows: [
+        ['修錶師傅多看到', '第一段線索，錶蓋裡的刻字'],
+        ['記錄員要附上', '符合條件的那句對話原文'],
+        ['引文核對通過', '存下這一輪的進度，進入第二段']
+      ],
+      text: '這回合只給第一條線索。後面三段仍然留在伺服器。'
+    },
+    {
+      rows: [
+        ['玩家說的話', '「外公留下的」'],
+        ['假設記錄員寫成', '「外公送我的」'],
+        ['劇情進度', '留在第一段（evidence_not_in_turn）']
+      ],
+      text: '「留下」不一定是「送」。後端在這輪對話裡找不到記錄員引用的原句。'
+    }
+  ]);
+  scenarios('coldopen-lab', [
+    {
+      rows: [
+        ['前兩支', '蒙娜麗莎失竊、唐朝的冰窖'],
+        ['第一句', '先交代故事發生的時間和地點']
+      ],
+      text: '從第三支開始，改成先講結局，再回頭交代事情的起因。'
+    },
+    {
+      rows: [
+        ['畫面', '從原片後段剪出 3.5 到 4.8 秒'],
+        ['聲音', '補一句旁白，再接回原來的故事']
+      ],
+      text: '這 11 支沿用原來的畫面。新旁白錄好後，程式重排字幕，再混一次音。'
+    },
+    {
+      rows: [
+        ['另外兩支', '賣掉艾菲爾鐵塔、宋朝的樹皮紙被'],
+        ['補了什麼', '各做一個新的開場鏡頭']
+      ],
+      text: '這兩集的舊鏡頭單獨拿出來，講不清楚發生了什麼。新做的部分只有開頭。'
+    }
+  ]);
+  scenarios('ledger-lab', [
+    {
+      rows: [
+        ['錢包裡有 100 點', '50 筆任務同時各要 7 點'],
+        ['排進佇列', '14 筆，另有 36 筆餘額不足'],
+        ['最後餘額', '可用 2 點，凍結 98 點']
+      ],
+      text: '14 筆就用掉 98 點。剩下的 2 點不夠再接一筆。'
+    },
+    {
+      rows: [
+        ['同一筆送了 20 次', '每次都要求預扣 30 點'],
+        ['實際預扣', '1 次，其餘 19 次收到第一次的結果'],
+        ['最後餘額', '可用 70 點，凍結 30 點']
+      ],
+      text: '同一個請求編號如果改成扣 40 點，伺服器會拒絕。'
+    },
+    {
+      rows: [
+        ['第一筆預扣 50 點', '用了 35 點，退回 15 點'],
+        ['第二筆預扣 20 點', '廠商回報用了 35 點，仍只收 20 點'],
+        ['最後餘額', '可用 45 點，沒有凍結的點數']
+      ],
+      text: '使用者同意第二筆最多付 20 點，多出來的費用由服務端吸收。'
+    },
+    {
+      rows: [
+        ['接著用剩下的 45 點', '預扣 25 點，任務失敗'],
+        ['同時送出 10 筆退款請求', '只退一次，共 25 點'],
+        ['最後餘額', '回到 45 點，沒有凍結的點數']
+      ],
+      text: '這筆任務還沒結帳，可以退回預扣金額。已經結帳的任務走這條路會被拒絕。'
+    }
+  ]);
 })();
