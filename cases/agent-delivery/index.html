@@ -41,26 +41,26 @@
 <section id="partial">
   <h2>背景檢查跑成功，不等於交付合格</h2>
   <p>代理交件後，解析檔案與核對數字本身是一件佇列工作。如果把「檢查程式沒當機」當成「任務完成」，漏交檔案或金額加總不對的表格就會直接過關。</p>
-  <p>這裡把佇列狀態和任務狀態分開記：第一次只交比較頁時，佇列工作記為 <code>succeeded</code>，任務則轉成 <code>needs_fix</code>（<code>MISSING_SHEET</code>），並把已通過檢查的比較頁記進保留清單。第二次代理補交 Excel，系統只排入試算表的檢查，不再重讀比較頁。</p>
+  <p>這裡把佇列狀態和任務狀態分開記：第一次代理回報「已完成」卻只交了比較頁，佇列工作記為 <code>succeeded</code>，任務轉成 <code>needs_fix</code>（<code>MISSING_SHEET</code>），並把已合格的比較頁放進保留清單。第二次代理回報「補好了」卻傳來空白試算表，系統只檢查試算表並再次退回（<code>EMPTY_SHEET</code>）。第三次試算表填了合計 24、明細加總卻是 23（<code>TOTAL_MISMATCH</code>），達重試上限後自動轉為待人工處理（<code>needs_human</code>），第一輪合格的比較頁全程保留不重驗。</p>
   <div class="lab" id="delivery-lab" hidden>
-    <div class="lab-head"><b>三款素材比較頁＋試算表交件模擬</b><span>取自本機重播時間線</span></div>
+    <div class="lab-head"><b>代理連續三次喊「做完了」的交件紀錄</b><span>取自本機重播時間線</span></div>
     <div class="options" role="group" aria-label="切換交付與異常情境">
-      <button type="button" aria-pressed="true">1 · 只交比較頁</button>
-      <button type="button" aria-pressed="false">2 · 補交試算表</button>
-      <button type="button" aria-pressed="false">3 · 隱藏正確表格</button>
-      <button type="button" aria-pressed="false">4 · 取消與快取中斷</button>
+      <button type="button" aria-pressed="true">1 · 少了 Excel</button>
+      <button type="button" aria-pressed="false">2 · 空白 Excel</button>
+      <button type="button" aria-pressed="false">3 · 合計金額錯誤</button>
+      <button type="button" aria-pressed="false">4 · 補交正確試算表</button>
     </div>
     <div class="breakdown"></div>
     <p class="explain" role="status"></p>
   </div>
   <div tabindex="0" role="region" aria-label="多檔案交付驗收情境對照表" class="data-grid">
     <table>
-      <thead><tr><th scope="col">提交動作</th><th scope="col">佇列工作狀態</th><th scope="col">任務裁決狀態</th><th scope="col">檔案保留與重驗範圍</th></tr></thead>
+      <thead><tr><th scope="col">代理回報</th><th scope="col">後端實際檢查</th><th scope="col">佇列狀態</th><th scope="col">任務處理結果</th></tr></thead>
       <tbody>
-        <tr><th scope="row">第 1 次：代理宣稱完成，只交 HTML</th><td><code>succeeded</code>（檢查完成）</td><td><code>needs_fix</code> · <code>MISSING_SHEET</code></td><td>比較頁核對通過並保留（<code>kept: [page]</code>）</td></tr>
-        <tr><th scope="row">第 2 次：補交 Excel（金額與 HTML 一致）</th><td><code>succeeded</code></td><td><code>accepted</code>（版本升至 v5）</td><td>只驗新交的 Excel，HTML 直接沿用第 1 次結果</td></tr>
-        <tr><th scope="row">交出空表、缺欄或兩檔總額矛盾</th><td><code>succeeded</code></td><td><code>needs_fix</code>（逾兩次轉 <code>needs_human</code>）</td><td>回傳對應錯誤碼；重試耗盡由資料庫觸發器同步標為待人工處理</td></tr>
-        <tr><th scope="row">部分交付後使用者取消，舊 Worker 遲交</th><td>回寫遭守衛拒絕</td><td>維持已取消終態</td><td>本人仍可讀已合格的比較頁，遲到成果無法改寫狀態</td></tr>
+        <tr><th scope="row">第 1 次：「已完成」</th><td>只交比較頁，少了 Excel</td><td><code>succeeded</code></td><td>保留比較頁，退回要求補件（<code>needs_fix · MISSING_SHEET</code>）</td></tr>
+        <tr><th scope="row">第 2 次：「補好了」</th><td>只驗新傳的 Excel，內容是空白表</td><td><code>succeeded</code></td><td>比較頁不重驗，再次退回（<code>needs_fix · EMPTY_SHEET</code>）</td></tr>
+        <tr><th scope="row">第 3 次：「這次對了」</th><td>表內填合計 24，三列加總實為 23</td><td><code>succeeded</code></td><td>第三次未過，轉交人工處理（<code>needs_human · TOTAL_MISMATCH</code>）</td></tr>
+        <tr><th scope="row">對照：第 2 次補交正確 Excel</th><td>金額與已保留的比較頁一致</td><td><code>succeeded</code></td><td>只驗 Excel 即結案（<code>accepted</code>），沿用第 1 次比較頁</td></tr>
       </tbody>
     </table>
   </div>
