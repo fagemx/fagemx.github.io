@@ -19,6 +19,7 @@ Project case pages live under `cases/`:
 - `cases/pgs-mis/` — OneDrive scheduled snapshots, synthetic piece-counting contract, stale-sync troubleshooting, controlled semantic query boundary, and rollback drill.
 - `cases/sentinel-ops/` — SQL vs RRF hybrid retrieval split, E04 prompt-injection action boundary, live-model unauthorized proposal comparison (`14 → 4`), and concurrent approval tests.
 - `cases/studio-hub/` — Go + PostgreSQL two-phase credit ledger (`100` credits / `50` concurrent goroutines under `-race`), `LeaseToken`-isolated worker outputs, and 13-tool Go MCP bridge.
+- `cases/agent-delivery/` — Python MCP multi-file delivery verification prototype (`job-queue-lab`: HTML + Excel partial-keep resubmission, hidden-table inspection boundary, Redis-down fallback to PostgreSQL, explicitly separated from Go `studio-hub`).
 - Additional engineering & open-source pages: `cases/okou/`, `cases/inference/`, `cases/gstack-game/`, `cases/edda/`.
 
 The five short previews under `assets/reel/` each use the first eight seconds of a local Channel Studio master. They play on request. The posters are stills from the same five films. Check publishing clearance before deploying the clips.

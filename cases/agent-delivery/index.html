@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>代理交付驗收 · 代理說「做完了」，其實少交了一份試算表 ｜ Kai Chen</title>
+<meta name="description" content="在 Python 隔離佇列與 MCP 驗收原型中，把背景工作跑完與交付合格分開記：缺試算表時保留已合格的比較頁、只重驗補件，並與 Go 點數帳本佇列 studio-hub 明確區隔。">
+<meta property="og:title" content="代理交付驗收 · 代理說「做完了」，其實少交了一份試算表 ｜ Kai Chen">
+<meta property="og:description" content="在 Python 隔離佇列與 MCP 驗收原型中，把背景工作跑完與交付合格分開記：缺試算表時保留已合格的比較頁、只重驗補件，並與 Go 點數帳本佇列 studio-hub 明確區隔。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-view="agent-delivery" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story" id="top">
+<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+<p class="line">代理交付驗收原型</p>
+<h1>代理說「做完了」，其實少交了一份試算表</h1>
+<p class="lede">使用者委託三款素材的比較頁（HTML）和試算表（Excel）。代理透過 MCP 回報完成，實際上只交了比較頁。背景檢查工作順利跑完，佇列記為成功，這筆委託卻還不能結案。</p>
+<p>這個 Python 原型（<code>job-queue-lab</code>）由我訂出缺件補交與驗收邊界，再與 AI 程式代理協作實作並做獨立變異抽查。它專門驗證「多檔案交付檢查與非同步佇列守衛」，和另一個用 Go 寫點數預扣帳本與 MinIO 路徑隔離的 <a href="../studio-hub/index.html">studio-hub</a> 是各自獨立的儲存庫，沒有端到端串接。</p>
+<aside class="brief" aria-label="案例摘要">
+  <dl>
+    <div><dt>測試規模</dt><dd>87 項自動化測試通過（已包含底層 21 項佇列回歸與列鎖測試），使用合成資料與本機隔離容器。</dd></div>
+    <div><dt>關鍵區隔</dt><dd>本案為 Python／FastAPI／asyncpg 交付驗收實驗；付費點數預扣與物件儲存隔離在 Go 專案 studio-hub。</dd></div>
+  </dl>
+  <div class="byline"><span>Python、FastAPI、asyncpg、PostgreSQL、Redis、stdio MCP、openpyxl</span><a href="#delivery-lab">逐步看一次缺件補交 ↓</a></div>
+</aside>
+<nav class="outline" aria-label="本文目錄">
+  <a href="#partial">缺件與補交</a>
+  <a href="#hidden">隱藏表格漏洞</a>
+  <a href="#guard">佇列守衛與快取</a>
+  <a href="#split">Python 原型 vs Go 佇列</a>
+</nav>
+<section id="partial">
+  <h2>背景檢查跑成功，不等於交付合格</h2>
+  <p>代理交件後，解析檔案與核對數字本身是一件佇列工作。如果把「檢查程式沒當機」當成「任務完成」，漏交檔案或金額加總不對的表格就會直接過關。</p>
+  <p>這裡把佇列狀態和任務狀態分開記：第一次只交比較頁時，佇列工作記為 <code>succeeded</code>，任務則轉成 <code>needs_fix</code>（<code>MISSING_SHEET</code>），並把已通過檢查的比較頁記進保留清單。第二次代理補交 Excel，系統只排入試算表的檢查，不再重讀比較頁。</p>
+  <div class="lab" id="delivery-lab" hidden>
+    <div class="lab-head"><b>三款素材比較頁＋試算表交件模擬</b><span>取自本機重播時間線</span></div>
+    <div class="options" role="group" aria-label="切換交付與異常情境">
+      <button type="button" aria-pressed="true">1 · 只交比較頁</button>
+      <button type="button" aria-pressed="false">2 · 補交試算表</button>
+      <button type="button" aria-pressed="false">3 · 隱藏正確表格</button>
+      <button type="button" aria-pressed="false">4 · 取消與快取中斷</button>
+    </div>
+    <div class="breakdown"></div>
+    <p class="explain" role="status"></p>
+  </div>
+  <div tabindex="0" role="region" aria-label="多檔案交付驗收情境對照表" class="data-grid">
+    <table>
+      <thead><tr><th scope="col">提交動作</th><th scope="col">佇列工作狀態</th><th scope="col">任務裁決狀態</th><th scope="col">檔案保留與重驗範圍</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">第 1 次：代理宣稱完成，只交 HTML</th><td><code>succeeded</code>（檢查完成）</td><td><code>needs_fix</code> · <code>MISSING_SHEET</code></td><td>比較頁核對通過並保留（<code>kept: [page]</code>）</td></tr>
+        <tr><th scope="row">第 2 次：補交 Excel（金額與 HTML 一致）</th><td><code>succeeded</code></td><td><code>accepted</code>（版本升至 v5）</td><td>只驗新交的 Excel，HTML 直接沿用第 1 次結果</td></tr>
+        <tr><th scope="row">交出空表、缺欄或兩檔總額矛盾</th><td><code>succeeded</code></td><td><code>needs_fix</code>（逾兩次轉 <code>needs_human</code>）</td><td>回傳對應錯誤碼；重試耗盡由資料庫觸發器同步標為待人工處理</td></tr>
+        <tr><th scope="row">部分交付後使用者取消，舊 Worker 遲交</th><td>回寫遭守衛拒絕</td><td>維持已取消終態</td><td>本人仍可讀已合格的比較頁，遲到成果無法改寫狀態</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="hidden">
+  <h2>獨立驗收抓到的漏洞：把對的表格藏起來，畫面上擺錯的</h2>
+  <p>初版檢查器只找標了 <code>data-role="delivery"</code> 的表格核對數字。獨立驗收時構造了一份 HTML：畫面上顯示一張數字錯的普通表格，再把真正標了 <code>data-role="delivery"</code> 且數字正確的表格加上 <code>style="display:none"</code> 藏起來。初版程式判為通過，使用者打開網頁看到的卻是錯的。</p>
+  <p>後來補上對表格本身、外層與內層元素的 <code>hidden</code> 屬性及行內 <code>display:none</code>、<code>visibility:hidden</code> 檢查，退回 <code>PAGE_TABLE_HIDDEN</code>（13 項變異破壞全數被測試抓到）。</p>
+  <p>但這層檢查的邊界必須講清楚：二次複查證明，若代理刻意寫出 <code>style="display:/**/none"</code>（夾帶 CSS 註解）、CSS 跳脫字元、未展開的 <code>&lt;details&gt;</code> 或外部樣式表，靜態 HTML 解析仍然擋不住。後端檔案檢查只能守住「資料契約與常見誤藏」，要驗證人類肉眼實際看到的畫面，必須另走真實瀏覽器渲染。</p>
+</section>
+<section id="guard">
+  <h2>租約回寫守衛與停掉 Redis 容器後的終態讀取</h2>
+  <p>佇列核心（<code>src/s18</code>）在 Worker 回寫結果時，會先以 <code>FOR UPDATE</code> 鎖住該列，再依序核對狀態、租約 token、到期時間與修訂號；在變異測試中，把 <code>FOR UPDATE</code> 或領取時的 <code>SKIP LOCKED</code> 拿掉，對應的雙回寫競爭測試與 5 秒不等待領取測試都會失敗。</p>
+  <p>進度查詢前面放了一層 Redis 快取，但規定「終態（完成、失敗、取消）永不寫入快取」。整合測試真的執行 <code>docker compose stop redis</code> 把快取容器停掉，驗證查詢會自動退回 PostgreSQL 讀出正確終態，不會卡在過期的 <code>queued</code>。試算表測試檔由 <code>openpyxl</code> 產生並模擬公式快取值，尚未拿商業軟體另存的複雜巨集檔實測。</p>
+</section>
+<section id="split">
+  <h2>兩個佇列專案的分工：Python 驗收實驗 vs Go 點數控制面</h2>
+  <p>面談時常會同時談到這兩個專案，它們解決的問題與涵蓋範圍不同：</p>
+  <div tabindex="0" role="region" aria-label="job-queue-lab 與 studio-hub 差異對照表" class="data-grid">
+    <table>
+      <thead><tr><th scope="col">比較項目</th><th scope="col">本案（job-queue-lab · Python）</th><th scope="col">studio-hub（Go 控制面）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">核心驗證目標</th><td>MCP 多檔案內容驗收、缺件保留補交、可控假時鐘（FakeClock）重播時序、Redis 斷線回查</td><td>兩階段點數預扣／多退少不補結算／退款（50 併發 <code>-race</code>）、MinIO 按租約隔離路徑</td></tr>
+        <tr><th scope="row">技術棧</th><td>Python、FastAPI、asyncpg、PostgreSQL、Redis、stdio MCP 子程序</td><td>Go（Gin、GORM、pgx）、PostgreSQL、Redis、MinIO、官方 Go MCP SDK（13 支工具）</td></tr>
+        <tr><th scope="row">時鐘與儲存</th><td>注入可控時鐘測逾期與退避，不寫入外部物件儲存</td><td>使用資料庫 <code>NOW()</code> 與真實時間，簽發預簽名 URL 寫入 <code>job/lease_token/</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+</div></footer>
+</body>
+</html>

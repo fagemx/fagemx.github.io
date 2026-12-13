@@ -9,7 +9,7 @@
   }
   function redirect() {
     const hash = location.hash;
-    const oldCase = hash.match(/^#case-(edda|gstack|pgs|character|channel|studio)$/);
+    const oldCase = hash.match(/^#case-(edda|gstack|pgs|character|channel|studio|delivery)$/);
     if (oldCase) {
       const slug = {
         edda:'edda',
@@ -17,7 +17,8 @@
         pgs:'pgs-mis',
         character:'character-runtime',
         channel:'channel-studio',
-        studio:'studio-hub'
+        studio:'studio-hub',
+        delivery:'agent-delivery'
       }[oldCase[1]];
       if (view !== slug) location.replace(path('cases/' + slug));
       return;
@@ -310,6 +311,40 @@
         ['最後餘額', '回到 45 點，沒有凍結的點數']
       ],
       text: '這筆任務還沒結帳，可以退回預扣金額。已經結帳的任務走這條路會被拒絕。'
+    }
+  ]);
+  scenarios('delivery-lab', [
+    {
+      rows: [
+        ['代理送出的檔案', '只有 HTML 比較頁，漏了 Excel 試算表'],
+        ['佇列工作 vs 任務狀態', '檢查工作 succeeded ／ 任務判為 needs_fix（MISSING_SHEET）'],
+        ['保留的成果', '比較頁已驗過保留（kept: page），下次不用重讀']
+      ],
+      text: '背景檢查程式順利跑完只代表檢查完成，不代表代理交齊了委託內容。'
+    },
+    {
+      rows: [
+        ['代理補交的檔案', '只傳 Excel 試算表（三筆金額與總額和比較頁一致）'],
+        ['這次檢查的範圍', '只驗新傳的試算表，直接沿用第一次的比較頁'],
+        ['最終任務狀態', 'accepted（比較頁來自第 1 次提交、試算表來自第 2 次）']
+      ],
+      text: '缺什麼就只補什麼，避免重跑已經合格的產物。'
+    },
+    {
+      rows: [
+        ['獨立驗收構造的網頁', '畫面顯示錯的表格，把標了 data-role 的正確表格設成 display:none'],
+        ['修補後的攔截範圍', '檢查外層與內層 hidden、display:none、visibility:hidden，退回 PAGE_TABLE_HIDDEN'],
+        ['殘留的靜態限制', '夾 CSS 註解（display:/**/none）或外部樣式表仍能繞過']
+      ],
+      text: '後端靜態解析只能守住資料契約與常見誤藏，要驗肉眼看到的畫面得靠瀏覽器渲染。'
+    },
+    {
+      rows: [
+        ['中途取消或快取斷線', '部分交付後使用者取消；或停掉 Redis 容器後查詢狀態'],
+        ['後端處理', '保留已合格比較頁並拒收遲到寫回；Redis 斷線時自動回查 PostgreSQL'],
+        ['快取原則', '終態永不寫入快取，避免讀到過期的 queued']
+      ],
+      text: '這個 Python 原型專驗交付契約與快取退回；點數預扣與 MinIO 路徑隔離在 Go 專案 studio-hub。'
     }
   ]);
 })();
