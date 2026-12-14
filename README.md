@@ -4,9 +4,9 @@ Static HTML for GitHub Pages. Open `index.html` directly or serve the repository
 
 | Route | Positioning | Priority Showcase |
 | --- | --- | --- |
-| `/` | AI Application Engineer | AdFactory (featured), ConversaPix, delivery reporting, knoome, Character Runtime |
+| `/` | AI Application Engineer | AdFactory (featured), AD Growth, Character Runtime, knoome, SentinelOps |
 | `/fde/` | Enterprise AI & FDE | AD Growth (featured), knoome, ZeroField |
-| `/rd/` | AI Engineering, Eval & RAG | SentinelOps, knoome, Local run workbench and Ollama diagnostics |
+| `/rd/` | AI Engineering, Eval & RAG | SentinelOps, knoome, local inference workbench, Ollama diagnostics and remote H100 comparison |
 | `/fullstack/` | Backend & Full-Stack | 片場工作檯 (React + Python editing workflow), studio-hub, knoome, Okou |
 | `/creative/` | Creative Technologist | Channel Studio (two London openings), AdFactory, 片場工作檯 (direction and shot reuse), Short-drama editing |
 | `/game-dev/` | 遊戲開發與技術美術 | 風之隘口 (折返線), 這棟樓不對勁, 借潮 · 早餐後的第一班潮 (Topple), 光網, knoome 溜搭 |

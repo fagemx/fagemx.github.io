@@ -31,7 +31,7 @@
   <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
   <p class="line">遊戲公司美術部門</p>
   <h1>AD Growth <span>廣告素材交件與營運平台</span></h1>
-  <p class="lede">設計師和行銷照常在 OneDrive 更新製作表。主管每週收到交件統計，想知道哪支廣告改過、影片生成花了多少錢，打開儀表板就能查。</p>
+  <p class="lede">設計師和行銷照常在 OneDrive 更新製作表。主管每週收到交件統計，想知道哪支廣告改過、影片生成花了多少錢，打開儀表板就能查。以下畫面用示意資料呈現部門的工作流程。</p>
   <p>我負責平台的開發與維護。先和主管確認怎麼算一件，再和 AI 程式代理一起實作，請設計師試用。切換資料流程前，<a href="#migration">逐一核對了 24 份 CSV</a>。</p>
   <div class="byline"><span>Python · PostgreSQL · PowerShell · React · Docker · 唯讀 MCP</span></div>
   <nav class="outline" aria-label="本文目錄">
@@ -140,7 +140,7 @@ GROUP BY project, ad_id, media_type</code></pre></div>
 </section>
 <section id="pipeline">
   <h2>讓儀表板和助理共用一份快照</h2>
-  <p>最直接的做法是查一次就開一次原檔。但設計師隨時會改表，兩邊查到的版本可能不同。碰到欄位調整，儀表板和助理還得各改一次。</p>
+  <p>如果儀表板和助理各自開啟 OneDrive 原檔，設計師剛好在兩次查詢之間改了表，主管就可能看到兩個答案。我決定定時擷取快照，整理好再讓兩邊讀同一份資料。</p>
   <p>工作日白天，PowerShell 每半小時把同步到本機的製作表複製一份，留下當時的快照。Python 再把每週任務對到廣告編號，儀表板負責計算，助理透過唯讀 MCP 查詢。</p>
   <figure class="flowchart"><ol><li><b>同事編輯</b><span>OneDrive 持續同步</span></li><li><b>排程擷取</b><span>保留當次檔案快照</span></li><li><b>解析與整理</b><span>週任務、編號對照</span></li><li><b>共用讀取</b><span>儀表板計算、代理查詢</span></li></ol><figcaption>同事剛填的內容要等 OneDrive 先同步，再等下一輪排程。就算每半小時都跑，報表也可能落後更久。</figcaption></figure>
   <p>保留每次的快照會占硬碟空間，好處是出了問題，還能打開當次的檔案看排程讀到了什麼。複製失敗時，腳本會找上一份可用的快照，記下 <code>fallback_snapshot</code>。這時報表還能用，但得留意資料是哪一版。</p>

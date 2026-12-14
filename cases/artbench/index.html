@@ -32,7 +32,7 @@
   <p class="line">遊戲公司美術部門</p>
   <h1>片場工作檯 <span>分鏡與影片提示詞編輯</span></h1>
   <p class="lede">一支廣告分成好幾段。設計師挑好一段表演，往往只想重做下一段。片場工作檯把分鏡、影片提示詞和每次改稿放在同一個專案，方便設計師決定哪一版送去生成影片。</p>
-  <p>我把美術同事改稿的步驟整理成操作流程，和 AI 程式代理一起實作。以下用虛構的八秒廣告《雨夜月台》示範。</p>
+  <p>我把美術同事改稿的步驟整理成操作流程，和 AI 程式代理一起實作。測試時，重做第二段後還得回頭檢查第一段手改的文字有沒有留下來。以下用虛構的八秒廣告《雨夜月台》示範。</p>
   <div class="byline"><span>React · JavaScript · Vite · Python · JSON 與文字檔</span></div>
   <nav class="outline" aria-label="本文目錄"><a href="#editor">改稿畫面</a><a href="#race">回覆晚到</a><a href="#guard">保留台詞</a><a href="#retake">只重做第二段</a><a href="#resume">中斷後接續</a></nav>
 </div>
@@ -68,7 +68,7 @@
 <div class="bench-detail">
 <section id="race">
   <h2>等 AI 回覆時，設計師又多寫了一句</h2>
-  <p>做影片的人在等生成時，常會順手再修一個字。如果把編輯器鎖到 AI 回覆，設計師就得停下來等。讓兩邊都能寫，又得處理舊回覆蓋過新稿的問題。</p>
+  <p>美術同事等 AI 回覆時，常會順手再修一個字。為了讓大家能繼續改稿，我讓後端在送出提示詞前先放開鎖。等回覆到了，再鎖住同一份稿子，核對這段時間有沒有人改過。</p>
   <div class="bench-replay" data-switch="bench-select" data-label="比較兩種寫回順序">
     <div data-choice="途中有人改稿" id="changed">
       <ol>

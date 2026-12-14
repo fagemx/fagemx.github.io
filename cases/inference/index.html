@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>地端推論工作台 ｜ Kai Chen</title>
-<meta name="description" content="用 Next.js 做的工作台，從檔案匯入 40 筆本機推論紀錄，逐筆查詢執行狀態、耗時和異常原因。另附 Ollama 對話摘要的串流實驗。">
+<meta name="description" content="用 Next.js 工作台核對 40 筆本機推論紀錄。另在遠端 H100 NVL 上比較兩款 Qwen 的角色對話，並在本機查出 Ollama 傳回空白的原因。">
 <meta property="og:title" content="地端推論工作台 ｜ Kai Chen">
-<meta property="og:description" content="用 Next.js 做的工作台，從檔案匯入 40 筆本機推論紀錄，逐筆查詢執行狀態、耗時和異常原因。另附 Ollama 對話摘要的串流實驗。">
+<meta property="og:description" content="用 Next.js 工作台核對 40 筆本機推論紀錄。另在遠端 H100 NVL 上比較兩款 Qwen 的角色對話，並在本機查出 Ollama 傳回空白的原因。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/kc.svg">
 <meta property="og:image" content="https://fagemx.github.io/assets/share/inference.jpg">
@@ -17,6 +17,7 @@
 <meta property="og:image:alt" content="地端推論工作台 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-1214">
+<style>#h100 .data-grid table{min-width:0}#h100 .data-grid :is(th,td):not(:first-child){text-align:right;white-space:nowrap}</style>
 <script defer src="../../assets/site.js?v=kai-1214"></script>
 </head>
 <body data-view="inference" data-root="../../">
@@ -35,6 +36,7 @@
 <nav class="outline" aria-label="本文目錄">
   <a href="#workbench">工作台畫面</a>
   <a href="#check">資料核對</a>
+  <a href="#h100">遠端 H100 對話實測</a>
   <a href="#setup">Ollama 串流實驗</a>
   <a href="#fields">漏讀的欄位</a>
   <a href="#results">等待時間</a>
@@ -56,6 +58,24 @@
   <h2>核對檔案、API 和畫面上的數字</h2>
   <p>Node.js API 讀進 40 筆紀錄，逐筆比對都與來源檔相符。再從完成、降級、失敗各挑一筆，用 Playwright 在瀏覽器核對任務編號、狀態、模型、量化方式、三項耗時、品質分數和更新時間。每筆 9 個欄位，<b>共 27 格，全部一致</b>。這批沒有替回答評分，品質欄核對的是畫面有沒有正確顯示「未評分」。</p>
   <p>快速切換任務時，上一筆的更新可能晚到。這部分另外用模擬事件測試。畫面只接受目前任務和版本的下一個序號，重複的更新直接略過，跳號就重新讀取整筆資料。實測檔只含最終結果，沒有即時串流。</p>
+</section>
+<section id="h100">
+  <h2>遠端 H100 實測｜同樣 24 輪角色對話，換個模型再跑一次</h2>
+  <p>替角色對話後端挑模型時，我另外租了一張 H100 NVL，用 vLLM 0.28 跑 Qwen3.6-35B-A3B（MoE）和 Qwen3.8-27B（Dense）。兩次都用同一個虛構角色，分別記下多久收到第一段資料，以及多久能讀回整輪對話紀錄。</p>
+  <p>MoE 一次跑完。Dense 第一次只完成 19 輪，2 輪失敗，剩下 3 輪沒跑。應用程式只記到模型服務出錯，對照連線紀錄才發現遠端關閉了 SSH 通道。我保留這次失敗的紀錄，加上通道監控，換一個空資料庫從頭重跑。</p>
+  <div class="data-grid">
+    <table>
+      <caption>2026 年 9 月 9 日，兩次完整測試的耗時中位數</caption>
+      <thead><tr><th scope="col">量測項目</th><th scope="col">MoE 首跑</th><th scope="col">Dense 重跑</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">完成輪數</th><td>24 / 24</td><td>24 / 24</td></tr>
+        <tr><th scope="row">收到首段 HTTP 回應內容</th><td>1.192 秒</td><td>1.222 秒</td></tr>
+        <tr><th scope="row">讀回這輪紀錄</th><td>1.579 秒</td><td>2.060 秒</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>兩個時間都從送出請求算起。第一段資料可能還沒有台詞，所以表中的 1.2 秒不能當成模型產生第一個 token 或玩家看到第一個字的時間。</p>
+  <p>讀回台詞時，發現 Dense 有一輪把 <code>&lt;/think&gt;</code> 混進正文。MoE 也有一次說「我記下了」，實際上卻沒有寫入。後續容量測試先用 MoE。這輪回答只經過單人初讀，還不足以判斷哪一款更適合演這個角色。</p>
 </section>
 <section id="setup">
   <h2>Ollama 串流實驗｜等了 27 秒，對話框仍是空白</h2>

@@ -28,7 +28,7 @@
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
 <p class="line">開源貢獻 · 原 vm0</p>
 <h1>Okou｜用量報表與任務查詢</h1>
-<p class="lede">Okou 是開源的 AI 代理平台。使用者可以查看代理接了哪些任務、每次執行花了多久，也能在任務進行中追蹤日誌。維護者已合併我提交的 18 筆 PR，這裡挑出其中三筆，從用量報表談起。</p>
+<p class="lede">Okou 是開源的 AI 代理平台。使用者可以查看代理接了哪些任務、每次執行花了多久，也能在任務進行中追蹤日誌。維護者已合併我提交的 <a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">18 筆 PR</a>，這裡挑出其中四筆，從用量報表談起。</p>
 <p>為了減少重複計算，我在用量 API 加入每日彙總。查整天的用量可以直接讀總數，若使用者只想看下午兩點以後的紀錄，就得回到明細。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
@@ -45,6 +45,7 @@
   <a href="#cache"><span aria-hidden="true">03</span>漏掉的日報</a>
   <a href="#polling"><span aria-hidden="true">04</span>日誌更新</a>
   <a href="#joins"><span aria-hidden="true">05</span>清單查詢</a>
+  <a href="#queue"><span aria-hidden="true">06</span>併發名額</a>
 </nav>
 <section id="range">
   <h2>跨了三天，只用到一張日報</h2>
@@ -105,7 +106,15 @@
   <p>省下的是資料庫往返和手動配對名稱的程式碼。這個 PR 沒附測速，也沒新增測試。既有的命令列測試用模擬回應核對清單長相，沒有跑到這段 SQL，所以還不能說一頁快了幾毫秒。</p>
   <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/f63ae575aff0b7d4549abdf141af5ebe05086a7d/turbo/apps/web/app/api/agent/runs/route.ts#L59-L113" target="_blank" rel="noopener noreferrer">原本的批次查詢 ↗</a><a href="https://github.com/okou-ai/okou/blob/e426b595771fc6348a45d5fe843e68c2134af358/turbo/apps/web/app/api/agent/runs/route.ts#L59-L92" target="_blank" rel="noopener noreferrer">兩個左外部聯結 ↗</a><a href="https://github.com/okou-ai/okou/blob/e426b595771fc6348a45d5fe843e68c2134af358/turbo/apps/cli/src/commands/run/__tests__/list.test.ts#L36-L74" target="_blank" rel="noopener noreferrer">既有命令列測試 ↗</a></div>
 </section>
-<div class="linkrow"><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 用量彙總 ↗</a><a href="https://github.com/okou-ai/okou/pull/2716" target="_blank" rel="noopener noreferrer">#2716 日誌更新 ↗</a><a href="https://github.com/okou-ai/okou/pull/2501" target="_blank" rel="noopener noreferrer">#2501 清單查詢 ↗</a><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">已合併 PR ↗</a></div>
+<section id="queue">
+  <h2>一個任務都沒在跑，為什麼還是額滿？</h2>
+  <p>假設帳號一次只能跑一個任務。上一筆建立後一直卡在排隊，清理排程又漏掉了它。原本查詢會把排隊和執行中的任務都算進去，使用者再送一次，仍然會被擋下來。</p>
+  <p>我在 #2445 改了計算併發名額的條件。任務建立滿 <b>15 分鐘</b>仍在排隊（<code>pending</code>），就不再占名額。已經開始執行（<code>running</code>）的任務，跑多久都算。這次只改計數，原任務不會因此被取消。</p>
+  <p>兩個 API 測試都把名額設為一個。第一個先在資料庫放一筆排隊 20 分鐘的紀錄，確認新任務能開始。第二個讓任務先跑起來，再把測試時鐘往前撥 16 分鐘，確認新請求仍然收到 HTTP 429。</p>
+  <p>PR 摘要還留著最初的 24 小時。合併版本的程式和測試採用 15 分鐘。</p>
+  <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/0dc7427a10d4faa382d771664a09b1b0739231c6/turbo/apps/web/src/lib/run/run-service.ts#L24-L85" target="_blank" rel="noopener noreferrer">併發名額查詢 ↗</a><a href="https://github.com/okou-ai/okou/blob/0dc7427a10d4faa382d771664a09b1b0739231c6/turbo/apps/web/app/api/agent/runs/__tests__/route.test.ts#L717-L761" target="_blank" rel="noopener noreferrer">兩個 API 測試 ↗</a></div>
+</section>
+<div class="linkrow"><a href="https://github.com/okou-ai/okou/pull/2587" target="_blank" rel="noopener noreferrer">#2587 用量彙總 ↗</a><a href="https://github.com/okou-ai/okou/pull/2716" target="_blank" rel="noopener noreferrer">#2716 日誌更新 ↗</a><a href="https://github.com/okou-ai/okou/pull/2501" target="_blank" rel="noopener noreferrer">#2501 清單查詢 ↗</a><a href="https://github.com/okou-ai/okou/pull/2445/files" target="_blank" rel="noopener noreferrer">#2445 併發名額 ↗</a><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">已合併 PR ↗</a></div>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
 <footer class="footer"><div class="wrap">

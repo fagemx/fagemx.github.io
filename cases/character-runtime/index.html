@@ -28,7 +28,7 @@
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
 <p class="line">個人原型 · 互動敘事</p>
 <h1><span style="display:inline-block">Character Runtime</span> <span style="display:inline-block">互動劇情後端</span></h1>
-<p class="lede">玩家和 AI 角色對話，可以追問線索，也能換一版回答繼續玩。我和 AI 程式代理一起開發這套後端，讓角色每回合只讀到當下的劇本，並把每版回答和當時的劇情進度存在一起。</p>
+<p class="lede">玩家可以向 AI 角色追問線索，也能換一版回答接著玩。我和 AI 程式代理一起開發這套後端，讓每版回答都保留當時的人物關係和劇情進度。</p>
 <p>測試劇本《雨夜的懷錶》裡，玩家帶著一只停在三點十七分的懷錶來修。修錶師傅宋衡應該先問錶是誰的，再談內蓋的刻字。第一次試玩，他一開口就把刻字念了出來。</p>
 <aside class="brief" aria-label="調整後的劇本測試">
   <dl>
@@ -47,7 +47,7 @@
 </nav>
 <section id="separation">
   <h2>第一輪的劇本先拿掉刻字</h2>
-  <p>原本的提示詞寫著要慢慢透露線索，演宋衡的模型卻從開場就讀得到刻字。後來把發劇本的工作交給後端，另由記錄員讀取對話，提出劇情進度的修改建議。</p>
+  <p>提示詞已經寫了要慢慢透露線索，演宋衡的模型卻從開場就看得到刻字。我決定改由後端分輪發劇本，再讓記錄員讀完對話，提出劇情進度的修改建議。</p>
   <figure class="flowchart">
     <ol>
       <li><b>發劇本</b><span>伺服器讀取上一輪進度，選出這一輪能給的線索。</span></li>

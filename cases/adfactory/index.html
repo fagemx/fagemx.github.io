@@ -43,8 +43,8 @@
   <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
   <p class="line">遊戲公司美術部門</p>
   <h1>AdFactory <span>AI 廣告製作與審片工具</span></h1>
-  <p class="lede">我在遊戲公司為美術團隊開發了 AdFactory。設計師選一則廣告文案，試排分鏡，再決定哪些鏡頭交給 AI 拍。審片時，想換掉主角的一個表情，可以直接在畫面上圈出來。</p>
-  <div class="byline"><span>系統設計、開發、部署與使用者教學</span><span>Python · MCP · 影音剪輯</span></div>
+  <p class="lede">設計師在 AdFactory 裡挑文案、排分鏡，確認生成點數後再把選好的鏡頭交給 AI 拍。審片時，想改主角的一個表情，可以直接在畫面上圈出來。</p>
+  <div class="byline"><span>我設計了這套工具，和 AI 程式代理一起開發，部署到部門主機後再教同事使用。</span><span>Python · MCP · 影音剪輯</span></div>
   <nav class="outline" aria-label="本文目錄">
     <a href="#storyboard">分鏡選版</a><a href="#review">審片標記</a><a href="#cut">廣告實例</a><a href="#upload">上線回饋</a>
   </nav>
@@ -70,7 +70,7 @@
     <h2>「取畫這一鏡，再多留半秒。」</h2>
     <p>設計師在第 4.45 秒暫停，圈出男子手上的畫框。希望取畫多留半秒、空牆少半秒，片長維持八秒。配樂要在哪裡停，可以另留一條意見。</p>
     <h3>重剪後，標記會落在哪裡？</h3>
-    <p>取畫是第三鏡，從第 4 秒開始。系統會記住鏡頭編號和鏡內位置，這次標記在開鏡後 0.45 秒。試著延長這一鏡，再換成延長前一鏡，看看標記有什麼不同。</p>
+    <p>為了讓圈選跟著重剪走，我把鏡頭編號和鏡內時間一起存下來。取畫是第三鏡，從第 4 秒開始，圈選落在開鏡後 0.45 秒。試著延長這一鏡，再換成延長前一鏡，看看標記有什麼不同。</p>
     <div class="ad-marker" id="marker">
       <div class="ad-options" role="group" aria-label="模擬不同的剪輯操作" hidden>
         <button type="button" data-mark="original" aria-pressed="true">原版</button>
