@@ -331,7 +331,11 @@ meter::-moz-meter-bar{background:var(--green);border-radius:4px}
 .device:hover img,.device:focus-visible img{border-color:var(--green)}
 .device figcaption{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.6}
 .board-preview{margin-block:26px}
-.board-switch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.board-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.board-preview .board-all{display:inline-block;white-space:nowrap}
+.board-cut{margin-top:16px;border-block:1px solid var(--rule)}
+.board-cut summary{color:var(--green)}
+.board-cut p{padding-block:12px 18px}
 .board-switch button{min-height:44px;padding:6px 14px;font-size:15px;border:0;color:var(--ink);background:var(--soft)}
 .board-switch button:hover{text-decoration:underline}
 .board-switch button[aria-pressed="true"]{background:var(--green);color:var(--button)}

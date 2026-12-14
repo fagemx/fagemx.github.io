@@ -11,7 +11,7 @@
 <meta property="og:description" content="給廣告設計師的分鏡與修圖工作台。從劇本和角色素材批次出圖，在圖庫裡保留背景、調整造型，重跑分鏡時分開處理不同批次的結果。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../../assets/site.css?v=boards-1">
+<link rel="stylesheet" href="../../assets/site.css?v=boards-2">
 <script defer src="../../assets/site.js?v=tracks-1"></script>
 </head>
 <body data-view="conversapix" data-root="../../">
@@ -23,15 +23,22 @@
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
 <p class="line">部門內部工具</p>
 <h1>ConversaPix｜AI 分鏡與圖像編輯</h1>
-<p class="lede">做廣告時，設計師常常選好了背景，還想再試幾套人物造型。我把分鏡、生圖和修圖放進同一套工作台，讓設計師從劇本開始，挑出想用的畫面，再動手修局部。</p>
-<p>我負責把美術製作的步驟整理成操作流程，和 AI 程式代理一起開發。哪些畫面要保留、哪一鏡要重來，交給設計師看過再決定。</p>
+<p class="lede">廣告分鏡排好後，設計師常想試試另一個角度，或是留下背景，只換人物的造型。ConversaPix 把每一版都留在原來那一鏡，方便來回比較。</p>
+<p>我負責梳理部門的製作流程，和 AI 程式代理一起開發分鏡、批次出圖和局部修圖功能，也把設計師常用的操作整理成站內教學。</p>
 <figure class="board-preview" id="board">
+  <h2>第二鏡，觀眾該看誰？</h2>
+  <p>「那他現在開保時捷了吧？」阿凱笑著問。小琪回話時，要讓觀眾看見阿凱有多期待，還是看見小琪連頭都沒抬？下面的分鏡板只換第二鏡，其餘三鏡照舊。</p>
   <div class="board-switch" role="group" aria-label="切換第二鏡的版本" hidden>
-    <button type="button" aria-pressed="false" data-shot="pier">第 2 版 · 碼頭等候</button>
-    <button type="button" aria-pressed="true" data-shot="canal">第 3 版 · 水街出發</button>
+    <button type="button" aria-pressed="false" data-shot="a">A · 阿凱等回答</button>
+    <button type="button" aria-pressed="true" data-shot="b">B · 小琪滑手機</button>
   </div>
-  <a href="board.png" class="board-zoom" aria-label="放大目前選取的分鏡"><img src="board.png" width="1456" height="784" alt="第一鏡在早餐店，第二鏡騎上小鯨穿過水街。" fetchpriority="high"></a>
-  <figcaption>用 ConversaPix 的分鏡卡與控制列示範換版。畫面取自個人遊戲《借潮》，未連接生圖服務。 <a href="board-full.png">看完整四鏡 ↗</a></figcaption>
+  <a href="board.png?v=ep01" class="board-zoom" aria-label="放大目前選取的分鏡"><img src="board.png?v=ep01" width="1456" height="784" alt="第一鏡阿凱笑著問話，第二鏡小琪低頭滑手機。" fetchpriority="high"></a>
+  <figcaption>用個人動畫《台灣敘事》第一集第六場的兩版試剪，示範 ConversaPix 分鏡換版。動畫由 Channel Studio 製作。 <a href="board-full.png?v=ep01" class="board-all">看完整四鏡 ↗</a></figcaption>
+  <details class="board-cut">
+    <summary>看這段最後怎麼剪 · 13 秒</summary>
+    <video controls playsinline preload="none" poster="counter.jpg" width="1280" height="720" src="change.mp4" aria-label="台灣敘事第一集第六場，含對白和中文字幕。阿凱等小琪回話，小琪只提醒他拿找零。"></video>
+    <p>這段保留了 B 版的停頓。小琪說完話，鏡頭才切回阿凱僵住的笑臉。等她終於抬頭，卻只是要提醒他拿找零。</p>
+  </details>
 </figure>
 <aside class="brief" aria-label="工作台功能">
   <dl>
@@ -111,12 +118,18 @@
   const controls = document.querySelector('.board-switch');
   const preview = document.querySelector('.board-zoom');
   const frame = preview.querySelector('img');
+  const all = document.querySelector('.board-all');
+  const cut = document.querySelector('.board-cut');
+  cut.addEventListener('toggle', () => {
+    if (!cut.open) cut.querySelector('video').pause();
+  });
   const choices = controls.querySelectorAll('button');
   choices.forEach(choice => choice.addEventListener('click', () => {
-    const pier = choice.dataset.shot === 'pier';
+    const versionA = choice.dataset.shot === 'a';
     choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
-    preview.href = frame.src = pier ? 'board-pier.png' : 'board.png';
-    frame.alt = pier ? '第一鏡在早餐店，第二鏡站在碼頭看小鯨。' : '第一鏡在早餐店，第二鏡騎上小鯨穿過水街。';
+    preview.href = frame.src = versionA ? 'board-a.png' : 'board.png?v=ep01';
+    frame.alt = versionA ? '第一鏡阿凱笑著問話，第二鏡留在他臉上等回應。' : '第一鏡阿凱笑著問話，第二鏡小琪低頭滑手機。';
+    all.href = versionA ? 'board-a-full.png' : 'board-full.png?v=ep01';
   }));
   controls.hidden = false;
 })();
