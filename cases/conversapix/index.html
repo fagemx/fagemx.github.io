@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css?v=boards-2">
+<link rel="stylesheet" href="tutorial.css">
 <script defer src="../../assets/site.js?v=tracks-1"></script>
 </head>
 <body data-view="conversapix" data-root="../../">
@@ -43,14 +44,15 @@
 <aside class="brief" aria-label="工作台功能">
   <dl>
     <div><dt>分鏡製作</dt><dd>從角色庫和場景庫指定參考圖，逐鏡確認構圖，再批次出圖。</dd></div>
-    <div><dt>團隊教學</dt><dd>把 8 項圖庫編輯工具和 4 套常用流程整理成站內教學，設計師操作時可以直接查。</dd></div>
+    <div><dt>教學中心</dt><dd>設計師和 AI 助理共用 31 份教材。設計師可以照著步驟操作，也能邊讀邊問。<a href="#operations">看實際畫面</a></dd></div>
   </dl>
   <div class="byline"><span>React、TypeScript、Express、PostgreSQL、MinIO、RunningHub（ComfyUI）</span></div>
 </aside>
 <nav class="outline" aria-label="本文目錄">
   <a href="#workflow">設計師怎麼改圖</a>
   <a href="#batch">試跑兩批分鏡</a>
-  <a href="#operations">教學與維運</a>
+  <a href="#operations">教學中心與 AI 助理</a>
+  <a href="#deployment">部署與維護</a>
 </nav>
 <section id="workflow">
   <h2>換一套造型，保留選好的背景</h2>
@@ -110,10 +112,75 @@
 </section>
 <section id="operations">
   <h2>把教學放在工作台裡</h2>
-  <p>設計師知道要去背時，可以直接查工具怎麼用。手上只有一張要改的圖，也可以從想做的事找教學。工作台裡有四套流程可跟著做，分別是 AI 分鏡、移除雜物、放大增強和組合重繪。</p>
-  <p>部門使用的版本以 Docker Compose 部署，PostgreSQL 存分鏡紀錄，MinIO 放圖片。啟動時先等資料庫和儲存服務通過健康檢查，再啟動應用程式。維運文件另列了查看服務狀態、備份和還原資料庫的步驟。</p>
+  <p>「去背後，頭髮邊緣還是有鋸齒。」設計師看得出哪裡要修，卻未必知道該找「摳圖」還是「細節修復」。教學中心左欄列出 8 項圖庫工具和 4 套常用流程。還拿不定主意，也能在右欄直接問。</p>
+  <figure class="tutorial-tour" data-view="all">
+    <div class="tutorial-choices" role="group" aria-label="放大教學中心的不同區域" hidden>
+      <button type="button" data-view="all" aria-pressed="true">全畫面</button>
+      <button type="button" data-view="tools" aria-pressed="false">工具目錄</button>
+      <button type="button" data-view="tasks" aria-pressed="false">工作流程</button>
+      <button type="button" data-view="help" aria-pressed="false">AI 助理</button>
+    </div>
+    <div class="tutorial-stage">
+      <a href="tutorial.png" class="tutorial-window" aria-label="開啟教學中心完整原圖">
+        <img src="tutorial.png" width="2880" height="1800" loading="lazy" alt="ConversaPix 教學中心。左欄是工具和工作流程，中間是教學閱讀區，右欄是 AI 助理與常見提問。">
+      </a>
+      <div class="tutorial-notes" aria-live="polite" aria-atomic="true" hidden>
+        <div data-note="tools" hidden>
+          <h3>髮絲要留多少？</h3>
+          <p>一般去背可以交給系統。碰到細髮或半透明物件，就改用「摳圖」，用綠筆標出要留的部分、紅筆標出要去掉的部分。邊緣還有鋸齒，再用「細節修復」的小筆刷處理。</p>
+        </div>
+        <div data-note="tasks" hidden>
+          <h3>只想移除一個路人</h3>
+          <p>「移除雜物」教學把兩種做法放在一起。整張圖都要清掉路人，可以先試快速修圖。只想拿掉角落那一位，就用細節修復塗出範圍，再清空描述，免得模型又畫出一個人。</p>
+        </div>
+        <div data-note="help" hidden>
+          <h3>讀到一半，直接問</h3>
+          <p>在右欄提問時，畫面中央的教學會留在原位。助理會帶上正在看的篇名和摘要。回答下方列出參考文章，點選來源就能打開原來的圖文步驟。</p>
+        </div>
+      </div>
+    </div>
+    <figcaption><span>教學中心實際畫面</span><a href="tutorial.png">放大原圖 ↗</a></figcaption>
+  </figure>
+  <h3>同一句話，從哪一頁問有差</h3>
+  <p>拿右欄的「邊緣有鋸齒怎麼辦？」試一次。從首頁問，光靠關鍵字找不到文章。讀到「摳圖工具」時再問，系統就會優先把這篇交給助理。</p>
+  <div class="data-grid tutorial-results">
+    <table>
+      <thead><tr><th scope="col">提問位置</th><th scope="col">問題</th><th scope="col">先選到的教材</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">首頁</th><td>邊緣有鋸齒怎麼辦？</td><td>沒找到</td></tr>
+        <tr><th scope="row">摳圖工具</th><td>邊緣有鋸齒怎麼辦？</td><td>摳圖工具</td></tr>
+        <tr><th scope="row">首頁</th><td><strong>髮絲</strong>邊緣有鋸齒怎麼辦？</td><td>摳圖工具</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="privacy">這次在本機測試助理如何依照閱讀位置和關鍵字選文，未呼叫模型生成回答。</p>
+  <details class="tutorial-method">
+    <summary>31 份教材，怎麼同時給設計師和助理用？</summary>
+    <p>每篇教學都寫明適用時機、操作步驟和常見問題，另外收錄設計師慣用的詞。像「髮絲」就登記在「摳圖工具」底下，所以從首頁提問也找得到。</p>
+    <p>前端把教材排成圖文說明。後端讀同一批檔案，整理出摘要、技巧和步驟標題。遇到複雜問題，模型還能從目錄補選文章。合併去重後，最多帶入 4 篇，參考連結由後端依文章編號建立。</p>
+    <p>比對前端目錄和後端索引，31 份教材的編號與標題都一致。後來給開發者用的「AI 協作開發指南」也沿用了這套三欄設計。</p>
+  </details>
+</section>
+<section id="deployment">
+  <h2>部門部署與維護</h2>
+  <p>部門使用的版本以 Docker Compose 部署。PostgreSQL 存分鏡紀錄，MinIO 放圖片。兩邊都通過健康檢查後，應用程式才啟動。維運文件列出檢查服務狀態、備份和還原資料庫的步驟。</p>
 </section>
 <script>
+(() => {
+  const tour = document.querySelector('.tutorial-tour');
+  const choices = tour.querySelector('.tutorial-choices');
+  const notes = tour.querySelector('.tutorial-notes');
+  const buttons = choices.querySelectorAll('button');
+  const panels = notes.querySelectorAll('[data-note]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const view = button.dataset.view;
+    tour.dataset.view = view;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    panels.forEach(panel => panel.hidden = panel.dataset.note !== view);
+    notes.hidden = view === 'all';
+  }));
+  choices.hidden = false;
+})();
 (() => {
   const controls = document.querySelector('.board-switch');
   const preview = document.querySelector('.board-zoom');
