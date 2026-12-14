@@ -10,9 +10,14 @@
 <meta property="og:title" content="AD Growth · 廣告素材交件與營運平台 ｜ Kai Chen">
 <meta property="og:description" content="遊戲公司美術部門的交件平台。從設計師原有的 OneDrive 製作表整理週報，分開統計新交件與舊稿更新，讓主管從儀表板追到每一支廣告。">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="../../assets/site.css?v=tracks-2">
-<script defer src="../../assets/site.js?v=tracks-1"></script>
+<link rel="icon" type="image/svg+xml" href="../../assets/kc.svg">
+<meta property="og:image" content="https://fagemx.github.io/assets/share/pgs-mis.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AD Growth · 廣告素材交件與營運平台 ｜ Kai Chen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/site.css?v=kai-1214">
+<script defer src="../../assets/site.js?v=kai-1214"></script>
 <link rel="stylesheet" href="growth.css">
 <script defer src="growth.js"></script>
 </head>
@@ -30,7 +35,7 @@
   <p>我負責平台的開發與維護。先和主管確認怎麼算一件，再和 AI 程式代理一起實作，請設計師試用。切換資料流程前，<a href="#migration">逐一核對了 24 份 CSV</a>。</p>
   <div class="byline"><span>Python · PostgreSQL · PowerShell · React · Docker · 唯讀 MCP</span></div>
   <nav class="outline" aria-label="本文目錄">
-    <a href="#count">交件計算</a><a href="#judgment">主管判斷</a><a href="#cost">影片與點數</a><a href="#pipeline">共用快照</a><a href="#migration">上線對帳</a><a href="#incident">同步異常</a><a href="#handover">交接演練</a><a href="#query">中文查週報</a>
+    <a href="#count">交件計算</a><a href="#judgment">主管判斷</a><a href="#cost">影片與點數</a><a href="#pipeline">共用快照</a><a href="#migration">上線對帳</a><a href="#incident">同步測試</a><a href="#handover">交接演練</a><a href="#query">中文查週報</a>
   </nav>
 </div>
 <section class="growth-pair" id="count">
@@ -166,11 +171,16 @@ GROUP BY project, ad_id, media_type</code></pre></div>
   </div>
 </section>
 <section id="incident">
-  <h2>排程跑了兩天，複製的都是舊檔</h2>
-  <p>有一次，同事填了新編號，報表卻一直沒顯示。當時的紀錄裡，兩份本機副本都停在兩天前，排程每輪卻都寫著 <code>copied</code>。腳本確實複製了檔案，只是檔案早就沒更新了。</p>
-  <div class="data-grid"><table aria-label="用一個新編號比對版本的例子"><thead><tr><th scope="col">核對哪一站</th><th scope="col">發現的線索</th><th scope="col">下一個判斷</th></tr></thead><tbody><tr><th scope="row">同事的原檔</th><td>查得到新編號</td><td>確認已經填過</td></tr><tr><th scope="row">排程讀的本機副本</th><td>還停在舊版</td><td>往同步程序查</td></tr><tr><th scope="row">同一輪的快照</th><td>與本機副本相同</td><td>複製成功也會帶入舊值</td></tr><tr><th scope="row">重新整理後的報表</th><td>缺少的編號已出現</td><td>再與原檔核對</td></tr></tbody></table></div>
-  <p>當時重啟同步程式也沒用。重新取得完整副本，再跑一次整理，缺的編號才補回來。紀錄裡還有幾個檔案的修改時間異常，光看日期容易誤判，得拿剛填的編號核對。資料恢復了，至於同步為什麼停住，當時沒查出來。</p>
-  <p>如果再做一次，我會分開記錄排程上次成功的時間，以及原檔上次有新內容的時間。平日兩天沒動靜就值得看一下，週末可以放寬。</p>
+  <h2>排程都跑完了，報表怎麼還少一筆？</h2>
+  <p>上面的交件流程來自團隊實際使用的平台。為了測試同步中斷時報表會顯示什麼，我和 AI 代理另外做了一個原型，用<strong>合成資料</strong>模擬本機副本落後兩天的情況。</p>
+  <p>測試裡，原檔已經到第 4 版，本機只收到第 3 版。排程連跑兩次都成功，因為它每次都能讀到檔案。主管如果只看排程完成時間，可能會把兩天前的件數當成今天的進度。</p>
+  <div class="data-grid"><table aria-label="合成資料測試中的版本核對與報表狀態"><thead><tr><th scope="col">測試情境</th><th scope="col">報表狀態</th><th scope="col">怎麼判斷</th></tr></thead><tbody>
+    <tr><th scope="row">本機停在第 3 版</th><td>落後 48 小時</td><td>比對來源和本機版本，保留上次核對成功的時間</td></tr>
+    <tr><th scope="row">收到第 4 版，卻缺第 3 版</th><td>資料落後</td><td>只能確認到連續收齊的第 2 版</td></tr>
+    <tr><th scope="row">讀不到來源版本清單</th><td>無法核對</td><td>即使本機檔案可讀，也不能確認資料是否齊全</td></tr>
+    <tr><th scope="row">補齊副本後再跑一次</th><td>已同步</td><td>確認版本一致，再核對第 4 版的週報件數</td></tr>
+  </tbody></table></div>
+  <p>所以原型把三個時間分開顯示。排程何時完成，方便維護的人查作業。來源何時更新、報表最後核對到何時，才是主管決定要不要採用這份週報的依據。</p>
 </section>
 <section id="time">
   <h2>補縮圖也會改到資料夾的日期</h2>

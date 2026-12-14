@@ -10,12 +10,13 @@ Static HTML for GitHub Pages. Open `index.html` directly or serve the repository
 | `/fullstack/` | Backend & Full-Stack | 片場工作檯 (React + Python editing workflow), studio-hub, knoome, Okou |
 | `/creative/` | Creative Technologist | Channel Studio (two London openings), AdFactory, 片場工作檯 (direction and shot reuse), Short-drama editing |
 | `/game-dev/` | 遊戲開發與技術美術 | 風之隘口 (折返線), 這棟樓不對勁, 借潮 · 早餐後的第一班潮 (Topple), 光網, knoome 溜搭 |
+| /en/ | English selection | AdFactory, AD Growth, studio-hub, SentinelOps and Okou contributions |
 
 The game portfolio uses a pinned game index and five deep links (`#wind`, `#building`, `#topple`, `#lightnet`, `#knoome`). Four are development builds. The playable links go through knoome or straight to 一吋里. The creative route focuses on directing, editing and video production.
 
 Navigation is grouped by audience. 企業工程 includes AI 應用, FDE, AI 研發 and 全端. 創意技術 includes 廣告與影片製作 (/creative/) and 遊戲開發與技術美術 (/game-dev/). The top switch shows both groups, with only the active group’s role links. A separate section before contact links to the other group and a specific chapter. Case footers have one link to the other group. Share the relevant route directly. Keep game showcases out of enterprise landing pages.
 
-Shared projects keep a single case URL. Use the via query parameter on incoming links to preserve the selected menu and return path, with sessionStorage as a fallback. The 片場工作檯 links go to #race or #retake. The knoome introduction follows the selected group and all six chapters remain accessible.
+Shared projects keep a single case URL. Use the via query parameter on incoming links to preserve the selected menu and return path, with a deterministic fallback based on the linked case or knoome chapter. A previous tab visit never chooses the return path. The 片場工作檯 links go to #race or #retake. The knoome introduction follows the selected group and all six chapters remain accessible.
 
 Project case pages
 - cases/artbench/ — The FDE dashboard and this editing workspace are different views of departmental work. Full-stack focuses on draft saving, guarded prompt updates and a concurrent edit test. Creative links to #retake for direction and partial storyboard regeneration. The three UI captures contain a fictional story and a fixed response. Check interface clearance before publishing.
@@ -38,6 +39,12 @@ Game media sources
 - The Lightnet images show the same beat in two art styles from the v14-pixel build. The 45ms freeze is defined in `src/v14/conductor/director.js`.
 - Use `?via=game-dev` for links into knoome from the game page. The website route is independent of the in-app 溜搭 menu.
 
-The London comparison on the creative and Channel Studio pages uses two excerpts of the same personal master, frames 120–231 (original narrative start) and 0–119 (added opening), at 24 fps. Neither excerpt is a separate pre-edit master. No audience improvement is claimed.\n\nThe five short previews under `assets/reel/` each use the first eight seconds of a local Channel Studio master. They play on request. The posters are stills from the same five films. Check publishing clearance before deploying the clips.
+The London comparison on the creative and Channel Studio pages uses two excerpts of the same personal master, frames 120–231 (original narrative start) and 0–119 (added opening), at 24 fps. Neither excerpt is a separate pre-edit master. No audience improvement is claimed.
+
+The five short previews under `assets/reel/` each use the first eight seconds of a local Channel Studio master. They play on request. The posters are stills from the same five films. Check publishing clearance before deploying the clips.
 
 The two ZeroField images are unmodified assets from [ZeroField Studio](https://github.com/fagemx/ZeroField/tree/61fe3c212807288e4b5100559284bbed26886bdb/docs/media). Internal system examples use synthetic data and generic identifiers; do not include confidential company metrics, employer job codes, or contact details beyond the approved email.
+
+## Public links and previews
+
+The six Chinese entry points link to the English selection. English links carry ?via=en to the original Chinese case. Keep the dedicated email and GitHub visible. Do not link application PDFs or phone numbers. Each public index uses a 1200 × 630 JPEG in assets/share and the shared assets/kc.svg favicon. Preview cards are metadata only. The AD Growth sync delay is a synthetic test, separate from the department deployment.

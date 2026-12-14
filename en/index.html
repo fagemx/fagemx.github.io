@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kai Chen · AI Application Engineer</title>
+<meta name="description" content="Tools I built for a game studio’s art team, two backend projects, and my contributions to Okou.">
+<meta property="og:title" content="Kai Chen · AI Application Engineer">
+<meta property="og:description" content="Production tools for a game studio, a Go job queue, AI evaluations and contributions to Okou.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/kc.svg">
+<meta property="og:image" content="https://fagemx.github.io/assets/share/en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kai Chen · AI Application Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="zh-Hant" href="../index.html">
+<link rel="stylesheet" href="../assets/site.css?v=kai-1214">
+<script defer src="../assets/site.js?v=kai-1214"></script>
+</head>
+<body class="portfolio" data-view="en" data-root="../" id="top">
+<header class="head"><div class="wrap">
+  <nav class="track-switch" aria-label="Language"><span class="track-name" aria-current="page">English</span><a class="switch-track" href="../index.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+  <nav class="routes" aria-label="Selected work"><a href="#cases">Studio tools</a><a href="#catalog">Projects</a><a href="#opensource">Open source</a></nav>
+  <nav class="jump" aria-label="Contact"><a href="#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<header class="mast">
+  <div class="identity">
+    <h1>Kai Chen</h1>
+    <div class="role"><strong>AI Application Engineer</strong><span>Python · TypeScript · Go</span></div>
+  </div>
+  <div class="intro">
+    <p>I build software for creative teams. At a game studio in Taiwan, I worked with artists on the tools they used to plan and review ads. I also built the dashboard their manager used to track weekly deliveries.</p>
+    <p>Okou has merged <a href="#opensource">18 of my pull requests</a>.</p>
+    <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="../index.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+  </div>
+</header>
+<section id="cases" class="tools" aria-label="Tools used by the studio’s art team">
+  <article>
+    <a class="device" href="../cases/adfactory/index.html?via=en" hreflang="zh-Hant">
+      <figure>
+        <img src="../cases/adfactory/storyboard.png" width="1920" height="1095" fetchpriority="high" alt="AdFactory storyboard with three takes for the third shot and a panel for revision notes.">
+        <figcaption>My own short film about the Mona Lisa theft, open in AdFactory.</figcaption>
+      </figure>
+      <h2>AdFactory<span>Ad production and review · Python, MCP</span></h2>
+    </a>
+    <p>For one fashion ad, the photographer had to press the shutter too soon and catch the model facing away. We already had that shot. All we needed was the <strong>1.3 seconds</strong> it took her to turn and glare at the camera.</p>
+    <p>We reused four of the five clips. In the review tool, a designer can mark a change on the rough cut. If the previous shot gets longer, the mark moves with the footage.</p>
+    <a class="read" href="../cases/adfactory/index.html?via=en#cut" hreflang="zh-Hant">See the edit breakdown (Chinese) →</a>
+  </article>
+  <article>
+    <a class="device" href="../cases/pgs-mis/index.html?via=en" hreflang="zh-Hant">
+      <figure>
+        <img src="../cases/pgs-mis/delivery.png" width="1600" height="860" alt="Weekly report separating first deliveries from resizes and revisions.">
+        <figcaption>AD Growth dashboard with sample data.</figcaption>
+      </figure>
+      <h2>AD Growth<span>Production reporting · Python, PostgreSQL, React</span></h2>
+    </a>
+    <p>It’s Monday and a designer has resized last week’s ad. Should it count toward this week’s total? The manager and I agreed to count each creative once, on its first accepted delivery.</p>
+    <p>The team kept editing its OneDrive sheets. A job took snapshots every half hour during business hours so the dashboard and AI assistant could read the same version. Before switching pipelines, I compared <strong>24 CSV outputs</strong>. Only paths and run times differed.</p>
+    <a class="read" href="../cases/pgs-mis/index.html?via=en#migration" hreflang="zh-Hant">See the migration checks (Chinese) →</a>
+  </article>
+</section>
+<section class="own" id="catalog" aria-labelledby="project-title">
+  <h2 id="project-title">Personal projects</h2>
+  <article class="storyline product">
+    <h2><a href="../cases/studio-hub/index.html?via=en" hreflang="zh-Hant">studio-hub</a><span>Video job queue · Go, PostgreSQL, Redis</span></h2>
+    <div>
+      <p>Several video jobs can spend credits from the same wallet. The service reserves credits when a job enters the queue. A PostgreSQL transaction locks the wallet row and records the reservation in the ledger.</p>
+      <p>In a concurrency test, <strong>50 requests</strong> each tried to reserve 7 credits from a balance of 100. Fourteen succeeded, 36 were declined, and 2 credits remained available.</p>
+      <a class="read" href="../cases/studio-hub/index.html?via=en#ledger" hreflang="zh-Hant">Check the ledger (Chinese) →</a>
+    </div>
+  </article>
+  <article class="storyline product">
+    <h2><a href="../cases/sentinel-ops/index.html?via=en" hreflang="zh-Hant">SentinelOps</a><span>Operations assistant · FastAPI, PostgreSQL, Ollama</span></h2>
+    <div>
+      <p>The assistant can cite a real log entry and still propose a change to the wrong target. I worked with coding agents to test a rule that checks whether the user actually asked for the change.</p>
+      <p>Across three runs of nine prompts, unwanted proposals fell from <strong>14 to 4</strong>. The rule still missed the target mismatch in all three runs, so I left it off by default. An administrator has to approve any change.</p>
+      <a class="read" href="../cases/sentinel-ops/index.html?via=en#results" hreflang="zh-Hant">Compare the model responses (Chinese) →</a>
+    </div>
+  </article>
+</section>
+<section class="shelf upstream" id="opensource">
+  <h2 id="notes">Open source</h2>
+  <div>
+    <p>The maintainers of Okou, formerly vm0, merged <a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">18 of my pull requests</a>. Here are three changes you can read on GitHub.</p>
+    <ul>
+      <li><a href="https://github.com/okou-ai/okou/pull/2501"><b>#2501</b><span>Fetch the run list in one SQL query instead of up to three.</span></a></li>
+      <li><a href="https://github.com/okou-ai/okou/pull/2587"><b>#2587</b><span>Keep morning usage out of an afternoon report.</span></a></li>
+      <li><a href="https://github.com/okou-ai/okou/pull/2529"><b>#2529</b><span>Add nine tests for a storage webhook.</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer id="contact" class="wrap signoff"><p>Kai Chen</p><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="https://github.com/fagemx">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

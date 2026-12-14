@@ -3,7 +3,7 @@
   const body = document.body;
   const root = body.dataset.root;
   const view = body.dataset.view;
-  const landings = ['fde','rd','fullstack','creative','game-dev'];
+  const landings = ['fde','rd','fullstack','creative','game-dev','en'];
   function path(name) {
     return root + (name ? name + '/' : '') + (location.protocol === 'file:' ? 'index.html' : '');
   }
@@ -36,13 +36,19 @@
   let entry = view;
   if (!isLanding) {
     const via = new URLSearchParams(location.search).get('via');
-    let previous;
-    try { previous = sessionStorage.getItem('portfolio-route'); } catch {}
-    const gameLink = view === 'knoome' && ['#games','#village','#roommates','#play'].includes(location.hash);
-    const defaultEntry = gameLink ? 'game-dev' : view === 'channel-studio' ? 'creative' : 'home';
-    entry = validEntry(via) ? via : validEntry(previous) ? previous : defaultEntry;
+    // A shared URL must work the same way in a fresh tab and after browsing the games.
+    const defaults = new Map([
+      ['artbench','fullstack'], ['studio-hub','fullstack'], ['okou','fullstack'],
+      ['pgs-mis','fde'], ['zerofield','creative'], ['channel-studio','creative'],
+      ['sentinel-ops','rd'], ['inference','rd'], ['agent-delivery','rd']
+    ]);
+    const chapters = new Map([
+      ['#games','game-dev'], ['#village','game-dev'], ['#roommates','game-dev'],
+      ['#play','game-dev'], ['#delivery','fde'], ['#claims','rd'], ['#receipts','fullstack']
+    ]);
+    const chapter = view === 'knoome' ? chapters.get(location.hash) : null;
+    entry = validEntry(via) ? via : chapter || defaults.get(view) || 'home';
   }
-  try { sessionStorage.setItem('portfolio-route',entry); } catch {}
   body.dataset.entry = entry;
   const track = ['creative','game-dev'].includes(entry) ? 'creative' : 'engineering';
   document.querySelectorAll('[data-track-only]').forEach(el => {
@@ -53,7 +59,7 @@
     const casesRoot = new URL(root + 'cases/',location.href);
     document.querySelectorAll('a[href^="../"]').forEach(a => {
       const url = new URL(a.href);
-      if (url.pathname.startsWith(casesRoot.pathname)) {
+      if (url.pathname.startsWith(casesRoot.pathname) && /\/(?:index\.html)?$/.test(url.pathname) && !url.searchParams.has('via')) {
         url.searchParams.set('via',entry);
         a.href = url.href;
       }
@@ -61,6 +67,17 @@
     document.querySelectorAll('[data-return]').forEach(link => {
       link.href = path(entry === 'home' ? '' : entry) + link.dataset.return;
     });
+    if (entry === 'en') {
+      const labels = {'#cases':'Studio tools', '#catalog':'Projects', '#notes':'Open source', '#contact':'Contact'};
+      document.querySelectorAll('.head nav [data-return]').forEach(link => {
+        if (labels[link.dataset.return]) link.textContent = labels[link.dataset.return];
+      });
+      document.querySelectorAll('.return, .next [data-return]').forEach(link => {
+        link.textContent = '← English portfolio';
+        if (view === 'studio-hub' || view === 'sentinel-ops') link.hash = 'catalog';
+      });
+      document.documentElement.classList.add('from-en');
+    }
     if (entry === 'game-dev') {
       const nav = document.querySelector('.head nav');
       const labels = {'#cases':'遊戲開發', '#catalog':'遊戲目錄', '#notes':'試作筆記'};

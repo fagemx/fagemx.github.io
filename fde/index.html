@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Kai Chen · FDE 與 AI 導入</title>
+<title>Kai Chen · FDE 與企業 AI 導入</title>
 <meta name="description" content="在遊戲公司美術部門導入 AD Growth。設計師照常用 OneDrive，主管從儀表板看新交件與修稿，AI 助理也讀同一份快照。更換流程時，逐一核對 24 份 CSV。">
-<meta property="og:title" content="Kai Chen · FDE 與 AI 導入">
+<meta property="og:title" content="Kai Chen · FDE 與企業 AI 導入">
 <meta property="og:description" content="在遊戲公司美術部門導入 AD Growth。設計師照常用 OneDrive，主管從儀表板看新交件與修稿，AI 助理也讀同一份快照。更換流程時，逐一核對 24 份 CSV。">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="../assets/site.css?v=tracks-2">
-<script defer src="../assets/site.js?v=tracks-1"></script>
+<link rel="icon" type="image/svg+xml" href="../assets/kc.svg">
+<meta property="og:image" content="https://fagemx.github.io/assets/share/fde.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kai Chen · FDE 與企業 AI 導入">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/site.css?v=kai-1214">
+<script defer src="../assets/site.js?v=kai-1214"></script>
 <link rel="stylesheet" href="../cases/pgs-mis/growth.css">
 <script defer src="../cases/pgs-mis/growth.js"></script>
 </head>
@@ -23,10 +28,20 @@
   <nav class="jump" aria-label="頁面導覽"><a href="#catalog">其他作品</a><a href="#notes">筆記</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap">
-<header class="mast"><h1>Kai Chen</h1><p>我在遊戲公司替美術部門導入 AI 工具，從跟主管逐筆核對週報，到陪設計師試用。後來做了自助面板，六位設計師可以自己更新工具、切換技能和查範例。</p></header>
+<header class="mast">
+  <div class="identity">
+    <h1>Kai Chen</h1>
+    <div class="role"><strong>FDE · 企業 AI 導入</strong><span>Python · SQL · MCP</span></div>
+  </div>
+  <div class="intro">
+    <p>同一張廣告圖改了三種尺寸，週報要算幾件？在遊戲公司導入交件平台時，我先和主管逐筆核對，再把共識寫進報表。</p>
+    <p>後來做了自助面板，六位設計師可以自己更新工具、切換技能和查範例。</p>
+    <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a href="#opensource">Okou · 18 筆 PR</a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="../en/index.html" hreflang="en" lang="en">English</a></div>
+  </div>
+</header>
 <article class="flagship growth-feature" id="cases" aria-labelledby="growth-title">
   <div class="flag-name">
-    <p>遊戲公司美術部門 · 系統導入與維運</p>
+    <p>系統導入與維運 · Python · PostgreSQL · MCP</p>
     <h2 id="growth-title"><a href="../cases/pgs-mis/index.html?via=fde">AD Growth</a></h2>
     <p>廣告素材交件與營運平台</p>
   </div>
@@ -57,34 +72,45 @@
     </figure>
   </div>
   <div class="flag-body">
-    <p>行銷和設計師照常在 OneDrive 填表。平台定時整理一份快照，主管看週報、同事問 AI 助理，兩邊查到的交件數對得上。</p>
+    <p>設計師照常在 OneDrive 填表。工作日白天每半小時整理一次，週報和 AI 助理都讀這份快照。同一張廣告補尺寸，會留下修改紀錄，交件數只算一次。</p>
     <p>切換系統前，新舊流程各跑一輪。逐一核對 <strong>24 份 CSV</strong>，除了路徑和執行時間，內容都相符。</p>
     <a class="read" href="../cases/pgs-mis/index.html?via=fde">看主管怎麼核對交件、安排下週工作 <span aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="storyline product" id="knoome">
-  <h2><a href="../cases/knoome/index.html?via=fde#delivery">knoome</a><span>AI 生活助理 · 委託與驗收</span></h2>
+  <h2><a href="../cases/knoome/index.html?via=fde#delivery">knoome</a><span>AI 生活助理 · 委託與驗收</span><small class="stack">FastAPI · PostgreSQL</small></h2>
   <div><p>請代理做一張比較頁，再附一份可以自己改的 Excel。比較頁先做好，就讓委託人先看。後端照著原始清單逐項核對，少了試算表，收件人一眼就知道還要追哪一份。</p><a class="read" href="../cases/knoome/index.html?via=fde#delivery">試試缺件、交齊和取消</a></div>
 </article>
 <article class="storyline product">
-  <h2><a href="../cases/zerofield/index.html?via=fde">ZeroField Studio</a><span>分鏡協作工具</span></h2>
+  <h2><a href="../cases/zerofield/index.html?via=fde">ZeroField Studio</a><span>分鏡協作工具</span><small class="stack">Python · ComfyUI API</small></h2>
   <div><p>編劇在分鏡表改台詞時，AI 也能提出運鏡建議。為了讓兩邊的修改都留下來，編輯器只比對動過的欄位。改到同一格才請導演決定要用哪一版。</p><a class="read" href="../cases/zerofield/index.html?via=fde#merge">試著合併兩份修改</a></div>
 </article>
-<section id="catalog" class="shelf">
-<h2>其他作品</h2>
-<ul><li><a href="../cases/conversapix/index.html?via=fde"><b>ConversaPix</b><span>用角色庫搭配劇本分鏡，批次出圖，保留構圖重畫局部。</span></a></li>
-<li><a href="../cases/adfactory/index.html?via=fde"><b>AdFactory</b><span>從每週文案開案，讓設計師選擇要重拍的分鏡並確認點數。</span></a></li>
-
-<li><a href="../cases/channel-studio/index.html?via=fde"><b>Channel Studio</b><span>用配音時間安排短片的鏡頭、字幕與混音，支援批次重剪。</span></a></li>
-<li><a href="../cases/character-runtime/index.html?via=fde"><b>Character Runtime</b><span>互動故事的對話後端，讓 AI 角色按劇情進度取得線索。</span></a></li>
-<li><a href="../cases/sentinel-ops/index.html?via=fde"><b>SentinelOps</b><span>AI 維運助理可查事件與手冊，設定變更由管理員核准。</span></a></li>
-<li><a href="../cases/studio-hub/index.html?via=fde"><b>studio-hub</b><span>管理影片生成任務、點數預扣與退款，支援工作中斷後換機接手。</span></a></li>
-<li><a href="../cases/agent-delivery/index.html?via=fde"><b>代理交付驗收實驗</b><span>在獨立原型裡核對網頁和試算表內容，退回空表或金額不符的檔案。</span></a></li>
-<li><a href="../cases/inference/index.html?via=fde"><b>地端推論工作台</b><span>檢視本機模型的執行狀態與等待時間，另附 Ollama 串流實測。</span></a></li>
-<li><a href="../cases/okou/index.html?via=fde"><b>Okou（原 vm0）</b><span>參與開源代理平台的清單、用量報表和執行日誌開發。</span></a></li>
-<li><a href="../cases/gstack-game/index.html?via=fde"><b>gstack-game</b><span>遊戲企劃的 AI 審稿工具，將修改與重新評分分開執行。</span></a></li>
-<li><a href="../cases/edda/index.html?via=fde"><b>edda</b><span>替開發者保留技術決策，換了對話還能查到原本的選擇和理由。</span></a></li>
-<li><a href="https://github.com/fagemx/wusanto"><b>wusanto ↗</b><span>讓代理交件前，先跑過指定的檢查指令。</span></a></li></ul>
+<section id="catalog" class="shelf directory" aria-labelledby="other-title">
+  <h2 id="other-title">其他作品</h2>
+  <div>
+    <h3>AI 助理與評測</h3>
+    <ul>
+      <li><a href="../cases/sentinel-ops/index.html?via=fde"><b>SentinelOps<small>FastAPI · Ollama</small></b><span>把事件查詢和設定變更分開，助理擬的變更單要等管理員核准。</span></a></li>
+      <li><a href="../cases/inference/index.html?via=fde"><b>地端推論工作台<small>Next.js · Ollama</small></b><span>從執行紀錄追查為什麼模型傳回結束訊號，畫面卻還是空白。</span></a></li>
+      <li><a href="../cases/agent-delivery/index.html?via=fde"><b>代理交付驗收實驗<small>Python · PostgreSQL</small></b><span>比對委託清單與實際交件。試算表是空的，或合計對不上，都要退回補件。</span></a></li>
+      <li><a href="../cases/character-runtime/index.html?via=fde"><b>Character Runtime<small>FastAPI · PostgreSQL</small></b><span>玩家問到哪裡，後端才把下一條線索交給 AI 角色。</span></a></li>
+    </ul>
+    <h3>製作工具與資料平台</h3>
+    <ul>
+      <li><a href="../cases/artbench/index.html?via=fde#race"><b>片場工作檯<small>React · Python</small></b><span>AI 回覆送到時，先比對設計師有沒有改過原稿。</span></a></li>
+      <li><a href="../cases/adfactory/index.html?via=fde"><b>AdFactory<small>Python · MCP</small></b><span>從每週文案開案，設計師能在粗剪上標出要重拍的那一鏡。</span></a></li>
+      <li><a href="../cases/conversapix/index.html?via=fde"><b>ConversaPix<small>React · TypeScript</small></b><span>用角色庫搭配劇本分鏡，批次出圖後可以只改畫面的一小塊。</span></a></li>
+      <li><a href="../cases/studio-hub/index.html?via=fde"><b>studio-hub<small>Go · PostgreSQL</small></b><span>50 筆預扣請求同時送出，測試逐筆核對成功數、餘額與帳本。</span></a></li>
+      <li><a href="../cases/channel-studio/index.html?via=fde"><b>Channel Studio<small>Python · FFmpeg</small></b><span>重剪《偷看底牌》時，字幕跟著配音重排，數字和單位留在同一行。</span></a></li>
+    </ul>
+    <h3>開源協作與開發工具</h3>
+    <ul>
+      <li><a href="../cases/okou/index.html?via=fde"><b>Okou（原 vm0）<small>TypeScript · SQL</small></b><span>把清單頁最多三次查詢合成一次，沒有名稱的紀錄也能留下。</span></a></li>
+      <li><a href="../cases/edda/index.html?via=fde"><b>edda<small>Rust · SQLite</small></b><span>替開發者保留技術決策，換個對話還能查到當時的選擇和理由。</span></a></li>
+      <li><a href="../cases/gstack-game/index.html?via=fde"><b>gstack-game<small>TypeScript · Bun</small></b><span>遊戲企劃修改後，交給另一個代理重新評分。</span></a></li>
+      <li><a href="https://github.com/fagemx/wusanto"><b>wusanto ↗</b><span>讓代理交件前，先跑過指定的檢查指令。</span></a></li>
+    </ul>
+  </div>
 </section>
 <section id="notes" class="shelf">
 <h2>開發筆記</h2>
