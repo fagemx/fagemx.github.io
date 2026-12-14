@@ -49,6 +49,11 @@
   <h2><a href="../cases/inference/index.html?via=rd">地端推論工作台</a><span>模型實測與執行紀錄</span><small class="stack">Next.js · TypeScript · Playwright</small></h2>
   <div><p>這個工作台用來比對模型設定、耗時與失敗原因。40 筆本機實測中，有 <strong>7 筆請求</strong>在串流途中逾時，伺服器日誌卻全是 HTTP 200。工作台採用用戶端的紀錄，將這七筆列為「降級」。</p><a class="read" href="../cases/inference/index.html?via=rd#workbench">查看工作台實際畫面</a>　<a class="read" href="../cases/inference/index.html?via=rd#h100">遠端 H100 模型比較</a></div>
 </article>
+<article class="storyline product" id="arch">
+  <h2><a href="../cases/arch/index.html?via=rd">Arch Skill</a><span>程式審查與測試設計</span></h2>
+  <div><p>工作台改過連線標示，原有 73 項測試都過了。用 Arch 複查時，代理模擬了一筆缺少最終狀態的請求。留在原畫面顯示「串流已結束」，切到別筆再回來，卻變成「已斷線」。</p>
+  <a class="read" href="../cases/arch/index.html?via=rd#workbench">看測試漏掉的操作</a></div>
+</article>
 
 <section id="catalog" class="shelf directory" aria-labelledby="other-title">
   <h2 id="other-title">其他作品</h2>
@@ -73,7 +78,6 @@
       <li><a href="../cases/okou/index.html?via=rd"><b>Okou（原 vm0）<small>TypeScript · SQL</small></b><span>把清單頁最多三次查詢合成一次，沒有名稱的紀錄也能留下。</span></a></li>
       <li><a href="../cases/edda/index.html?via=rd"><b>edda<small>Rust · SQLite</small></b><span>替開發者保留技術決策，換個對話還能查到當時的選擇和理由。</span></a></li>
       <li><a href="../cases/gstack-game/index.html?via=rd"><b>gstack-game<small>TypeScript · Bun</small></b><span>遊戲企劃修改後，交給另一個代理重新評分。</span></a></li>
-      <li><a href="https://github.com/fagemx/arch-skill-public"><b>Arch ↗<small>架構審查</small></b><span>用一筆逾時重送的影片訂單，示範怎麼和程式代理找出重複扣款的風險。</span></a></li>
       <li><a href="https://github.com/fagemx/wusanto"><b>wusanto ↗</b><span>讓代理交件前，先跑過指定的檢查指令。</span></a></li>
     </ul>
   </div>

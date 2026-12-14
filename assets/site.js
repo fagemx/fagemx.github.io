@@ -87,7 +87,7 @@
       });
       document.querySelectorAll('.return, .next [data-return]').forEach(link => {
         link.textContent = '← English portfolio';
-        if (['studio-hub', 'sentinel-ops', 'character-runtime'].includes(view)) link.hash = 'catalog';
+        if (['studio-hub', 'sentinel-ops', 'character-runtime', 'arch'].includes(view)) link.hash = 'catalog';
       });
       document.documentElement.classList.add('from-en');
     }

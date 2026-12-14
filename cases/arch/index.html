@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Arch Skill｜AI 程式審查與測試設計 ｜ Kai Chen</title>
+<meta name="description" content="把審查程式的做法寫成 AI 代理能用的指引。從交件檔案、工作台連線標示與影片訂單，看測試漏掉哪些情況。">
+<meta property="og:title" content="Arch Skill｜AI 程式審查與測試設計 ｜ Kai Chen">
+<meta property="og:description" content="把審查程式的做法寫成 AI 代理能用的指引。從交件檔案、工作台連線標示與影片訂單，看測試漏掉哪些情況。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../assets/kc.svg">
+<meta property="og:image" content="https://fagemx.github.io/assets/share/arch.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arch Skill｜AI 程式審查與測試設計 ｜ Kai Chen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
+<script defer src="../../assets/site.js?v=kai-arch1"></script>
+<link rel="stylesheet" href="arch.css">
+<script defer src="arch.js"></script>
+</head>
+<body data-view="arch" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story" id="top">
+<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+<p class="line">個人開發工具</p>
+<h1 class="case-title">Arch Skill<span>AI 程式審查與測試設計</span></h1>
+<p class="lede">Arch 是我寫給 AI 程式代理的開發指引。改一句按鈕文案，確認畫面就夠了。改到影片生成的扣點流程，連線逾時、重送訂單、兩筆請求同時進來，都得分開驗。</p>
+<p>我先寫下哪些行為要保留，再請代理沿著程式查出哪些情況會違反這些條件，列出重現步驟。遇到會影響扣款或交件的問題，會再請另一個代理試著推翻原先的判斷。</p>
+<div class="linkrow">
+  <a href="https://github.com/fagemx/arch-skill-public/blob/main/README.zh-TW.md">GitHub 中文說明 ↗</a>
+  <a href="https://github.com/fagemx/arch-skill-public/blob/main/skills/arch/SKILL.md">給程式代理的指引 ↗</a>
+</div>
+<nav class="outline" aria-label="本文目錄">
+  <a href="#delivery">交件檔案</a><a href="#workbench">工作台測試</a><a href="#decision">撤回的判斷</a><a href="#retry">影片訂單練習</a>
+</nav>
+<section id="delivery">
+  <h2>補交試算表，會動到已經驗過的檔案嗎？</h2>
+  <p>我做了一個<a href="../agent-delivery/index.html">交件驗收原型</a>。委託人要一份比較網頁和一份 Excel，網頁已經交了，試算表的合計卻不對。這時只需要補交試算表，已經通過的網頁應該原樣保留。</p>
+  <p>用早期版 Arch 審查時，代理發現兩個檔案都存在原來的路徑。補件程式如果把整個資料夾重做一次，網頁就可能被換掉。再往下查，還發現驗收試算表時，程式會開兩次檔案。第一次算雜湊，記下檔案版本，第二次才檢查合計。</p>
+  <figure class="arch-panel" data-example="files">
+    <figcaption>驗收過程示意　·　同一份試算表，兩次讀取</figcaption>
+    <div class="arch-switch" role="group" aria-label="選擇檔案情境" hidden>
+      <button type="button" aria-pressed="true">兩次之間換檔</button>
+      <button type="button" aria-pressed="false">全程用同一份</button>
+    </div>
+    <div class="arch-result" role="status" aria-atomic="true">
+      <dl class="arch-steps">
+        <div><dt>第一次讀檔</dt><dd data-part="first">A 版<span>算出檔案的 SHA-256</span></dd></div>
+        <div><dt>第二次讀檔</dt><dd>B 版<span>讀取表格，核對合計</span></dd></div>
+        <div><dt>驗收紀錄</dt><dd class="arch-warn" data-part="last">版本不符<span>A 版雜湊，B 版合計</span></dd></div>
+      </dl>
+      <p data-part="note">B 版的數字加總正確，系統就讓它通過。日後拿雜湊回查，卻會找到合計錯誤的 A 版。</p>
+    </div>
+  </figure>
+  <p>複核的代理在測試副本裡反覆替換兩版試算表。300 次檢查中，有 <strong>14 次</strong>合計通過，記下的雜湊卻屬於錯版。另有 7 次剛好相反。這是刻意換檔來重現問題，不能拿來估算平常的出錯率。</p>
+  <p>這裡我會改成只讀一次檔案，用同一份內容計算雜湊、檢查合計，通過後另存一份。驗收時再跑一次補件，打開先前的網頁，確認使用者拿到的仍是原來那版。</p>
+</section>
+<section id="workbench">
+  <h2>73 項測試都過了，切回同一筆紀錄卻顯示斷線</h2>
+  <p><a href="../inference/index.html#workbench">地端推論工作台</a>讓開發者逐筆查看模型請求。有一次改了連線狀態的顯示方式，原有 73 項測試全部通過。代理在複核時多試了一個動作，切到別筆紀錄，再切回來。</p>
+  <figure class="arch-panel">
+    <figcaption>同一筆模擬請求　·　收到結束訊號，但沒有最終狀態</figcaption>
+    <dl class="arch-steps arch-pair">
+      <div><dt>留在原畫面</dt><dd>串流已結束<span>畫面當場收到 <code>done</code> 事件。</span></dd></div>
+      <div><dt>切到別筆，再切回來</dt><dd class="arch-warn">已斷線<span>事件已在歷史紀錄裡，畫面還在等它再來一次。</span></dd></div>
+    </dl>
+  </figure>
+  <p>原來測試用的 API 每次都回傳同一份資料。實際切回來時，伺服器會把已經送過的事件放進快照。畫面只檢查新收到的訊息，漏看了快照裡那筆結束紀錄。</p>
+  <p>要驗這次修改，我會讓測試跟著使用者走一遍。先看 A，等串流結束，切到 B 再回 A，核對連線標示。這次重現的範圍是顯示錯誤和多餘的重試，模型的輸出沒有改變。</p>
+</section>
+<section id="decision">
+  <h2>有一條審查意見，後來撤回了</h2>
+  <p>審查部署設定時，代理認為舊的任務定義版本一旦停用，服務就回不到上一版，建議保留舊版本。</p>
+  <p>重新核對部署流程，才看出回復時用的是上一版的映像檔。只要映像檔還在，Terraform 就能用它註冊新的任務版本。為了保留舊版本去改設定，測試環境拆除後反倒會留下原本該清掉的項目。</p>
+  <p>這次只核對了部署設定和回復方式，沒有在雲端演練。審查報告撤回了這一條。</p>
+  <aside class="arch-scope"><strong>這輪審查的範圍</strong><p>早期版 Arch 用於四組原型。不同代理交叉複核後，列出三項優先修正的問題，兩項與交件有關，一項與部署有關。工作台的顯示問題另列。上面記錄的是審查當時的結果，修正後還要再驗。</p></aside>
+</section>
+<section id="retry">
+  <h2>影片送出後逾時，再按一次要扣幾點？</h2>
+  <p>我在 Arch 公開版放了一道審查練習。做一支影片要 7 點。伺服器已經預扣點數，瀏覽器卻沒收到回覆。第二次送來的影片設定一模一樣，後端怎麼知道該不該再扣？</p>
+  <figure class="arch-panel" data-example="orders">
+    <figcaption>影片訂單練習　·　切換第二次送出的原因</figcaption>
+    <div class="arch-switch" role="group" aria-label="第二次送出的原因" hidden>
+      <button type="button" aria-pressed="true">逾時後重試</button>
+      <button type="button" aria-pressed="false">想再做一支</button>
+    </div>
+    <div class="arch-result" role="status" aria-atomic="true">
+      <dl class="arch-steps">
+        <div><dt>第一次送出</dt><dd>訂單 A<span>預扣 7 點</span></dd></div>
+        <div><dt>第二次送出</dt><dd data-part="first">訂單 A<span>沿用上次結果</span></dd></div>
+        <div><dt>帳本應記錄</dt><dd data-part="last">7 點<span>1 筆任務，1 次預扣</span></dd></div>
+      </dl>
+      <p data-part="note">網路重試沿用原來的訂單編號。即使兩次請求同時抵達，後端也只能建立一筆任務。</p>
+    </div>
+  </figure>
+  <p>如果只比對影片設定，想再做一支的使用者就下不了第二筆訂單。我會讓每次新下單都有自己的編號，重試時沿用原編號。後端在同一筆交易裡確認編號、建立任務和預扣點數。測試時分別數任務和帳本紀錄，兩邊都要對得上。</p>
+  <div class="linkrow"><a href="https://github.com/fagemx/arch-skill-public/blob/main/evals/retry-review/graders/01-retry.md">公開練習的判讀條件 ↗</a><a href="../studio-hub/index.html#ledger">看 studio-hub 的實際併發測試 →</a></div>
+</section>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
+  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
+</div></footer>
+</body>
+</html>
