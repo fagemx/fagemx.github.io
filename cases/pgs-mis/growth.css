@@ -1,0 +1,120 @@
+/* FDE and the AD Growth case share the same screenshot controls. */
+[data-view="fde"] .mast{padding-block:clamp(32px,3.5vw,58px)}
+[data-view="fde"] .mast h1{font-size:clamp(60px,7.5vw,118px)}
+.growth-feature{border-bottom:0;padding-bottom:0}
+.growth-gallery{min-width:0}
+.growth-feature .growth-gallery{grid-column:2;grid-row:1/3;align-self:center}
+.growth-feature .growth-gallery figure{margin:0}
+.growth-gallery figure+figure{margin-top:24px}
+.growth-gallery .growth-switch ~ figure{margin:0}
+.growth-switch{
+  display:flex;flex-wrap:wrap;gap:0 clamp(14px,2vw,30px);
+  margin:0 0 15px;border-bottom:1px solid var(--rule)
+}
+.growth-switch button{
+  padding:8px 0;background:none;border:0;color:var(--muted);font:inherit;
+  font-size:clamp(15px,1.17vw,18px);border-bottom:2px solid transparent;margin-bottom:-1px
+}
+.growth-switch button[aria-pressed=true],.growth-switch button:hover{
+  color:var(--green);border-color:currentColor
+}
+.growth-switch button[aria-pressed=true]{font-weight:700}
+.growth-image{display:block;border:1px solid var(--rule);background:white}
+.growth-image:hover{border-color:var(--green)}
+.growth-gallery .growth-image img{aspect-ratio:1600/860;object-fit:contain}
+.growth-gallery figcaption{
+  display:flex;align-items:baseline;justify-content:space-between;
+  flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:15px;color:var(--muted)
+}
+.growth-story .growth-image{cursor:zoom-in}
+.growth-story .growth-open,.growth-feature .growth-open{white-space:nowrap}
+.story.growth-story{max-width:1320px;padding-top:28px}
+.growth-intro .return{margin-bottom:22px}
+.growth-intro p{max-width:49em}
+.growth-intro .lede{max-width:45em}
+.growth-intro h1 span{display:inline-block;font-size:.67em;color:var(--green);font-weight:600;letter-spacing:-.035em}
+.growth-intro .outline{margin-top:16px}
+.growth-intro .byline{margin-top:12px}
+.growth-pair{
+  display:grid;grid-template-columns:minmax(0,32fr) minmax(0,63fr);
+  column-gap:5%;align-items:center
+}
+.growth-story section.growth-pair{border-top:1px solid var(--rule);margin-top:32px;padding-top:28px}
+.growth-story #judgment{margin-top:40px}
+.growth-story .growth-kicker{font-size:15px;color:var(--green);margin:0 0 7px;font-weight:600}
+.growth-story .growth-disclosure{font-size:15px;line-height:1.7;color:var(--muted)}
+.growth-tally{display:flex;align-items:center;gap:9%;margin:16px 0;padding:10px 0 14px;border-block:1px solid var(--rule)}
+.growth-tally div{display:flex;flex-direction:column-reverse;position:relative;flex:1}
+.growth-tally dt{font-size:15px;color:var(--muted)}
+.growth-tally dd{font:600 32px/1.25 system-ui;color:var(--green)}
+.growth-tally div+div:before{content:"→";position:absolute;right:calc(100% + 12%);top:4px;color:var(--muted)}
+.growth-more{border-block:1px solid var(--rule);margin-top:36px}
+.growth-more summary{justify-content:start;gap:8px 20px;color:var(--green);padding:19px 0;font-size:19px}
+.growth-more summary span{color:var(--muted);font-size:15px;font-weight:400}
+.growth-more summary:after{margin-left:auto}
+.growth-more .growth-pair{padding-block:2px 28px}
+.growth-more h3{margin-bottom:6px}
+.growth-more h3:not(:first-child){margin-top:16px}
+.growth-article,.growth-story .next{max-width:810px;margin-inline:auto}
+.story .growth-data tfoot{color:var(--green);border-top:1px solid var(--rule)}
+.story .growth-data tfoot td{color:var(--green);font-weight:600}
+.growth-data :is(td,th):nth-last-child(-n+2){text-align:right;white-space:nowrap}
+#growth-zoom{
+  border:0;background:var(--paper);color:var(--ink);margin:auto;padding:0;
+  width:min(96vw,1680px);max-width:96vw;max-height:96dvh
+}
+#growth-zoom::backdrop{background:rgb(6 12 10 / .88)}
+#growth-zoom header{display:flex;align-items:center;gap:clamp(10px,2vw,26px);min-height:54px;padding:0 16px;font-size:clamp(14px,1.2vw,18px)}
+#growth-zoom button{color:var(--green);background:none;border:0;padding:8px 0;white-space:nowrap}
+#growth-zoom strong{margin-right:auto}
+.growth-viewport{overflow:auto;max-height:calc(96dvh - 56px);background:white;overscroll-behavior:contain}
+.growth-viewport img{max-height:calc(96dvh - 56px);object-fit:contain;cursor:zoom-in}
+.growth-viewport[data-actual=true] img{width:auto;min-width:100%;max-height:none;cursor:zoom-out}
+html:has(#growth-zoom[open]){overflow:hidden}
+@media(max-width:1100px){
+ .growth-pair{grid-template-columns:minmax(0,37fr) minmax(0,59fr);column-gap:4%}
+ .growth-story p{font-size:16px;line-height:1.8}
+ .growth-story .growth-kicker,.growth-story .growth-disclosure{font-size:14px}
+ .growth-tally dt{font-size:14px}
+ .growth-switch{gap:0 16px}
+ .growth-tally div+div:before{right:calc(100% + 8%)}
+}
+@media(max-width:900px){
+ .growth-pair{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ .growth-story .growth-notes{max-width:43em}
+ .growth-story .growth-kicker{margin-bottom:5px}
+ .growth-tally{max-width:360px}
+ .growth-more summary span{display:none}
+ .growth-gallery figcaption{font-size:14px}
+ .growth-story section.growth-pair{padding-top:22px;margin-top:22px;gap:12px}
+ .growth-story section.growth-pair .growth-notes{display:contents}
+ .growth-story section.growth-pair :is(.growth-kicker,h2){order:-2;margin:0}
+ .growth-story section.growth-pair .growth-gallery{order:-1}
+ .growth-story section.growth-pair p+p{margin-top:2px}
+ .growth-story .growth-tally{margin:0;width:100%}
+ .growth-story .growth-notes .read{margin-top:0}
+ .growth-intro .outline{gap:3px 17px}
+}
+@media(max-width:800px){
+ [data-view="fde"] .mast{padding-block:25px;gap:14px}
+ .growth-feature .growth-gallery{margin-top:16px}
+ .growth-intro h1{font-size:40px}
+ .growth-intro h1 span{display:block;font-size:22px;margin-top:4px}
+ .growth-feature .growth-switch{justify-content:space-between;gap:0 5px}
+ .growth-switch{margin-bottom:11px}
+ .story.growth-story .growth-data table{min-width:0;table-layout:auto}
+ .story.growth-story .growth-data :is(th,td){padding:10px 6px;font-size:14px}
+ .growth-data :is(th,td):first-child{white-space:nowrap}
+ .growth-more summary{font-size:17px}
+}
+@media(max-width:380px){
+ .growth-switch button{font-size:14px}
+ .growth-tally dt{font-size:13px}
+ .growth-intro h1 span{font-size:20px}
+ #growth-zoom header{padding:0 9px}
+}
+@media print{
+ .growth-switch,.growth-open,#growth-zoom{display:none}
+ .growth-pair{display:block}
+ .growth-notes{margin-bottom:12px}
+}

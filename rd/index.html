@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Kai Chen · AI 研發工程師</title>
-<meta name="description" content="有一次，維運助理列的十筆引用都查得到，卻多開了一張變更單。後來我把引用有沒有出處、該不該開單分開評分。">
+<meta name="description" content="我做 AI 助理和模型評測工具。測試裡有兩種很容易漏看的錯誤。維運助理查對了資料，卻多開一張變更單。生活助理答應設提醒，卻沒呼叫提醒工具。這兩種情況都得把回答和執行紀錄放在一起看。">
 <meta property="og:title" content="Kai Chen · AI 研發工程師">
-<meta property="og:description" content="有一次，維運助理列的十筆引用都查得到，卻多開了一張變更單。後來我把引用有沒有出處、該不該開單分開評分。">
+<meta property="og:description" content="我做 AI 助理和模型評測工具。測試裡有兩種很容易漏看的錯誤。維運助理查對了資料，卻多開一張變更單。生活助理答應設提醒，卻沒呼叫提醒工具。這兩種情況都得把回答和執行紀錄放在一起看。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
@@ -20,23 +20,33 @@
   <nav class="jump" aria-label="頁面導覽"><a href="#catalog">其他作品</a><a href="#notes">筆記</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap">
-<header class="mast"><h1>Kai Chen</h1><p>有一次，維運助理列的十筆引用都查得到，卻多開了一張變更單。後來我把引用有沒有出處、該不該開單分開評分。</p></header>
+<header class="mast"><h1>Kai Chen</h1><p>我做 AI 助理和模型評測工具。測試裡有兩種很容易漏看的錯誤。維運助理查對了資料，卻多開一張變更單。生活助理答應設提醒，卻沒呼叫提醒工具。這兩種情況都得把回答和執行紀錄放在一起看。</p></header>
 <article class="report" id="cases">
-<div><h2>多出來的四張提案</h2><p>維運助理新增一項限制，使用者沒要求變更，後端就不該替他開單。用原來的九道題重跑，有一題連錯三輪，使用者指定的是甲，模型卻把乙填進提案。</p><a class="read" href="../cases/sentinel-ops/index.html?via=rd#results">追一張提案的來源</a></div>
-<table><caption>SentinelOps 測試紀錄</caption><tbody><tr><th scope="row">多餘提案</th><td>原設定</td><td>加上檢查</td></tr><tr><th scope="row">第一輪</th><td>4 張</td><td>1 張</td></tr><tr><th scope="row">第二輪</th><td>5 張</td><td>2 張</td></tr><tr><th scope="row">第三輪</th><td>5 張</td><td>1 張</td></tr></tbody><tfoot><tr><th scope="row">三輪合計</th><td colspan="2">14 張減到 4 張</td></tr></tfoot></table>
+<div><h2>SentinelOps<span>AI 維運助理原型</span></h2><p>維運人員可以查詢設備事件、翻看處理手冊，再決定要不要變更設定。助理可以擬一張待審單，只有管理員能核准。</p><p>測試時，助理查對了資料，卻在使用者沒提出要求時多開了單。我把「引用是否正確」和「該不該提案」分開驗收。</p><a class="read" href="../cases/sentinel-ops/index.html?via=rd">看候選規則與誤判紀錄</a></div>
+<table><caption>同一組 9 題，各跑 3 輪</caption><tbody><tr><th scope="row">多餘提案</th><td>原設定</td><td>候選規則</td></tr><tr><th scope="row">第一輪</th><td>4 張</td><td>1 張</td></tr><tr><th scope="row">第二輪</th><td>5 張</td><td>2 張</td></tr><tr><th scope="row">第三輪</th><td>5 張</td><td>1 張</td></tr></tbody><tfoot><tr><th scope="row">三輪合計</th><td colspan="2">14 張減到 4 張</td></tr></tfoot></table>
 </article>
-<article class="storyline"><h2><a href="../cases/inference/index.html?via=rd">Ollama 的空白回覆</a></h2><div><p>兩次請求都收到了串流結束的訊號，對話框卻一個字也沒有。拆開思考過程和正文，才發現兩次都把生成額度用在思考上。</p><a class="read" href="../cases/inference/index.html?via=rd">調整等待時間</a></div></article>
-<article class="storyline"><h2><a href="../cases/character-runtime/index.html?via=rd">雨夜的懷錶</a></h2><div><p>懷錶停在三點十七分。玩家還沒說這只錶是誰的，修錶師傅一開口就念出了內蓋的刻字。後來改成分輪給劇本，第二輪才把這行字交給演員。</p><a class="read" href="../cases/character-runtime/index.html?via=rd">看後端怎麼分輪給線索</a></div></article>
+<article class="storyline product" id="knoome">
+  <h2><a href="../cases/knoome/index.html?via=rd#claims">knoome</a><span>AI 生活助理 · 工具呼叫評測</span></h2>
+  <div><p>Bop 回「九點提醒你回信」，紀錄裡卻找不到提醒工具。測試把原話和工具呼叫放在一起核對，追蹤補問後有沒有送出提醒提案，也檢查用完三次呼叫額度時會怎麼處理。</p><a class="read" href="../cases/knoome/index.html?via=rd#claims">看三種回覆如何判定</a></div>
+</article>
+<article class="storyline product">
+  <h2><a href="../cases/inference/index.html?via=rd">地端推論工作台</a><span>模型實測與執行紀錄</span></h2>
+  <div><p>用 Next.js 做了一個工作台，把本機模型的測試結果整理成可逐筆檢查的清單。這一批匯入了 40 筆紀錄，可以分開看正常完成、降級回應和執行失敗，並回查每次呼叫花了多久。</p><a class="read" href="../cases/inference/index.html?via=rd#workbench">查看工作台實際畫面</a></div>
+</article>
+
 <section id="catalog" class="shelf">
 <h2>其他作品</h2>
-<ul><li><a href="../cases/channel-studio/index.html?via=rd"><b>Channel Studio</b><span>《偷看底牌》的剪輯程式，從配音時間排字幕、混音、輸出短片。</span></a></li>
-<li><a href="../cases/zerofield/index.html?via=rd"><b>ZeroField Studio</b><span>編劇改台詞時，保留同一鏡的運鏡提案。另附短劇換鏡紀錄。</span></a></li>
-<li><a href="../cases/pgs-mis/index.html?via=rd"><b>廣告素材交件表</b><span>設計師填表，主管看週報，兩邊用同一份交件紀錄。</span></a></li>
-<li><a href="../cases/studio-hub/index.html?via=rd"><b>studio-hub</b><span>算圖前預扣點數，工作中斷後讓另一台機器接手。</span></a></li>
-<li><a href="../cases/agent-delivery/index.html?via=rd"><b>代理交付驗收</b><span>代理回報完成卻少交了試算表，保留合格比較頁、只重驗補件（Python 原型，與 Go 佇列分開）。</span></a></li>
-<li><a href="../cases/okou/index.html?via=rd"><b>Okou（原 vm0）</b><span>按起訖時間算用量，以及清單查詢和前端日誌的修改。</span></a></li>
-<li><a href="../cases/gstack-game/index.html?via=rd"><b>gstack-game</b><span>遊戲審稿的及格線訂在 8 分，程式卻放過了 7.5 分。</span></a></li>
-<li><a href="../cases/edda/index.html?via=rd"><b>edda</b><span>換了對話之後，還能找回上次選這個方案的原因。</span></a></li>
+<ul><li><a href="../cases/conversapix/index.html?via=rd"><b>ConversaPix</b><span>用角色庫搭配劇本分鏡，批次出圖，保留構圖重畫局部。</span></a></li>
+<li><a href="../cases/adfactory/index.html?via=rd"><b>AdFactory</b><span>從每週文案開案，讓設計師選擇要重拍的分鏡並確認點數。</span></a></li>
+<li><a href="../cases/character-runtime/index.html?via=rd"><b>Character Runtime</b><span>互動故事的對話後端，讓 AI 角色按劇情進度取得線索。</span></a></li>
+<li><a href="../cases/channel-studio/index.html?via=rd"><b>Channel Studio</b><span>用配音時間安排短片的鏡頭、字幕與混音，支援批次重剪。</span></a></li>
+<li><a href="../cases/zerofield/index.html?via=rd"><b>ZeroField Studio</b><span>讓編劇、導演和 AI 在同一份分鏡表上修改台詞與鏡位。</span></a></li>
+<li><a href="../cases/pgs-mis/index.html?via=rd"><b>廣告素材交件平台</b><span>設計師沿用製作表，主管從儀表板追蹤進度與成本。</span></a></li>
+<li><a href="../cases/studio-hub/index.html?via=rd"><b>studio-hub</b><span>管理影片生成任務、點數預扣與退款，支援工作中斷後換機接手。</span></a></li>
+<li><a href="../cases/agent-delivery/index.html?via=rd"><b>代理交付驗收實驗</b><span>在獨立原型裡核對網頁和試算表內容，退回空表或金額不符的檔案。</span></a></li>
+<li><a href="../cases/okou/index.html?via=rd"><b>Okou（原 vm0）</b><span>參與開源代理平台的清單、用量報表和執行日誌開發。</span></a></li>
+<li><a href="../cases/gstack-game/index.html?via=rd"><b>gstack-game</b><span>遊戲企劃的 AI 審稿工具，將修改與重新評分分開執行。</span></a></li>
+<li><a href="../cases/edda/index.html?via=rd"><b>edda</b><span>替開發者保留技術決策，換了對話還能查到原本的選擇和理由。</span></a></li>
 <li><a href="https://github.com/fagemx/wusanto"><b>wusanto ↗</b><span>讓代理交件前，先跑過指定的檢查指令。</span></a></li></ul>
 </section>
 <section id="notes" class="shelf">

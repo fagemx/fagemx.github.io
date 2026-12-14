@@ -5,47 +5,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>廣告素材交件表 ｜ Kai Chen</title>
-<meta name="description" content="設計師繼續填 OneDrive 上的製作表。我讓儀表板和 AI 助理共用一份快照，也訂了規則，避免不同尺寸和跨週修稿重複計件。">
-<meta property="og:title" content="廣告素材交件表 ｜ Kai Chen">
-<meta property="og:description" content="設計師繼續填 OneDrive 上的製作表。我讓儀表板和 AI 助理共用一份快照，也訂了規則，避免不同尺寸和跨週修稿重複計件。">
+<title>AD Growth · 廣告素材交件與營運平台 ｜ Kai Chen</title>
+<meta name="description" content="遊戲公司美術部門的交件平台。從設計師原有的 OneDrive 製作表整理週報，分開統計新交件與舊稿更新，讓主管從儀表板追到每一支廣告。">
+<meta property="og:title" content="AD Growth · 廣告素材交件與營運平台 ｜ Kai Chen">
+<meta property="og:description" content="遊戲公司美術部門的交件平台。從設計師原有的 OneDrive 製作表整理週報，分開統計新交件與舊稿更新，讓主管從儀表板追到每一支廣告。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
 <script defer src="../../assets/site.js"></script>
+<link rel="stylesheet" href="growth.css">
+<script defer src="growth.js"></script>
 </head>
 <body data-view="pgs-mis" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<h1>廣告素材交件表</h1>
-<p class="lede">一張廣告做了三種尺寸，下週又改了一行字。設計師交了四個檔案，主管的週報只算一件。</p>
-<p>這是以前在遊戲公司美術部門做的週報。設計師和行銷每天都在改 OneDrive 上的製作表。主管開儀表板、同事問 AI 助理，兩邊得查到同一批資料。</p>
-<aside class="brief" aria-label="資料說明">
-  <p class="privacy">以下畫面皆使用示意資料。原始表格和部門交件量未公開。</p>
-  <div class="byline"><span>PowerShell、Python、PostgreSQL、React、Docker、唯讀 MCP</span><a href="#count">看這四筆怎麼算 ↓</a></div>
-</aside>
-<nav class="outline" aria-label="本文目錄">
-  <a href="#pipeline">共用快照</a>
-  <a href="#results">版本比對</a>
-  <a href="#incident">同步異常</a>
-  <a href="#count">每週件數</a>
-  <a href="#time">補縮圖</a>
-  <a href="#handover">版本還原</a>
-</nav>
+<main class="wrap story growth-story" id="top">
+<div class="growth-intro">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <p class="line">遊戲公司美術部門</p>
+  <h1>AD Growth <span>廣告素材交件與營運平台</span></h1>
+  <p class="lede">設計師和行銷照常在 OneDrive 更新製作表。主管每週收到交件統計，想知道哪支廣告改過、影片生成花了多少錢，打開儀表板就能查。</p>
+  <p>我負責平台的開發與維護。先和主管確認怎麼算一件，再和 AI 程式代理一起實作，請設計師試用。切換資料流程前，<a href="#migration">逐一核對了 24 份 CSV</a>。</p>
+  <div class="byline"><span>Python · PostgreSQL · PowerShell · React · Docker · 唯讀 MCP</span></div>
+  <nav class="outline" aria-label="本文目錄">
+    <a href="#count">交件計算</a><a href="#judgment">主管判斷</a><a href="#cost">影片與點數</a><a href="#pipeline">共用快照</a><a href="#migration">上線對帳</a><a href="#incident">同步異常</a><a href="#handover">交接演練</a>
+  </nav>
+</div>
+<section class="growth-pair" id="count">
+  <div class="growth-notes">
+    <p class="growth-kicker">交件週報 · 12 月 7 日至 13 日 · 示意資料</p>
+    <h2>同一張圖，三種尺寸算幾件？</h2>
+    <p>《雨夜月台》交了三種尺寸的圖和一支短片。三張圖合計一件，影片另外算一件。《屋頂花園》也交了一張圖、一支短片。這週一共多了四件新素材。</p>
+    <dl class="growth-tally" aria-label="本週示意計件結果">
+      <div><dt>檔案異動</dt><dd>8</dd></div>
+      <div><dt>工作活動</dt><dd>6</dd></div>
+      <div><dt>首次交件</dt><dd>4</dd></div>
+    </dl>
+    <p>還有兩筆工作跟上週的舊稿有關。《末班車》補了一種尺寸，《雲上的信箱》重新上傳了影片。兩筆都保留在工作明細裡。</p>
+    <a class="read" href="#rules">看這六筆工作怎麼分組 ↓</a>
+  </div>
+  <div class="growth-gallery" role="group" aria-label="交件統計與舊作更新">
+    <figure id="screen-delivery" data-screen="交件數量">
+      <a class="growth-image" href="delivery.png" aria-label="放大 · 交件數量">
+        <img src="delivery.png" width="1600" height="860" fetchpriority="high" alt="交件儀表板分列兩件動態、兩件靜態，另有一筆補尺寸和一筆改版。">
+      </a>
+      <figcaption><span>實際介面，使用示意資料</span><a href="delivery.png" aria-label="放大 · 交件數量" class="growth-open">放大看圖 <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+    <figure id="screen-activity" data-screen="兩筆舊稿">
+      <a class="growth-image" href="activity.png" aria-label="放大 · 兩筆舊稿">
+        <img src="activity.png" width="1544" height="726" loading="lazy" alt="依廣告編號排序後，最前面兩列是 AD012 補尺寸和 AD016 內容改版。">
+      </a>
+      <figcaption><span>實際介面，使用示意資料</span><a href="activity.png" aria-label="放大 · 兩筆舊稿" class="growth-open">放大看圖 <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="growth-pair" id="judgment">
+  <div class="growth-notes">
+    <p class="growth-kicker">主管判斷 · 同一週的示意情境</p>
+    <h2>工作多了三筆，<wbr>下週要改排程嗎？</h2>
+    <p>上週三筆都是新交件。這週雖然有六筆工作，新交件只多了一件。週報建議先照原計畫走，跟設計師確認兩筆舊稿各花了多久。</p>
+    <p>例如《雲上的信箱》檔名、尺寸沒變，檔案卻變大了。只換壓縮設定也會這樣。先問設計師這次是重新輸出還是重剪過，再對照手上的進度，才知道交期要不要動。</p>
+    <p class="growth-disclosure">畫面採用同一組示意資料，主管稿依情境撰寫，未執行模型推論。</p>
+  </div>
+  <div class="growth-gallery" role="group" aria-label="主管判斷與排程依據">
+    <figure id="screen-comparison" data-screen="判斷依據">
+      <a class="growth-image" href="comparison.png" aria-label="放大 · 判斷依據">
+        <img src="comparison.png" width="1440" height="691" loading="lazy" alt="主管判斷頁並列兩種解讀，提醒檔案大小變化也有可能來自壓縮設定。">
+      </a>
+      <figcaption><span>實際介面，主管判斷為示意文稿</span><a href="comparison.png" aria-label="放大 · 判斷依據" class="growth-open">放大看圖 <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+    <figure id="screen-judgment" data-screen="產能判斷">
+      <a class="growth-image" href="judgment.png" aria-label="放大 · 產能判斷">
+        <img src="judgment.png" width="1440" height="725" loading="lazy" alt="主管週報把八筆檔案異動整理成六筆工作，列出排程建議及待查事項。">
+      </a>
+      <figcaption><span>實際介面，主管判斷為示意文稿</span><a href="judgment.png" aria-label="放大 · 產能判斷" class="growth-open">放大看圖 <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+  </div>
+</section>
+<details class="growth-more" id="cost">
+  <summary>影片效率與即夢點數<span>看每支影片的平均花費和每週預算</span></summary>
+  <div class="growth-pair">
+    <div class="growth-notes">
+      <h3>月報看單支成本</h3>
+      <p>本月截至 12 月 13 日，兩款遊戲各交兩支短片。《雨港來信》生成 12 次，花了 300 元，平均每支 150 元。《雲端花園》生成 8 次，平均每支 100 元。</p>
+      <h3>週報看剩餘預算</h3>
+      <p>這週原訂用 1,800 點，已用 1,140 點。雖然帳戶裡還有 2,460 點，依本週的計畫還能用 660 點。</p>
+      <p class="growth-disclosure">以上兩組示意資料分別按月和按週統計。</p>
+    </div>
+  <div class="growth-gallery" role="group" aria-label="影片月報與點數週報">
+    <figure id="screen-video" data-screen="影片效率">
+      <a class="growth-image" href="video.png" aria-label="放大 · 影片效率">
+        <img src="video.png" width="1324" height="544" loading="lazy" alt="月報比較兩款遊戲的生成次數、花費與每支影片的平均成本。">
+      </a>
+      <figcaption><span>月報節選，使用示意資料</span><a href="video.png" aria-label="放大 · 影片效率" class="growth-open">放大看圖 <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+    <figure id="screen-credit" data-screen="即夢點數">
+      <a class="growth-image" href="credit.png" aria-label="放大 · 即夢點數">
+        <img src="credit.png" width="1600" height="620" loading="lazy" alt="本週原訂用 1,800 點，已用 1,140 點，帳戶餘額還有 2,460 點。">
+      </a>
+      <figcaption><span>每週用量，使用示意資料</span><a href="credit.png" aria-label="放大 · 即夢點數" class="growth-open">放大看圖 <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+  </div>
+  </div>
+</details>
+<div class="growth-article">
+<section id="rules">
+  <h2>先查第一次交件的日期，再篩選本週</h2>
+  <p>週報按遊戲、廣告編號和動靜態分組。每一組都要有合格成品才算交件。只建好資料夾，或把同一張圖輸出成不同尺寸，都不會多算。</p>
+  <div class="data-grid growth-data">
+    <table aria-label="本週四個廣告編號的示意交件明細">
+      <thead><tr><th scope="col">廣告</th><th scope="col">本週異動</th><th scope="col">工作</th><th scope="col">首交</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">AD021</th><td>同圖三種尺寸、短片一支</td><td>2</td><td>2</td></tr>
+        <tr><th scope="row">AD031</th><td>圖和短片各一件</td><td>2</td><td>2</td></tr>
+        <tr><th scope="row">AD012</th><td>舊圖補尺寸</td><td>1</td><td>0</td></tr>
+        <tr><th scope="row">AD016</th><td>舊影片重傳</td><td>1</td><td>0</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">合計</th><td>8 筆檔案異動</td><td>6</td><td>4</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="sql"><span>統計邏輯示意 · 欄位已改名</span><pre><code>SELECT project, ad_id, media_type,
+       MIN(delivered_on) AS first_delivery
+FROM eligible_files
+GROUP BY project, ad_id, media_type</code></pre></div>
+  <p><code>eligible_files</code> 只收合格成品。先在全部紀錄裡找出每組最早的交件日期，最後才挑出本週的首交。若先把上週的紀錄濾掉，AD016 重傳一次就會被算成新影片。</p>
+  <p>交件和投放分開審核。程式檢查檔名和規格，AI 協助初審，設計師自檢後還得由主管放行。</p>
+</section>
 <section id="pipeline">
-  <h2>兩邊都讀同一份快照</h2>
+  <h2>讓儀表板和助理共用一份快照</h2>
   <p>最直接的做法是查一次就開一次原檔。但設計師隨時會改表，兩邊查到的版本可能不同。碰到欄位調整，儀表板和助理還得各改一次。</p>
-  <p>我決定讓排程定時整理一份快照，兩邊都讀這份。工作日白天，PowerShell 每半小時複製一份檔案。Python 再把每週任務對到廣告編號，儀表板負責計算，助理透過唯讀 MCP 查詢。</p>
+  <p>工作日白天，PowerShell 每半小時把同步到本機的製作表複製一份，留下當時的快照。Python 再把每週任務對到廣告編號，儀表板負責計算，助理透過唯讀 MCP 查詢。</p>
   <figure class="flowchart"><ol><li><b>同事編輯</b><span>OneDrive 持續同步</span></li><li><b>排程擷取</b><span>保留當次檔案快照</span></li><li><b>解析與整理</b><span>週任務、編號對照</span></li><li><b>共用讀取</b><span>儀表板計算、代理查詢</span></li></ol><figcaption>同事剛填的內容要等 OneDrive 先同步，再等下一輪排程。就算每半小時都跑，報表也可能落後更久。</figcaption></figure>
-  <p>這套工具是和 AI 程式代理一起開發的。從找設計師試用到上線後維護，都由我負責。留快照會占硬碟空間，好處是出了問題，可以打開當次的檔案看排程讀到了什麼。複製失敗時，腳本會找上一份可用的快照，記下 <code>fallback_snapshot</code>。這時報表還能用，但得留意資料是哪一版。</p>
+  <p>保留每次的快照會占硬碟空間，好處是出了問題，還能打開當次的檔案看排程讀到了什麼。複製失敗時，腳本會找上一份可用的快照，記下 <code>fallback_snapshot</code>。這時報表還能用，但得留意資料是哪一版。</p>
+</section>
+<section id="migration">
+  <h2>把新舊流程的 24 份輸出逐一對過</h2>
+  <p>正式環境換資料處理流程時，我讓新舊兩套流程各跑一輪，逐一比對輸出的 24 份 CSV。排除執行時間和檔案路徑的差異，內容全部一致。上線後每天備份，驗證成功才輪替舊檔。還原演練時，另開一個暫存資料庫讀回備份，逐表核對結果。</p>
+  <p>這份資料也用在廣告製作。<a href="../adfactory/index.html">AdFactory</a> 讀取定時匯出的待製作文案和製作表快照。設計師開案時直接挑本週文案，製作工具只讀整理好的檔案，不必改動行銷同事的原表。</p>
 </section>
 <section id="results">
   <h2>新編號在第 8 版才出現</h2>
-  <p>原本四處都讀第 7 版。同事補上新編號後，先看本機有沒有收到第 8 版，再看排程讀了哪一版。</p>
+  <p>以一次更新為例，四個地方原先都讀第 7 版。同事補上新編號後，先看本機有沒有收到第 8 版，再看排程讀了哪一版。</p>
   <div class="sim">
     <p class="caption">同一張表的三種更新情況</p>
     <div class="actions" role="group" aria-label="切換資料更新情境" hidden>
@@ -70,21 +172,6 @@
   <p>當時重啟同步程式也沒用。重新取得完整副本，再跑一次整理，缺的編號才補回來。紀錄裡還有幾個檔案的修改時間異常，光看日期容易誤判，得拿剛填的編號核對。資料恢復了，至於同步為什麼停住，當時沒查出來。</p>
   <p>如果再做一次，我會分開記錄排程上次成功的時間，以及原檔上次有新內容的時間。平日兩天沒動靜就值得看一下，週末可以放寬。</p>
 </section>
-<section id="count">
-  <h2>同一張圖改尺寸，週報只算一次</h2>
-  <p>主管要看這週多了幾件成品。直接數檔案會把不同尺寸都算進去，只看廣告編號又會把同一案的影片和靜態圖算成一件。</p>
-  <p>週報按專案、廣告編號和動靜態類型分組。成品區得先有可交付的檔案，才按第一次交件的日期歸到那一週。拿同一個專案的 A12 和 B20 當例子。</p>
-  <div class="data-grid"><table aria-label="四筆假資料的計算結果"><thead><tr><th scope="col">輸入</th><th scope="col">交付內容</th><th scope="col">本次新增</th></tr></thead><tbody><tr><th scope="row">第 1 週 · A12</th><td>靜態圖三種尺寸</td><td>1 件</td></tr><tr><th scope="row">第 1 週 · A12</th><td>同一編號另交一支影片</td><td>1 件</td></tr><tr><th scope="row">第 2 週 · A12</th><td>改字後重傳靜態圖</td><td>0 件</td></tr><tr><th scope="row">第 2 週 · B20</th><td>建立資料夾，還沒有成品</td><td>0 件</td></tr></tbody></table></div>
-  <div class="sql"><span>統計邏輯示意 · 欄位已改名</span><pre><code>SELECT project, ad_id, media_type,
-       MIN(delivered_on) AS first_delivery
-FROM eligible_files
-GROUP BY project, ad_id, media_type</code></pre></div>
-  <p><code>eligible_files</code> 只收合格成品。這段 SQL 得先查過去所有週次，取出最早那天，最後才篩選報表週。如果先挑第 2 週，A12 上週交過的紀錄就不見了，改字重傳也會算成新件。</p>
-  <p>修稿花多少時間，這個數字看不出來。至於能不能投放，系統只檢查檔名和規格，AI 協助初審，設計師自檢後還要由主管放行。</p>
-  <h3>用中文查週報的延伸實驗</h3>
-  <p>後來的中文查詢實驗改用合成資料。計件沿用上面的規則，每週從台北時間星期一開始。模型只負責辨認要查的指標、條件和日期。伺服器先核對允許的欄位和工作區權限，再組成參數化 SQL，透過唯讀帳號在唯讀交易裡執行。</p>
-  <p>固定回放的 24 題都通過，包括遇到條件不清時要追問、超出權限時要拒絕。本機模型能不能把中文問句轉對，還要另測。</p>
-</section>
 <section id="time">
   <h2>補縮圖也會改到資料夾的日期</h2>
   <p>有次替舊素材補縮圖，這週要掃的資料夾突然多了一大批。下載縮圖改了資料夾的修改時間，舊案全被挑了出來。好在後面還會核對成品、排除重複，週報件數沒跟著增加。</p>
@@ -96,8 +183,22 @@ GROUP BY project, ad_id, media_type</code></pre></div>
   <figure class="flowchart"><ol><li><b>首次部署 A</b><span>目前 A，尚無上一版</span></li><li><b>升級到 B</b><span>目前 B，上一版 A</span></li><li><b>重新部署 B</b><span>保留 A 作為回滾目標</span></li></ol><figcaption>修正後，重複部署同一版只算重啟。還原時也會跳過目前正在跑的版本。</figcaption></figure>
   <p>交接文件裡列了服務和排程，也寫了還原的順序。要確認報表也恢復了，最簡單的做法是回到那張製作表，找一筆剛新增的編號，在報表裡查一次。</p>
 </section>
+<section id="query">
+  <h2>延伸實驗 · 用中文查週報</h2>
+  <p>另外，我用合成資料做了一個中文查詢原型，獨立於公司的交件平台。計件沿用上面的規則，每週從台北時間星期一開始。模型只負責辨認要查的指標、條件和日期。伺服器先核對允許的欄位和工作區權限，再組成參數化 SQL，透過唯讀帳號在唯讀交易裡執行。</p>
+  <p>固定回放的 24 題都通過，包括遇到條件不清時要追問、超出權限時要拒絕。本機模型能不能把中文問句轉對，還要另測。</p>
+</section>
+</div>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
+<dialog id="growth-zoom" aria-labelledby="zoom-title">
+  <header>
+    <strong id="zoom-title"></strong>
+    <button type="button" class="growth-size">原始尺寸</button>
+    <button type="button" class="growth-close">關閉</button>
+  </header>
+  <div class="growth-viewport" tabindex="0" aria-label="檢視截圖"><img alt=""></div>
+</dialog>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
   <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>AdFactory｜AI 廣告製作與審片工具 · Kai Chen</title>
+<meta name="description" content="遊戲公司美術部門使用的 AI 廣告製作工具。從分鏡選版、時間軸審片到指定鏡頭重拍，附實際介面示範與時裝廣告的剪輯紀錄。">
+<meta property="og:title" content="AdFactory｜AI 廣告製作與審片工具 · Kai Chen">
+<meta property="og:description" content="遊戲公司美術部門使用的 AI 廣告製作工具。從分鏡選版、時間軸審片到指定鏡頭重拍，附實際介面示範與時裝廣告的剪輯紀錄。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+<link rel="stylesheet" href="./adfactory.css">
+<script defer src="./adfactory.js"></script>
+<style>
+  .ad-cut .strip{display:grid;grid-template-columns:258fr 130fr 203fr 221fr 199fr;gap:3px;margin:22px 0 6px;font-variant-numeric:tabular-nums}
+  .ad-cut .strip span{background:var(--surface);color:var(--muted);padding:12px 0;text-align:center;font-size:14px;border-top:3px solid var(--rule)}
+  .ad-cut .strip .pick{background:var(--green);color:var(--paper);border-color:var(--green);font-weight:700}
+  .ad-cut .ruler{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ad-cut ol{list-style:none;margin:16px 0 0;padding:0}
+  .ad-cut li{display:grid;grid-template-columns:2em 1fr auto;align-items:baseline;gap:8px;padding:8px 0;font-size:16px;font-variant-numeric:tabular-nums}
+  .ad-cut li+li{border-top:1px solid var(--rule)}
+  .ad-cut li span{font-size:14px;color:var(--muted)}
+  .ad-cut li.pick,.ad-cut li.pick span{font-weight:700;color:var(--green)}
+  @media(max-width:480px){.story .ad-cut{padding:16px}.ad-cut li{grid-template-columns:1.5em 1fr auto;gap:5px;font-size:15px}}
+</style>
+</head>
+<body data-view="adfactory" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story ad-story" id="top">
+<div class="ad-intro">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <p class="line">遊戲公司美術部門</p>
+  <h1>AdFactory <span>AI 廣告製作與審片工具</span></h1>
+  <p class="lede">我在遊戲公司為美術團隊開發了 AdFactory。設計師選一則廣告文案，試排分鏡，再決定哪些鏡頭交給 AI 拍。審片時，想換掉主角的一個表情，可以直接在畫面上圈出來。</p>
+  <div class="byline"><span>系統設計、開發、部署與使用者教學</span><span>Python · MCP · 影音剪輯</span></div>
+  <nav class="outline" aria-label="本文目錄">
+    <a href="#storyboard">分鏡選版</a><a href="#review">審片標記</a><a href="#cut">廣告實例</a><a href="#upload">上線回饋</a>
+  </nav>
+</div>
+<section id="storyboard" class="ad-illustration">
+  <div class="ad-notes">
+    <p class="ad-label">操作示範　01 / 02</p>
+    <h2>四個鏡頭，先挑第三鏡</h2>
+    <p>以《蒙娜麗莎失竊》的八秒片頭為例。白衣男子走近畫作，伸手取畫，牆上只剩下畫框的輪廓。</p>
+    <p>取畫的動作有三個候選畫面。點第三鏡就能在下方比較，選好後在右側寫下調整方向，其他三鏡保留原來的安排。</p>
+    <p class="ad-source">兩張圖都來自 AdFactory 實際介面。影片取自我的頻道<a href="../channel-studio/index.html">《偷看底牌》</a>，分鏡版本、時間軸與審片意見使用示意資料。</p>
+  </div>
+  <figure>
+    <a class="ad-screen" href="storyboard.png" data-detail="分鏡選版" aria-label="放大分鏡工作台截圖">
+      <img src="storyboard.png" width="1920" height="1095" fetchpriority="high" alt="四個分鏡中已選第三鏡。下方列出原版、動作前和動作後三個候選畫面，右側可輸入修改意見。">
+    </a>
+    <figcaption><span>分鏡工作台 · 第三鏡的三個版本</span><a href="storyboard.png" data-detail="分鏡選版">放大看細節</a></figcaption>
+  </figure>
+</section>
+<section id="review" class="ad-illustration ad-review">
+  <div class="ad-notes">
+    <p class="ad-label">操作示範　02 / 02</p>
+    <h2>「取畫這一鏡，再多留半秒。」</h2>
+    <p>設計師在第 4.45 秒暫停，圈出男子手上的畫框。希望取畫多留半秒、空牆少半秒，片長維持八秒。配樂要在哪裡停，可以另留一條意見。</p>
+    <h3>重剪後，標記會落在哪裡？</h3>
+    <p>取畫是第三鏡，從第 4 秒開始。系統會記住鏡頭編號和鏡內位置，這次標記在開鏡後 0.45 秒。試著延長這一鏡，再換成延長前一鏡，看看標記有什麼不同。</p>
+    <div class="ad-marker" id="marker">
+      <div class="ad-options" role="group" aria-label="模擬不同的剪輯操作" hidden>
+        <button type="button" data-mark="original" aria-pressed="true">原版</button>
+        <button type="button" data-mark="hold" aria-pressed="false">取畫加長半秒</button>
+        <button type="button" data-mark="longer" aria-pressed="false">前一鏡加長半秒</button>
+        <button type="button" data-mark="replace" aria-pressed="false">取畫換素材</button>
+        <button type="button" data-mark="remove" aria-pressed="false">移除取畫鏡頭</button>
+      </div>
+      <div class="ad-scale" aria-hidden="true">
+        <div class="ad-track"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+        <span class="ad-pin">4.45 秒</span>
+      </div>
+      <p role="status" aria-atomic="true" class="ad-result">第三鏡從第 4 秒開始，圈選落在第 4.45 秒。</p>
+      <noscript>前一鏡加長半秒，標記移到第 4.95 秒。若第三鏡換了素材，舊圈選只留在原截圖上。移除取畫鏡頭，標記留在舊版。</noscript>
+    </div>
+    <p class="ad-source">時間軸依系統的標記規則試算，原片與審片截圖維持不變。</p>
+  </div>
+  <figure>
+    <a class="ad-screen" href="review.png" data-detail="時間軸審片" aria-label="放大剪接台與審片標記截圖">
+      <img src="review.png" width="1575" height="1791" loading="lazy" alt="剪接台在第 4.45 秒圈出畫框。右方有兩條審片意見，下方的片段、對白、音效與配樂各有時間軸。">
+    </a>
+    <figcaption><span>剪接台 · 圈選、審片意見和聲音軌道</span><a href="review.png" data-detail="時間軸審片">放大看細節</a></figcaption>
+  </figure>
+</section>
+<div class="ad-article">
+<section id="copy">
+  <p class="ad-label">部門製作紀錄</p>
+  <h2>團隊怎麼用它做一支時裝廣告</h2>
+  <p>行銷和美術共用一份製作表。<a href="../pgs-mis/index.html#pipeline">交件平台定時整理製作表</a>，另外匯出本週待做的文案。AdFactory 讀取這份清單，設計師選一列就能開案，想找以往拍過的題目也可以查歷史文案。</p>
+  <p>選好拍法後，先看分鏡和粗剪，再決定哪些片段可以沿用。工具會列出還要拍幾鏡、預計花多少點數，設計師確認後才開始付費生成。</p>
+</section>
+<section id="cut">
+<p class="ad-label">實際案例 · 12.51 秒時裝廣告</p>
+<h2>五段畫面，只補拍了回頭瞪人的那一鏡</h2>
+<p>這支廣告要在十幾秒內展示三套時裝。最初有三種拍法。一種讓相機逐套對焦，最後攤開三張照片。另一種讓主角選不出要穿哪一套，乾脆全拍。最後採用的版本讓攝影師犯了個小錯。</p>
+<p>快門按早了，第一張只拍到背影。主角回頭瞪了鏡頭一眼，攝影師才乖乖重拍。接下來三套時裝各有一張好照片，也就有了連拍三次的理由。</p>
+<figure class="lab ad-cut" aria-labelledby="ad-cut-title">
+  <div class="lab-head"><b id="ad-cut-title">時裝廣告剪輯表</b><span>沿用 4 段 · 補拍 1 段</span></div>
+  <div class="strip" aria-hidden="true"><span>01</span><span class="pick">02</span><span>03</span><span>04</span><span>05</span></div>
+  <div class="ruler" aria-hidden="true"><span>0 秒</span><span>10.11 秒</span></div>
+  <ol aria-label="依播放順序排列的五個片段">
+    <li><span aria-hidden="true">01</span>快門按早，拍到背影<span>沿用</span></li>
+    <li class="pick"><span aria-hidden="true">02</span>回頭瞪鏡頭<span>補拍</span></li>
+    <li><span aria-hidden="true">03</span>第一套時裝<span>沿用</span></li>
+    <li><span aria-hidden="true">04</span>第二套時裝<span>沿用</span></li>
+    <li><span aria-hidden="true">05</span>第三套時裝<span>沿用</span></li>
+  </ol>
+  <figcaption>依實際剪輯表重繪，僅列正片五段，未使用公司原片。補拍的反應鏡頭從第 2.58 秒到第 3.88 秒，長 1.30 秒。含片尾的成片共 12.51 秒。</figcaption>
+</figure>
+<p>開場的背影和第一套時裝，其實取自同一段轉身素材。剪輯表分別指定起點，就能把一個動作剪成兩張截然不同的照片。另兩套也有現成畫面可用，只缺主角瞪人的表情。</p>
+<p>如果設計師想把瞪人的表情再誇張一點，選中第二段就能提出修改。其他四段都可以保留。</p>
+</section>
+<section id="upload">
+<p class="ad-label">上線後的調整</p>
+<h2>設計師上傳了角色圖，挑圖時卻一片空白</h2>
+<p>工具上線後，設計師回報上傳的圖一直沒出現。查了那幾筆紀錄，檔案各花約一秒就收到了。問題出在挑圖面板。縮圖要等背景工作，最久得等 30 秒。更麻煩的是，代理還沒註明圖片用途時，工作程式會直接略過這張圖，再等也看不到。</p>
+<p>我把「產生縮圖」和「判斷用途」拆開。上傳時先產生兩種尺寸的縮圖，連同網址一起回傳，讓圖片立刻出現在「剛上傳」。等設計師把圖換到角色或場景的位置，系統再記下這張圖的用途。</p>
+<p>這次測試一路做到從網頁上傳、選圖、替換角色，也測了成片後再換圖。縮圖能讓設計師確認選的是哪一張，至於新角色的畫風和原片搭不搭，仍由設計師看過決定。</p>
+</section>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+</div>
+</main>
+<dialog id="ad-zoom" aria-labelledby="ad-zoom-title">
+  <header><b id="ad-zoom-title">工作台</b><button type="button" class="ad-toggle">原始尺寸</button><form method="dialog"><button autofocus>關閉</button></form></header>
+  <div class="ad-viewport" tabindex="0" aria-label="可捲動的介面截圖"><img alt=""></div>
+</dialog>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+</div></footer>
+</body>
+</html>

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>edda · 換了對話，找回當初的決定 ｜ Kai Chen</title>
-<meta name="description" content="edda 用 SQLite 在本機保存決定和理由。以一條交件規則為例，看看程式代理怎麼找回舊紀錄，還有評測裡容易算錯的分母。">
-<meta property="og:title" content="edda · 換了對話，找回當初的決定 ｜ Kai Chen">
-<meta property="og:description" content="edda 用 SQLite 在本機保存決定和理由。以一條交件規則為例，看看程式代理怎麼找回舊紀錄，還有評測裡容易算錯的分母。">
+<title>edda｜開發決策紀錄與搜尋 ｜ Kai Chen</title>
+<meta name="description" content="讓開發者和程式代理在本機保存設計決定與理由。換一句話提問時，檢查當初定案的紀錄排在第幾筆。">
+<meta property="og:title" content="edda｜開發決策紀錄與搜尋 ｜ Kai Chen">
+<meta property="og:description" content="讓開發者和程式代理在本機保存設計決定與理由。換一句話提問時，檢查當初定案的紀錄排在第幾筆。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,9 +21,10 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">edda</p>
-<h1>換了對話，找回當初的決定</h1>
-<p class="lede">看週報的程式碼，可以知道一張圖只算一次。至於當初為什麼連隔週改稿都不算新件，就得回去翻討論紀錄。我做了 edda，讓接手的程式代理也查得到這段理由。</p>
+<p class="line">開源工具 · Rust</p>
+<h1>edda｜開發決策紀錄與搜尋</h1>
+<p class="lede">開發一個專案時，程式碼留得住最後的做法，當時為什麼這樣選，往往散在幾段對話裡。我做了 edda，讓開發者和程式代理在本機記下決定與理由。換人接手或重開對話時，都能用自己的話查找。</p>
+<p>接手的人很少記得原來的用詞。為了知道搜尋究竟有沒有幫上忙，我用每次定案的紀錄編號核對結果，看看正確的那一筆排在多前面。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
     <div><dt>寫入</dt><dd>把最後採用的做法和原因一起存進本機的 SQLite。往後改了主意，就多留一筆。</dd></div>
@@ -39,8 +40,8 @@
   <a href="#tests"><span aria-hidden="true">04</span>測試範圍</a>
 </nav>
 <section id="ledger">
-  <h2>哪些紀錄值得留到下週？</h2>
-  <p>拿素材週報舉個例子。星期五交圖，星期一改了尺寸。要是週報把這次修改也算進去，同一件作品就會在兩週各記一次。</p>
+  <h2>用一條交件規則試試看</h2>
+  <p>假設接手的人問「上週那張圖，今天改完要列進這週嗎？」原因得從週報的用途說起。主管要看新交付的作品，星期五交圖、星期一改尺寸，若兩次都算，同一張圖就會在兩週各記一次。</p>
   <p>這條規則值得留著。至於昨天整理週報的代理每幾秒回報一次「還在跑」，接手時只要知道它現在還有沒有占著工作。edda 另外存心跳訊號和工作分配，過期的資料還要另行處理。</p>
   <figure class="flowchart"><ol><li><b>當時的決定</b><span>改尺寸沿用第一次交件日。</span></li><li><b>留下的理由</b><span>週報統計新交件，修稿不再算一件。</span></li><li><b>下次的問法</b><span>「上週那張圖，今天改完要列進這週嗎？」</span></li></ol><figcaption>這個例子裡，接手的人只記得改圖，不一定知道當時用「交件日」這個詞。</figcaption></figure>
   <p>決策帳本只追加紀錄。每一筆算雜湊時，都會帶入前一筆的雜湊。哪一段接不起來，重算一次就能定位。至於這些字是誰寫的，光靠雜湊查不出來。</p>

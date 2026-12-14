@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen</title>
+<meta name="description" content="美術部門的分鏡工具。設計師可以只重做一段、切回前一版。React 先存手稿，Python 後端在 AI 回覆後核對文字，避免覆蓋新稿。">
+<meta property="og:title" content="片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen">
+<meta property="og:description" content="美術部門的分鏡工具。設計師可以只重做一段、切回前一版。React 先存手稿，Python 後端在 AI 回覆後核對文字，避免覆蓋新稿。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+<link rel="stylesheet" href="bench.css">
+<script defer src="bench.js"></script>
+</head>
+<body data-view="artbench" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story bench-story" id="top">
+<div class="bench-intro">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <p class="line">遊戲公司美術部門</p>
+  <h1>片場工作檯 <span>分鏡與影片提示詞編輯</span></h1>
+  <p class="lede">一支廣告分成好幾段。設計師挑好一段表演，往往只想重做下一段。片場工作檯把分鏡、影片提示詞和每次改稿放在同一個專案，方便設計師決定哪一版送去生成影片。</p>
+  <p>我把美術同事改稿的步驟整理成操作流程，和 AI 程式代理一起實作。以下用虛構的八秒廣告《雨夜月台》示範。</p>
+  <div class="byline"><span>React · JavaScript · Vite · Python · JSON 與文字檔</span></div>
+  <nav class="outline" aria-label="本文目錄"><a href="#editor">改稿畫面</a><a href="#race">回覆晚到</a><a href="#guard">保留台詞</a><a href="#retake">只重做第二段</a><a href="#resume">中斷後接續</a></nav>
+</div>
+<section class="bench-tour" id="editor">
+  <div class="bench-copy">
+    <p class="bench-label">《雨夜月台》 · 第 2 段，4 至 8 秒</p>
+    <h2>分鏡改成背影，影片還在拍正面</h2>
+    <p>原本要跟著主角上車。後來決定把鏡頭留在月台，讓觀眾看著他走遠。設計師先改了分鏡圖的描述，影片提示詞裡卻還留著「正面跟拍」。</p>
+    <p>工作檯會提醒這兩份稿還沒對齊。設計師按下更新，前端先存好兩個文字框的草稿。任何一份沒存好，都先停在這裡。更新後能核對哪些句子改過，也能按「改回更新前」。</p>
+    <p class="bench-note">畫面來自實際前端。專案和回覆使用示意資料，未呼叫付費生成服務。</p>
+  </div>
+  <div class="bench-view" data-switch="bench-tabs" data-label="切換片場工作檯畫面">
+    <figure data-choice="故事板" id="view-storyboard">
+      <a class="bench-image" href="storyboard.png" aria-label="放大圖片 · 故事板">
+        <img src="storyboard.png" alt="故事板第二版只重做第 2 段，保留第 1 段手調過的影片提示詞。" width="1440" height="950" fetchpriority="high">
+      </a>
+      <figcaption><span>實際介面 ·《雨夜月台》為示意專案</span><a href="storyboard.png">放大看圖 ↗</a></figcaption>
+    </figure>
+    <figure data-choice="更新前" id="view-before">
+      <a class="bench-image" href="before.png" aria-label="放大圖片 · 更新前">
+        <img src="before.png" alt="設計師改過分鏡，畫面提醒影片提示詞仍是舊的正面跟拍。" width="731" height="380" loading="lazy">
+      </a>
+      <figcaption><span>實際介面 · 第二段更新前</span><a href="before.png">放大看圖 ↗</a></figcaption>
+    </figure>
+    <figure data-choice="更新後" id="view-after">
+      <a class="bench-image" href="after.png" aria-label="放大圖片 · 更新後">
+        <img src="after.png" alt="畫面列出背拍的改動和兩處未套用的建議，並提供改回更新前的按鈕。" width="731" height="429" loading="lazy">
+      </a>
+      <figcaption><span>實際介面 · 示意資料與固定回覆</span><a href="after.png">放大看圖 ↗</a></figcaption>
+    </figure>
+  </div>
+</section>
+<div class="bench-detail">
+<section id="race">
+  <h2>等 AI 回覆時，設計師又多寫了一句</h2>
+  <p>做影片的人在等生成時，常會順手再修一個字。如果把編輯器鎖到 AI 回覆，設計師就得停下來等。讓兩邊都能寫，又得處理舊回覆蓋過新稿的問題。</p>
+  <div class="bench-replay" data-switch="bench-select" data-label="比較兩種寫回順序">
+    <div data-choice="途中有人改稿" id="changed">
+      <ol>
+        <li><b>送出更新</b><span>後端讀到「鏡頭正面跟拍主角上車」，記下這一刻的影片提示詞，放開鎖後才請模型修改。</span></li>
+        <li><b>設計師存稿</b><span>設計師加了一句「鏡頭留在原地，最後多停半秒。」現在檔案裡多了這一行。</span></li>
+        <li><b>收到回覆</b><span>模型交回「背向鏡頭上車」。後端重新取得鎖，比對送出時和目前的全文，發現兩份不同。</span></li>
+      </ol>
+      <p><b class="busy">這次不寫回。</b> 手稿裡的「最後多停半秒」還在。設計師可以用最新一版再按更新。</p>
+    </div>
+    <div data-choice="途中沒人改稿" id="unchanged">
+      <ol>
+        <li><b>送出更新</b><span>後端記下影片提示詞，放開鎖後，把分鏡改動交給模型。</span></li>
+        <li><b>等待回覆</b><span>設計師沒有再修改這段影片提示詞。</span></li>
+        <li><b>收到回覆</b><span>後端重新取得鎖，確認這份影片文字和送出時一致，再寫入通過檢查的句子。</span></li>
+      </ol>
+      <p><b>更新完成。</b> 新稿改成「主角收傘，背向鏡頭上車」。設計師可以看修改清單，或回到按更新前的稿子。</p>
+    </div>
+  </div>
+  <p class="bench-note">互動示意依測試流程編排。測試在暫存目錄進行，用固定回覆控制先後順序。畫面上的月台情節供解說使用。</p>
+  <h3>怎麼確認手稿真的留下來？</h3>
+  <p>測試讓第一個執行緒停在等待回覆的地方，第二個執行緒趁這時把手稿寫進檔案。先讀檔確認新句子已經存好，再讓第一個執行緒繼續。服務拒絕這次更新，最後重讀檔案，內容和手稿逐字相同。</p>
+  <details><summary>從瀏覽器的請求追到檔案</summary>
+    <p>React 依序儲存當段草稿，再送出 <code>POST /artbench/api/storyboard/prompt-sync</code>。Python 先確認操作權限，在鎖內讀取影片原文。等模型時放開鎖，回寫前再取得鎖，比對原文。</p>
+    <p>更新後的文字另存於編輯檔。單檔寫入時先寫暫存檔，呼叫 <code>flush</code> 和 <code>fsync</code>，再用 <code>os.replace</code> 替換。這項測試涵蓋同一個服務內、同一段影片文字的兩次寫入。分鏡、角色圖和其他機器上的程序各有自己的更新時機。</p>
+  </details>
+</section>
+<section id="guard">
+  <h2>換了運鏡，站務員的台詞要照舊</h2>
+  <p>拿同一份影片提示詞做測試，故意讓固定回覆提出三個修改。程式逐句檢查，只有運鏡那一項能寫進去。</p>
+  <dl class="bench-changes" aria-label="三項建議與實際套用結果">
+    <div><dt>鏡頭</dt><dd><del>正面跟拍</del><ins>主角背向鏡頭上車，鏡頭留在月台。</ins></dd><dd>已套用</dd></div>
+    <div><dt>角色圖</dt><dd>保留 @圖片1，拒絕換成 @圖片2。</dd><dd>保留原稿</dd></div>
+    <div><dt>站務員</dt><dd>保留「末班車就要開了。」沒有改成「快點，最後一班。」</dd><dd>保留原稿</dd></div>
+  </dl>
+  <p>比對的範圍包含圖片編號、引號內的台詞和段落標題。至於這一鏡拍背影好不好，最後由設計師看過再決定。</p>
+  <a class="read" href="#view-after">回到工作檯看這次的更新結果 ↑</a>
+</section>
+<section id="retake">
+  <p class="bench-label">分鏡取捨 ·《雨夜月台》示例</p>
+  <h2>保留雨傘遮臉的四秒，只改上車那一段</h2>
+  <p>前四秒，雨傘一直擋著主角的臉。原稿安排他收傘，觀眾就能看清他是誰。如果故事要讓人猜他還會不會回來，我會讓攝影機留在月台，看他背對我們走進車廂。</p>
+  <div class="bench-cuts">
+    <div><span>00–04 秒 · 沿用第一版</span><b>列車進站</b><p>固定鏡頭拍積水裡的站牌倒影。雨傘遮住主角的臉，保留手調過的提示詞。</p></div>
+    <div><span>04–08 秒 · 只重做這一段</span><b>主角上車</b><p>從正面跟拍換成背拍。主角離開畫面，鏡頭留在月台。</p></div>
+  </div>
+  <p>按「重做這一段」會另存新版。設計師能切回原來的分鏡，比較後再指定主要版本。如果連角色或分段切點都換了，兩段的條件就不一樣，工作檯會請設計師重做整組。</p>
+  <p class="bench-note">分鏡測試用替身記錄繪圖次數。只重做第二段時，多呼叫一次繪圖，第一段手改文字仍在，也能切回舊版。示例停在分鏡階段。</p>
+  <a class="read" href="#view-storyboard">看兩次生成的版本紀錄 ↑</a>
+</section>
+<section id="resume">
+  <h2>中斷後接著做，先看上次停在哪裡</h2>
+  <p>有時候分鏡圖已經畫好，下一步卻還沒開始。重新啟動時，服務會先檢查留存的進度。測試裡，有效的結果能直接沿用，已完成的圖也沒有再畫一次。已經送出、後來失敗的繪圖工作，則留待檢查，避免重複付費。</p>
+  <p>在另一個專案 <a href="../studio-hub/index.html">studio-hub</a>，同樣得處理任務重送。那裡要核對的是錢包預扣、失敗退款，以及接手工作的機器還有沒有權限交件。</p>
+</section>
+</div>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+</main>
+<dialog id="bench-zoom" aria-labelledby="bench-dialog-title">
+<header><strong id="bench-dialog-title">片場工作檯</strong><button type="button" data-scale>原始尺寸</button><button type="button" data-close>關閉</button></header>
+<div class="bench-scroll" tabindex="0" aria-label="檢視工作檯截圖"><img alt=""></div>
+</dialog>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+</div></footer>
+</body>
+</html>

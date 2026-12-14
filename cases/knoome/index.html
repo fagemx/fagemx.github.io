@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>knoome｜生活助理 Bop 與遊戲 · Kai Chen</title>
+<meta name="description" content="從生活助理 Bop 的餐廳收藏、週期委託和提醒評測，到收件匣分頁、《一吋里》的共建玩法與八款可試玩的小遊戲。">
+<meta property="og:title" content="knoome｜生活助理 Bop 與遊戲 · Kai Chen">
+<meta property="og:description" content="從生活助理 Bop 的餐廳收藏、週期委託和提醒評測，到收件匣分頁、《一吋里》的共建玩法與八款可試玩的小遊戲。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="knoome.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="knoome.js"></script>
+</head>
+<body data-view="knoome" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story k-story" id="top">
+<div class="k-intro">
+  <div class="k-title">
+    <img src="bop.svg" alt="" width="240" height="240">
+    <div><h1>knoome</h1><p>生活助理 Bop 與遊戲</p></div>
+  </div>
+  <div class="k-info">
+    <p class="lede">平常把想吃的餐廳傳給生活助理 Bop，週末請它從收藏裡挑一家。想玩遊戲時，可以到《一吋里》逛老街，看看大家這週在空地上搭了什麼。</p>
+    <p>這是我和 AI 程式代理一起開發的個人產品。我負責規劃使用流程、訂出委託和交付的規則，也設計遊戲裡的互動。</p>
+    <div class="byline"><span>Python、FastAPI、PostgreSQL、MCP</span></div>
+    <div class="linkrow"><a href="https://knoome.app/">Bop 邀請試用 ↗</a><a href="#games">一吋里</a><a href="#play">試玩八款小遊戲</a></div>
+  </div>
+</div>
+<div class="k-layout">
+<aside class="k-side">
+  <div class="k-tools">
+    <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+    <a href="#top" class="k-index">knoome</a>
+    <button type="button" hidden aria-expanded="false" aria-controls="chapters" class="k-toggle">選章節</button>
+  </div>
+  <nav id="chapters" aria-label="knoome 設計章節"><a href="#weekly"><span>01</span>收藏與委託</a><a href="#claims"><span>02</span>提醒與評測</a><a href="#delivery"><span>03</span>交付驗收</a><a href="#receipts"><span>04</span>收件匣效能</a><a href="#games"><span>05</span>遊戲設計</a><a href="#board"><span>06</span>多人連線</a></nav>
+</aside>
+<div class="k-content">
+<section id="weekly" class="chapter" aria-labelledby="weekly-title">
+  <div class="k-tag">knoome　/　生活助理 Bop</div>
+  <h2 id="weekly-title">從「第二家好想去」到週末選餐廳</h2>
+  <div class="k-spread" id="bop">
+    <div class="k-text">
+      <p>把朋友介紹兩家餐廳的貼文轉給生活助理 Bop，補上一句「第二家好想去」。如果看到店名就全加進清單，過幾天再翻，連自己都不記得第一家為什麼在裡面。</p>
+      <p>我把「存下這篇」和「想去這家」分開。收藏裡能找回原文和兩間店，只有第二家會多一張想去卡，卡上還能查到誰推薦的。</p>
+      <a href="#assignment" class="read">直接比較收藏和代理收到的工單 ↓</a>
+      <h3>同一家店，隔幾天又看到了</h3>
+      <p>拿產品裡的「麵屋小雀」來看。第一次傳貼文時先記店名，再碰到這家店就能接著補營業時間。吃過以後，卡片會記下這一趟。</p>
+      <div class="k-steps" role="group" aria-label="選擇收藏畫面" hidden><button type="button" aria-pressed="true">第一次存</button><button type="button" aria-pressed="false">又看到</button><button type="button" aria-pressed="false">吃過了</button><button type="button" aria-pressed="false">看清單</button></div>
+    </div>
+    <figure class="k-phone">
+      <a href="step-1-saved.jpg" class="magnify"><img width="780" height="1688" src="step-1-saved.jpg" alt="使用者傳來拉麵貼文，Bop 存下麵屋小雀的想去卡"></a>
+      <figcaption><span id="phone-note" aria-live="polite">產品示例 · 第一次收藏</span>　<a href="step-1-saved.jpg" class="magnify">放大</a></figcaption>
+    </figure>
+  </div>
+  <h3>週末，把挑餐廳的事交給代理</h3>
+  <p>每週都要挑店，代理得知道上回推薦過什麼。至於我在店名旁邊寫的私人備註，挑店用不到，所以送出工單時只挑需要的欄位。</p>
+<figure class="lab" id="assignment" hidden>
+  <div class="lab-head"><b>這週末吃什麼？</b><span>週期委託示意</span></div>
+  <div class="options" role="group" aria-label="這週末吃什麼？"><button type="button" aria-pressed="true">我的收藏</button><button type="button" aria-pressed="false">代理收到的工單</button><button type="button" aria-pressed="false">下週接著做</button></div>
+  <dl class="rows"></dl>
+  <p class="explain" role="status" aria-atomic="true"></p>
+</figure>
+  <p>每次委託可以帶回一份更新後的清單，分開記「推薦過」和「去過」。這週沒有新結果，代理也能安靜結案，收件匣不會多出一封空白通知。</p>
+<details class="evidence"><summary>工單實際帶了什麼？</summary><div class="detail"><p>店家資料只傳識別碼、名稱、地區、收藏日期和連結。週期工單另帶上次的狀態，代理透過 MCP 讀工單，完成後用 <code>next_state</code> 交回新狀態。只有週期工單能用 <code>quiet</code> 靜默結案。</p><p>收藏測試固定模型回覆，核對兩家店都連到原文、只有第二家建卡。另一組工單測試核對私人備註被排除，以及靜默結案後收件數沒有增加。</p></div></details>
+</section>
+<section id="claims" class="chapter" aria-labelledby="claims-title">
+  <div class="k-tag">knoome　/　工具呼叫評測</div>
+  <h2 id="claims-title">九點提醒我回信</h2>
+  <p>在一組測試裡，生活助理 Bop 回「好，九點提醒你回信」。這話讀起來很自然，打開工具紀錄，卻找不到提醒卡。要是只看對話，很容易把這輪判成成功。</p>
+<figure class="lab" id="check-claim" hidden>
+  <div class="lab-head"><b>把回覆和工具紀錄放在一起看</b><span>固定回覆示意</span></div>
+  <div class="options" role="group" aria-label="把回覆和工具紀錄放在一起看"><button type="button" aria-pressed="true">漏叫工具</button><button type="button" aria-pressed="false">補問成功</button><button type="button" aria-pressed="false">額度用完</button></div>
+  <div class="claim-log"><span class="dialogue">「好，九點提醒你回信。」</span><dl class="rows"></dl></div>
+  <p class="explain" role="status" aria-atomic="true"></p>
+</figure>
+  <p>如果這則回覆唯一的問題是答應了卻沒動作，而且還有額度，系統會把對應工具交給模型，再問一次。它可以補上提醒提案，也可以收回原先的承諾。</p>
+  <p>評測分開記錄第一句、補問後的回覆和工具參數。這樣才能看出模型在哪一步補救成功。這裡核對的是提醒提案，手機到點有沒有跳通知，要另做測試。</p>
+<details class="evidence"><summary>三次額度怎麼算？還測了哪些記憶問題？</summary><div class="detail"><p>同一輪對話裡，每一次工具嘗試都計入額度，重複呼叫同一工具也算。評測用固定工具結果，確認分幾次送出都只能算前三次，超額的呼叫不能拿來佐證回覆。</p><p>記憶也有類似的問題。使用者說某一則「別記」，測試會檢查重新整理摘要時，送給模型的內容有沒有排除這句，以及當天的對話摘要和日誌是否還留著它。</p></div></details>
+</section>
+<section id="delivery" class="chapter" aria-labelledby="delivery-title">
+  <div class="k-tag">knoome　/　委託與交付</div>
+  <h2 id="delivery-title">比較頁到了，Excel 呢？</h2>
+  <p>使用者透過生活助理 Bop 交辦工作，請代理把幾個方案整理成一頁，再附上能自己改的試算表。比較頁先送到了，委託人可以先看。至於這筆工作能不能結案，得回頭看交辦時列了哪些東西。</p>
+<figure class="lab" id="handover" hidden>
+  <div class="lab-head"><b>這次要交兩份</b><span>委託情境示意</span></div>
+  <div class="options" role="group" aria-label="選擇交付情境">
+    <button type="button" aria-pressed="true">只交比較頁</button>
+    <button type="button" aria-pressed="false">兩份都交了</button>
+    <button type="button" aria-pressed="false">取消後才補交</button>
+  </div>
+  <dl class="manifest">
+    <div><dt>比較頁</dt><dd></dd></div>
+    <div><dt>Excel 原檔</dt><dd></dd></div>
+  </dl>
+  <p class="explain" role="status" aria-atomic="true"></p>
+</figure>
+  <p>我把「有東西可以看」和「都交齊了」分成兩個狀態。代理回報完成時，後端會再核對項目和格式。原本指定 <code>.xlsx</code>，卻只交網頁，就回傳 <code>incomplete_delivery</code>。</p>
+  <p>假如檔案交齊了，打開卻是一張空表呢？這部分我用另一個原型和示意資料來驗。<a href="../agent-delivery/index.html#partial">看空白試算表與合計不符的測試</a></p>
+<details class="evidence"><summary>取消委託後，先交的成果怎麼辦？</summary><div class="detail"><p>部分交付時，收件人已經能打開先送來的頁面。取消只停止後續寫入，已交成果留著。缺件測試用比較頁與 Excel，取消測試則用頁面和收藏，分別驗證結案條件與取消後的寫入。</p></div></details>
+</section>
+<section id="receipts" class="chapter" aria-labelledby="receipts-title">
+  <div class="k-tag">knoome　/　收件匣與分頁</div>
+  <h2 id="receipts-title">只看前三封，為什麼讀了 88 封？</h2>
+  <p>在生活助理 Bop 裡，打開「我的」頁面有時得等兩秒。前端同時發出七個請求，六個在 0.35 秒內就回來了。剩下那個是為了顯示一則生日提醒，順便把「今天」的收件匣也讀了一遍。</p>
+  <p>生日提醒改到背景載入，主畫面就能先顯示。再往後端查，「今天」只要最新三封，舊版卻把 88 封原文都打開了。</p>
+<figure class="lab mail-lab" id="mail" hidden>
+  <div class="lab-head"><b>收件匣</b><span>分頁示意 · 每個信封代表一份原文</span></div>
+  <div class="options" role="group" aria-label="選擇收件量">
+    <button type="button" aria-pressed="true">88 封，每頁 3 封</button>
+    <button type="button" aria-pressed="false">測試 4 封，每頁 2 封</button>
+  </div>
+  <div class="mail-board" aria-hidden="true">
+    <div class="mail-old"><div class="mail-label">原本讀取 <b></b></div><div class="letters"></div></div>
+    <div class="mail-new"><div class="mail-label">改版後讀取 <b></b></div><div class="letters"></div></div>
+  </div>
+  <div class="mail-controls" role="group" aria-label="翻頁模擬">
+    <button type="button" aria-label="上一頁">← 上一頁</button>
+    <span></span>
+    <button type="button" aria-label="下一頁">下一頁 →</button>
+  </div>
+  <p class="explain" role="status" aria-atomic="true"></p>
+  <figcaption>有顏色的信封代表這一頁會打開的原文。圖中使用示意資料，數字只計原文的讀取份數。</figcaption>
+</figure>
+  <p>清單裡已經有檔案類型，可以先篩選、分頁，再打開當頁的原文。前三封只讀三份，未讀總數仍從完整清單計算。</p>
+<details class="evidence"><summary>畫面看起來都一樣，怎麼驗出差別？</summary><div class="detail"><p>回歸測試放四封信，每頁取兩封，直接記錄讀取原文的函式被叫了幾次。第一頁只讀兩份，未讀總數仍是四。接著用游標翻到下一頁，兩頁拼起來的順序要等於完整清單。</p><p>88 和 3 是同一頁開啟的原文份數。這個測量沒有換算成 SQL 次數或整頁載入時間。</p></div></details>
+</section>
+<section id="games" class="chapter" aria-labelledby="games-title">
+  <div class="k-tag">knoome　/　遊戲設計</div>
+  <div class="game-heading">
+    <h2 id="games-title">《一吋里》</h2>
+    <div class="linkrow"><a id="village-link" href="https://knoome.app/village/">進一吋里 ↗</a><a href="#play">八款小遊戲 ↓</a></div>
+  </div>
+  <p>我把台灣的廟埕和小吃攤做成一條微縮老街。街上留了一塊空地，讓沒碰過面的玩家也能一起搭個歇腳的地方。</p>
+  <a class="village-view" href="https://knoome.app/village/"><img src="village.jpg" width="1200" height="630" loading="lazy" alt="進一吋里，從月下的福德祠和廟埕攤販開始逛"></a>
+  <div class="k-spread lot-spread">
+    <div class="k-text">
+      <h3>「空地缺能坐的。喝完的杯子不要丟。」</h3>
+      <p>聽到里長伯這句話，剛好手上有杯飲料，就能把喝完的外帶杯倒扣在桌邊。等你離開，下一個路過的人按「坐一下」，就能坐在杯子上，還看得到是誰放的。</p>
+      <div class="lot-scenes" role="group" aria-label="查看空地實機畫面" hidden><button type="button" aria-pressed="false">里長伯的提醒</button><button type="button" aria-pressed="true">坐在杯子上</button></div>
+      <h3>多帶幾個杯子，能把燈點亮嗎？</h3>
+      <p>還得有人把竹籤立起來、拿壓扁的硬幣鋪路、把籤紙掛在線上。四類東西各有兩件，桌燈才亮。哪一類最少，里長伯就提醒大家去找哪一類。</p>
+      <p>每到週一，這塊空地就重新開放。上週大家搭的東西會縮成一個瓶蓋大小的模型，排在路邊。就算一盞燈都沒點亮，也會留下來。</p>
+      <a class="read" href="https://knoome.app/village/?spot=lot">到空地看看這週搭了什麼 ↗</a>
+    </div>
+    <figure class="lot-screen">
+      <a href="lot-seat.jpg" class="magnify"><img width="480" height="1038" loading="lazy" src="lot-seat.jpg" alt="角色坐在倒扣的外帶杯上，對話框顯示留下杯子的玩家稱號"></a>
+      <figcaption><span aria-live="polite">空地實機 · 坐一下</span>　<a href="lot-seat.jpg" class="magnify">放大</a></figcaption>
+    </figure>
+  </div>
+  <details class="evidence"><summary>為什麼要分成四種材料？</summary><div class="detail">
+    <p>如果只算總數，玩家反覆跑最近的攤位就好。把材料按用途分開，別人剛剛帶來什麼，就會影響你接下來想去哪一攤。</p>
+    <p>程式用數量最少的那一類決定進度。四類各有 2 件就點燈，各 5 件撐傘，各 9 件拉起燈串。當週的物件依放下的順序排列。路邊陳列最近八週的模型，按每週各類物件的數量重建。</p>
+  </div></details>
+  <div class="k-subgame" id="roommates">
+    <div class="game-stage">開發中　/　室友模擬</div>
+    <h3>《屋簷下：合租觀察箱》</h3>
+  <div class="k-spread play-spread">
+    <div class="k-text">
+      <p>四個室友擠在一間老公寓。玩家能做的事很小，像是往共用冰箱放一盒布丁。阿哲半夜偷吃，小晴打開冰箱只看到空盒，兩人的關係就從「看不順眼」變成「結樑子」。</p>
+      <div class="k-scenes" role="group" aria-label="比較布丁事件前後" hidden><button type="button" aria-pressed="true">出牌前</button><button type="button" aria-pressed="false">放進布丁後</button></div>
+      <h4>為什麼把空盒留在冰箱裡？</h4>
+      <p>如果偷吃當下就扣掉好感度，玩家只看到兩個人突然變得更討厭對方。把空盒留在場景裡，下一個人發現它，玩家就能看懂這次爭執怎麼來的。</p>
+    </div>
+    <figure class="k-phone">
+      <a href="house.jpg" class="magnify"><img width="780" height="1680" src="house.jpg" alt="四名室友分散在老公寓，玩家手上有一張布丁事件牌" loading="lazy"></a>
+      <figcaption><span id="house-note" aria-live="polite">開發版實機 · 出牌前</span>　<a href="house.jpg" class="magnify">放大</a></figcaption>
+    </figure>
+  </div>
+<details class="evidence"><summary>室友自己行動時，布丁事件怎麼跨回合？</summary><div class="detail"><p>畫面是玩家主動出牌的結果，一次演出偷吃、發現與爭執。室友自行活動時，這幾件事可以分開發生。測試讓一位室友先到冰箱，確認空盒留在現場，下一回合再由另一個人發現。關係更新後，空盒就要消失，避免同一件事反覆觸發。</p></div></details>
+  </div>
+  <div id="play" class="play-library">
+    <div class="play-head">
+      <h3>八款小遊戲</h3>
+      <button type="button" class="copy-play" hidden>複製試玩資訊</button>
+    </div>
+    <p class="play-where">到<a id="game-door" href="https://knoome.app/bop/">「Bop 的家」</a>選「帶我去別的地方」，就能免登入試玩八款遊戲。</p>
+    <div class="play-status" role="status"></div>
+    <textarea hidden readonly id="manual-copy" aria-label="遊戲試玩資訊" rows="5"></textarea>
+    <ul class="play-grid">
+      <li><a href="https://knoome.app/games/ramen/"><img src="ramen.jpg" alt="" loading="lazy" width="1200" height="630"><b>巷尾拉麵攤</b><span>趁熱吃一碗麵</span></a></li>
+      <li><a href="https://knoome.app/games/vinyl/"><img src="vinyl.jpg" alt="" loading="lazy" width="1200" height="630"><b>街角黑膠喫茶室</b><span>刷掉灰塵，放下唱針</span></a></li>
+      <li><a href="https://knoome.app/games/onsen/"><img src="onsen.jpg" alt="" loading="lazy" width="1200" height="630"><b>雪夜秘湯</b><span>在 Bop 頭上疊東西</span></a></li>
+      <li><a href="https://knoome.app/games/lighthouse/"><img src="lighthouse.jpg" alt="" loading="lazy" width="1200" height="630"><b>暮色海岬燈塔</b><span>撿顆石頭打水漂</span></a></li>
+      <li><a href="https://knoome.app/games/study/"><img src="study.jpg" alt="" loading="lazy" width="1200" height="630"><b>雨夜二樓書房</b><span>翻翻舊書裡夾了什麼</span></a></li>
+      <li><a href="https://knoome.app/games/greenhouse/"><img src="greenhouse.jpg" alt="" loading="lazy" width="1200" height="630"><b>玻璃植物園</b><span>種一株多肉送給朋友</span></a></li>
+      <li><a href="https://knoome.app/games/rooftop/"><img src="rooftop.jpg" alt="" loading="lazy" width="1200" height="630"><b>午夜天台</b><span>轉動收音機，找訊號</span></a></li>
+      <li><a href="https://knoome.app/games/ferry/"><img src="ferry.jpg" alt="" loading="lazy" width="1200" height="630"><b>港灣夜渡輪</b><span>剪票上船，甩纜靠岸</span></a></li>
+    </ul>
+  </div>
+</section>
+<section id="board" class="chapter" aria-labelledby="board-title">
+  <div class="k-tag">knoome　/　好友五子棋</div>
+  <h2 id="board-title">同一局棋，兩個人看到的進度不同</h2>
+  <p>好友五子棋裡，黑棋剛下在正中央。輪到白棋，另一台手機還停在空棋盤。即使白棋選的位置沒人占，伺服器也會請他先看一眼最新的局面。</p>
+<figure class="lab" id="moves" hidden>
+  <div class="lab-head"><b>白棋想下在正中央的右邊</b><span>盤面版本示意</span></div>
+  <div class="options" role="group" aria-label="白棋想下在正中央的右邊"><button type="button" aria-pressed="true">還沒同步</button><button type="button" aria-pressed="false">送出舊版落子</button><button type="button" aria-pressed="false">更新後再下</button></div>
+  <div class="boards"></div>
+  <p class="explain" role="status" aria-atomic="true"></p>
+</figure>
+  <p>伺服器先鎖住這一局，依序檢查對局是否進行中、輪到誰、版本是否相符，再檢查座標和格位。舊盤面送來的操作會收到 <code>409</code>，不會偷偷變成下一手。</p>
+  <p>在互動劇情裡，玩家收回一句話後，重新生成的舊回覆也可能晚到。<a href="../character-runtime/index.html#concurrency">看《雨夜的懷錶》怎麼處理收回和重送</a></p>
+<details class="evidence"><summary>怎麼證明拒絕之後盤面沒變？</summary><div class="detail"><p>測試先讓黑棋落子，再分別送出搶回合、重複格位、舊版本和越界座標。最後重新取得整張棋盤，核對版本仍為 1，黑棋一顆，白棋零顆。示意圖最後一步另畫出更新後正常落子的結果。</p></div></details>
+</section>
+
+  <div class="linkrow k-try"><a href="https://knoome.app/">認識生活助理 Bop（邀請試用）↗</a><a href="#games">一吋里</a><a href="#play">試玩八款小遊戲</a></div>
+  <div class="next"><a href="../../index.html#cases" data-return="#cases" class="back-to-entry">← 回到作品集</a><a href="#top">回到頁首 ↑</a></div>
+</div>
+</div>
+<dialog id="enlarge" aria-label="放大產品畫面"><form method="dialog"><button autofocus>關閉 ×</button></form><img src="step-1-saved.jpg" alt=""></dialog>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+</div></footer>
+</body>
+</html>

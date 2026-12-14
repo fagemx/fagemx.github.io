@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Ollama · 等了 27 秒的空白回覆 ｜ Kai Chen</title>
-<meta name="description" content="用同一個問題反覆測試，兩次串流都正常結束，正文卻是空的。對照原始欄位，才看出模型把額度全用在推理上。">
-<meta property="og:title" content="Ollama · 等了 27 秒的空白回覆 ｜ Kai Chen">
-<meta property="og:description" content="用同一個問題反覆測試，兩次串流都正常結束，正文卻是空的。對照原始欄位，才看出模型把額度全用在推理上。">
+<title>地端推論工作台 ｜ Kai Chen</title>
+<meta name="description" content="用 Next.js 做的工作台，從檔案匯入 40 筆本機推論紀錄，逐筆查詢執行狀態、耗時和異常原因。另附 Ollama 對話摘要的串流實驗。">
+<meta property="og:title" content="地端推論工作台 ｜ Kai Chen">
+<meta property="og:description" content="用 Next.js 做的工作台，從檔案匯入 40 筆本機推論紀錄，逐筆查詢執行狀態、耗時和異常原因。另附 Ollama 對話摘要的串流實驗。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,23 +21,41 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">Ollama</p>
-<h1>等了 27 秒，一個字都沒有</h1>
-<p class="lede">我請本機的 Gemma 4 26B 整理前面的對話。第一次等了 27.5 秒，第二次等了 27.4 秒。兩次串流都收到了結束訊號，對話框裡卻是空的。</p>
-<aside class="brief" aria-label="原始量測">
-  <div class="byline"><span>Python、Ollama 0.33.3、Gemma 4 26B、RTX 4090、串流事件</span><a href="#results">用 12 次紀錄試算等待時間 ↓</a></div>
+<p class="line">模型測試與紀錄查詢</p>
+<h1>地端推論工作台</h1>
+<p class="lede">本機模型跑完一批測試後，哪些請求逾時了？哪些拿到了回覆，內容卻不能用？這個工作台把測試程式匯出的 JSON 檔整理成清單，點開一筆就能查模型設定、各階段耗時和異常原因。</p>
+<aside class="brief" aria-label="工作台技術與實測資料">
+  <div class="byline"><span>Next.js、TypeScript、Node.js、Playwright</span><a href="#workbench">看 40 筆實測紀錄 ↓</a></div>
 </aside>
 <nav class="outline" aria-label="本文目錄">
-  <a href="#setup">串流紀錄</a>
+  <a href="#workbench">工作台畫面</a>
+  <a href="#check">資料核對</a>
+  <a href="#setup">Ollama 串流實驗</a>
   <a href="#fields">漏讀的欄位</a>
   <a href="#results">等待時間</a>
   <a href="#reply">空白與截斷</a>
   <a href="#heartbeat">長回答</a>
   <a href="#limits">樣本限制</a>
 </nav>
+<section id="workbench">
+  <h2>從 40 筆紀錄裡找出逾時的請求</h2>
+  <p>這批 Qwen 測試有 32 筆完成、7 筆降級、1 筆失敗。圖中選到的這筆等了 12 秒，用戶端逾時斷線，紀錄標成「降級」。下一筆收到了回覆，卻在 JSON 還沒寫完時用盡 1,200 個 token，標成「失敗」。</p>
+  <figure>
+    <a href="./workbench.png" target="_blank" rel="noopener" aria-label="另開分頁放大工作台畫面"><img src="./workbench.png" width="1440" height="900" alt="地端推論工作台。左欄選取第三筆降級任務，右欄顯示排隊 0 毫秒、推論耗時未量測、端到端延遲 12,012 毫秒。"></a>
+    <figcaption><a href="./workbench.png" target="_blank" rel="noopener">放大工作台畫面 ↗</a>　這批資料在測試結束後匯入，畫面顯示每次呼叫的最終結果。</figcaption>
+  </figure>
+  <p>這 7 筆逾時請求在伺服器日誌裡全是 HTTP 200。串流開始時，伺服器已經送出回應標頭，光看狀態碼就會漏掉後來的斷線。所以工作台顯示用戶端記錄的結果。</p>
+  <p>圖中這筆從送出到逾時共花了 12,012 毫秒。排隊時間確實是 0 毫秒，模型實際跑了多久，來源檔卻沒有記錄。工作台把推論耗時顯示為「無資料（未量測）」，避免把缺值算成零秒。</p>
+</section>
+<section id="check">
+  <h2>核對檔案、API 和畫面上的數字</h2>
+  <p>Node.js API 讀進 40 筆紀錄，逐筆比對都與來源檔相符。再從完成、降級、失敗各挑一筆，用 Playwright 在瀏覽器核對任務編號、狀態、模型、量化方式、三項耗時、品質分數和更新時間。每筆 9 個欄位，<b>共 27 格，全部一致</b>。這批沒有替回答評分，品質欄核對的是畫面有沒有正確顯示「未評分」。</p>
+  <p>快速切換任務時，上一筆的更新可能晚到。這部分另外用模擬事件測試。畫面只接受目前任務和版本的下一個序號，重複的更新直接略過，跳號就重新讀取整筆資料。實測檔只含最終結果，沒有即時串流。</p>
+</section>
 <section id="setup">
-  <h2>先看串流裡有什麼</h2>
-  <p>當時的 Python 量測工具顯示，兩次都沒有推理片段，也沒有正文。要是模型真的什麼都沒送，這半分鐘花在哪裡？</p>
+  <h2>Ollama 串流實驗｜等了 27 秒，對話框仍是空白</h2>
+  <p>開發對話摘要功能時，為了查出使用者為什麼等不到文字，我用 Python 逐段記錄 Ollama 送回的內容、耗時和結束原因。下面這 12 次是在 RTX 4090 上用 Ollama 0.33.3 跑的 Gemma 4 26B，和工作台匯入的 40 筆 Qwen 紀錄分開量測。</p>
+  <p>第一次請 Gemma 4 26B 整理對話，等了 27.5 秒，第二次等了 27.4 秒。兩次都收到了串流結束訊號，工具卻記成零段推理、零字正文。這半分鐘花在哪裡？</p>
   <p>把這兩次和另外十次有回答的紀錄並排，差異就出來了。</p>
   <figure class="flowchart">
     <ol>

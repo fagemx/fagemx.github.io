@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>ZeroField Studio · 只換一段原片，重看三個鏡頭 ｜ Kai Chen</title>
-<meta name="description" content="一集短劇最後三鏡的站位接不起來。比對兩版原片和剪輯表後，發現只換了 W13，卻有三鏡要重看。另附 ZeroField 的分鏡修改示範、短片預演與單卡實測。">
-<meta property="og:title" content="ZeroField Studio · 只換一段原片，重看三個鏡頭 ｜ Kai Chen">
-<meta property="og:description" content="一集短劇最後三鏡的站位接不起來。比對兩版原片和剪輯表後，發現只換了 W13，卻有三鏡要重看。另附 ZeroField 的分鏡修改示範、短片預演與單卡實測。">
+<title>ZeroField Studio｜分鏡協作工具 · Kai Chen</title>
+<meta name="description" content="ZeroField Studio 讓編劇與導演在同一張分鏡表上修改台詞、審核運鏡提案，並透過 ComfyUI 生成畫面。另附獨立短劇的原片和剪輯時間軸比對。">
+<meta property="og:title" content="ZeroField Studio｜分鏡協作工具 · Kai Chen">
+<meta property="og:description" content="ZeroField Studio 讓編劇與導演在同一張分鏡表上修改台詞、審核運鏡提案，並透過 ComfyUI 生成畫面。另附獨立短劇的原片和剪輯時間軸比對。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,43 +21,23 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">短劇剪輯與 ZeroField Studio</p>
-<h1>只換一段原片，重看三個鏡頭</h1>
-<p class="lede">短劇快結束時，畫面從第 28 鏡切到第 29 鏡，兩個人的左右位置對調了。修完再看，前一鏡也多停了 0.3 秒。光看輸出的 MP4，很難分辨哪裡重做了畫面、哪裡只動了剪接點。</p>
-<aside class="brief" aria-label="這次修改的範圍">
-  <dl>
-    <div><dt>原片</dt><dd>第八、九版各有 14 段。逐檔比對 SHA-256，13 段完全相同，只有 W13 換了。</dd></div>
-    <div><dt>時間軸</dt><dd>W13 剪成兩鏡，用在 C27 和 C28。C29 仍用原來的 W14，但切進來的時間晚了 0.3 秒（第三集片長從 76.08 秒改為 76.38 秒）。</dd></div>
-  </dl>
-  <div class="byline"><span>Python、ComfyUI API、Ollama、MCP、PostgreSQL、SHA-256 比對</span><a href="#remake">對照兩版剪輯表 ↓</a></div>
+<p class="line">開源專案 · 影像製作</p>
+<h1><span style="display:inline-block">ZeroField Studio</span> <span style="display:inline-block">分鏡協作工具</span></h1>
+<p class="lede">製作短片時，編劇在改台詞，導演在調鏡頭，AI 也可能同時提出運鏡建議。開發 ZeroField 時，我把這些修改放在同一張分鏡表裡。改到不同欄位就一起保留，改到同一格才請導演選。</p>
+<aside class="brief" aria-label="分鏡工作台">
+  <div class="byline"><span>Python、ComfyUI API、Ollama、MCP、PostgreSQL</span><a href="https://github.com/fagemx/ZeroField" target="_blank" rel="noopener noreferrer">ZeroField 原始碼 ↗</a></div>
 </aside>
 <nav class="outline" aria-label="本文目錄">
-  <a href="#remake">短劇剪輯表</a>
   <a href="#merge">分鏡修改</a>
   <a href="#conflict">同時改兩列</a>
   <a href="#preview">預演與成片</a>
   <a href="#beats">分拍測試</a>
   <a href="#gpu">共用顯卡</a>
+  <a href="#remake">另案 · 短劇換鏡</a>
 </nav>
-<section id="remake">
-  <h2>最後三鏡，從第 69.9 秒看起</h2>
-  <p>我會從兩人換邊的前一鏡開始看。第 27 鏡和第 28 鏡出自同一段新原片，得一起看表演。再往後接到沒換過的第 29 鏡，才看得出站位有沒有接上。</p>
-  <div tabindex="0" role="region" aria-label="短劇兩版最後三鏡的剪輯時間，單位為秒" class="data-grid">
-    <table>
-      <thead><tr><th scope="col">鏡頭</th><th scope="col">原片</th><th scope="col">第八版起訖時間</th><th scope="col">第九版起訖時間</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">C27</th><td>W13，換新</td><td>69.90 至 71.90 秒</td><td>69.90 至 <b>72.20 秒</b></td></tr>
-        <tr><th scope="row">C28</th><td>同一段 W13</td><td>71.90 至 73.40 秒</td><td>72.20 至 73.70 秒</td></tr>
-        <tr><th scope="row">C29</th><td>W14，沿用</td><td>73.40 至 76.08 秒</td><td>73.70 至 76.38 秒</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>C27 的尾巴多留了 0.3 秒，後面兩鏡就跟著往後移。對白表裡，C29 那句回話也從第 75.09 秒改到第 75.39 秒。只對原片檔案，會漏掉這些改動。</p>
-  <p>還有一個容易算錯的地方。素材夾雖然有 14 段，兩版都沒剪進 W7。實際用到的 13 段裡，12 段沿用，1 段換新。</p>
-</section>
 <section id="merge">
-  <h2>在 ZeroField 裡，台詞和運鏡可以分開改</h2>
-  <p>另一個專案 ZeroField 是開源的分鏡工作台。假設有人建議鏡頭從「固定」改成「推近」，編劇同時把台詞改成「先別走」。兩個人改的是不同欄位，兩筆都該留下來。</p>
+  <h2>編劇改完台詞，運鏡提案還能用嗎？</h2>
+  <p>假設 AI 建議鏡頭從「固定」改成「推近」。導演還在考慮的時候，編劇先把台詞改成「先別走」。</p>
   <p>舊版只看整頁的版本號。第一份修改一採用，其他提案就可能全過期，連不同鏡頭都受影響。現在每份提案會記下原來那一列的內容和要改的欄位，採用時才比對。</p>
   <div class="lab" id="edit-lab" hidden>
     <div class="lab-head"><b>把固定鏡頭改成推近</b><span>分鏡表操作示範</span></div>
@@ -85,6 +65,7 @@
 </section>
 <section id="preview">
   <h2>《Updraft》的預演與成片</h2>
+  <p>分鏡確定後，先用預演看構圖和角色位置，再透過 ComfyUI 生成畫面。短片《Updraft》裡的熱氣球，正好可以看出兩個階段的對應關係。</p>
   <figure><img src="../../assets/updraft-previs-to-render.jpg" alt="Updraft 左側為熱氣球與角色的預演，右側是對應的最終畫面" width="1280" height="1056"><figcaption>左邊是預演，右邊是生成畫面。可以沿著同一列看角色和熱氣球的位置。<a href="https://youtu.be/RbmwLYLcuCA" target="_blank" rel="noopener noreferrer">看短片 ↗</a></figcaption></figure>
 </section>
 <section id="beats">
@@ -112,6 +93,24 @@
   <div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/gpu_arbiter.py#L264-L302" target="_blank" rel="noopener noreferrer">資料庫鎖與等待上限 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/gpu_arbiter.py#L333-L375" target="_blank" rel="noopener noreferrer">切換模型 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_spec20_gpu_arbiter.py#L297-L323" target="_blank" rel="noopener noreferrer">程序中止測試 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json#L167" target="_blank" rel="noopener noreferrer">第一次取樣 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json#L272" target="_blank" rel="noopener noreferrer">兩套工作台取樣 ↗</a></div>
 </section>
 <div class="linkrow"><a href="https://github.com/fagemx/ZeroField" target="_blank" rel="noopener noreferrer">專案首頁 ↗</a><a href="https://youtu.be/17MUH505j3s" target="_blank" rel="noopener noreferrer">操作影片 ↗</a></div>
+<section id="remake">
+  <h2>短劇返修紀錄｜只換一段原片，重看三個鏡頭</h2>
+  <p>這份紀錄來自獨立的短劇製作專案。第三集從第 28 鏡切到第 29 鏡，兩個人突然左右換了位置。為了確認返修影響了哪些鏡頭，我比對了第八版和第九版的原片與剪輯表。</p>
+  <p>兩版各有 14 段原片。逐檔比對 SHA-256，13 段完全相同，只有 W13 換了。第三集片長則從 76.08 秒變成 76.38 秒。</p>
+  <p>從第 69.9 秒開始看，第 27 鏡和第 28 鏡出自同一段新原片，得一起看表演。再往後接到沒換過的第 29 鏡，才看得出站位有沒有接上。</p>
+  <div tabindex="0" role="region" aria-label="短劇兩版最後三鏡的剪輯時間，單位為秒" class="data-grid">
+    <table>
+      <thead><tr><th scope="col">鏡頭</th><th scope="col">原片</th><th scope="col">第八版起訖時間</th><th scope="col">第九版起訖時間</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">C27</th><td>W13，換新</td><td>69.90 至 71.90 秒</td><td>69.90 至 <b>72.20 秒</b></td></tr>
+        <tr><th scope="row">C28</th><td>同一段 W13</td><td>71.90 至 73.40 秒</td><td>72.20 至 73.70 秒</td></tr>
+        <tr><th scope="row">C29</th><td>W14，沿用</td><td>73.40 至 76.08 秒</td><td>73.70 至 76.38 秒</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>C27 的尾巴多留了 0.3 秒，後面兩鏡就跟著往後移。對白表裡，C29 那句回話也從第 75.09 秒改到第 75.39 秒。只對原片檔案，會漏掉這些改動。</p>
+  <p>還有一個容易算錯的地方。素材夾雖然有 14 段，兩版都沒剪進 W7。實際用到的 13 段裡，12 段沿用，1 段換新。</p>
+</section>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
 <footer class="footer"><div class="wrap">

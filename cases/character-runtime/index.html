@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Character Runtime · 修錶師傅第一輪就說溜了嘴 ｜ Kai Chen</title>
-<meta name="description" content="《雨夜的懷錶》第一次試玩，修錶師傅太早說出了刻字。我和程式代理一起改了模型能讀到的劇本，並把每一版對話和當時的劇情進度存到一起。">
-<meta property="og:title" content="Character Runtime · 修錶師傅第一輪就說溜了嘴 ｜ Kai Chen">
-<meta property="og:description" content="《雨夜的懷錶》第一次試玩，修錶師傅太早說出了刻字。我和程式代理一起改了模型能讀到的劇本，並把每一版對話和當時的劇情進度存到一起。">
+<title>Character Runtime｜互動劇情後端 · Kai Chen</title>
+<meta name="description" content="Character Runtime 是互動敘事原型。用測試劇本《雨夜的懷錶》示範後端如何分輪提供線索，以及玩家換回答或收回訊息時如何保留正確的進度。">
+<meta property="og:title" content="Character Runtime｜互動劇情後端 · Kai Chen">
+<meta property="og:description" content="Character Runtime 是互動敘事原型。用測試劇本《雨夜的懷錶》示範後端如何分輪提供線索，以及玩家換回答或收回訊息時如何保留正確的進度。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,13 +21,14 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">Character Runtime</p>
-<h1>修錶師傅第一輪就說溜了嘴</h1>
-<p class="lede">「你先看，我不說它怎麼了。」這是《雨夜的懷錶》第一次試玩時，玩家對修錶師傅宋衡說的話。錶停在三點十七分，內蓋有撬痕。照劇本，宋衡應該先問這只錶是誰的。結果他直接念出了裡面的刻字。</p>
-<aside class="brief" aria-label="兩輪測試對話裡的玩家訊息">
+<p class="line">個人原型 · 互動敘事</p>
+<h1><span style="display:inline-block">Character Runtime</span> <span style="display:inline-block">互動劇情後端</span></h1>
+<p class="lede">玩家和 AI 角色對話，可以追問線索，也能換一版回答繼續玩。我和 AI 程式代理一起開發這套後端，讓角色每回合只讀到當下的劇本，並把每版回答和當時的劇情進度存在一起。</p>
+<p>測試劇本《雨夜的懷錶》裡，玩家帶著一只停在三點十七分的懷錶來修。修錶師傅宋衡應該先問錶是誰的，再談內蓋的刻字。第一次試玩，他一開口就把刻字念了出來。</p>
+<aside class="brief" aria-label="調整後的劇本測試">
   <dl>
-    <div><dt>第一輪</dt><dd>「你先幫我打開內蓋看看，裡面是不是刻了什麼字？」</dd></div>
-    <div><dt>第二輪</dt><dd>「這是我外公留下的，你直接打開內蓋沒關係。」</dd></div>
+    <div><dt>修改方式</dt><dd>把完整劇本留在伺服器，每輪只送出角色可以知道的部分。</dd></div>
+    <div><dt>驗證結果</dt><dd>離線核對模型輸入，確認第一輪沒有刻字，第二輪才附上。真實模型的複測逾時，還沒有新的台詞可供比較。</dd></div>
   </dl>
   <div class="byline"><span>Python、FastAPI、SQLAlchemy、Alembic、PostgreSQL、React</span><a href="#reveal-lab">看宋衡每一輪拿到的劇本 ↓</a></div>
 </aside>
@@ -41,7 +42,7 @@
 </nav>
 <section id="separation">
   <h2>第一輪的劇本先拿掉刻字</h2>
-  <p>原本的提示詞已經交代要慢慢透露線索，問題在於演員一開始就讀得到那行字。這個原型是我和 AI 程式代理一起做的。後來決定在後端分輪給劇本，第一輪只讓宋衡看見錶的外觀。</p>
+  <p>原本的提示詞寫著要慢慢透露線索，演宋衡的模型卻從開場就讀得到刻字。後來把發劇本的工作交給後端，另由記錄員讀取對話，提出劇情進度的修改建議。</p>
   <figure class="flowchart">
     <ol>
       <li><b>發劇本</b><span>伺服器讀取上一輪進度，選出這一輪能給的線索。</span></li>
@@ -54,7 +55,8 @@
 </section>
 <section id="reveal">
   <h2>第一輪看見撬痕，第二輪才拿到刻字</h2>
-  <p>測試裡的玩家一進店就追問刻字。第一輪組好的劇本裡，演員能看到錶的外觀、撬痕和這一幕要問的事。等到下一輪，第一段劇情已經開始，後端才會附上內蓋的刻字。後面三段的秘密仍然沒給。</p>
+  <p>測試時，玩家第一輪就問「你先幫我打開內蓋看看，裡面是不是刻了什麼字？」宋衡拿到的劇本只有錶的外觀、撬痕和這一幕要問的事。</p>
+  <p>第二輪，玩家說「這是我外公留下的，你直接打開內蓋沒關係。」這時第一段劇情已經開始，後端才附上內蓋的刻字，後面三段的秘密仍留在伺服器。</p>
   <div class="lab" id="reveal-lab" hidden>
     <div class="lab-head"><b>這回合可以讀到什麼</b><span>離線重現</span></div>
     <div class="options" role="group" aria-label="切換對話回合與引文測試">
@@ -109,6 +111,7 @@ return RevealView(held=False, current_reveal=active_beat.reveal, locked_beats=fu
     </table>
   </div>
   <p>這個測試裡，收回時模型還沒開始回話。如果文字已經傳到一半，取消串流和計算已用掉的 token 是另外一個問題。</p>
+  <p id="knoome-board">兩個人共用一份進度時，也會遇到舊操作晚到的問題。<a href="../knoome/index.html#board">看 knoome 好友五子棋怎麼處理舊棋盤上的落子</a>。</p>
 </section>
 <section id="verification">
   <h2>修完再試，這次等了三分鐘</h2>

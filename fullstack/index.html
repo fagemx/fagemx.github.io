@@ -6,13 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Kai Chen · 全端工程師</title>
-<meta name="description" content="我用 Go 和 Python 寫後端，用 React 做介面。最近在做一套算圖工具。畫面卡住時，使用者可能再按一次送出。這時只該排一筆工作，也只能扣一次點數。">
+<meta name="description" content="片場工作檯的 React 編輯器與 Python 後端、studio-hub 的 Go 併發扣點與 PostgreSQL 帳本、knoome 的收件匣分頁，以及 Okou 的 SQL 與 API 修改。">
 <meta property="og:title" content="Kai Chen · 全端工程師">
-<meta property="og:description" content="我用 Go 和 Python 寫後端，用 React 做介面。最近在做一套算圖工具。畫面卡住時，使用者可能再按一次送出。這時只該排一筆工作，也只能扣一次點數。">
+<meta property="og:description" content="片場工作檯的 React 編輯器與 Python 後端、studio-hub 的 Go 併發扣點與 PostgreSQL 帳本、knoome 的收件匣分頁，以及 Okou 的 SQL 與 API 修改。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
 <script defer src="../assets/site.js"></script>
+<link rel="stylesheet" href="../cases/artbench/bench.css">
+<script defer src="../cases/artbench/bench.js"></script>
 </head>
 <body class="portfolio" data-view="fullstack" data-root="../" id="top">
 <header class="head"><div class="wrap">
@@ -20,23 +22,65 @@
   <nav class="jump" aria-label="頁面導覽"><a href="#catalog">其他作品</a><a href="#notes">筆記</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap">
-<header class="mast"><h1>Kai Chen</h1><p>我用 Go 和 Python 寫後端，用 React 做介面。最近在做一套算圖工具。畫面卡住時，使用者可能再按一次送出。這時只該排一筆工作，也只能扣一次點數。</p></header>
-<article class="report" id="cases">
-<div><h2>只剩 2 點的錢包</h2><p>算一支影片要先排隊。studio-hub 會先把報價的點數留起來，等影片算完才結帳。任務失敗，這筆點數就還給使用者。</p><a class="read" href="../cases/studio-hub/index.html?via=fullstack#ledger-lab">試一次重送和退款</a></div>
-<table><caption>Go 併發測試</caption><tbody><tr><th scope="row">起始餘額</th><td>同一個錢包</td><td>100 點</td></tr><tr><th scope="row">同時送出</th><td>50 筆任務</td><td>每筆 7 點</td></tr><tr><th scope="row">預扣成功</th><td>14 筆</td><td>凍結 98 點</td></tr><tr><th scope="row">餘額不足</th><td>36 筆</td><td>未扣點</td></tr></tbody><tfoot><tr><th scope="row">可用餘額</th><td colspan="2">2 點</td></tr></tfoot></table>
+<header class="mast"><h1>Kai Chen</h1><p>我替遊戲公司的美術團隊開發廣告製作工具。設計師在 React 介面上改分鏡，Python 後端負責存稿、管理版本和追蹤生成任務。</p></header>
+<article class="flagship bench-feature" id="cases" aria-labelledby="bench-head">
+  <div class="flag-name">
+    <p>美術部門內部工具 · React、Python</p>
+    <h2 id="bench-head"><a href="../cases/artbench/index.html?via=fullstack">片場工作檯</a></h2>
+    <p>廣告分鏡與改稿版本管理</p>
+  </div>
+  <div class="bench-view" data-switch="bench-tabs" data-label="切換片場工作檯畫面">
+    <figure data-choice="故事板">
+      <a class="bench-image" href="../cases/artbench/index.html?via=fullstack" aria-label="讀片場工作檯案例 · 故事板">
+        <img src="../cases/artbench/storyboard.png" alt="故事板第二版只重做第 2 段，保留第 1 段手調過的影片提示詞。" width="1440" height="950" fetchpriority="high">
+      </a>
+      <figcaption><span>實際介面 ·《雨夜月台》為示意專案</span><a href="../cases/artbench/index.html?via=fullstack">讀案例 →</a></figcaption>
+    </figure>
+    <figure data-choice="更新前">
+      <a class="bench-image" href="../cases/artbench/index.html?via=fullstack#view-before" aria-label="讀片場工作檯案例 · 更新前">
+        <img src="../cases/artbench/before.png" alt="設計師改過分鏡，畫面提醒影片提示詞仍是舊的正面跟拍。" width="731" height="380" loading="lazy">
+      </a>
+      <figcaption><span>實際介面 · 第二段更新前</span><a href="../cases/artbench/index.html?via=fullstack#view-before">讀案例 →</a></figcaption>
+    </figure>
+    <figure data-choice="更新後">
+      <a class="bench-image" href="../cases/artbench/index.html?via=fullstack#view-after" aria-label="讀片場工作檯案例 · 更新後">
+        <img src="../cases/artbench/after.png" alt="畫面列出背拍的改動和兩處未套用的建議，並提供改回更新前的按鈕。" width="731" height="429" loading="lazy">
+      </a>
+      <figcaption><span>實際介面 · 示意資料與固定回覆</span><a href="../cases/artbench/index.html?via=fullstack#view-after">讀案例 →</a></figcaption>
+    </figure>
+  </div>
+  <div class="flag-body">
+    <p>《雨夜月台》的分鏡從正面跟拍改成背影。設計師請 AI 更新影片提示詞，等回覆時又補了一句「最後多停半秒」。</p>
+    <p>如果直接存下 AI 回傳的版本，這半秒就丟了。後端在寫回前會重讀一次，發現文字變了，就留下設計師剛存的稿。</p>
+    <a class="read" href="../cases/artbench/index.html?via=fullstack">看前端存稿和後端寫回的順序 →</a>
+    <a class="read" href="../cases/artbench/index.html?via=fullstack#race">比較兩次寫入的結果</a>
+  </div>
 </article>
-<article class="storyline"><h2><a href="../cases/character-runtime/index.html?via=fullstack#concurrency">玩家收回了上一句</a></h2><div><p>「重新生成」和「收回」幾乎同時送到伺服器。測試刻意讓收回先完成，另一個請求拿到鎖後再查一次。這時直接回傳 409，省下一次模型呼叫。</p><a class="read" href="../cases/character-runtime/index.html?via=fullstack#concurrency">看這兩個請求的順序</a></div></article>
-<article class="storyline"><h2><a href="../cases/okou/index.html?via=fullstack">Okou 的用量報表</a></h2><div><p>使用者從下午兩點開始查，整天的彙總會多算早上的用量。我把查詢的頭尾兩段拆開，完整的日子才讀彙總表。</p><a class="read" href="../cases/okou/index.html?via=fullstack">試算一個下午的用量</a></div></article>
+<article class="storyline product">
+  <h2><a href="../cases/studio-hub/index.html?via=fullstack">studio-hub</a><span>Go、PostgreSQL · 任務與點數</span></h2>
+  <div><p>送出影片生成任務時，系統先預扣點數，失敗就退回。測試時用只有 100 點的錢包，同時送出 50 筆各 7 點的請求。14 筆成功預扣 98 點，另外 36 筆因餘額不足被拒絕，帳本最後還有 2 點。</p><a class="read" href="../cases/studio-hub/index.html?via=fullstack">試一次重送和退款</a></div>
+</article>
+<article class="storyline product" id="knoome">
+  <h2><a href="../cases/knoome/index.html?via=fullstack#receipts">knoome</a><span>AI 生活助理 · 收件匣效能</span></h2>
+  <div><p>「今天」只顯示最新三封，舊版卻得打開 88 封原文。改成先用清單篩選、分頁，後端只讀當頁 3 封。前端把生日提醒移到背景載入，使用者可以先開主畫面。</p><a class="read" href="../cases/knoome/index.html?via=fullstack#receipts">翻頁比較原文讀取量</a></div>
+</article>
+<article class="storyline product">
+  <h2><a href="../cases/okou/index.html?via=fullstack">Okou</a><span>開源 AI Agent 平台・上游貢獻</span></h2>
+  <div><p>在 Okou，開發者可以查看代理執行紀錄和各時段用量。我參與修改清單查詢、用量報表和日誌更新，維護者已合併 18 筆 PR。其中一項把清單頁最多三次查詢合併為一次，缺少名稱的紀錄也會留下。</p><a class="read" href="../cases/okou/index.html?via=fullstack">看 SQL 與 API 的修改</a></div>
+</article>
 <section id="catalog" class="shelf">
 <h2>其他作品</h2>
-<ul><li><a href="../cases/agent-delivery/index.html?via=fullstack"><b>代理交付驗收</b><span>代理回報完成卻少交了試算表，保留合格比較頁、只重驗補件（Python 原型，與 Go 佇列分開）。</span></a></li>
-<li><a href="../cases/channel-studio/index.html?via=fullstack"><b>Channel Studio</b><span>《偷看底牌》的剪輯程式，從配音時間排字幕、混音、輸出短片。</span></a></li>
-<li><a href="../cases/zerofield/index.html?via=fullstack"><b>ZeroField Studio</b><span>編劇改台詞時，保留同一鏡的運鏡提案。另附短劇換鏡紀錄。</span></a></li>
-<li><a href="../cases/pgs-mis/index.html?via=fullstack"><b>廣告素材交件表</b><span>設計師填表，主管看週報，兩邊用同一份交件紀錄。</span></a></li>
-<li><a href="../cases/sentinel-ops/index.html?via=fullstack"><b>SentinelOps</b><span>查到正確的日誌，卻多開了一張變更單。</span></a></li>
-<li><a href="../cases/inference/index.html?via=fullstack"><b>地端推論</b><span>Ollama 跑了 27 秒，回覆欄卻是空的。</span></a></li>
-<li><a href="../cases/gstack-game/index.html?via=fullstack"><b>gstack-game</b><span>遊戲審稿的及格線訂在 8 分，程式卻放過了 7.5 分。</span></a></li>
-<li><a href="../cases/edda/index.html?via=fullstack"><b>edda</b><span>換了對話之後，還能找回上次選這個方案的原因。</span></a></li>
+<ul><li><a href="../cases/conversapix/index.html?via=fullstack"><b>ConversaPix</b><span>用角色庫搭配劇本分鏡，批次出圖，保留構圖重畫局部。</span></a></li>
+<li><a href="../cases/adfactory/index.html?via=fullstack"><b>AdFactory</b><span>從每週文案開案，讓設計師選擇要重拍的分鏡並確認點數。</span></a></li>
+<li><a href="../cases/character-runtime/index.html?via=fullstack"><b>Character Runtime</b><span>互動故事的對話後端，讓 AI 角色按劇情進度取得線索。</span></a></li>
+<li><a href="../cases/agent-delivery/index.html?via=fullstack"><b>代理交付驗收實驗</b><span>在獨立原型裡核對網頁和試算表內容，退回空表或金額不符的檔案。</span></a></li>
+<li><a href="../cases/channel-studio/index.html?via=fullstack"><b>Channel Studio</b><span>用配音時間安排短片的鏡頭、字幕與混音，支援批次重剪。</span></a></li>
+<li><a href="../cases/zerofield/index.html?via=fullstack"><b>ZeroField Studio</b><span>讓編劇、導演和 AI 在同一份分鏡表上修改台詞與鏡位。</span></a></li>
+<li><a href="../cases/pgs-mis/index.html?via=fullstack"><b>廣告素材交件平台</b><span>設計師沿用製作表，主管從儀表板追蹤進度與成本。</span></a></li>
+<li><a href="../cases/sentinel-ops/index.html?via=fullstack"><b>SentinelOps</b><span>AI 維運助理可查事件與手冊，設定變更由管理員核准。</span></a></li>
+<li><a href="../cases/inference/index.html?via=fullstack"><b>地端推論工作台</b><span>檢視本機模型的執行狀態與等待時間，另附 Ollama 串流實測。</span></a></li>
+<li><a href="../cases/gstack-game/index.html?via=fullstack"><b>gstack-game</b><span>遊戲企劃的 AI 審稿工具，將修改與重新評分分開執行。</span></a></li>
+<li><a href="../cases/edda/index.html?via=fullstack"><b>edda</b><span>替開發者保留技術決策，換了對話還能查到原本的選擇和理由。</span></a></li>
 <li><a href="https://github.com/fagemx/wusanto"><b>wusanto ↗</b><span>讓代理交件前，先跑過指定的檢查指令。</span></a></li></ul>
 </section>
 <section id="notes" class="shelf">

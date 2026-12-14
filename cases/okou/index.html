@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Okou（原 vm0） · 整天跑了 8 秒，下午只算 5 秒 ｜ Kai Chen</title>
-<meta name="description" content="我在 Okou 的用量 API 加了每日彙總。拿兩筆相隔六小時的任務，測試從下午兩點開始查的報表。">
-<meta property="og:title" content="Okou（原 vm0） · 整天跑了 8 秒，下午只算 5 秒 ｜ Kai Chen">
-<meta property="og:description" content="我在 Okou 的用量 API 加了每日彙總。拿兩筆相隔六小時的任務，測試從下午兩點開始查的報表。">
+<title>Okou｜用量報表與任務查詢 ｜ Kai Chen</title>
+<meta name="description" content="參與開源 AI 代理平台 Okou（原 vm0）開發，改善用量報表、執行清單和日誌更新。從兩筆任務看如何在每日彙總和逐筆紀錄之間取捨。">
+<meta property="og:title" content="Okou｜用量報表與任務查詢 ｜ Kai Chen">
+<meta property="og:description" content="參與開源 AI 代理平台 Okou（原 vm0）開發，改善用量報表、執行清單和日誌更新。從兩筆任務看如何在每日彙總和逐筆紀錄之間取捨。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,12 +21,14 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">Okou（原 vm0）</p>
-<h1>整天跑了 8 秒，下午只算 5 秒</h1>
-<p class="lede">我替 Okou 的用量報表加了快取。測試裡有兩筆任務，早上八點那筆跑了 3 秒，下午兩點整那筆跑了 5 秒。把查詢起點拉到兩點，剛好能測出兩種錯。</p>
+<p class="line">開源貢獻 · 原 vm0</p>
+<h1>Okou｜用量報表與任務查詢</h1>
+<p class="lede">Okou 是開源的 AI 代理平台。使用者可以查看代理接了哪些任務、每次執行花了多久，也能在任務進行中追蹤日誌。維護者已合併我提交的 18 筆 PR，這裡挑出其中三筆，從用量報表談起。</p>
+<p>為了減少重複計算，我在用量 API 加入每日彙總。查整天的用量可以直接讀總數，若使用者只想看下午兩點以後的紀錄，就得回到明細。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
-    <div><dt>多算</dt><dd>拿整天的總數來填，上午的 3 秒也跟著進來了。</dd></div>
+    <div><dt>測試資料</dt><dd>上午八點的任務跑了 3 秒，下午兩點整的跑了 5 秒。全天共 8 秒。</dd></div>
+    <div><dt>多算</dt><dd>下午的報表若拿全天的總數來填，上午的 3 秒也跟著進來了。</dd></div>
     <div><dt>漏算</dt><dd>把 SQL 的 <code>&gt;=</code> 寫成 <code>&gt;</code>，剛好兩點那筆也會被排除。</dd></div>
     <div><dt>預期結果</dt><dd>從 14:00 起查，API 應該只回傳 1 筆，共 5,000 毫秒。</dd></div>
   </dl>
@@ -41,7 +43,7 @@
 </nav>
 <section id="range">
   <h2>跨了三天，只用到一張日報</h2>
-  <p>原先每開一次報表，資料庫就得翻出這段期間的執行紀錄，按天加總次數和耗時。今天早上查了上週的用量，下午再開一次，同一批資料又算一遍。</p>
+  <p>假設早上查了上週的用量，下午再開一次。同一批已經結束的任務，原本每次都要翻出執行紀錄，重新加總次數和耗時。</p>
   <p>這次修改（#2587）新增了每日彙總表 <code>usage_daily</code>，每人每天存一筆總數。查詢從前天下午兩點到現在，API 會按 UTC 把時間切成三段。</p>
   <figure class="flowchart">
     <ol>

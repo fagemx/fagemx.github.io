@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>ConversaPix｜AI 分鏡與圖像編輯 ｜ Kai Chen</title>
+<meta name="description" content="給廣告設計師的分鏡與修圖工作台。從劇本和角色素材批次出圖，在圖庫裡保留背景、調整造型，重跑分鏡時分開處理不同批次的結果。">
+<meta property="og:title" content="ConversaPix｜AI 分鏡與圖像編輯 ｜ Kai Chen">
+<meta property="og:description" content="給廣告設計師的分鏡與修圖工作台。從劇本和角色素材批次出圖，在圖庫裡保留背景、調整造型，重跑分鏡時分開處理不同批次的結果。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-view="conversapix" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story" id="top">
+<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+<p class="line">部門內部工具</p>
+<h1>ConversaPix｜AI 分鏡與圖像編輯</h1>
+<p class="lede">做廣告時，設計師常常選好了背景，還想再試幾套人物造型。我把分鏡、生圖和修圖放進同一套工作台，讓設計師從劇本開始，挑出想用的畫面，再動手修局部。</p>
+<p>我負責把美術製作的步驟整理成操作流程，和 AI 程式代理一起開發。哪些畫面要保留、哪一鏡要重來，交給設計師看過再決定。</p>
+<aside class="brief" aria-label="工作台功能">
+  <dl>
+    <div><dt>分鏡製作</dt><dd>從角色庫和場景庫指定參考圖，逐鏡確認構圖，再批次出圖。</dd></div>
+    <div><dt>團隊教學</dt><dd>把 8 項圖庫編輯工具和 4 套常用流程整理成站內教學，設計師操作時可以直接查。</dd></div>
+  </dl>
+  <div class="byline"><span>React、TypeScript、Express、PostgreSQL、MinIO、RunningHub（ComfyUI）</span></div>
+</aside>
+<nav class="outline" aria-label="本文目錄">
+  <a href="#workflow">設計師怎麼改圖</a>
+  <a href="#batch">試跑兩批分鏡</a>
+  <a href="#operations">教學與維運</a>
+</nav>
+<section id="workflow">
+  <h2>換一套造型，保留選好的背景</h2>
+  <p>整張圖一起重繪，衣服換好了，背景的光線和擺設也可能跟著變。教學裡的「組合重繪」把這個工作拆成兩部分。</p>
+  <figure class="flowchart">
+    <ol>
+      <li><b>挑一張分鏡</b><span>從分鏡板打開想修改的圖。</span></li>
+      <li><b>留好背景</b><span>移除人物，補齊原本被遮住的地方。</span></li>
+      <li><b>試人物造型</b><span>從原圖重繪人物，選好造型後去背。</span></li>
+      <li><b>合回畫面</b><span>把人物放回背景，檢查邊緣和位置。</span></li>
+    </ol>
+  </figure>
+  <p>如果只想再換一次衣服，前面補好的背景就能沿用。分鏡板也能預覽不同版本的縮圖，選定之後再套回那一鏡。</p>
+</section>
+<section id="batch">
+  <h2>重跑分鏡時，上一批的圖才送回來</h2>
+  <p>設計師發現參考圖選錯了，按停止，換圖後重新生成。這時上一批的圖有可能已經在存檔。如果每張圖存完就直接放進結果清單，設計師會在新的一批裡看見舊圖。</p>
+  <div class="lab" id="batch-lab" hidden>
+    <div class="lab-head"><b>分鏡重跑示意</b><span>自製示意圖，未連接生圖服務</span></div>
+    <div class="options" role="group" aria-label="選擇重跑過程">
+      <button type="button" aria-pressed="true">① 改跑夜景</button>
+      <button type="button" aria-pressed="false">② 日景晚到</button>
+      <button type="button" aria-pressed="false">③ 夜景完成</button>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ee9470"/><stop offset=".7" stop-color="#ffdfa3"/></linearGradient>
+        <linearGradient id="night" x2="0" y2="1"><stop stop-color="#16244e"/><stop offset="1" stop-color="#578893"/></linearGradient>
+        <g id="harbour">
+          <path d="M0 105 58 68 83 80 118 57 163 88 189 72 220 93 280 52 320 71V124H0Z" fill="currentColor" opacity=".5"/>
+          <path d="M0 88 51 94 104 111H191L251 91 320 80V124H0Z" fill="currentColor"/>
+          <path d="M0 116H320V180H0Z" fill="currentColor" opacity=".38"/>
+          <path d="M124 123H197M145 130H181M128 135H189M157 141H177M136 150H168" fill="none" stroke="#ffeabc" opacity=".76" stroke-width="2"/>
+          <path d="M0 136 39 139 100 168 129 180H0M320 151 276 158 237 180H320M255 101 261 52H270L276 101M258 50H273V42L266 36 258 42Z" fill="currentColor"/>
+          <path d="M259 51H272V56H259Z" fill="#ffdf91"/>
+        </g>
+        <g id="day-frame" color="#733f40"><rect width="320" height="180" fill="url(#dawn)"/><circle cx="160" cy="77" r="31" fill="#fff4bc"/><use href="#harbour"/></g>
+        <g id="night-frame" color="#152842"><rect width="320" height="180" fill="url(#night)"/><path d="M176 30a21 21 0 1 0 18 32 23 23 0 0 1-18-32" fill="#fff1ca"/><path d="M43 33h2M95 48h2M145 16h2M245 23h2M282 51h2M201 86h2M51 58h2" stroke="#fff" stroke-width="2"/><use href="#harbour"/></g>
+        <g id="pending-frame"><rect x=".5" y=".5" width="319" height="179" fill="var(--surface)" stroke="var(--rule)"/><text x="160" y="97" text-anchor="middle" font-size="23" fill="var(--muted)">等待夜景</text></g>
+      </defs>
+    </svg>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <figure>
+        <svg aria-hidden="true" viewBox="0 0 320 180" style="display:block;width:100%"><use id="incoming-frame" href="#day-frame"/></svg>
+        <figcaption id="incoming-label">第一批日景存檔中</figcaption>
+      </figure>
+      <figure>
+        <svg aria-hidden="true" viewBox="0 0 320 180" style="display:block;width:100%"><use id="current-frame" href="#pending-frame"/></svg>
+        <figcaption id="current-label">第二批結果尚無圖片</figcaption>
+      </figure>
+    </div>
+    <p class="explain" role="status"></p>
+  </div>
+  <p>每次按下生成，前端都會給這批分鏡一個新編號。按停止時，瀏覽器透過 <code>AbortController</code> 取消請求。圖片存好後，再核對一次批次編號，只有符合目前批次的圖才能加入清單。</p>
+  <p>測試用第 11 鏡和第 22 鏡區分兩批。第一批停止後才啟動第二批，接著模擬舊請求晚到。最後檢查兩處，畫面清單只能有第 22 鏡，整批完成的通知也只能發一次。</p>
+  <p class="privacy">這個檢查管的是前端清單。已經送去算圖的工作可能繼續執行，先前存好的檔案也可能保留。</p>
+</section>
+<section id="operations">
+  <h2>把教學放在工作台裡</h2>
+  <p>設計師知道要去背時，可以直接查工具怎麼用。手上只有一張要改的圖，也可以從想做的事找教學。工作台裡有四套流程可跟著做，分別是 AI 分鏡、移除雜物、放大增強和組合重繪。</p>
+  <p>部門使用的版本以 Docker Compose 部署，PostgreSQL 存分鏡紀錄，MinIO 放圖片。啟動時先等資料庫和儲存服務通過健康檢查，再啟動應用程式。維運文件另列了查看服務狀態、備份和還原資料庫的步驟。</p>
+</section>
+<script>
+(() => {
+  const lab = document.getElementById('batch-lab');
+  const choices = Array.from(lab.querySelectorAll('button'));
+  const steps = [
+    ['day', '第一批日景存檔中', '第二批已開始。日景還在存檔，新的結果清單先留空。'],
+    ['day', '第一批日景已存好', '日景的編號是 1，目前的批次是 2。這張圖不加入第二批，清單繼續等夜景。'],
+    ['night', '第二批夜景已存好', '夜景的編號是 2，和目前的批次相同。清單只顯示這張夜景。']
+  ];
+  function displayStep(i) {
+    const [image, caption, description] = steps[i];
+    choices.forEach((button, j) => button.setAttribute('aria-pressed', String(i === j)));
+    lab.querySelector('#incoming-frame').setAttribute('href', '#' + image + '-frame');
+    lab.querySelector('#current-frame').setAttribute('href', i === 2 ? '#night-frame' : '#pending-frame');
+    lab.querySelector('#incoming-label').textContent = caption;
+    lab.querySelector('#current-label').textContent = i === 2 ? '第二批結果只有夜景' : '第二批結果尚無圖片';
+    lab.querySelector('.explain').textContent = description;
+  }
+  choices.forEach((button, i) => button.addEventListener('click', () => displayStep(i)));
+  displayStep(0);
+  lab.hidden = false;
+})();
+</script>
+
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+</div></footer>
+</body>
+</html>

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>代理交付驗收 · 代理說「做完了」，其實少交了一份試算表 ｜ Kai Chen</title>
-<meta name="description" content="在 Python 隔離佇列與 MCP 驗收原型中，把背景工作跑完與交付合格分開記：缺試算表時保留已合格的比較頁、只重驗補件，並與 Go 點數帳本佇列 studio-hub 明確區隔。">
-<meta property="og:title" content="代理交付驗收 · 代理說「做完了」，其實少交了一份試算表 ｜ Kai Chen">
-<meta property="og:description" content="在 Python 隔離佇列與 MCP 驗收原型中，把背景工作跑完與交付合格分開記：缺試算表時保留已合格的比較頁、只重驗補件，並與 Go 點數帳本佇列 studio-hub 明確區隔。">
+<title>AI 代理交付與補件驗收 ｜ Kai Chen</title>
+<meta name="description" content="在獨立的 Python 原型中核對代理交回的比較頁和試算表。合格的檔案可以沿用，缺件或金額不符時只需重驗補交的部分。">
+<meta property="og:title" content="AI 代理交付與補件驗收 ｜ Kai Chen">
+<meta property="og:description" content="在獨立的 Python 原型中核對代理交回的比較頁和試算表。合格的檔案可以沿用，缺件或金額不符時只需重驗補交的部分。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,14 +21,14 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">代理交付驗收原型</p>
-<h1>代理說「做完了」，其實少交了一份試算表</h1>
-<p class="lede">使用者委託三款素材的比較頁（HTML）和試算表（Excel）。代理透過 MCP 回報完成，實際上只交了比較頁。背景檢查工作順利跑完，佇列記為成功，這筆委託卻還不能結案。</p>
-<p>這個 Python 原型（<code>job-queue-lab</code>）由我訂出缺件補交與驗收邊界，再與 AI 程式代理協作實作並做獨立變異抽查。它專門驗證「多檔案交付檢查與非同步佇列守衛」，和另一個用 Go 寫點數預扣帳本與 MinIO 路徑隔離的 <a href="../studio-hub/index.html">studio-hub</a> 是各自獨立的儲存庫，沒有端到端串接。</p>
+<p class="line">job-queue-lab · 個人原型</p>
+<h1>AI 代理交付與補件驗收</h1>
+<p class="lede">請 AI 代理比較三款素材，使用者想拿到一頁方便分享的網頁和一份可以改數字的 Excel。我做了一個驗收原型，按委託逐項核對檔案、欄位和金額。網頁已經合格，下一次就只需補交試算表。</p>
+<p>這個實驗延伸自 <a href="../knoome/index.html#delivery">knoome 的委託功能</a>。助理可以檢查指定的檔案是否到齊，我想再試一步，看看空白試算表或加錯的總額能不能在交件前被攔下。實驗在獨立環境用示意檔案執行，沒有連到試用服務。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
-    <div><dt>測試規模</dt><dd>87 項自動化測試通過（已包含底層 21 項佇列回歸與列鎖測試），使用合成資料與本機隔離容器。</dd></div>
-    <div><dt>關鍵區隔</dt><dd>本案為 Python／FastAPI／asyncpg 交付驗收實驗；付費點數預扣與物件儲存隔離在 Go 專案 studio-hub。</dd></div>
+    <div><dt>補件規則</dt><dd>保留合格檔案，兩次補交都不合格就轉交人工處理。</dd></div>
+    <div><dt>測試範圍</dt><dd>本機隔離容器中有 87 項自動化測試通過，包含 21 項佇列回歸與列鎖測試。</dd></div>
   </dl>
   <div class="byline"><span>Python、FastAPI、asyncpg、PostgreSQL、Redis、stdio MCP、openpyxl</span><a href="#delivery-lab">逐步看一次缺件補交 ↓</a></div>
 </aside>
@@ -39,9 +39,10 @@
   <a href="#split">Python 原型 vs Go 佇列</a>
 </nav>
 <section id="partial">
-  <h2>背景檢查跑成功，不等於交付合格</h2>
-  <p>代理交件後，解析檔案與核對數字本身是一件佇列工作。如果把「檢查程式沒當機」當成「任務完成」，漏交檔案或金額加總不對的表格就會直接過關。</p>
-  <p>這裡把佇列狀態和任務狀態分開記：第一次代理回報「已完成」卻只交了比較頁，佇列工作記為 <code>succeeded</code>，任務轉成 <code>needs_fix</code>（<code>MISSING_SHEET</code>），並把已合格的比較頁放進保留清單。第二次代理回報「補好了」卻傳來空白試算表，系統只檢查試算表並再次退回（<code>EMPTY_SHEET</code>）。第三次試算表填了合計 24、明細加總卻是 23（<code>TOTAL_MISMATCH</code>），達重試上限後自動轉為待人工處理（<code>needs_human</code>），第一輪合格的比較頁全程保留不重驗。</p>
+  <h2>三次交件，保留同一份比較頁</h2>
+  <p>代理透過 MCP 交件後，系統安排背景工作解析檔案、核對數字。一次檢查可以順利跑完，結果卻是「缺件」。因此，佇列記錄檢查有沒有跑完，委託另外記錄成果合不合格。</p>
+  <p>第一次，代理回報「已完成」，卻只交了比較頁。佇列工作記為 <code>succeeded</code>，任務轉成 <code>needs_fix</code>（<code>MISSING_SHEET</code>），並把已合格的比較頁放進保留清單。</p>
+  <p>第二次，代理回報「補好了」，卻傳來空白試算表。系統只檢查試算表並再次退回（<code>EMPTY_SHEET</code>）。第三次，試算表填了合計 24，明細加總卻是 23（<code>TOTAL_MISMATCH</code>），達重試上限後自動轉為待人工處理（<code>needs_human</code>），第一輪合格的比較頁全程保留不重驗。</p>
   <div class="lab" id="delivery-lab" hidden>
     <div class="lab-head"><b>代理連續三次喊「做完了」的交件紀錄</b><span>取自本機重播時間線</span></div>
     <div class="options" role="group" aria-label="切換交付與異常情境">

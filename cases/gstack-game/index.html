@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>gstack-game · 門檻設 8 分，7.5 分就過了 ｜ Kai Chen</title>
-<meta name="description" content="gstack-game 會反覆修改遊戲企劃，再另外呼叫模型評分。一次離線測試中，終端機顯示未達標，程式卻在第一輪就交稿了。">
-<meta property="og:title" content="gstack-game · 門檻設 8 分，7.5 分就過了 ｜ Kai Chen">
-<meta property="og:description" content="gstack-game 會反覆修改遊戲企劃，再另外呼叫模型評分。一次離線測試中，終端機顯示未達標，程式卻在第一輪就交稿了。">
+<title>gstack-game｜遊戲企劃審稿工具 ｜ Kai Chen</title>
+<meta name="description" content="把遊戲企劃討論、修稿和評分做成 Claude Code 可以使用的工具。設計者可逐題討論玩法，也可比較每輪改稿的內容與六項評分。">
+<meta property="og:title" content="gstack-game｜遊戲企劃審稿工具 ｜ Kai Chen">
+<meta property="og:description" content="把遊戲企劃討論、修稿和評分做成 Claude Code 可以使用的工具。設計者可逐題討論玩法，也可比較每輪改稿的內容與六項評分。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,9 +21,10 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">gstack-game</p>
-<h1>門檻設 8 分，7.5 分就過了</h1>
-<p class="lede">這份遊戲企劃最多可以改三輪。第一輪跑完，終端機在 7.5 旁邊印了個 <code>✗</code>。再看輸出目錄，<code>final.md</code> 已經寫好了，最後狀態竟然是 <code>pass</code>。</p>
+<p class="line">開源工具 · Claude Code</p>
+<h1>gstack-game｜遊戲企劃審稿工具</h1>
+<p class="lede">我把 gstack 的審稿流程改成給遊戲企劃使用的工具。設計者可以和 AI 逐題討論玩法，也可以讓它連續改幾版，對照每輪的稿件和評語，再決定要採用哪些修改。</p>
+<p>批次改稿時，程式會另開一次模型呼叫，按核心玩法、目標玩家等六項標準打分。設計者可以設定要改幾輪、幾分能交稿。一次離線測試裡，螢幕明明顯示還差半分，輸出目錄裡卻已有定稿。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
     <div><dt>重現方式</dt><dd>用同一組分數跑兩次，只把通過門檻從 7 改成 8。</dd></div>
@@ -39,7 +40,8 @@
   <a href="#templates"><span aria-hidden="true">04</span>範本測試</a>
 </nav>
 <section id="threshold">
-  <h2>藏在評分程式裡的 7 分</h2>
+  <h2>門檻設 8 分，7.5 分卻交稿了</h2>
+  <p>這份稿子最多能改三輪。第一輪跑完，終端機在 7.5 旁邊印了個 <code>✗</code>，程式卻寫好 <code>final.md</code>，狀態也變成了 <code>pass</code>。</p>
   <p>為了重現這個錯誤，離線測試保留原來的修稿流程和評分程式，模型則一律回傳同一份答案。六項分數填 <b>8、8、8、7、7、7</b>，平均欄位刻意填成 10。</p>
   <p>兩次執行都算回 7.5 分。問題出在算完以後。</p>
   <div class="data-grid"><table aria-label="離線固定回應測試"><thead><tr><th scope="col">設定門檻</th><th scope="col">重算平均</th><th scope="col">第一輪應有行為</th><th scope="col">實際狀態</th></tr></thead><tbody><tr><th scope="row">7 分</th><td>7.5</td><td>通過</td><td>第 1 輪通過</td></tr><tr><th scope="row">8 分</th><td>7.5</td><td>繼續修改</td><td>第 1 輪通過</td></tr></tbody></table></div>
@@ -50,7 +52,7 @@
 <section id="workflow">
   <h2>企劃裡的「玩家每天都會回來」</h2>
   <p>假設企劃裡寫了「玩家每天回來解任務」。今天已經解過了，明天回來有什麼不同？多送一份登入獎勵跟多一種解法，做起來差很多。</p>
-  <p>我把 gstack 的審稿方式拿來看遊戲企劃。還在討論玩法時，一次問一題，留給設計者選。要一口氣試幾版，就用 gstack-game 的批次模式。每一輪都留下稿子和評語，方便對照到底改了哪一段。</p>
+  <p>討論模式會停在這裡，讓設計者先選擇下一輪要試哪一種玩法。批次模式則會把每一輪的稿件和評語留下來，方便回頭檢查，改稿有沒有真的回答「明天為什麼要再玩」。</p>
   <figure class="flowchart"><ol><li><b>讀原稿</b><span>列出企劃裡還說不清楚的地方。</span></li><li><b>改一版</b><span>參考上一輪評語，留下完整新稿。</span></li><li><b>另外評分</b><span>六項各自打分，附上稿子裡的依據。</span></li><li><b>選稿</b><span>從跑過的幾輪裡挑平均分數最高的一稿。</span></li></ol><figcaption>第一輪的修訂稿和評語會存成 <code>revised-v1.md</code> 和 <code>score-v1.json</code>。第二輪的檔名就換成 v2。</figcaption></figure>
 </section>
 <section id="scoring">

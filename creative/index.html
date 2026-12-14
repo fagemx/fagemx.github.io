@@ -6,13 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Kai Chen · 創意科技</title>
-<meta name="description" content="以前做遊戲美術，現在也寫剪片工具。每批短片，我會先跟 AI 試剪出一支滿意的樣片，再把剪法寫進程式，最後自己看片。">
+<meta name="description" content="《偷看底牌》的短片實例。比較同一支影片從地窖悶響與街頭洪災開始的兩種說法，再看如何用 Channel Studio 批次重剪、補旁白和排字幕。">
 <meta property="og:title" content="Kai Chen · 創意科技">
-<meta property="og:description" content="以前做遊戲美術，現在也寫剪片工具。每批短片，我會先跟 AI 試剪出一支滿意的樣片，再把剪法寫進程式，最後自己看片。">
+<meta property="og:description" content="《偷看底牌》的短片實例。比較同一支影片從地窖悶響與街頭洪災開始的兩種說法，再看如何用 Channel Studio 批次重剪、補旁白和排字幕。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
 <script defer src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/reel/openings.css">
+<script defer src="../assets/reel/openings.js"></script>
 </head>
 <body class="portfolio" data-view="creative" data-root="../" id="top">
 <header class="head"><div class="wrap">
@@ -20,36 +22,82 @@
   <nav class="jump" aria-label="頁面導覽"><a href="#catalog">其他作品</a><a href="#notes">筆記</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap">
-<header class="mast"><h1>Kai Chen</h1><p>以前做遊戲美術，現在也寫剪片工具。每批短片，我會先跟 AI 試剪出一支滿意的樣片，再把剪法寫進程式，最後自己看片。</p></header>
+<header class="mast"><h1>Kai Chen</h1><p>我從遊戲美術做起，現在經營歷史短片頻道《偷看底牌》。每批先和 AI 試剪一支，定下旁白、節奏和字幕，再把可以重複的工序寫進製作工具。</p></header>
 <div id="cases" class="screening">
+<article class="cut-feature" aria-labelledby="cut-title">
+  <div class="cut-fiction">
+    <div class="cut-heading">
+      <p class="film-label">《偷看底牌》 · 歷史短片製作</p>
+      <h2 id="cut-title"><a href="../cases/channel-studio/index.html?via=creative">Channel Studio</a></h2>
+      <p class="film-name">倫敦啤酒洪災的兩種開場</p>
+    </div>
+    <div class="cut-story">
+      <p>原稿從地窖裡的一聲悶響講起。重剪時，我把啤酒沖進巷子的畫面挪到最前面，讓觀眾先看到整條街被淹了，再回頭找那聲悶響的原因。</p>
+      <p>前兩支上架時，後面 13 支已經剪好。看過續看率後，決定試試這種剪法。<strong>11 支沿用原片重剪，2 支補了新鏡頭。</strong></p>
+      <a class="read" href="../cases/channel-studio/index.html?via=creative#opening">看這五秒怎麼剪進原片 →</a>
+    </div>
+  </div>
+  <div class="film-pair" role="group" aria-label="《倫敦啤酒洪災》兩種敘事起點，含旁白與中文字幕">
+  <figure>
+    <figcaption class="film-heading">先聽見悶響<span>4.67 秒</span></figcaption>
+    <div class="film-stage">
+      <video controls playsinline width="576" height="1024" preload="none" poster="../assets/reel/london-cellar.webp" src="../assets/reel/london-cellar.mp4" aria-label="《倫敦啤酒洪災》原敘事起點，含中文字幕。一八一四年十月十七日，倫敦釀酒廠地窖響起悶聲。"></video>
+      <button type="button" class="film-start" hidden aria-label="播放原敘事起點，先聽見悶響，4.67 秒"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2 22 12 5 22Z"/></svg></span></button>
+    </div>
+    <a class="film-fallback" hidden href="../assets/reel/london-cellar.mp4">單獨開啟這段影片 ↗</a>
+
+  </figure>
+  <figure>
+    <figcaption class="film-heading">先看見洪災<span>5 秒</span></figcaption>
+    <div class="film-stage">
+      <video controls playsinline width="576" height="1024" preload="none" poster="../assets/reel/london-flood.webp" src="../assets/reel/london-flood.mp4" aria-label="《倫敦啤酒洪災》重剪後片頭，含中文字幕。一百四十七萬公升啤酒淹沒倫敦，竟只因一句明天再修。"></video>
+      <button type="button" class="film-start" hidden aria-label="播放重剪後片頭，先看見洪災，5 秒"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2 22 12 5 22Z"/></svg></span></button>
+    </div>
+    <a class="film-fallback" hidden href="../assets/reel/london-flood.mp4">單獨開啟這段影片 ↗</a>
+
+  </figure>
+  <p class="film-note">兩段都取自現行成片。左邊從第 5 秒聽原稿首句，右邊看重剪後的前 5 秒。</p>
+</div>
+</article>
+<div class="reel-more">
+  <div class="reel-caption"><h2>《偷看底牌》前五集</h2><span>點選劇照，試看片頭 8 秒</span></div>
 <div class="reel"><a class="still" href="../assets/reel/louvre.mp4" data-film="蒙娜麗莎失竊" aria-label="播放《蒙娜麗莎失竊》片頭八秒"><figure><img width="576" height="1024" alt="羅浮宮展廳，天光落在畫框上" src="../assets/reel/louvre.webp"><figcaption>蒙娜麗莎失竊</figcaption></figure></a>
 <a class="still" href="../assets/reel/ice.mp4" data-film="唐朝的冰窖" aria-label="播放《唐朝的冰窖》片頭八秒"><figure><img width="576" height="1024" alt="夕陽下，一隻手揭起銅蓋" src="../assets/reel/ice.webp"><figcaption>唐朝的冰窖</figcaption></figure></a>
 <a class="still" href="../assets/reel/london.mp4" data-film="倫敦啤酒洪災" aria-label="播放《倫敦啤酒洪災》片頭八秒"><figure><img width="576" height="1024" alt="巨浪湧進倫敦巷弄" src="../assets/reel/london.webp"><figcaption>倫敦啤酒洪災</figcaption></figure></a>
 <a class="still" href="../assets/reel/clock.mp4" data-film="蘇頌的水運儀象臺" aria-label="播放《蘇頌的水運儀象臺》片頭八秒"><figure><img width="576" height="1024" alt="工匠低頭雕鑿木料" src="../assets/reel/clock.webp"><figcaption>蘇頌的水運儀象臺</figcaption></figure></a>
 <a class="still" href="../assets/reel/paris.mp4" data-film="賣掉艾菲爾鐵塔" aria-label="播放《賣掉艾菲爾鐵塔》片頭八秒"><figure><img width="576" height="1024" alt="一名男子站在艾菲爾鐵塔下" src="../assets/reel/paris.webp"><figcaption>賣掉艾菲爾鐵塔</figcaption></figure></a></div>
-<article class="storyline">
-<h2><a href="../cases/channel-studio/index.html?via=creative"><span class="book">《偷看底牌》</span></a></h2>
-<div><p>第一集從羅浮宮休館講起，旁白先交代日期。到第三集，第一句就講啤酒淹進倫敦。短片都已經輸出了，換了旁白，字幕和配樂也得跟著挪。</p><a class="read" href="../cases/channel-studio/index.html?via=creative">比較兩段片頭</a></div>
-<p class="playnote">點選劇照，試看片頭 8 秒</p>
-</article>
+</div>
 <dialog aria-labelledby="now-showing" id="player">
   <header><h2 id="now-showing">短片試看</h2><form method="dialog"><button aria-label="關閉試看" autofocus>關閉</button></form></header>
   <video controls playsinline preload="none" aria-label="《偷看底牌》片頭，含中文字幕"></video>
   <footer><button type="button" data-prev>上一支</button><a href="../cases/channel-studio/index.html?via=creative">製作筆記</a><button type="button" data-next>下一支</button></footer>
 </dialog>
 </div>
-<article class="storyline"><h2><a href="../cases/zerofield/index.html?via=creative#remake">短劇裡的兩個站位</a></h2><div><p>短劇第三集有兩個鏡頭，人物左右站反了。第八版改到第九版，14 段原片只換了一段。剪輯表上卻有三個位置要重看，因為其中一鏡多留了 0.3 秒。</p><a class="read" href="../cases/zerofield/index.html?via=creative#remake">對照兩版剪輯表</a></div></article>
-<article class="storyline"><h2><a href="../cases/character-runtime/index.html?via=creative">雨夜的懷錶</a></h2><div><p>懷錶停在三點十七分。玩家還沒說這只錶是誰的，修錶師傅一開口就念出了內蓋的刻字。後來改成分輪給劇本，第二輪才把這行字交給演員。</p><a class="read" href="../cases/character-runtime/index.html?via=creative">看後端怎麼分輪給線索</a></div></article>
+<article class="storyline product">
+  <h2><a href="../cases/adfactory/index.html?via=creative">AdFactory</a><span>遊戲廣告的選案與剪輯</span></h2>
+  <div><p>十幾秒要展示三套時裝。原本打算拍三張漂亮的照片，後來決定讓攝影師先拍砸一次。翻回舊素材，主角轉身時剛好背對鏡頭。保留這一瞬間，再補拍她回頭瞪人的反應，就有了重拍三張的理由。</p><a class="read" href="../cases/adfactory/index.html?via=creative#cut">對照五段剪輯用的素材</a>　<a class="read" href="../cases/adfactory/index.html?via=creative#review">看設計師怎麼審片</a></div>
+</article>
+<article class="storyline product">
+  <h2><a href="../cases/artbench/index.html?via=creative#retake">片場工作檯</a><span>廣告分鏡 · 局部重做</span></h2>
+  <div><p>在《雨夜月台》的分鏡示例裡，前四秒，雨傘遮住了主角的臉。收傘後要跟著他上車，還是留在月台看他走遠？第一段照留，只替第二段試另一個拍法。兩個版本都存下來，讓設計師挑。</p><a class="read" href="../cases/artbench/index.html?via=creative#retake">看兩段分鏡的取捨</a></div>
+</article>
+<article class="storyline product">
+  <h2><a href="../cases/zerofield/index.html?via=creative">短劇製作與返修</a><span>素材版本與剪輯時間軸</span></h2>
+  <div><p>短劇製作時，我把原片和剪輯時間分開記錄，讓導演可以保留滿意的表演，只換掉有問題的那一段。第三集修正兩個鏡頭的站位，14 段原片只換了一段。</p><a class="read" href="../cases/zerofield/index.html?via=creative#remake">對照兩版剪輯表</a></div>
+</article>
 <section id="catalog" class="shelf">
 <h2>其他作品</h2>
-<ul><li><a href="../cases/pgs-mis/index.html?via=creative"><b>廣告素材交件表</b><span>設計師填表，主管看週報，兩邊用同一份交件紀錄。</span></a></li>
-<li><a href="../cases/sentinel-ops/index.html?via=creative"><b>SentinelOps</b><span>查到正確的日誌，卻多開了一張變更單。</span></a></li>
-<li><a href="../cases/studio-hub/index.html?via=creative"><b>studio-hub</b><span>算圖前預扣點數，工作中斷後讓另一台機器接手。</span></a></li>
-<li><a href="../cases/agent-delivery/index.html?via=creative"><b>代理交付驗收</b><span>代理回報完成卻少交了試算表，保留合格比較頁、只重驗補件（Python 原型，與 Go 佇列分開）。</span></a></li>
-<li><a href="../cases/inference/index.html?via=creative"><b>地端推論</b><span>Ollama 跑了 27 秒，回覆欄卻是空的。</span></a></li>
-<li><a href="../cases/okou/index.html?via=creative"><b>Okou（原 vm0）</b><span>按起訖時間算用量，以及清單查詢和前端日誌的修改。</span></a></li>
-<li><a href="../cases/gstack-game/index.html?via=creative"><b>gstack-game</b><span>遊戲審稿的及格線訂在 8 分，程式卻放過了 7.5 分。</span></a></li>
-<li><a href="../cases/edda/index.html?via=creative"><b>edda</b><span>換了對話之後，還能找回上次選這個方案的原因。</span></a></li>
+<ul><li><a href="../cases/character-runtime/index.html?via=creative"><b>Character Runtime</b><span>推理故事《雨夜的懷錶》讓玩家透過對話，逐輪發現關鍵線索。</span></a></li>
+<li><a href="../cases/conversapix/index.html?via=creative"><b>ConversaPix</b><span>用角色庫搭配劇本分鏡，批次出圖，保留構圖重畫局部。</span></a></li>
+<li id="knoome"><a href="../cases/knoome/index.html?via=creative#games"><b>knoome 遊戲</b><span>在《一吋里》，喝完的外帶杯可以留給下一個路人當椅子。逛逛這條微縮老街，或挑一款小遊戲試玩。</span></a></li>
+<li><a href="../cases/pgs-mis/index.html?via=creative"><b>AD Growth</b><span>設計師沿用製作表，主管從儀表板追蹤進度與成本。</span></a></li>
+<li><a href="../cases/sentinel-ops/index.html?via=creative"><b>SentinelOps</b><span>AI 維運助理可查事件與手冊，設定變更由管理員核准。</span></a></li>
+<li><a href="../cases/studio-hub/index.html?via=creative"><b>studio-hub</b><span>管理影片生成任務、點數預扣與退款，支援工作中斷後換機接手。</span></a></li>
+<li><a href="../cases/agent-delivery/index.html?via=creative"><b>代理交付驗收實驗</b><span>在獨立原型裡核對網頁和試算表內容，退回空表或金額不符的檔案。</span></a></li>
+<li><a href="../cases/inference/index.html?via=creative"><b>地端推論工作台</b><span>檢視本機模型的執行狀態與等待時間，另附 Ollama 串流實測。</span></a></li>
+<li><a href="../cases/okou/index.html?via=creative"><b>Okou（原 vm0）</b><span>參與開源代理平台的清單、用量報表和執行日誌開發。</span></a></li>
+<li><a href="../cases/gstack-game/index.html?via=creative"><b>gstack-game</b><span>遊戲企劃的 AI 審稿工具，將修改與重新評分分開執行。</span></a></li>
+<li><a href="../cases/edda/index.html?via=creative"><b>edda</b><span>替開發者保留技術決策，換了對話還能查到原本的選擇和理由。</span></a></li>
 <li><a href="https://github.com/fagemx/wusanto"><b>wusanto ↗</b><span>讓代理交件前，先跑過指定的檢查指令。</span></a></li></ul>
 </section>
 <section id="notes" class="shelf">

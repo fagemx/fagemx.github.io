@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>studio-hub · 50 筆任務分 100 點 ｜ Kai Chen</title>
-<meta name="description" content="用 Go 和 PostgreSQL 測試生成任務的預扣、結算和退款。50 筆請求同時從同一個錢包預扣，每筆 7 點，最後只有 14 筆成功。">
-<meta property="og:title" content="studio-hub · 50 筆任務分 100 點 ｜ Kai Chen">
-<meta property="og:description" content="用 Go 和 PostgreSQL 測試生成任務的預扣、結算和退款。50 筆請求同時從同一個錢包預扣，每筆 7 點，最後只有 14 筆成功。">
+<title>studio-hub｜生成任務與點數帳本 ｜ Kai Chen</title>
+<meta name="description" content="為影像製作工作區開發的後端原型。生成任務排隊時先預留點數，完成後結算，失敗就退回。另一台機器接手時，舊任務也不能覆蓋新成品。">
+<meta property="og:title" content="studio-hub｜生成任務與點數帳本 ｜ Kai Chen">
+<meta property="og:description" content="為影像製作工作區開發的後端原型。生成任務排隊時先預留點數，完成後結算，失敗就退回。另一台機器接手時，舊任務也不能覆蓋新成品。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,13 +21,14 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">studio-hub</p>
-<h1>50 筆任務分 100 點</h1>
-<p class="lede">每支影片先預留 7 點，帳戶裡有 100 點。前 14 支可以排進去，第 15 支就該停了。麻煩的是，50 筆請求幾乎同時到，誰都可能讀到同一個餘額。</p>
-<p>studio-hub 是我和 AI 程式代理一起做的個人專案。算圖、做影片都要排隊等背景程式處理。等影片算完才扣點，前面排隊的任務可能早就把錢花光了。預扣的點數會先凍結，等成品回來再結帳，失敗就還給使用者。</p>
+<p class="line">個人後端專案</p>
+<h1>studio-hub｜生成任務與點數帳本</h1>
+<p class="lede">製作團隊共用一筆點數，可以同時送出多個算圖和影片生成任務。我和 AI 程式代理一起開發 studio-hub，讓團隊能查進度、核對每筆花費，機器中斷時也能把任務交給另一台接手。</p>
+<p>影片排隊時，下一筆任務也可能進來。等所有影片做完才扣點，餘額可能早就不夠了。所以送單時先預留點數，完工才結算，失敗就退回。</p>
 <aside class="brief" aria-label="預扣結果">
   <dl>
-    <div><dt>測試結果</dt><dd>14 筆成功，36 筆餘額不足。凍結 98 點，剩 2 點可用。</dd></div>
+    <div><dt>併發測試</dt><dd>同一個錢包有 100 點。50 筆請求同時送出，每筆要預留 7 點。</dd></div>
+    <div><dt>帳本結果</dt><dd>14 筆成功，36 筆餘額不足。凍結 98 點，剩 2 點可用。</dd></div>
   </dl>
   <div class="byline"><span>Go（Gin）、PostgreSQL、Redis、MinIO、Docker Compose、Go MCP SDK</span><a href="#ledger-lab">看錢包怎麼變 ↓</a></div>
 </aside>
@@ -40,7 +41,7 @@
 </nav>
 <section id="ledger">
   <h2>把點數留給排隊中的任務</h2>
-  <p>同一個工作區共用一個錢包。每次預扣，<code>ReserveCredits</code> 都會先鎖住錢包那一列，確認餘額足夠，把點數從「可用」移到「凍結」，再補一筆帳。錢包和帳本在同一筆 PostgreSQL 交易裡更新。代價是，同一個錢包的下一筆預扣得等前一筆做完。</p>
+  <p>如果兩筆請求同時讀到餘額，可能都以為還有點數可用。每次預扣，<code>ReserveCredits</code> 都會先鎖住錢包那一列，確認餘額足夠，把點數從「可用」移到「凍結」，再補一筆帳。錢包和帳本在同一筆 PostgreSQL 交易裡更新。代價是，同一個錢包的下一筆預扣得等前一筆做完。</p>
   <p>下方用四個例子重現 Go 測試裡的金額。切換按鈕只會改畫面，實際同時送出請求的是測試程式。</p>
   <div class="lab" id="ledger-lab" hidden>
     <div class="lab-head"><b>錢包餘額試算</b><span>取自 billing/service_test.go</span></div>

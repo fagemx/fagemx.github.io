@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Kai Chen · AI 導入工程師</title>
-<meta name="description" content="設計師在 OneDrive 上填了交件日期，主管卻在週報上找不到那支廣告。以前在遊戲公司，從設計師填表到主管收到週報，這一段由我負責。">
-<meta property="og:title" content="Kai Chen · AI 導入工程師">
-<meta property="og:description" content="設計師在 OneDrive 上填了交件日期，主管卻在週報上找不到那支廣告。以前在遊戲公司，從設計師填表到主管收到週報，這一段由我負責。">
+<title>Kai Chen · FDE 與 AI 導入</title>
+<meta name="description" content="在遊戲公司美術部門導入 AD Growth。設計師照常用 OneDrive，主管從儀表板看新交件與修稿，AI 助理也讀同一份快照。更換流程時，逐一核對 24 份 CSV。">
+<meta property="og:title" content="Kai Chen · FDE 與 AI 導入">
+<meta property="og:description" content="在遊戲公司美術部門導入 AD Growth。設計師照常用 OneDrive，主管從儀表板看新交件與修稿，AI 助理也讀同一份快照。更換流程時，逐一核對 24 份 CSV。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
 <script defer src="../assets/site.js"></script>
+<link rel="stylesheet" href="../cases/pgs-mis/growth.css">
+<script defer src="../cases/pgs-mis/growth.js"></script>
 </head>
 <body class="portfolio" data-view="fde" data-root="../" id="top">
 <header class="head"><div class="wrap">
@@ -20,24 +22,67 @@
   <nav class="jump" aria-label="頁面導覽"><a href="#catalog">其他作品</a><a href="#notes">筆記</a><a href="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap">
-<header class="mast"><h1>Kai Chen</h1><p>設計師在 OneDrive 上填了交件日期，主管卻在週報上找不到那支廣告。以前在遊戲公司，從設計師填表到主管收到週報，這一段由我負責。</p></header>
-<article class="report" id="cases">
-<div><h2>同一張圖，交了三種尺寸</h2><p>週報只算第一次交出去的成品。同一張圖改尺寸、換文案都算修稿。如果同一個廣告編號又交了一支影片，才多算一件。</p><a class="read" href="../cases/pgs-mis/index.html?via=fde#count">看這份週報怎麼算</a></div>
-<table><caption>交件表節錄（示意）</caption><tbody><tr><th scope="row">第一週</th><td>A12 靜態圖，三種尺寸</td><td>1 件</td></tr><tr><th scope="row">第一週</th><td>A12 另交一支短片</td><td>1 件</td></tr><tr><th scope="row">第二週</th><td>A12 改字重傳</td><td>0 件</td></tr><tr><th scope="row">第二週</th><td>B20 只建了資料夾</td><td>0 件</td></tr></tbody><tfoot><tr><th scope="row">兩週合計</th><td colspan="2">2 件</td></tr></tfoot></table>
+<header class="mast"><h1>Kai Chen</h1><p>我在遊戲公司替美術部門導入 AI 工具，從跟主管逐筆核對週報，到陪設計師試用。後來做了自助面板，六位設計師可以自己更新工具、切換技能和查範例。</p></header>
+<article class="flagship growth-feature" id="cases" aria-labelledby="growth-title">
+  <div class="flag-name">
+    <p>遊戲公司美術部門 · 系統導入與維運</p>
+    <h2 id="growth-title"><a href="../cases/pgs-mis/index.html?via=fde">AD Growth</a></h2>
+    <p>廣告素材交件與營運平台</p>
+  </div>
+  <div class="growth-gallery" role="group" aria-label="AD Growth 系統畫面">
+    <figure data-screen="交件數量">
+      <a class="growth-image" href="../cases/pgs-mis/index.html?via=fde#count" aria-label="閱讀案例 · 交件數量">
+        <img src="../cases/pgs-mis/delivery.png" width="1600" height="860" fetchpriority="high" alt="交件儀表板分列兩件動態、兩件靜態，另有一筆補尺寸和一筆改版。">
+      </a>
+      <figcaption><span>實際介面，使用示意資料</span><a href="../cases/pgs-mis/index.html?via=fde#count" aria-label="閱讀案例 · 交件數量" class="growth-open">讀案例 <span aria-hidden="true">→</span></a></figcaption>
+    </figure>
+    <figure data-screen="影片效率">
+      <a class="growth-image" href="../cases/pgs-mis/index.html?via=fde#screen-video" aria-label="閱讀案例 · 影片效率">
+        <img src="../cases/pgs-mis/video.png" width="1324" height="544" loading="lazy" alt="月報比較兩款遊戲的生成次數、花費與每支影片的平均成本。">
+      </a>
+      <figcaption><span>月報節選，使用示意資料</span><a href="../cases/pgs-mis/index.html?via=fde#screen-video" aria-label="閱讀案例 · 影片效率" class="growth-open">讀案例 <span aria-hidden="true">→</span></a></figcaption>
+    </figure>
+    <figure data-screen="即夢點數">
+      <a class="growth-image" href="../cases/pgs-mis/index.html?via=fde#screen-credit" aria-label="閱讀案例 · 即夢點數">
+        <img src="../cases/pgs-mis/credit.png" width="1600" height="620" loading="lazy" alt="本週原訂用 1,800 點，已用 1,140 點，帳戶餘額還有 2,460 點。">
+      </a>
+      <figcaption><span>每週用量，使用示意資料</span><a href="../cases/pgs-mis/index.html?via=fde#screen-credit" aria-label="閱讀案例 · 即夢點數" class="growth-open">讀案例 <span aria-hidden="true">→</span></a></figcaption>
+    </figure>
+    <figure data-screen="產能判斷">
+      <a class="growth-image" href="../cases/pgs-mis/index.html?via=fde#screen-judgment" aria-label="閱讀案例 · 產能判斷">
+        <img src="../cases/pgs-mis/judgment.png" width="1440" height="725" loading="lazy" alt="主管週報把八筆檔案異動整理成六筆工作，列出排程建議及待查事項。">
+      </a>
+      <figcaption><span>實際介面，主管判斷為示意文稿</span><a href="../cases/pgs-mis/index.html?via=fde#screen-judgment" aria-label="閱讀案例 · 產能判斷" class="growth-open">讀案例 <span aria-hidden="true">→</span></a></figcaption>
+    </figure>
+  </div>
+  <div class="flag-body">
+    <p>行銷和設計師照常在 OneDrive 填表。平台定時整理一份快照，主管看週報、同事問 AI 助理，兩邊查到的交件數對得上。</p>
+    <p>切換系統前，新舊流程各跑一輪。逐一核對 <strong>24 份 CSV</strong>，除了路徑和執行時間，內容都相符。</p>
+    <a class="read" href="../cases/pgs-mis/index.html?via=fde">看主管怎麼核對交件、安排下週工作 <span aria-hidden="true">→</span></a>
+  </div>
 </article>
-<article class="storyline"><h2><a href="../cases/pgs-mis/index.html?via=fde#results">排程成功，報表卻沒更新</a></h2><div><p>設計師手上的檔案已經是第八版，排程每半小時跑一次，反覆複製的卻是第七版。這個例子可以逐步切換，看看新編號在哪一步消失。</p><a class="read" href="../cases/pgs-mis/index.html?via=fde#results">試著更新交件表</a></div></article>
-<article class="storyline"><h2><a href="../cases/zerofield/index.html?via=fde#merge">ZeroField 分鏡表</a></h2><div><p>AI 建議把鏡頭推近，編劇同時把台詞改成「先別走」。整列存回去會蓋掉其中一個修改，所以編輯器逐格比對，只有改到同一格才需要人選。</p><a class="read" href="../cases/zerofield/index.html?via=fde#merge">試改一格分鏡</a></div></article>
+<article class="storyline product" id="knoome">
+  <h2><a href="../cases/knoome/index.html?via=fde#delivery">knoome</a><span>AI 生活助理 · 委託與驗收</span></h2>
+  <div><p>請代理做一張比較頁，再附一份可以自己改的 Excel。比較頁先做好，就讓委託人先看。後端照著原始清單逐項核對，少了試算表，收件人一眼就知道還要追哪一份。</p><a class="read" href="../cases/knoome/index.html?via=fde#delivery">試試缺件、交齊和取消</a></div>
+</article>
+<article class="storyline product">
+  <h2><a href="../cases/zerofield/index.html?via=fde">ZeroField Studio</a><span>分鏡協作工具</span></h2>
+  <div><p>編劇在分鏡表改台詞時，AI 也能提出運鏡建議。為了讓兩邊的修改都留下來，編輯器只比對動過的欄位。改到同一格才請導演決定要用哪一版。</p><a class="read" href="../cases/zerofield/index.html?via=fde#merge">試著合併兩份修改</a></div>
+</article>
 <section id="catalog" class="shelf">
 <h2>其他作品</h2>
-<ul><li><a href="../cases/channel-studio/index.html?via=fde"><b>Channel Studio</b><span>《偷看底牌》的剪輯程式，從配音時間排字幕、混音、輸出短片。</span></a></li>
-<li><a href="../cases/character-runtime/index.html?via=fde"><b>雨夜的懷錶</b><span>一個能重選台詞、收回對話的互動劇本。</span></a></li>
-<li><a href="../cases/sentinel-ops/index.html?via=fde"><b>SentinelOps</b><span>查到正確的日誌，卻多開了一張變更單。</span></a></li>
-<li><a href="../cases/studio-hub/index.html?via=fde"><b>studio-hub</b><span>算圖前預扣點數，工作中斷後讓另一台機器接手。</span></a></li>
-<li><a href="../cases/agent-delivery/index.html?via=fde"><b>代理交付驗收</b><span>代理回報完成卻少交了試算表，保留合格比較頁、只重驗補件（Python 原型，與 Go 佇列分開）。</span></a></li>
-<li><a href="../cases/inference/index.html?via=fde"><b>地端推論</b><span>Ollama 跑了 27 秒，回覆欄卻是空的。</span></a></li>
-<li><a href="../cases/okou/index.html?via=fde"><b>Okou（原 vm0）</b><span>按起訖時間算用量，以及清單查詢和前端日誌的修改。</span></a></li>
-<li><a href="../cases/gstack-game/index.html?via=fde"><b>gstack-game</b><span>遊戲審稿的及格線訂在 8 分，程式卻放過了 7.5 分。</span></a></li>
-<li><a href="../cases/edda/index.html?via=fde"><b>edda</b><span>換了對話之後，還能找回上次選這個方案的原因。</span></a></li>
+<ul><li><a href="../cases/conversapix/index.html?via=fde"><b>ConversaPix</b><span>用角色庫搭配劇本分鏡，批次出圖，保留構圖重畫局部。</span></a></li>
+<li><a href="../cases/adfactory/index.html?via=fde"><b>AdFactory</b><span>從每週文案開案，讓設計師選擇要重拍的分鏡並確認點數。</span></a></li>
+
+<li><a href="../cases/channel-studio/index.html?via=fde"><b>Channel Studio</b><span>用配音時間安排短片的鏡頭、字幕與混音，支援批次重剪。</span></a></li>
+<li><a href="../cases/character-runtime/index.html?via=fde"><b>Character Runtime</b><span>互動故事的對話後端，讓 AI 角色按劇情進度取得線索。</span></a></li>
+<li><a href="../cases/sentinel-ops/index.html?via=fde"><b>SentinelOps</b><span>AI 維運助理可查事件與手冊，設定變更由管理員核准。</span></a></li>
+<li><a href="../cases/studio-hub/index.html?via=fde"><b>studio-hub</b><span>管理影片生成任務、點數預扣與退款，支援工作中斷後換機接手。</span></a></li>
+<li><a href="../cases/agent-delivery/index.html?via=fde"><b>代理交付驗收實驗</b><span>在獨立原型裡核對網頁和試算表內容，退回空表或金額不符的檔案。</span></a></li>
+<li><a href="../cases/inference/index.html?via=fde"><b>地端推論工作台</b><span>檢視本機模型的執行狀態與等待時間，另附 Ollama 串流實測。</span></a></li>
+<li><a href="../cases/okou/index.html?via=fde"><b>Okou（原 vm0）</b><span>參與開源代理平台的清單、用量報表和執行日誌開發。</span></a></li>
+<li><a href="../cases/gstack-game/index.html?via=fde"><b>gstack-game</b><span>遊戲企劃的 AI 審稿工具，將修改與重新評分分開執行。</span></a></li>
+<li><a href="../cases/edda/index.html?via=fde"><b>edda</b><span>替開發者保留技術決策，換了對話還能查到原本的選擇和理由。</span></a></li>
 <li><a href="https://github.com/fagemx/wusanto"><b>wusanto ↗</b><span>讓代理交件前，先跑過指定的檢查指令。</span></a></li></ul>
 </section>
 <section id="notes" class="shelf">
