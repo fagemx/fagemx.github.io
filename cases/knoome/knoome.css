@@ -171,7 +171,7 @@ html:has(#enlarge[open]){overflow:hidden}
 /* A visit to the village, one development diary and the playable catalogue. */
 .game-heading,.play-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-bottom:14px}
 .k-story .game-heading h2,.k-story .game-heading .linkrow,.k-story .play-head h3{margin:0}
-.k-story .game-heading h2,.k-story .k-subgame>h3{margin-left:-.46em}
+.k-story .k-subgame>h3{margin-left:-.46em}
 .village-view{display:block;margin:20px 0 32px}
 .lot-screen{margin:0}
 .lot-screen>a{display:block;cursor:zoom-in}
@@ -192,11 +192,22 @@ html:has(#enlarge[open]){overflow:hidden}
 .play-library textarea{box-sizing:border-box;background:var(--surface);color:var(--ink);font:inherit;width:100%;padding:8px;border:1px solid var(--rule)}
 .play-grid{list-style:none;margin-top:22px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px}
 .play-grid a{text-decoration:none;display:block;color:var(--ink);line-height:1.55}
-.play-grid img{aspect-ratio:1200/630;object-fit:cover;margin-bottom:9px}
+.play-grid figure{margin:0}
+.play-grid .magnify{cursor:zoom-in}
+.play-grid img{aspect-ratio:780/1688;border-radius:9px}
+.play-grid img:hover{outline:2px solid var(--green);outline-offset:2px}
+.k-story .play-grid figcaption{margin:8px 0 0}
+.play-grid a.play-link{display:inline-block;padding:4px 0}
+#enlarge .modal-play{margin-right:auto;align-self:center;font-size:15px;padding:6px 10px}
+#enlarge form:has(.modal-play:not([hidden])){justify-content:space-between;align-items:center;flex-wrap:wrap}
+#enlarge:has(.modal-play:not([hidden])) img{margin-inline:auto;max-height:calc(94dvh - 56px)}
+@media(max-height:520px){
+ #enlarge:has(.modal-play:not([hidden])){min-width:min(94vw,310px)}
+}
 .play-grid b{font-size:16px;color:var(--green)}
 .play-grid b::after{content:" ↗";font-size:14px;white-space:nowrap}
 .play-grid a:hover b{text-decoration:underline}
-.play-grid span{color:var(--muted);display:block;font-size:14px;margin-top:3px;text-wrap:pretty}
+.play-grid span{color:var(--muted);display:block;font-size:14px;line-height:1.55;text-wrap:pretty}
 @media(max-width:780px){
  .play-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -217,6 +228,28 @@ html:has(#enlarge[open]){overflow:hidden}
 }
 @media(max-width:355px){
  .play-grid b{font-size:14px}
- .play-grid b::after{content:none}
+ .play-grid b::after{font-size:12px}
  .play-grid span{font-size:13px}
 }
+
+.k-story .game-heading h2{margin:0}
+#village{margin-top:clamp(40px,5vw,64px);scroll-margin-top:74px}
+.k-story #village h3{font-size:clamp(24px,2.2vw,32px);margin:0 0 0 -.46em}
+.hub-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin:24px 0 10px}
+.hub-scenes figure{margin:0}
+.hub-scenes a{display:block;cursor:zoom-in}
+.hub-scenes img{border-radius:12px}
+.hub-scenes figcaption{text-align:center;font-size:14px;margin-top:9px;text-wrap:balance}
+.k-story .hub-note{color:var(--muted);font-size:14px}
+@media(min-width:681px){
+ .k-story .hub-note{text-align:center}
+}
+@media(max-width:680px){
+ .hub-scenes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:5px var(--gutter) 10px;margin:14px calc(-1 * var(--gutter)) 5px;scroll-padding-inline:var(--gutter);scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+ .hub-scenes figure{flex:0 0 min(72%,256px);scroll-snap-align:start}
+ .hub-scenes figure:last-child{scroll-snap-align:end}
+ .k-story .hub-note::before{content:"左右滑動看全頁，"}
+ .k-story .hub-note .wide{display:none}
+}
+@media print{.hub-scenes{display:grid;margin:1em 0;overflow:visible;padding:0;break-inside:avoid}.k-story .hub-note,.copy-play{display:none}}
+@media(min-width:901px) and (min-height:456px){.k-story #play,.k-story #village,.k-story #roommates{scroll-margin-top:12px}}

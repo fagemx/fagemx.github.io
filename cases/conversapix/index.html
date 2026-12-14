@@ -11,8 +11,8 @@
 <meta property="og:description" content="給廣告設計師的分鏡與修圖工作台。從劇本和角色素材批次出圖，在圖庫裡保留背景、調整造型，重跑分鏡時分開處理不同批次的結果。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../../assets/site.css">
-<script defer src="../../assets/site.js"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=boards-1">
+<script defer src="../../assets/site.js?v=tracks-1"></script>
 </head>
 <body data-view="conversapix" data-root="../../">
 <header class="head"><div class="wrap">
@@ -25,6 +25,14 @@
 <h1>ConversaPix｜AI 分鏡與圖像編輯</h1>
 <p class="lede">做廣告時，設計師常常選好了背景，還想再試幾套人物造型。我把分鏡、生圖和修圖放進同一套工作台，讓設計師從劇本開始，挑出想用的畫面，再動手修局部。</p>
 <p>我負責把美術製作的步驟整理成操作流程，和 AI 程式代理一起開發。哪些畫面要保留、哪一鏡要重來，交給設計師看過再決定。</p>
+<figure class="board-preview" id="board">
+  <div class="board-switch" role="group" aria-label="切換第二鏡的版本" hidden>
+    <button type="button" aria-pressed="false" data-shot="pier">第 2 版 · 碼頭等候</button>
+    <button type="button" aria-pressed="true" data-shot="canal">第 3 版 · 水街出發</button>
+  </div>
+  <a href="board.png" class="board-zoom" aria-label="放大目前選取的分鏡"><img src="board.png" width="1456" height="784" alt="第一鏡在早餐店，第二鏡騎上小鯨穿過水街。" fetchpriority="high"></a>
+  <figcaption>用 ConversaPix 的分鏡卡與控制列示範換版。畫面取自個人遊戲《借潮》，未連接生圖服務。 <a href="board-full.png">看完整四鏡 ↗</a></figcaption>
+</figure>
 <aside class="brief" aria-label="工作台功能">
   <dl>
     <div><dt>分鏡製作</dt><dd>從角色庫和場景庫指定參考圖，逐鏡確認構圖，再批次出圖。</dd></div>
@@ -100,6 +108,19 @@
 </section>
 <script>
 (() => {
+  const controls = document.querySelector('.board-switch');
+  const preview = document.querySelector('.board-zoom');
+  const frame = preview.querySelector('img');
+  const choices = controls.querySelectorAll('button');
+  choices.forEach(choice => choice.addEventListener('click', () => {
+    const pier = choice.dataset.shot === 'pier';
+    choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+    preview.href = frame.src = pier ? 'board-pier.png' : 'board.png';
+    frame.alt = pier ? '第一鏡在早餐店，第二鏡站在碼頭看小鯨。' : '第一鏡在早餐店，第二鏡騎上小鯨穿過水街。';
+  }));
+  controls.hidden = false;
+})();
+(() => {
   const lab = document.getElementById('batch-lab');
   const choices = Array.from(lab.querySelectorAll('button'));
   const steps = [
@@ -126,7 +147,8 @@
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
+  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
 </body>
 </html>

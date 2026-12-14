@@ -130,6 +130,7 @@
 (() => {
   const modal = document.getElementById('enlarge');
   const large = modal.querySelector('img');
+  const trial = modal.querySelector('.modal-play');
   function gallery(selector, items) {
     const controls = document.querySelector(selector);
     const frame = controls.closest('.k-spread').querySelector('figure');
@@ -148,12 +149,23 @@
       });
     });
     controls.hidden = false;
-    if (typeof modal.showModal !== 'function') return;
-    links.forEach(link => link.addEventListener('click',e => {
+  }
+  if (typeof modal.showModal === 'function') {
+    document.querySelectorAll('.magnify').forEach(link => link.addEventListener('click', e => {
       if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+      const image = link.closest('figure').querySelector('img');
       e.preventDefault();
-      large.src=image.src;
-      large.alt=image.alt;
+      const game = link.closest('figure').querySelector('.play-link');
+      trial.hidden = !game;
+      if (game) {
+        trial.textContent = '試玩' + game.textContent + ' ↗';
+        trial.href = game.href;
+      } else {
+        trial.removeAttribute('href');
+        trial.textContent = '';
+      }
+      large.src = image.src;
+      large.alt = image.alt;
       modal.showModal();
     }));
   }
@@ -179,12 +191,12 @@
   const toggle = side.querySelector('.k-toggle');
   const links = [...side.querySelectorAll('#chapters a')];
   const sections = links.map(link => document.querySelector(link.hash));
-  const entry = new URLSearchParams(location.search).get('via');
-  const routes = new Map([['home','AI 應用'],['fde','FDE'],['rd','AI 研發'],['fullstack','全端'],['creative','創意科技']]);
+  const entry = document.body.dataset.entry;
+  const routes = new Map([['home','AI 應用'],['fde','FDE'],['rd','AI 研發'],['fullstack','全端'],['creative','廣告與影片製作'],['game-dev','遊戲開發與技術美術']]);
   if (routes.has(entry)) {
     for (const back of document.querySelectorAll('.return,.back-to-entry')) {
       back.hash='knoome';
-      back.textContent='← '+routes.get(entry)+' 作品';
+      back.textContent=entry==='game-dev' ? '← 遊戲開發與技術美術' : '← '+routes.get(entry)+' 作品';
     }
   }
   const collapse = () => toggle.setAttribute('aria-expanded','false');
@@ -231,19 +243,18 @@
   const status = document.querySelector('.play-status');
   const manual = document.querySelector('#manual-copy');
   const village = document.getElementById('village-link');
-  const library = document.getElementById('game-door');
-  const note = document.querySelector('.play-where');
+  const games = [...document.querySelectorAll('.play-grid .play-link')];
   copy.hidden = false;
   copy.addEventListener('click', async () => {
     const text = [
-      'knoome 遊戲',
+      'knoome｜一吋里與溜搭遊戲試玩',
       '一吋里　' + village.href,
-      note.textContent.trim() + ' ' + library.href
+      ...games.map(game => game.querySelector('b').textContent + '　' + game.href)
     ].join('\n');
     try {
       await navigator.clipboard.writeText(text);
       manual.hidden = true;
-      status.textContent = '已複製一吋里和八款遊戲的入口。';
+      status.textContent = '已複製一吋里與八款遊戲各自的試玩連結。';
     } catch {
       status.textContent = '請複製下方的試玩資訊。';
       manual.value = text;

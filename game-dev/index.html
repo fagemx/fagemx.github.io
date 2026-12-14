@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Kai Chen · 遊戲開發與技術美術</title>
+<meta name="description" content="Kai Chen 的個人遊戲開發作品。看《折返線》的雪山滑翔、房客立繪的去背檢查、《借潮》的雙鯨飛行和《光網》的節拍演出，或直接試玩 knoome 溜搭。">
+<meta property="og:title" content="Kai Chen · 遊戲開發與技術美術">
+<meta property="og:description" content="《借潮》的雙鯨飛行、《折返線》的雪山滑翔，以及角色美術、節拍演出與 knoome 溜搭的公開試玩。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fagemx.github.io/assets/gameplay/ridge.jpg">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css?v=tracks-2">
+<link rel="stylesheet" href="./games.css?v=whale-1">
+<script defer src="../assets/site.js?v=whale-1"></script>
+<script defer src="./games.js?v=whale-1"></script>
+</head>
+<body class="portfolio" data-view="game-dev" data-root="../" id="top">
+<header class="head"><div class="wrap">
+  <nav class="track-switch" aria-label="作品集分組"><a class="switch-track" href="../index.html">企業工程</a><span class="track-name" aria-current="true">創意技術</span></nav>
+  <nav class="routes" aria-label="創意技術作品"><a href="../creative/index.html">廣告與影片製作</a><a aria-current="page" href="./index.html">遊戲開發與技術美術</a></nav>
+  <nav class="jump" aria-label="頁面導覽"><a href="#knoome">公開試玩</a><a href="#contact">聯絡</a></nav>
+</div></header>
+
+<main id="cases" class="wrap game-book">
+  <header class="game-index" id="catalog">
+    <p class="name">Kai Chen</p>
+    <h1>遊戲開發<br>與技術美術</h1>
+    <p class="intro">這幾款遊戲是我和 AI 程式代理一起開發的。從滑翔落地的手感、角色去背的細節，到《借潮》兩個不同的開場，這裡留了試玩畫面和修改的理由。</p>
+    <nav aria-label="遊戲目錄">
+      <a href="#wind">風之隘口<span>動作手感</span></a>
+      <a href="#building">這棟樓不對勁<span>角色美術</span></a>
+      <a href="#topple">借潮<span>雙鯨飛行</span></a>
+      <a href="#lightnet">光網<span>節拍演出</span></a>
+      <a href="#knoome">溜搭<span>公開試玩</span></a>
+    </nav>
+  </header>
+
+  <div class="game-pages">
+    <article id="wind" aria-labelledby="wind-title">
+      <header class="game-title">
+        <h2 id="wind-title">風之隘口</h2>
+        <p>《折返線》雪山關卡 · 開發中</p>
+      </header>
+      <figure>
+        <video id="run" width="1600" height="900" controls playsinline preload="none" poster="../assets/gameplay/ridge.jpg" aria-label="風之隘口 16 秒實機錄影，滑降後跳過第一道冰縫，接繩擺再開傘，無對白" aria-describedby="run-text">
+          <source src="../assets/gameplay/ridge.mp4" type="video/mp4">
+          <a href="../assets/gameplay/ridge.mp4">開啟實機錄影</a>
+        </video>
+        <figcaption class="film-strip">
+          <a href="../assets/gameplay/ridge.mp4" class="run-start">播放實機錄影 · 16 秒</a>
+          <span class="cues" hidden>
+            <button type="button" data-time="3">起跳</button>
+            <button type="button" data-time="5.8">繩擺</button>
+            <button type="button" data-time="8.7">開傘</button>
+          </span>
+        </figcaption>
+      </figure>
+      <div class="game-text">
+        <h3>落地前，什麼時候按下滑行？</h3>
+        <p id="run-text">跳過第一道冰縫，下一段就要接上繩索。要是從起點一路按住滑行也能加速，玩家就不用看坡面了。所以我把加速留給落地前那一下。等角色開始下墜再按，就能帶著速度接上繩擺，鬆手後再開傘。</p>
+        <details>
+          <summary>怎麼測出按早了和按對了的差別？</summary>
+          <p>在同一處落差分三次測試。全程按住和太早按，落地速度相同。等到下墜再按，才會觸發加速。落地後的下一步就能轉向。</p>
+          <p>另一組測試讓程式每秒送出 30、60、120 次操作，物理模擬固定每秒跑 120 步。三次都接完跳躍、繩擺和滑翔，全程沒有墜落。</p>
+        </details>
+      </div>
+    </article>
+
+    <article id="building" aria-labelledby="building-title">
+      <header class="game-title">
+        <h2 id="building-title">這棟樓不對勁</h2>
+        <p>翻倍二房東 · 開發中</p>
+      </header>
+      <p>公寓裡還有兩間空房。先看樓層加成和手上的房客牌，再決定誰住哪一間。到了晚上，按下「入夜收租」，才知道今天湊的組合值多少錢。</p>
+      <figure>
+        <a class="zoom" href="../assets/gameplay/building.jpg"><img src="../assets/gameplay/building.jpg" width="1280" height="960" alt="四層樓的台灣老公寓，下方手牌可安排新房客或改建頂樓，右側預估今晚租金。" loading="lazy"></a>
+        <figcaption>第一章，第 1 晚 · v10 開發畫面</figcaption>
+      </figure>
+      <div class="art-sheet">
+        <figure>
+          <a class="zoom" href="../assets/gameplay/building-people.jpg"><img src="../assets/gameplay/building-people.jpg" alt="房客半身像下方排回早期的全身像和場景，方便對照角色特徵。" width="1912" height="1610" loading="lazy"></a>
+          <figcaption>v9 角色對照表 · 點圖放大</figcaption>
+        </figure>
+        <div>
+          <h3>縮到一扇窗，還認得出房客嗎？</h3>
+          <p>整棟公寓放進同一個畫面時，超商夜班的制服、早市攤販的圍裙，比臉上的表情更好認。畫半身像時，把舊立繪放在旁邊，對著帽子、衣服和道具逐個看。</p>
+          <p>第一批 AI 生圖底稿一排放四人，肩膀寬的角色常碰到裁切線。後來替他們另做一排三人的底稿，每格從 384 加寬到 512 像素。</p>
+        </div>
+      </div>
+      <div class="game-text">
+        <h3>換個底色，檢查去背的邊緣</h3>
+        <p>Python 腳本先找分隔線、切圖、去背，再掃過透明邊緣往內三個像素，找殘留的藍色和綠色。最後把同一套圖示放在兩種底色上，檢查細線和外框。</p>
+      </div>
+      <div class="switch-view" data-switch>
+        <div class="switch-bar" role="group" aria-label="切換圖示底色" hidden>
+          <button type="button">深靛底</button><button type="button">米白底</button>
+        </div>
+        <figure><a class="zoom" href="../assets/gameplay/building-ink.png"><img src="../assets/gameplay/building-ink.png" width="904" height="352" alt="十二枚心情圖示排在深靛色底上，淺色外框清楚可見。" loading="lazy"></a><figcaption>v9 心情圖示 · 深靛底</figcaption></figure>
+        <figure><a class="zoom" href="../assets/gameplay/building-paper.png"><img src="../assets/gameplay/building-paper.png" width="904" height="352" alt="同一組十二枚心情圖示排在米白底上，可檢查深色細線。" loading="lazy"></a><figcaption>v9 心情圖示 · 米白底</figcaption></figure>
+      </div>
+      <details class="game-text">
+        <summary>92 張牌裡，哪張在模擬時一直沒出過？</summary>
+        <p>企劃用的工具會讀取卡牌和規則檔，畫出一張關聯圖。v10 有 267 個節點、787 條關聯。改一張牌時，可以沿著關聯查它牽動哪些房間和規則。</p>
+        <p>30 局自動模擬裡，機器人一次也沒打出「換裝台電數位智慧電表」。下一步得分開查，是沒抽到、條件不符，還是機器人的策略沒選它。這份紀錄還看不出真人會怎麼選。</p>
+      </details>
+    </article>
+    <article id="topple" aria-labelledby="topple-title">
+      <header class="game-title">
+        <h2 id="topple-title">借潮</h2>
+        <p>早餐後的第一班潮 · 3D 飛行試作</p>
+      </header>
+      <p id="whale-text">吃完最後一口麵包，走出店門，跳上在碼頭等你的小鯨。沿著水街飛出去，回頭看，剛才經過的紅水輪還在轉。整座城跟著一頭母鯨在雲海裡游。</p>
+      <figure>
+        <video id="whale-flight" width="1280" height="720" controls playsinline preload="none" poster="../assets/gameplay/borrowed-tide.jpg" aria-label="借潮 36 秒自動試玩錄影，從早餐店出發，騎小鯨飛出水街再回望母鯨" aria-describedby="whale-text">
+          <source src="../assets/gameplay/borrowed-tide.mp4" type="video/mp4">
+          <a href="../assets/gameplay/borrowed-tide.mp4">開啟錄影</a>
+        </video>
+        <figcaption class="film-strip">
+          <a class="run-start" href="../assets/gameplay/borrowed-tide.mp4">自動試玩錄影 · 36 秒</a>
+          <span class="cues" role="group" aria-label="跳到借潮的遊玩片段" hidden>
+            <button type="button" data-time="8">上鯨</button>
+            <button type="button" data-time="18">起飛</button>
+            <button type="button" data-time="26">回望</button>
+          </span>
+        </figcaption>
+      </figure>
+      <div class="game-text" id="notes">
+        <h3>為什麼要多做一間早餐店？</h3>
+        <p>上一版讓玩家坐在鯨背上，按一下就能出航。這次我把起點移到早餐店。吃完麵包、挪開椅子、走到碼頭，自動試玩到第十秒才坐上鞍座。多花這十秒，是想讓玩家看到整座城時，還認得剛才吃早餐的地方。</p>
+        <div class="whale-openings">
+          <figure><a class="zoom" href="../assets/gameplay/whale-canal.jpg"><img src="../assets/gameplay/whale-canal.jpg" width="1920" height="1080" loading="lazy" alt="前一版的開場，騎手已坐在小鯨背上，水街右側有一座紅水輪。"></a><figcaption>《回頭，家還在游》<br>一按就出航</figcaption></figure>
+          <figure><a class="zoom" href="../assets/gameplay/whale-breakfast.jpg"><img src="../assets/gameplay/whale-breakfast.jpg" width="1920" height="1080" loading="lazy" alt="新版的開場，騎手坐在早餐店裡吃麵包，窗外可以看見水街。"></a><figcaption>《早餐後的第一班潮》<br>走到棧橋，自己決定何時上鯨</figcaption></figure>
+        </div>
+        <details>
+          <summary>碼頭和鯨都在動，騎手怎麼跳得準？</summary>
+          <p>從餐桌到鞍座，畫面裡一直是同一個角色。起跳時，程式記下騎手從棧橋哪裡離地。空中每一格都用 Three.js 把鞍座的位置換算成世界座標，讓落點跟著小鯨移動。落座後，控制才交給飛行系統。</p>
+          <p>自動試玩會一路走到碼頭再跳。手動玩可以停在橋邊，甚至掉頭走回店裡。測試會檢查中途接手能不能停下來、連按兩次會不會重複登鯨，以及回頭看時騎手的位置有沒有突然改變。</p>
+        </details>
+        <details>
+          <summary>用「遊戲總監」Skill 比較兩個開場</summary>
+          <p>做了幾輪原型後，我開始用這份 Skill 跟開發代理討論取捨。兩版都會自動轉鏡頭，光看錄影，很難知道玩家到底在不在意這座城。</p>
+          <p>下一輪想讓兩組人各玩一版，事前都不提早餐店。等玩家接手、轉回前方，看有多少人會再按 Q 回頭，再請他們指出剛才從哪裡出發。如果兩組差不多，就保留能早點起飛的開場。</p>
+        </details>
+      </div>
+    </article>
+
+    <article id="lightnet" aria-labelledby="lightnet-title">
+      <header class="game-title">
+        <h2 id="lightnet-title">光網</h2>
+        <p>節拍策略 · 開發中</p>
+      </header>
+      <p>開演前，先替光球排一條路。把加分零件放在前面，等光球帶著分數穿過倍率格，就能一次放大。這一拍停在 106 分，換個畫風，試試看哪一版更容易跟上光球。</p>
+      <div class="switch-view" data-switch>
+        <div class="switch-bar" role="group" aria-label="同一拍切換光網畫風" hidden>
+          <button type="button">像素小生物</button><button type="button">幾何圖形</button>
+        </div>
+        <figure><a class="zoom" href="../assets/gameplay/lightnet-creatures.png"><img src="../assets/gameplay/lightnet-creatures.png" width="1920" height="1080" alt="加分格和倍率格畫成有表情的像素小生物，光球在第一排碰到 1.9 倍。" loading="lazy"></a><figcaption>第 1 晚 · 116 BPM · 像素小生物</figcaption></figure>
+        <figure><a class="zoom" href="../assets/gameplay/lightnet-geometry.png"><img src="../assets/gameplay/lightnet-geometry.png" width="1920" height="1080" alt="同一盤的同一拍，方形、三角形和菱形分別標示光球途經的零件。" loading="lazy"></a><figcaption>第 1 晚 · 116 BPM · 幾何圖形</figcaption></figure>
+      </div>
+      <div class="game-text">
+        <h3>畫面停一下，音樂照走</h3>
+        <p>光球撞上關鍵格的瞬間，想留一點時間給玩家看清楚。但連音樂一起停，下一拍就斷了。演出時以音樂當時鐘，畫面先停 45 毫秒，再用慢動作帶出變化，最後加速追回拍點。</p>
+      </div>
+    </article>
+
+    <article id="knoome" aria-labelledby="liuda-title">
+      <header class="game-title">
+        <h2 id="liuda-title">knoome 溜搭</h2>
+        <p>手機遊戲 · 公開試玩</p>
+      </header>
+      <p>溜搭是 knoome 的遊戲首頁。想隨手玩一局，可以從 11 款遊戲裡挑，白天先看到玻璃植物園，深夜換成雪夜秘湯。想接著逛昨天那條街，最上面永遠是一吋里。</p>
+      <div class="trio">
+        <figure><a href="../cases/knoome/index.html?via=game-dev#games"><img src="../cases/knoome/liuda-1.png" width="780" height="1688" loading="lazy" alt="溜搭首頁記住一吋里的家門口，下方有隨便去一個、玻璃植物園和樹下棋桌。"><span>看溜搭首頁</span></a></figure>
+        <figure><a href="https://knoome.app/games/greenhouse/"><img src="../cases/knoome/greenhouse.jpg?v=3a8a1953" width="780" height="1688" loading="lazy" alt="一株多肉連根拔起，還懸在盆栽上方。"><span>玩玻璃植物園 ↗</span></a></figure>
+        <figure><a href="https://knoome.app/games/lighthouse/"><img src="../cases/knoome/lighthouse.jpg?v=f3a05560" width="780" height="1688" loading="lazy" alt="在海面上打水漂，石頭彈了三下，章魚從礁石探頭。"><span>玩暮色海岬燈塔 ↗</span></a></figure>
+      </div>
+      <div class="village">
+        <div>
+          <h3>一吋里，留個位子給下一個人</h3>
+          <p>在廟埕喝完一杯飲料，可以把外帶杯倒扣在空地上。等你離開，下一個路過的人按「坐一下」，就能坐在你留的杯子上，還看得到是誰放的。</p>
+          <a class="visit" href="https://knoome.app/village/">進一吋里 ↗</a>
+        </div>
+        <a class="zoom" href="../cases/knoome/lot-seat.jpg"><img src="../cases/knoome/lot-seat.jpg" width="480" height="1038" alt="一吋里空地實機畫面，角色坐在倒扣的杯子上。" loading="lazy"></a>
+      </div>
+      <div class="play-links">
+        <a href="../cases/knoome/index.html?via=game-dev#play">試玩全部八款公開遊戲 →</a>
+        <a href="../cases/knoome/index.html?via=game-dev#village">一吋里的共同建造規則 →</a>
+      </div>
+    </article>
+  </div>
+</main>
+<dialog class="game-viewer" aria-labelledby="image-title">
+  <form method="dialog"><strong id="image-title"></strong><button autofocus>關閉</button></form>
+  <img alt="">
+</dialog>
+<aside class="wrap next-track" aria-label="企業工程作品">
+  <a class="cross-track" href="../index.html"><strong>企業工程作品 <span aria-hidden="true">→</span></strong><span>AI 應用、FDE、AI 研發、全端</span></a>
+  <a class="track-example" href="../cases/knoome/index.html?via=fullstack#receipts"><span>knoome</span><strong>收件匣只顯示三封信，後端為什麼讀了 88 封？</strong></a>
+</aside>
+<footer class="wrap game-end" id="contact">
+  <p>Kai Chen</p>
+  <a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a>
+  <nav aria-label="更多作品"><a href="../creative/index.html">廣告與影片製作</a><a href="https://github.com/fagemx">GitHub ↗</a><a href="#top">回頁首 ↑</a></nav>
+</footer>
+</body>
+</html>

@@ -11,8 +11,8 @@
 <meta property="og:description" content="維運人員可以在同一個畫面查事件、看手冊和審核變更提案。原型評測分開核對模型引用與後端動作，查出有出處卻不該送出的提案。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../../assets/site.css">
-<script defer src="../../assets/site.js"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=tracks-2">
+<script defer src="../../assets/site.js?v=tracks-1"></script>
 </head>
 <body data-view="sentinel-ops" data-root="../../">
 <header class="head"><div class="wrap">
@@ -32,6 +32,7 @@
   <a href="#results">E04 測試</a>
   <a href="#architecture">查詢分工</a>
   <a href="#retrieval">手冊搜尋</a>
+  <a href="#rollback">權限回復</a>
   <a href="#approval">重複核准</a>
   <a href="#stream">切換設備</a>
   <a href="#scope">測試環境</a>
@@ -67,7 +68,12 @@
   <p>關鍵字和向量的分數不能直接相加，所以用兩份清單裡的名次來算。這版 RRF 的公式是 <code>1 / (60 + 名次)</code>。一段文字如果在關鍵字排第二、向量排第一，就得 <code>1/62 + 1/61</code>，沒進榜的那邊不加分。</p>
   <p>表裡的 MRR@2 看第一個正確段落在哪裡。排第一得 1 分，第二得 0.5，兩段都沒中得 0。取平均後，向量和混合搜尋恰好同為 0.65。光看這個平均值，會漏掉畫面只能放一段時的差別。</p>
   <p>再試一次，先找八段，重排後留兩段。命中數沒增加，排第一的正確段落反而少了一題。混合搜尋也額外比對了錯誤碼，光靠這十題分不出 RRF 本身貢獻了多少。</p>
-  <p>這十題跑在 SQLite／FTS5 嵌入式測試資料上。專案另有 PostgreSQL 16 加 pgvector 儲存層，已驗證三個世代切換與 4,788 次越權探測零洩漏（並修正過舊世代回復帶回舊權限的問題）；但目前離線向量使用的是 256 維字面雜湊特徵加 11 組維運用語同義詞，尚未接真實語意嵌入模型。在 20 題自出題中全文檢索本身已全中（扣掉關卡誤判實拿 18 題引用），換成 9 題未見過的同義改寫題則僅 2 題拿到引用，語意檢索提升仍待換上真實向量模型後重測。</p>
+  <p>這十題在 SQLite／FTS5 上測試。離線版用 256 維字面雜湊特徵和 11 組維運同義詞，尚未接語意嵌入模型。自己出的 20 題，全文檢索都找得到相關片段，最後有 18 題通過引用檢查。換成驗收者另出的 9 題，只有 2 題拿到引用。</p>
+</section>
+<section id="rollback">
+  <h2>手冊切回舊版，收回的權限也回來了</h2>
+  <p>最初把閱讀權限跟著每一版索引存。用當時的索引測，SQLite 和 PostgreSQL 各做了 4,788 次存取測試，都沒讀到受限文件。驗收時多試了一步，先收緊權限，再把索引切回舊版。原本已經看不到的文件又出現了。</p>
+  <p>修正後，回復索引只換文件內容，每次查詢都套用當下的權限。回到舊版後，用七種身分分別按編號和關鍵字查找。兩種資料庫各做了 <strong>4,767 次</strong>測試，都沒讀到未授權的文件。</p>
 </section>
 <section id="approval">
   <h2>核准按下去，畫面沒反應</h2>
@@ -90,7 +96,8 @@
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
+  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
 </body>
 </html>

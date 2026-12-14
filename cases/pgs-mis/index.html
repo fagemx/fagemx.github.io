@@ -11,8 +11,8 @@
 <meta property="og:description" content="遊戲公司美術部門的交件平台。從設計師原有的 OneDrive 製作表整理週報，分開統計新交件與舊稿更新，讓主管從儀表板追到每一支廣告。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../../assets/site.css">
-<script defer src="../../assets/site.js"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=tracks-2">
+<script defer src="../../assets/site.js?v=tracks-1"></script>
 <link rel="stylesheet" href="growth.css">
 <script defer src="growth.js"></script>
 </head>
@@ -30,7 +30,7 @@
   <p>我負責平台的開發與維護。先和主管確認怎麼算一件，再和 AI 程式代理一起實作，請設計師試用。切換資料流程前，<a href="#migration">逐一核對了 24 份 CSV</a>。</p>
   <div class="byline"><span>Python · PostgreSQL · PowerShell · React · Docker · 唯讀 MCP</span></div>
   <nav class="outline" aria-label="本文目錄">
-    <a href="#count">交件計算</a><a href="#judgment">主管判斷</a><a href="#cost">影片與點數</a><a href="#pipeline">共用快照</a><a href="#migration">上線對帳</a><a href="#incident">同步異常</a><a href="#handover">交接演練</a>
+    <a href="#count">交件計算</a><a href="#judgment">主管判斷</a><a href="#cost">影片與點數</a><a href="#pipeline">共用快照</a><a href="#migration">上線對帳</a><a href="#incident">同步異常</a><a href="#handover">交接演練</a><a href="#query">中文查週報</a>
   </nav>
 </div>
 <section class="growth-pair" id="count">
@@ -201,7 +201,8 @@ GROUP BY project, ad_id, media_type</code></pre></div>
 </dialog>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
+  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
 </body>
 </html>

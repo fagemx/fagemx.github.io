@@ -3,7 +3,7 @@
   const body = document.body;
   const root = body.dataset.root;
   const view = body.dataset.view;
-  const landings = ['fde','rd','fullstack','creative'];
+  const landings = ['fde','rd','fullstack','creative','game-dev'];
   function path(name) {
     return root + (name ? name + '/' : '') + (location.protocol === 'file:' ? 'index.html' : '');
   }
@@ -23,7 +23,7 @@
       if (view !== slug) location.replace(path('cases/' + slug));
       return;
     }
-    const legacy = hash.match(/^#\/(fde|rd|fullstack|creative)\/?$/);
+    const legacy = hash.match(/^#\/(fde|rd|fullstack|creative|game-dev)\/?$/);
     const role = legacy ? legacy[1] : new URLSearchParams(location.search).get('route');
     if (landings.includes(role) && view !== role) {
       location.replace(path(role) + (legacy ? '' : hash));
@@ -32,29 +32,40 @@
   redirect();
   window.addEventListener('hashchange', redirect);
   const isLanding = view === 'home' || landings.includes(view);
-  if (isLanding) {
-    try { sessionStorage.setItem('portfolio-route',view); } catch {}
-  } else {
-    let last = '';
-    try { last = sessionStorage.getItem('portfolio-route'); } catch {}
-    const origin = new URLSearchParams(location.search).get('via');
-    if (origin === 'home' || landings.includes(origin)) {
-      last = origin;
-      try { sessionStorage.setItem('portfolio-route', origin); } catch {}
-    }
-    // Keep the selected section on links opened in another tab as well.
-    if (last === 'home' || landings.includes(last)) {
-      document.querySelectorAll('a[href^="../"]').forEach(a => {
-        const url = new URL(a.href);
-        if (url.pathname.includes('/cases/')) {
-          url.searchParams.set('via', last);
-          a.href = url.href;
-        }
-      });
-    }
-    if (landings.includes(last)) {
-      document.querySelectorAll('[data-return]').forEach(link => {
-        link.href = path(last) + link.dataset.return;
+  const validEntry = name => name === 'home' || landings.includes(name);
+  let entry = view;
+  if (!isLanding) {
+    const via = new URLSearchParams(location.search).get('via');
+    let previous;
+    try { previous = sessionStorage.getItem('portfolio-route'); } catch {}
+    const gameLink = view === 'knoome' && ['#games','#village','#roommates','#play'].includes(location.hash);
+    const defaultEntry = gameLink ? 'game-dev' : view === 'channel-studio' ? 'creative' : 'home';
+    entry = validEntry(via) ? via : validEntry(previous) ? previous : defaultEntry;
+  }
+  try { sessionStorage.setItem('portfolio-route',entry); } catch {}
+  body.dataset.entry = entry;
+  const track = ['creative','game-dev'].includes(entry) ? 'creative' : 'engineering';
+  document.querySelectorAll('[data-track-only]').forEach(el => {
+    el.hidden = el.dataset.trackOnly !== track;
+  });
+  if (!isLanding) {
+    // Keep the selected route when opening a related case in a new tab.
+    const casesRoot = new URL(root + 'cases/',location.href);
+    document.querySelectorAll('a[href^="../"]').forEach(a => {
+      const url = new URL(a.href);
+      if (url.pathname.startsWith(casesRoot.pathname)) {
+        url.searchParams.set('via',entry);
+        a.href = url.href;
+      }
+    });
+    document.querySelectorAll('[data-return]').forEach(link => {
+      link.href = path(entry === 'home' ? '' : entry) + link.dataset.return;
+    });
+    if (entry === 'game-dev') {
+      const nav = document.querySelector('.head nav');
+      const labels = {'#cases':'遊戲開發', '#catalog':'遊戲目錄', '#notes':'試作筆記'};
+      nav?.querySelectorAll('[data-return]').forEach(link => {
+        if (labels[link.dataset.return]) link.textContent = labels[link.dataset.return];
       });
     }
   }

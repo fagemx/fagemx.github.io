@@ -6,15 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>knoome｜生活助理 Bop 與遊戲 · Kai Chen</title>
-<meta name="description" content="從生活助理 Bop 的餐廳收藏、週期委託和提醒評測，到收件匣分頁、《一吋里》的共建玩法與八款可試玩的小遊戲。">
+<meta name="description" content="從生活助理 Bop 的餐廳收藏、週期委託和提醒評測，到收件匣分頁、遊戲首頁「溜搭」與一吋里的共同建造玩法。">
 <meta property="og:title" content="knoome｜生活助理 Bop 與遊戲 · Kai Chen">
-<meta property="og:description" content="從生活助理 Bop 的餐廳收藏、週期委託和提醒評測，到收件匣分頁、《一吋里》的共建玩法與八款可試玩的小遊戲。">
+<meta property="og:description" content="從生活助理 Bop 的餐廳收藏、週期委託和提醒評測，到收件匣分頁、遊戲首頁「溜搭」與一吋里的共同建造玩法。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=tracks-2">
 <link rel="stylesheet" href="knoome.css">
-<script defer src="../../assets/site.js"></script>
-<script defer src="knoome.js"></script>
+<script defer src="../../assets/site.js?v=whale-1"></script>
+<script defer src="knoome.js?v=tracks-1"></script>
 </head>
 <body data-view="knoome" data-root="../../">
 <header class="head"><div class="wrap">
@@ -25,13 +25,15 @@
 <div class="k-intro">
   <div class="k-title">
     <img src="bop.svg" alt="" width="240" height="240">
-    <div><h1>knoome</h1><p>生活助理 Bop 與遊戲</p></div>
+    <div><h1>knoome</h1><p data-track-only="engineering">生活助理 Bop</p><p data-track-only="creative" hidden>溜搭與一吋里</p></div>
   </div>
   <div class="k-info">
-    <p class="lede">平常把想吃的餐廳傳給生活助理 Bop，週末請它從收藏裡挑一家。想玩遊戲時，可以到《一吋里》逛老街，看看大家這週在空地上搭了什麼。</p>
+    <p class="lede" data-track-only="engineering">朋友傳來一篇介紹兩家餐廳的貼文，回一句「第二家好想去」，Bop 就把那家店加入收藏。週末請它挑餐廳時，還得避開最近推薦過的店。</p>
+    <p class="lede" data-track-only="creative" hidden>打開「溜搭」，遊戲會隨時段換位置。只有一吋里一直在最上面，記得你上次走到哪裡，也能讓你回去看看大家這週一起搭了什麼。</p>
     <p>這是我和 AI 程式代理一起開發的個人產品。我負責規劃使用流程、訂出委託和交付的規則，也設計遊戲裡的互動。</p>
     <div class="byline"><span>Python、FastAPI、PostgreSQL、MCP</span></div>
-    <div class="linkrow"><a href="https://knoome.app/">Bop 邀請試用 ↗</a><a href="#games">一吋里</a><a href="#play">試玩八款小遊戲</a></div>
+    <div class="linkrow" data-track-only="engineering"><a href="https://knoome.app/">Bop 邀請試用 ↗</a><a href="#delivery">交付驗收</a><a href="#receipts">收件匣效能</a></div>
+    <div class="linkrow" data-track-only="creative" hidden><a href="#games">溜搭</a><a href="#village">一吋里</a><a href="#play">公開試玩</a><a href="#board">多人連線</a></div>
   </div>
 </div>
 <div class="k-layout">
@@ -41,7 +43,7 @@
     <a href="#top" class="k-index">knoome</a>
     <button type="button" hidden aria-expanded="false" aria-controls="chapters" class="k-toggle">選章節</button>
   </div>
-  <nav id="chapters" aria-label="knoome 設計章節"><a href="#weekly"><span>01</span>收藏與委託</a><a href="#claims"><span>02</span>提醒與評測</a><a href="#delivery"><span>03</span>交付驗收</a><a href="#receipts"><span>04</span>收件匣效能</a><a href="#games"><span>05</span>遊戲設計</a><a href="#board"><span>06</span>多人連線</a></nav>
+  <nav id="chapters" aria-label="knoome 設計章節"><a href="#weekly"><span>01</span>收藏與委託</a><a href="#claims"><span>02</span>提醒與評測</a><a href="#delivery"><span>03</span>交付驗收</a><a href="#receipts"><span>04</span>收件匣效能</a><a href="#games"><span>05</span>溜搭與遊戲</a><a href="#board"><span>06</span>多人連線</a></nav>
 </aside>
 <div class="k-content">
 <section id="weekly" class="chapter" aria-labelledby="weekly-title">
@@ -136,8 +138,30 @@
 <section id="games" class="chapter" aria-labelledby="games-title">
   <div class="k-tag">knoome　/　遊戲設計</div>
   <div class="game-heading">
-    <h2 id="games-title">《一吋里》</h2>
-    <div class="linkrow"><a id="village-link" href="https://knoome.app/village/">進一吋里 ↗</a><a href="#play">八款小遊戲 ↓</a></div>
+    <h2 id="games-title">溜搭</h2>
+    <div class="linkrow"><a href="#village">一吋里的設計 ↓</a><a href="#play">公開試玩 ↓</a><a href="../../game-dev/index.html" data-track-only="creative" hidden>遊戲開發與技術美術 →</a></div>
+  </div>
+  <p>「溜搭」是 knoome 的遊戲首頁。最上面的一吋里記著你上次走到哪裡，往下滑可以挑 11 款遊戲。沒想好要玩什麼，按「隨便去一個」就能直接進場。</p>
+  <div class="hub-scenes" role="group" aria-label="溜搭首頁實機畫面，由上往下依序排列">
+    <figure>
+      <a href="liuda-1.png" class="magnify" aria-label="放大溜搭首頁上段"><img src="liuda-1.png" width="780" height="1688" alt="一吋里顯示上次走到家門口。下方是隨便去一個、玻璃植物園、樹下棋桌、翻牌屋和暮色海岬燈塔。" loading="lazy"></a>
+      <figcaption>上段 · 一吋里與遊戲入口</figcaption>
+    </figure>
+    <figure>
+      <a href="liuda-2.png" class="magnify" aria-label="放大溜搭首頁中段"><img src="liuda-2.png" width="780" height="1688" alt="往下滑能看到巷尾拉麵攤、街角黑膠喫茶室、雪夜秘湯、雨夜二樓書房、午夜天台和港灣夜渡輪。" loading="lazy"></a>
+      <figcaption>中段 · 從拉麵攤到夜渡輪</figcaption>
+    </figure>
+    <figure>
+      <a href="liuda-3.png" class="magnify" aria-label="放大溜搭首頁下段"><img src="liuda-3.png" width="780" height="1688" alt="滑到夜渡輪下方，最後一款是霓虹遊戲機。封面下寫著投幣孔亮著。" loading="lazy"></a>
+      <figcaption>下段 · 霓虹遊戲機</figcaption>
+    </figure>
+  </div>
+  <p class="hub-note"><span class="wide">同一頁往下滑的三張實機畫面，</span>點圖可放大。</p>
+  <h3>為什麼白天和深夜看到的順序不同？</h3>
+  <p>我把一吋里固定在最上面，讓想回老街的人一眼就找得到。下面的遊戲跟著時間換位置。白天，玻璃植物園和海岬燈塔排在前面。晚上十點過後，雪夜秘湯和雨夜二樓書房往前排。同一時段的遊戲每天輪流排第一。</p>
+  <div class="game-heading" id="village">
+    <h3>《一吋里》</h3>
+    <div class="linkrow"><a id="village-link" href="https://knoome.app/village/">進一吋里 ↗</a></div>
   </div>
   <p>我把台灣的廟埕和小吃攤做成一條微縮老街。街上留了一塊空地，讓沒碰過面的玩家也能一起搭個歇腳的地方。</p>
   <a class="village-view" href="https://knoome.app/village/"><img src="village.jpg" width="1200" height="630" loading="lazy" alt="進一吋里，從月下的福德祠和廟埕攤販開始逛"></a>
@@ -179,21 +203,61 @@
   </div>
   <div id="play" class="play-library">
     <div class="play-head">
-      <h3>八款小遊戲</h3>
+      <h3>溜搭 · 八款遊戲實機試玩</h3>
       <button type="button" class="copy-play" hidden>複製試玩資訊</button>
     </div>
-    <p class="play-where">到<a id="game-door" href="https://knoome.app/bop/">「Bop 的家」</a>選「帶我去別的地方」，就能免登入試玩八款遊戲。</p>
+    <p class="play-where">點圖放大遊玩畫面，點遊戲名稱就能試玩，免登入。</p>
     <div class="play-status" role="status"></div>
     <textarea hidden readonly id="manual-copy" aria-label="遊戲試玩資訊" rows="5"></textarea>
     <ul class="play-grid">
-      <li><a href="https://knoome.app/games/ramen/"><img src="ramen.jpg" alt="" loading="lazy" width="1200" height="630"><b>巷尾拉麵攤</b><span>趁熱吃一碗麵</span></a></li>
-      <li><a href="https://knoome.app/games/vinyl/"><img src="vinyl.jpg" alt="" loading="lazy" width="1200" height="630"><b>街角黑膠喫茶室</b><span>刷掉灰塵，放下唱針</span></a></li>
-      <li><a href="https://knoome.app/games/onsen/"><img src="onsen.jpg" alt="" loading="lazy" width="1200" height="630"><b>雪夜秘湯</b><span>在 Bop 頭上疊東西</span></a></li>
-      <li><a href="https://knoome.app/games/lighthouse/"><img src="lighthouse.jpg" alt="" loading="lazy" width="1200" height="630"><b>暮色海岬燈塔</b><span>撿顆石頭打水漂</span></a></li>
-      <li><a href="https://knoome.app/games/study/"><img src="study.jpg" alt="" loading="lazy" width="1200" height="630"><b>雨夜二樓書房</b><span>翻翻舊書裡夾了什麼</span></a></li>
-      <li><a href="https://knoome.app/games/greenhouse/"><img src="greenhouse.jpg" alt="" loading="lazy" width="1200" height="630"><b>玻璃植物園</b><span>種一株多肉送給朋友</span></a></li>
-      <li><a href="https://knoome.app/games/rooftop/"><img src="rooftop.jpg" alt="" loading="lazy" width="1200" height="630"><b>午夜天台</b><span>轉動收音機，找訊號</span></a></li>
-      <li><a href="https://knoome.app/games/ferry/"><img src="ferry.jpg" alt="" loading="lazy" width="1200" height="630"><b>港灣夜渡輪</b><span>剪票上船，甩纜靠岸</span></a></li>
+      <li>
+        <figure>
+          <a class="magnify" href="greenhouse.jpg?v=3a8a1953" aria-label="放大玻璃植物園遊玩畫面"><img src="greenhouse.jpg?v=3a8a1953" alt="一株粉紅色多肉剛從盆裡拔起，根還垂在半空中" loading="lazy" width="780" height="1688"></a>
+          <figcaption><a class="play-link" href="https://knoome.app/games/greenhouse/" aria-label="試玩玻璃植物園"><b>玻璃植物園</b></a><span>搖鬆多肉，連根拔起</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="magnify" href="lighthouse.jpg?v=f3a05560" aria-label="放大暮色海岬燈塔遊玩畫面"><img src="lighthouse.jpg?v=f3a05560" alt="石頭在水面跳了三下，章魚從礁石後探頭，螃蟹夾住了 Bop" loading="lazy" width="780" height="1688"></a>
+          <figcaption><a class="play-link" href="https://knoome.app/games/lighthouse/" aria-label="試玩暮色海岬燈塔"><b>暮色海岬燈塔</b></a><span>水漂打了三下，章魚探頭</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="magnify" href="ramen.jpg?v=6ba07d8d" aria-label="放大巷尾拉麵攤遊玩畫面"><img src="ramen.jpg?v=6ba07d8d" alt="拉麵攤前，兩根筷子正從叉燒和溏心蛋中間拉起麵條" loading="lazy" width="780" height="1688"></a>
+          <figcaption><a class="play-link" href="https://knoome.app/games/ramen/" aria-label="試玩巷尾拉麵攤"><b>巷尾拉麵攤</b></a><span>用筷子從湯裡夾起麵條</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="magnify" href="vinyl.jpg?v=abdd1c62" aria-label="放大街角黑膠喫茶室遊玩畫面"><img src="vinyl.jpg?v=abdd1c62" alt="紫色黑膠唱片放上唱盤，唱片刷正貼著唱片表面" loading="lazy" width="780" height="1688"></a>
+          <figcaption><a class="play-link" href="https://knoome.app/games/vinyl/" aria-label="試玩街角黑膠喫茶室"><b>街角黑膠喫茶室</b></a><span>趁唱片轉動，刷掉灰塵</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="magnify" href="onsen.jpg?v=1bd8d7f6" aria-label="放大雪夜秘湯遊玩畫面"><img src="onsen.jpg?v=1bd8d7f6" alt="泡湯的 Bop 閉著眼，頭上疊了三顆橘子、一塊肥皂和一個杯子" loading="lazy" width="780" height="1688"></a>
+          <figcaption><a class="play-link" href="https://knoome.app/games/onsen/" aria-label="試玩雪夜秘湯"><b>雪夜秘湯</b></a><span>三顆橘子、一塊肥皂，再加個杯子</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="magnify" href="study.jpg?v=26462a14" aria-label="放大雨夜二樓書房遊玩畫面"><img src="study.jpg?v=26462a14" alt="窗外下著雨，攤開的書頁上夾著一片黃色銀杏葉" loading="lazy" width="780" height="1688"></a>
+          <figcaption><a class="play-link" href="https://knoome.app/games/study/" aria-label="試玩雨夜二樓書房"><b>雨夜二樓書房</b></a><span>翻到書裡夾著的銀杏葉</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="magnify" href="rooftop.jpg?v=34105a5b" aria-label="放大午夜天台遊玩畫面"><img src="rooftop.jpg?v=34105a5b" alt="收音機亮起訊號，戴耳機的 Bop 抬頭問天上有沒有鯨魚" loading="lazy" width="780" height="1688"></a>
+          <figcaption><a class="play-link" href="https://knoome.app/games/rooftop/" aria-label="試玩午夜天台"><b>午夜天台</b></a><span>轉動收音機，找到鯨魚台</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="magnify" href="ferry.jpg?v=9d764b11" aria-label="放大港灣夜渡輪遊玩畫面"><img src="ferry.jpg?v=9d764b11" alt="夜渡輪的甲板上，蝦條正飛向月光下的海鷗" loading="lazy" width="780" height="1688"></a>
+          <figcaption><a class="play-link" href="https://knoome.app/games/ferry/" aria-label="試玩港灣夜渡輪"><b>港灣夜渡輪</b></a><span>從甲板拋蝦條給海鷗</span></figcaption>
+        </figure>
+      </li>
     </ul>
   </div>
 </section>
@@ -212,15 +276,16 @@
 <details class="evidence"><summary>怎麼證明拒絕之後盤面沒變？</summary><div class="detail"><p>測試先讓黑棋落子，再分別送出搶回合、重複格位、舊版本和越界座標。最後重新取得整張棋盤，核對版本仍為 1，黑棋一顆，白棋零顆。示意圖最後一步另畫出更新後正常落子的結果。</p></div></details>
 </section>
 
-  <div class="linkrow k-try"><a href="https://knoome.app/">認識生活助理 Bop（邀請試用）↗</a><a href="#games">一吋里</a><a href="#play">試玩八款小遊戲</a></div>
+  <div class="linkrow k-try"><a href="https://knoome.app/">認識生活助理 Bop（邀請試用）↗</a><a href="#games">溜搭</a><a href="#village">一吋里</a><a href="#play">公開試玩</a></div>
   <div class="next"><a href="../../index.html#cases" data-return="#cases" class="back-to-entry">← 回到作品集</a><a href="#top">回到頁首 ↑</a></div>
 </div>
 </div>
-<dialog id="enlarge" aria-label="放大產品畫面"><form method="dialog"><button autofocus>關閉 ×</button></form><img src="step-1-saved.jpg" alt=""></dialog>
+<dialog id="enlarge" aria-label="放大產品畫面"><form method="dialog"><a class="modal-play" hidden></a><button autofocus>關閉 ×</button></form><img src="step-1-saved.jpg" alt=""></dialog>
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="作品集版本"><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意科技</a></nav>
+  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
+  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
 </body>
 </html>
