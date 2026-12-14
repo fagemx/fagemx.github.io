@@ -55,6 +55,19 @@
     el.hidden = el.dataset.trackOnly !== track;
   });
   if (!isLanding) {
+    // Readers arriving at a chapter may have skipped the introduction.
+    // Add one link at load time only. knoome already has a pinned index.
+    const chapter = document.getElementById(location.hash.slice(1));
+    if (view !== 'knoome' && chapter?.matches('main.story section')) {
+      const overview = document.createElement('a');
+      const name = document.querySelector('main.story h1').firstChild.textContent.split('｜')[0].trim();
+      overview.className = 'case-overview';
+      overview.href = '#top';
+      overview.textContent = entry === 'en' ? '↑ About ' + name : '↑ ' + name + ' 專案簡介';
+      // Keep side-by-side layouts intact by reusing the caption above the heading.
+      const caption = chapter.querySelector('.ad-label, .bench-label, .growth-kicker');
+      (caption || chapter).prepend(overview);
+    }
     // Keep the selected route when opening a related case in a new tab.
     const casesRoot = new URL(root + 'cases/',location.href);
     document.querySelectorAll('a[href^="../"]').forEach(a => {

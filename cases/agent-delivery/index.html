@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AI 代理交付與補件驗收 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-1214">
-<script defer src="../../assets/site.js?v=kai-1214"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
+<script defer src="../../assets/site.js?v=kai-v16"></script>
 </head>
 <body data-view="agent-delivery" data-root="../../">
 <header class="head"><div class="wrap">
@@ -28,7 +28,7 @@
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
 <p class="line">job-queue-lab · 個人原型</p>
 <h1>AI 代理交付與補件驗收</h1>
-<p class="lede">請 AI 代理比較三款素材，使用者想拿到一頁方便分享的網頁和一份可以改數字的 Excel。我做了一個驗收原型，按委託逐項核對檔案、欄位和金額。網頁已經合格，下一次就只需補交試算表。</p>
+<p class="lede">委託 AI 代理比較三款素材，約好要交一頁能分享的比較表，還要附一份可改數字的 Excel。我做了一個後端原型，照工單逐項核對檔案、欄位和金額。已經合格的網頁留下來，只請代理補交試算表。</p>
 <p>這個實驗延伸自 <a href="../knoome/index.html#delivery">knoome 的委託功能</a>。助理可以檢查指定的檔案是否到齊，我想再試一步，看看空白試算表或加錯的總額能不能在交件前被攔下。實驗在獨立環境用示意檔案執行，沒有連到試用服務。</p>
 <aside class="brief" aria-label="案例摘要">
   <dl>
@@ -40,14 +40,15 @@
 <nav class="outline" aria-label="本文目錄">
   <a href="#partial">缺件與補交</a>
   <a href="#hidden">隱藏表格漏洞</a>
-  <a href="#guard">佇列守衛與快取</a>
-  <a href="#split">Python 原型 vs Go 佇列</a>
+  <a href="#guard">任務接手與查詢</a>
+  <a href="#split">兩個佇列的分工</a>
 </nav>
 <section id="partial">
   <h2>三次交件，保留同一份比較頁</h2>
   <p>代理透過 MCP 交件後，系統安排背景工作解析檔案、核對數字。一次檢查可以順利跑完，結果卻是「缺件」。因此，佇列記錄檢查有沒有跑完，委託另外記錄成果合不合格。</p>
   <p>第一次，代理回報「已完成」，卻只交了比較頁。佇列工作記為 <code>succeeded</code>，任務轉成 <code>needs_fix</code>（<code>MISSING_SHEET</code>），並把已合格的比較頁放進保留清單。</p>
   <p>第二次，代理回報「補好了」，卻傳來空白試算表。系統只檢查試算表並再次退回（<code>EMPTY_SHEET</code>）。第三次，試算表填了合計 24，明細加總卻是 23（<code>TOTAL_MISMATCH</code>），達重試上限後自動轉為待人工處理（<code>needs_human</code>），第一輪合格的比較頁全程保留不重驗。</p>
+  <p class="caption">測試用 <code>openpyxl</code> 建立試算表，模擬公式算好的快取值。複雜的巨集檔和實際用 Excel 另存的檔案尚未驗證。</p>
   <div class="lab" id="delivery-lab" hidden>
     <div class="lab-head"><b>代理連續三次喊「做完了」的交件紀錄</b><span>取自本機重播時間線</span></div>
     <div class="options" role="group" aria-label="切換交付與異常情境">
@@ -72,26 +73,26 @@
   </div>
 </section>
 <section id="hidden">
-  <h2>獨立驗收抓到的漏洞：把對的表格藏起來，畫面上擺錯的</h2>
-  <p>初版檢查器只找標了 <code>data-role="delivery"</code> 的表格核對數字。獨立驗收時構造了一份 HTML：畫面上顯示一張數字錯的普通表格，再把真正標了 <code>data-role="delivery"</code> 且數字正確的表格加上 <code>style="display:none"</code> 藏起來。初版程式判為通過，使用者打開網頁看到的卻是錯的。</p>
-  <p>後來補上對表格本身、外層與內層元素的 <code>hidden</code> 屬性及行內 <code>display:none</code>、<code>visibility:hidden</code> 檢查，退回 <code>PAGE_TABLE_HIDDEN</code>（13 項變異破壞全數被測試抓到）。</p>
-  <p>但這層檢查的邊界必須講清楚：二次複查證明，若代理刻意寫出 <code>style="display:/**/none"</code>（夾帶 CSS 註解）、CSS 跳脫字元、未展開的 <code>&lt;details&gt;</code> 或外部樣式表，靜態 HTML 解析仍然擋不住。後端檔案檢查只能守住「資料契約與常見誤藏」，要驗證人類肉眼實際看到的畫面，必須另走真實瀏覽器渲染。</p>
+  <h2>網頁上有兩張表，程式讀到的是隱藏的那張</h2>
+  <p>獨立驗收時，一份測試網頁放了兩張表。看得見的那張金額算錯了，另一張算對了，卻用 <code>display:none</code> 藏起來。初版程式只檢查標有 <code>data-role="delivery"</code> 的表格，剛好讀到隱藏的那張，結果判定可以交件。</p>
+  <p>修改後，程式會檢查表格和內外層元素的 <code>hidden</code> 屬性，以及行內樣式的 <code>display:none</code> 和 <code>visibility:hidden</code>。再交一次同一份網頁，後端就會退回，註明 <code>PAGE_TABLE_HIDDEN</code>。這批 13 項變異測試都抓到了預期的錯誤。</p>
+  <p>複查時還是有漏網的情況。樣式裡夾了註解、用了跳脫字元，或把表格放進未展開的 <code>&lt;details&gt;</code>，光讀 HTML 都可能漏掉。外部樣式表也會改變顯示結果。要確認使用者打開網頁究竟看到哪一張表，還得在瀏覽器裡檢查。</p>
 </section>
 <section id="guard">
-  <h2>租約回寫守衛與停掉 Redis 容器後的終態讀取</h2>
-  <p>佇列核心（<code>src/s18</code>）在 Worker 回寫結果時，會先以 <code>FOR UPDATE</code> 鎖住該列，再依序核對狀態、租約 token、到期時間與修訂號；在變異測試中，把 <code>FOR UPDATE</code> 或領取時的 <code>SKIP LOCKED</code> 拿掉，對應的雙回寫競爭測試與 5 秒不等待領取測試都會失敗。</p>
-  <p>進度查詢前面放了一層 Redis 快取，但規定「終態（完成、失敗、取消）永不寫入快取」。整合測試真的執行 <code>docker compose stop redis</code> 把快取容器停掉，驗證查詢會自動退回 PostgreSQL 讀出正確終態，不會卡在過期的 <code>queued</code>。試算表測試檔由 <code>openpyxl</code> 產生並模擬公式快取值，尚未拿商業軟體另存的複雜巨集檔實測。</p>
+  <h2>工作已經交給別人，原來的檢查結果還能寫回嗎？</h2>
+  <p>一台機器斷線，另一台接手後，舊結果就不能再寫回去。背景程式送回檢查結果時，佇列先用 <code>FOR UPDATE</code> 鎖住這筆工作，再核對狀態、租約識別碼、到期時間和修訂號。測試時拿掉這把鎖，兩筆同時回寫的測試就會失敗。領取任務時若拿掉 <code>SKIP LOCKED</code>，另一項測試會因為等鎖超過 5 秒而失敗。</p>
+  <p>進度查詢可以讀 Redis 快取，完成、失敗和取消的結果則直接查 PostgreSQL。整合測試把 Redis 容器停掉後，查詢仍然讀到最後的結果，畫面沒有停在「排隊中」。</p>
 </section>
 <section id="split">
-  <h2>兩個佇列專案的分工：Python 驗收實驗 vs Go 點數控制面</h2>
-  <p>面談時常會同時談到這兩個專案，它們解決的問題與涵蓋範圍不同：</p>
+  <h2>同樣是排隊，一邊驗檔案，另一邊管點數</h2>
+  <p>這裡的 Python 佇列負責檢查交件內容。另一個專案 <a href="../studio-hub/index.html">studio-hub</a> 用 Go 處理影片生成的預扣、結算和退款。兩個專案各自執行，沒有串成同一套服務。</p>
   <div tabindex="0" role="region" aria-label="job-queue-lab 與 studio-hub 差異對照表" class="data-grid">
     <table>
-      <thead><tr><th scope="col">比較項目</th><th scope="col">本案（job-queue-lab · Python）</th><th scope="col">studio-hub（Go 控制面）</th></tr></thead>
+      <thead><tr><th scope="col">比較項目</th><th scope="col">本案（job-queue-lab · Python）</th><th scope="col">studio-hub（Go）</th></tr></thead>
       <tbody>
-        <tr><th scope="row">核心驗證目標</th><td>MCP 多檔案內容驗收、缺件保留補交、可控假時鐘（FakeClock）重播時序、Redis 斷線回查</td><td>兩階段點數預扣／多退少不補結算／退款（50 併發 <code>-race</code>）、MinIO 按租約隔離路徑</td></tr>
-        <tr><th scope="row">技術棧</th><td>Python、FastAPI、asyncpg、PostgreSQL、Redis、stdio MCP 子程序</td><td>Go（Gin、GORM、pgx）、PostgreSQL、Redis、MinIO、官方 Go MCP SDK（13 支工具）</td></tr>
-        <tr><th scope="row">時鐘與儲存</th><td>注入可控時鐘測逾期與退避，不寫入外部物件儲存</td><td>使用資料庫 <code>NOW()</code> 與真實時間，簽發預簽名 URL 寫入 <code>job/lease_token/</code></td></tr>
+        <tr><th scope="row">檢查項目</th><td>核對網頁與試算表、保留合格檔案、檢查補件、測試 Redis 斷線</td><td>50 筆同時預扣、依報價上限結算、退款、按租約分開存放成品</td></tr>
+        <tr><th scope="row">使用工具</th><td>Python、FastAPI、asyncpg、PostgreSQL、Redis、stdio MCP 子程序</td><td>Go（Gin、GORM、pgx）、PostgreSQL、Redis、MinIO、官方 Go MCP SDK（13 支工具）</td></tr>
+        <tr><th scope="row">時鐘與儲存</th><td>注入可控時鐘測逾期與退避，不寫入外部物件儲存</td><td>以資料庫 <code>NOW()</code> 取時，透過預簽名網址寫入 <code>job/lease_token/</code></td></tr>
       </tbody>
     </table>
   </div>

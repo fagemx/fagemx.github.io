@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 
 <title>Kai Chen · AI 應用工程師</title>
-<meta name="description" content="Kai Chen 的 AI 應用工程作品。遊戲美術團隊使用的分鏡、審片與交件系統，另附開源平台 Okou 的 18 筆合併紀錄。">
+<meta name="description" content="Kai Chen 的 AI 應用工程作品。遊戲公司內部使用的廣告製作、審片與交件系統，另有 AI 生活助理、互動劇情後端與 Okou 開源貢獻。">
 <meta property="og:title" content="Kai Chen · AI 應用工程師">
-<meta property="og:description" content="Kai Chen 的 AI 應用工程作品。遊戲美術團隊使用的分鏡、審片與交件系統，另附開源平台 Okou 的 18 筆合併紀錄。">
+<meta property="og:description" content="Kai Chen 的 AI 應用工程作品。遊戲公司內部使用的廣告製作、審片與交件系統，另有 AI 生活助理、互動劇情後端與 Okou 開源貢獻。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="./assets/kc.svg">
 <meta property="og:image" content="https://fagemx.github.io/assets/share/home.jpg">
@@ -17,8 +17,8 @@
 <meta property="og:image:alt" content="Kai Chen · AI 應用工程師">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="./en/index.html">
-<link rel="stylesheet" href="./assets/site.css?v=kai-v15">
-<script defer src="./assets/site.js?v=kai-1214"></script>
+<link rel="stylesheet" href="./assets/site.css?v=kai-v16">
+<script defer src="./assets/site.js?v=kai-v16"></script>
 </head>
 <body class="portfolio" data-view="home" data-root="./" id="top">
 <header class="head"><div class="wrap">
@@ -33,7 +33,7 @@
     <div class="role"><strong>AI 應用工程師</strong><span>Python · TypeScript · Go · PostgreSQL</span></div>
   </div>
   <div class="intro">
-    <p>在遊戲公司替美術團隊開發 AI 分鏡和審片工具，也和主管釐清交件規則，做成每週使用的報表。我負責部署、教學和後續維護。</p>
+    <p>我在遊戲公司開發 AI 廣告製作工具與交件平台。設計師可以逐鏡改稿，主管能查每週交件和影片成本。除了開發，也負責確認需求、部署、教學和維護。</p>
     <p>開源平台 Okou 已合併我提交的 <a class="pr-index" href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">18 筆 PR</a>。其中一筆讓任務清單<a href="./cases/okou/index.html?via=home#joins">從最多三次查詢減到一次</a>。</p>
     <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="./en/index.html" hreflang="en" lang="en">English</a></div>
   </div>
@@ -46,8 +46,8 @@
       <p>AI 廣告製作與審片工具</p>
     </div>
     <div class="review-demo">
-      <p>設計師在粗剪上圈出要改的地方。重剪之後，這個圈會跟著鏡頭走嗎？</p>
-      <a href="./cases/adfactory/index.html?via=home#review">試試把前一鏡加長半秒 <span aria-hidden="true">→</span></a>
+      <p>設計師選一則本週的行銷文案開案，排好分鏡、確認要花多少點數，再交給 AI 生成。看粗剪時，哪個動作想改，直接在畫面上圈起來。</p>
+      <a href="./cases/adfactory/index.html?via=home#review">把前一鏡加長半秒，看看圈選怎麼移動 <span aria-hidden="true">→</span></a>
     </div>
     <figure>
       <a class="flag-cover" href="./cases/adfactory/index.html?via=home" aria-label="閱讀 AdFactory 製作案例">
@@ -56,18 +56,18 @@
       <figcaption>實際介面 · 以個人短片《蒙娜麗莎失竊》示範</figcaption>
     </figure>
     <div class="flag-body">
-      <p>上線後，設計師回報剛上傳的角色圖找不到。檔案約一秒就收到了，縮圖最久卻要等半分鐘。碰到還沒分類的圖，背景程式甚至會直接跳過。</p>
-      <p>我把縮圖和分類拆開。上傳時就顯示縮圖，等設計師把圖放進角色或場景，再記下用途。</p>
-      <a class="read" href="./cases/adfactory/index.html?via=home#upload">看上傳流程怎麼改 <span aria-hidden="true">→</span></a>
+      <p>為了讓設計師重剪後還找得到原先的意見，我把標記存成鏡頭編號和鏡內時間。前一鏡剪短了，圈選就跟著往前移。</p>
+      <p>有支時裝廣告，正片五段裡有四段沿用現成素材，只補拍了主角回頭瞪人的 <strong>1.3 秒</strong>。</p>
+      <div class="case-reads"><a class="read" href="./cases/adfactory/index.html?via=home#copy">看這支廣告怎麼做</a><a class="read" href="./cases/adfactory/index.html?via=home#upload">上線後的縮圖修正</a></div>
     </div>
   </article>
   <article class="production-report" aria-labelledby="growth-title">
     <div>
       <p class="work-context">美術部門內部系統 · Python · PostgreSQL · React · 唯讀 MCP</p>
       <h2 id="growth-title"><a href="./cases/pgs-mis/index.html?via=home">AD Growth</a></h2>
-      <p class="work-topic">廣告素材交件平台與週報</p>
-      <p>主管查這週交了幾件，設計師還在 OneDrive 上改表。為了讓報表和 AI 助理讀到同一版資料，工作日白天每半小時整理一次快照。</p>
-      <p>正式切換前，新舊流程各跑一輪。逐一比對 <strong>24 份 CSV</strong>，除了路徑和執行時間，內容都相符。</p>
+      <p class="work-topic">廣告交件、影片成本與每週預算</p>
+      <p>設計師和行銷照常在 OneDrive 填表。主管打開儀表板，就能分清新交件和舊稿改版，也能查每支影片的平均成本、本週還能用多少點數。</p>
+      <p>工作日白天，系統每半小時整理一份快照，供儀表板和 AI 助理共用。切換前比對新舊流程輸出的 <strong>24 份 CSV</strong>，除了路徑和執行時間，內容都相符。</p>
       <a class="read" href="./cases/pgs-mis/index.html?via=home#migration">看切換前的對帳與還原演練 <span aria-hidden="true">→</span></a>
     </div>
     <figure>
@@ -81,17 +81,17 @@
 <section class="own" aria-labelledby="own-title"><h2 id="own-title">個人開發</h2>
 <article class="storyline product">
   <h2><a href="./cases/character-runtime/index.html?via=home">Character Runtime</a><span>互動劇情後端原型</span><small class="stack">FastAPI · PostgreSQL · React</small></h2>
-  <div><p>第一次試玩《雨夜的懷錶》，修錶師傅一開口就念出內蓋的刻字。後來改由後端分輪提供線索。離線核對兩輪輸入，第一輪只有外觀和撬痕，等玩家回話才附上刻字。</p>
+  <div><p>玩家可以向 AI 角色追問線索，也可以換一版回答接著玩。後端為每版回答保存當時的人物關係和劇情進度，再決定下一輪能透露什麼。離線比對《雨夜的懷錶》前兩輪的劇本，第二輪才把錶蓋上的刻字交給修錶師傅。</p>
   <div class="case-reads"><a class="read" href="./cases/character-runtime/index.html?via=home#reveal">比較兩輪劇本</a><a class="read" href="./cases/character-runtime/index.html?via=home#concurrency">測試收回與重送</a></div></div>
 </article>
 <article class="storyline product" id="knoome">
   <h2><a href="./cases/knoome/index.html?via=home">knoome</a><span>AI 生活助理 · 邀請試用中</span><small class="stack">Python · FastAPI · MCP</small></h2>
-  <div><p>請助理 Bop 做一頁比較表，再附上 Excel。代理只交了網頁就說完成。後端按原本的委託逐項核對，讓使用者先看網頁，工單留在「部分交付」。</p>
-  <div class="case-reads"><a class="read" href="./cases/knoome/index.html?via=home#delivery">看補件與取消怎麼處理</a><a class="read" href="./cases/knoome/index.html?via=home#weekly">查看週期委託</a></div></div>
+  <div><p>把想去的餐廳存進 knoome，每週末就能請助理 Bop 挑一家，避開上週推薦過的店。後端把上次的結果帶進新工單，私人備註留在收藏裡。這週如果沒有新推薦，收件匣也不會多一封空白通知。</p>
+  <div class="case-reads"><a class="read" href="./cases/knoome/index.html?via=home#weekly">看週末選餐廳的工單</a><a class="read" href="./cases/knoome/index.html?via=home#delivery">比較頁和 Excel 怎麼驗收</a></div></div>
 </article>
 <article class="storyline product">
   <h2><a href="./cases/sentinel-ops/index.html?via=home">SentinelOps</a><span>AI 維運助理原型</span><small class="stack">FastAPI · PostgreSQL · Ollama</small></h2>
-  <div><p>助理列的引用都查得到，卻多開了一張待審變更單。我把引用和提案分開評分。九題各跑三輪，新規則讓多餘提案從 <strong>14 張降到 4 張</strong>，仍然放行了填錯對象的提案，所以預設關閉。</p>
+  <div><p>維運人員能在同一個畫面查設備事件、翻手冊。需要改設定時，助理先擬單，管理員核准後才套用。九題各跑三輪，新規則讓多餘提案從 <strong>14 張降到 4 張</strong>，但有一題連續三輪都沒攔下填錯對象的提案，這條規則仍預設關閉。</p>
   <a class="read" href="./cases/sentinel-ops/index.html?via=home#results">看哪一題連續三輪都沒攔下來</a></div>
 </article>
 </section>
@@ -105,15 +105,15 @@
     </ul>
     <h3>製作工具與資料平台</h3>
     <ul>
-      <li><a href="./cases/conversapix/index.html?via=home#board"><b>ConversaPix<small>React · ComfyUI</small></b><span>貼上劇本，整批產生分鏡。把同一鏡的兩種拍法放回前後鏡頭裡比較。</span></a></li>
-      <li><a href="./cases/artbench/index.html?via=home#race"><b>片場工作檯<small>React · Python</small></b><span>AI 回覆送到時，先比對設計師有沒有改過原稿。</span></a></li>
-      <li><a href="./cases/studio-hub/index.html?via=home"><b>studio-hub<small>Go · PostgreSQL</small></b><span>50 筆預扣請求同時送出，測試逐筆核對成功數、餘額與帳本。</span></a></li>
+      <li><a href="./cases/conversapix/index.html?via=home"><b>ConversaPix<small>React · ComfyUI</small></b><span>貼上劇本，整批產生分鏡。把同一鏡的兩種拍法放回前後鏡頭裡比較。</span></a></li>
+      <li><a href="./cases/artbench/index.html?via=home"><b>片場工作檯<small>React · Python</small></b><span>逐段比較分鏡版本，重畫一段時保留其他段落的手稿。</span></a></li>
+      <li><a href="./cases/studio-hub/index.html?via=home"><b>studio-hub<small>Go · PostgreSQL</small></b><span>管理影片生成佇列與共用點數。任務中斷後可以換機接手。</span></a></li>
       <li><a href="./cases/zerofield/index.html?via=home"><b>ZeroField Studio<small>Python · ComfyUI</small></b><span>編劇改台詞、導演改鏡位，逐欄合併兩人的修改。</span></a></li>
-      <li><a href="./cases/channel-studio/index.html?via=home#pipeline"><b>Channel Studio<small>Python · FFmpeg</small></b><span>重剪《偷看底牌》時，字幕跟著配音重排，數字和單位留在同一行。</span></a></li>
+      <li><a href="./cases/channel-studio/index.html?via=home"><b>Channel Studio<small>Python · FFmpeg</small></b><span>重剪《偷看底牌》時，字幕跟著配音重排，數字和單位留在同一行。</span></a></li>
     </ul>
     <h3>開源協作與開發工具</h3>
     <ul>
-      <li><a href="./cases/okou/index.html?via=home#queue"><b>Okou（原 vm0）<small>TypeScript · SQL</small></b><span>修正排隊任務長期占用併發名額的問題，保留仍在執行的任務。</span></a></li>
+      <li><a href="./cases/okou/index.html?via=home"><b>Okou（原 vm0）<small>TypeScript · SQL</small></b><span>修正排隊任務長期占用併發名額的問題，保留仍在執行的任務。</span></a></li>
       <li><a href="./cases/edda/index.html?via=home"><b>edda<small>Rust · SQLite</small></b><span>替開發者保留技術決策，換個對話還能查到當時的選擇和理由。</span></a></li>
       <li><a href="./cases/gstack-game/index.html?via=home"><b>gstack-game<small>TypeScript · Bun</small></b><span>遊戲企劃修改後，交給另一個代理重新評分。</span></a></li>
       <li><a href="https://github.com/fagemx/wusanto"><b>wusanto ↗</b><span>讓代理交件前，先跑過指定的檢查指令。</span></a></li>

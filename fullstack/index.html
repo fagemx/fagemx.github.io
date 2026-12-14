@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kai Chen · 全端工程師">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/site.css?v=kai-v15">
-<script defer src="../assets/site.js?v=kai-1214"></script>
+<link rel="stylesheet" href="../assets/site.css?v=kai-v16">
+<script defer src="../assets/site.js?v=kai-v16"></script>
 <link rel="stylesheet" href="../cases/artbench/bench.css">
 <script defer src="../cases/artbench/bench.js"></script>
 </head>
@@ -34,9 +34,9 @@
     <div class="role"><strong>全端工程師</strong><span>React · Python · Go · PostgreSQL</span></div>
   </div>
   <div class="intro">
-    <p>我替遊戲公司的美術團隊做分鏡編輯器。設計師在 React 介面上改稿，Python 後端管理版本，讓大家等 AI 回覆時還能繼續編輯。</p>
-    <p>在開源平台 Okou，我也改過查詢和用量報表。<a class="pr-index" href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">看已合併的 18 筆 PR</a></p>
-    <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="../en/index.html" hreflang="en" lang="en">English</a></div>
+    <p>在遊戲公司開發、部署分鏡編輯器，負責 React 操作介面和 Python 後端。個人專案則用 Go 和 PostgreSQL 開發影片生成服務，處理任務排程、換機接手和點數結算。</p>
+    <nav class="case-reads" aria-label="其他後端與全端實作"><a class="read" href="../cases/character-runtime/index.html?via=fullstack">互動劇情後端</a><a class="read" href="../cases/inference/index.html?via=fullstack">推論工作台</a><a class="read" href="../cases/pgs-mis/index.html?via=fullstack#query">中文查報表原型</a></nav>
+    <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a class="pr-index" href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">Okou · 18 筆 PR</a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="../en/index.html" hreflang="en" lang="en">English</a></div>
   </div>
 </header>
 <article class="flagship bench-feature" id="cases" aria-labelledby="bench-head">
@@ -66,22 +66,22 @@
     </figure>
   </div>
   <div class="flag-body">
-    <p>《雨夜月台》的分鏡從正面跟拍改成背影。設計師請 AI 更新影片提示詞，等回覆時又補了一句「最後多停半秒」。</p>
-    <p>要讓設計師繼續改，後端先放開鎖，再請 AI 改寫。回覆送到後，再次上鎖比對原文。發現多了這半秒，就保留設計師剛存的稿。</p>
+    <p>設計師在同一份故事板上改分鏡、調整影片提示詞，挑好版本再送去生成。只想重畫第二段時，第一段手改過的文字和選好的畫面都能保留。</p>
+    <p>等 AI 改寫提示詞時，設計師可以繼續存稿。後端在回覆送到時比對原文，發現設計師又補了一句「最後多停半秒」，就保留手稿，讓他用最新版重新送出。</p>
     <div class="linkrow"><a class="read" href="../cases/artbench/index.html?via=fullstack#race">比較兩次寫入的結果</a><a class="read" href="../cases/artbench/index.html?via=fullstack#retake">看設計師如何改拍第二段</a></div>
   </div>
 </article>
 <article class="storyline product">
   <h2><a href="../cases/studio-hub/index.html?via=fullstack">studio-hub</a><span>任務佇列與點數帳本</span><small class="stack">Go · PostgreSQL · Redis</small></h2>
-  <div><p>送出影片生成任務時，系統先預扣點數，失敗就退回。測試時用只有 100 點的錢包，同時送出 50 筆各 7 點的請求。14 筆成功預扣 98 點，另外 36 筆因餘額不足被拒絕，帳本最後還有 2 點。</p><a class="read" href="../cases/studio-hub/index.html?via=fullstack">試一次重送和退款</a></div>
+  <div><p>團隊共用一筆點數，同時送出多個算圖和影片任務時，得先確認餘額夠不夠。排隊時先預扣，完工才結算，失敗就退款。機器斷線後，另一台可以接手，每次接手都用新的上傳目錄，晚到的檔案就不會蓋掉成品。</p><p>併發測試用 100 點同時送出 50 筆請求，每筆預扣 7 點。14 筆成功，剩 2 點可用，逐筆加總帳本也相符。</p><div class="case-reads"><a class="read" href="../cases/studio-hub/index.html?via=fullstack#ledger">試算重送和退款</a><a class="read" href="../cases/studio-hub/index.html?via=fullstack#lease">看另一台機器怎麼接手</a></div></div>
 </article>
 <article class="storyline product" id="knoome">
-  <h2><a href="../cases/knoome/index.html?via=fullstack#receipts">knoome</a><span>AI 生活助理 · 收件匣效能</span><small class="stack">Python · FastAPI · PostgreSQL</small></h2>
-  <div><p>「今天」只顯示最新三封，舊版卻得打開 88 封原文。改成先用清單篩選、分頁，後端只讀當頁 3 封。前端把生日提醒移到背景載入，使用者可以先開主畫面。</p><a class="read" href="../cases/knoome/index.html?via=fullstack#receipts">翻頁比較原文讀取量</a></div>
+  <h2><a href="../cases/knoome/index.html?via=fullstack">knoome</a><span>AI 生活助理 · 收件匣效能</span><small class="stack">Python · FastAPI · PostgreSQL</small></h2>
+  <div><p>使用者打開生活助理 Bop 的「我的」頁面，有時光等生日提醒就要兩秒。我把提醒改到背景載入，讓主畫面先顯示。收件匣改成先篩選、再分頁，顯示最新三封信時，後端讀取的原文從 88 封減為 3 封。</p><a class="read" href="../cases/knoome/index.html?via=fullstack#receipts">翻頁比較原文讀取量</a></div>
 </article>
 <article class="storyline product">
   <h2><a href="../cases/okou/index.html?via=fullstack">Okou</a><span>開源 AI Agent 平台・上游貢獻</span><small class="stack">TypeScript · SQL</small></h2>
-  <div><p>在 Okou，開發者可以查看代理執行紀錄和各時段用量。我參與修改清單查詢、用量報表和日誌更新，維護者已合併 18 筆 PR。其中一項把清單頁最多三次查詢合併為一次，缺少名稱的紀錄也會留下。</p><a class="read" href="../cases/okou/index.html?via=fullstack">看 SQL 與 API 的修改</a></div>
+  <div><p>開發者在 Okou 查代理執行紀錄和用量。維護者已合併我提交的 18 筆 PR，其中一筆替用量 API 加了每日彙總。查詢橫跨好幾天時，整天的用量可以直接讀日報，頭尾不足一天的時段則查明細。</p><div class="case-reads"><a class="read" href="../cases/okou/index.html?via=fullstack#range">看跨日查詢</a><a class="read" href="../cases/okou/index.html?via=fullstack#queue">查看排隊任務的修正</a></div></div>
 </article>
 <section id="catalog" class="shelf directory" aria-labelledby="other-title">
   <h2 id="other-title">其他作品</h2>
@@ -89,7 +89,7 @@
     <h3>AI 助理與評測</h3>
     <ul>
       <li><a href="../cases/sentinel-ops/index.html?via=fullstack"><b>SentinelOps<small>FastAPI · Ollama</small></b><span>把事件查詢和設定變更分開，助理擬的變更單要等管理員核准。</span></a></li>
-      <li><a href="../cases/inference/index.html?via=fullstack#h100"><b>本機與遠端推論<small>Next.js · vLLM</small></b><span>用 H100 比較兩款模型，分開量測首次回應和完整觀測時間。</span></a></li>
+      <li><a href="../cases/inference/index.html?via=fullstack"><b>本機與遠端推論<small>Next.js · vLLM</small></b><span>用 H100 比較兩款模型，分開量測首次回應和完整觀測時間。</span></a></li>
       <li><a href="../cases/agent-delivery/index.html?via=fullstack"><b>代理交付驗收實驗<small>Python · PostgreSQL</small></b><span>比對委託清單與實際交件。試算表是空的，或合計對不上，都要退回補件。</span></a></li>
       <li><a href="../cases/character-runtime/index.html?via=fullstack"><b>Character Runtime<small>FastAPI · PostgreSQL</small></b><span>玩家問到哪裡，後端才把下一條線索交給 AI 角色。</span></a></li>
     </ul>

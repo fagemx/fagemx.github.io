@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kai Chen · FDE 與企業 AI 導入">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/site.css?v=kai-v15">
-<script defer src="../assets/site.js?v=kai-1214"></script>
+<link rel="stylesheet" href="../assets/site.css?v=kai-v16">
+<script defer src="../assets/site.js?v=kai-v16"></script>
 <link rel="stylesheet" href="../cases/pgs-mis/growth.css">
 <script defer src="../cases/pgs-mis/growth.js"></script>
 </head>
@@ -34,8 +34,8 @@
     <div class="role"><strong>FDE · 企業 AI 導入</strong><span>Python · SQL · MCP</span></div>
   </div>
   <div class="intro">
-    <p>同一張廣告圖改了三種尺寸，週報要算幾件？在遊戲公司導入交件平台時，我先和主管逐筆核對，再把共識寫進報表。</p>
-    <p>後來做了自助面板，六位設計師可以自己更新工具、切換技能和查範例。</p>
+    <p>同一張廣告圖改了三種尺寸，週報要算幾件？我和主管逐筆核對後，決定只在第一次驗收合格時算一件。之後補尺寸、改文案，週報裡都查得到，但不重複計件。</p>
+    <p>在遊戲公司，我負責開發、部署交件平台，也教同事操作。另做了一個自助面板，六位設計師可自行更新工具、切換技能和查範例。</p>
     <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a class="pr-index" href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">Okou · 18 筆 PR</a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="../en/index.html" hreflang="en" lang="en">English</a></div>
   </div>
 </header>
@@ -72,14 +72,14 @@
     </figure>
   </div>
   <div class="flag-body">
-    <p>設計師照常在 OneDrive 填表。工作日白天每半小時整理一次，週報和 AI 助理都讀這份快照。同一張廣告補尺寸，會留下修改紀錄，交件數只算一次。</p>
-    <p>切換系統前，新舊流程各跑一輪。逐一核對 <strong>24 份 CSV</strong>，除了路徑和執行時間，內容都相符。</p>
+    <p>設計師沿用 OneDrive 製作表，主管打開儀表板就能查這週多了哪些素材、生成影片花了多少錢。工作日白天，程式每半小時整理一次資料，讓儀表板和 AI 助理讀到同一份快照。</p>
+    <p>正式切換前，我用新舊流程各跑一次報表，逐一比對 <strong>24 份 CSV</strong>。除了路徑和執行時間，內容都相符。上線後每天備份，另在暫存資料庫演練還原。</p>
     <a class="read" href="../cases/pgs-mis/index.html?via=fde">看主管怎麼核對交件、安排下週工作 <span aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="storyline product" id="knoome">
   <h2><a href="../cases/knoome/index.html?via=fde#delivery">knoome</a><span>AI 生活助理 · 委託與驗收</span><small class="stack">FastAPI · PostgreSQL</small></h2>
-  <div><p>請代理做一張比較頁，再附一份可以自己改的 Excel。比較頁先做好，就讓委託人先看。後端照著原始清單逐項核對，少了試算表，收件人一眼就知道還要追哪一份。</p><a class="read" href="../cases/knoome/index.html?via=fde#delivery">試試缺件、交齊和取消</a></div>
+  <div><p>在個人產品 knoome 裡，使用者可以把工作交給助理 Bop。比如要一頁比較表和一份 Excel，代理只交了網頁，使用者就能先看。後端依工單逐項核對，清楚標出還缺哪份檔案，等交齊才結案。</p><a class="read" href="../cases/knoome/index.html?via=fde#delivery">試試缺件、交齊和取消</a></div>
 </article>
 <article class="storyline product">
   <h2><a href="../cases/zerofield/index.html?via=fde">ZeroField Studio</a><span>分鏡協作工具</span><small class="stack">Python · ComfyUI API</small></h2>
@@ -100,7 +100,7 @@
       <li><a href="../cases/artbench/index.html?via=fde#race"><b>片場工作檯<small>React · Python</small></b><span>AI 回覆送到時，先比對設計師有沒有改過原稿。</span></a></li>
       <li><a href="../cases/adfactory/index.html?via=fde"><b>AdFactory<small>Python · MCP</small></b><span>從每週文案開案，設計師能在粗剪上標出要重拍的那一鏡。</span></a></li>
       <li><a href="../cases/conversapix/index.html?via=fde"><b>ConversaPix<small>React · TypeScript</small></b><span>用角色庫搭配劇本分鏡，批次出圖後可以只改畫面的一小塊。</span></a></li>
-      <li><a href="../cases/studio-hub/index.html?via=fde"><b>studio-hub<small>Go · PostgreSQL</small></b><span>50 筆預扣請求同時送出，測試逐筆核對成功數、餘額與帳本。</span></a></li>
+      <li><a href="../cases/studio-hub/index.html?via=fde"><b>studio-hub<small>Go · PostgreSQL</small></b><span>多人共用影片生成點數，任務排隊時先預扣，失敗就退回。</span></a></li>
       <li><a href="../cases/channel-studio/index.html?via=fde"><b>Channel Studio<small>Python · FFmpeg</small></b><span>重剪《偷看底牌》時，字幕跟著配音重排，數字和單位留在同一行。</span></a></li>
     </ul>
     <h3>開源協作與開發工具</h3>
@@ -115,7 +115,7 @@
 <section id="notes" class="shelf">
 <h2>開發筆記</h2>
 <div id="verify">
-<details><summary>修過的圖又算了一件</summary><div class="detail"><p>週報先篩本週，再找第一次交件的日期，上週的紀錄就被濾掉了。結果改一行字也算新件。順序倒過來，先找第一次交件日期，再按週分組，數字才對。</p><a href="../cases/pgs-mis/index.html?via=fde#count">讀完整紀錄</a></div></details>
+<details><summary>修過的圖又算了一件</summary><div class="detail"><p>週報先篩本週，上週已經交過的紀錄就被濾掉了。結果這週改一行字也算新件。後來先查每件素材第一次驗收合格的日期，再按週分組，才排除了重複計件。</p><a href="../cases/pgs-mis/index.html?via=fde#count">讀完整紀錄</a></div></details>
 <details><summary>一張規格全對、仍然不能投的圖</summary><div class="detail"><p>檔名、尺寸跟歸檔位置交給程式檢查。構圖和品牌要求能不能過，得由設計師自檢，再請主管看。兩種檢查都要留下來，才知道該把圖退到哪一步。</p><a href="../cases/pgs-mis/index.html?via=fde#count">讀完整紀錄</a></div></details>
 <details><summary>同一版部署了兩次</summary><div class="detail"><p>先部署 A，再升到 B，然後把 B 重新部署一次。三次都成功，回頭一查，「上一版」也是 B。後來同一版重跑只算重啟，才留住了可以還原的 A。</p><a href="../cases/pgs-mis/index.html?via=fde#handover">讀完整紀錄</a></div></details>
 </div>

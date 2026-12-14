@@ -16,9 +16,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="地端推論工作台 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-1214">
+<link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
 <style>#h100 .data-grid table{min-width:0}#h100 .data-grid :is(th,td):not(:first-child){text-align:right;white-space:nowrap}</style>
-<script defer src="../../assets/site.js?v=kai-1214"></script>
+<script defer src="../../assets/site.js?v=kai-v16"></script>
 </head>
 <body data-view="inference" data-root="../../">
 <header class="head"><div class="wrap">
@@ -27,9 +27,10 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">模型測試與紀錄查詢</p>
+<p class="line">個人專案 · 模型測試</p>
 <h1>地端推論工作台</h1>
-<p class="lede">本機模型跑完一批測試後，哪些請求逾時了？哪些拿到了回覆，內容卻不能用？這個工作台把測試程式匯出的 JSON 檔整理成清單，點開一筆就能查模型設定、各階段耗時和異常原因。</p>
+<p class="lede">跑本機模型時，畫面空白可能是連線逾時，也可能是模型用完額度還沒寫出正文。我用 Next.js 做了這個工作台，方便逐筆查原因。匯入本機測試的 JSON 紀錄後，點開一筆就能對照模型設定、各階段耗時和用戶端最後收到的結果。</p>
+<p>第一批 40 筆紀錄裡，有 7 筆在伺服器上都顯示 HTTP 200，用戶端卻已逾時。因此工作台依用戶端的紀錄判定這 7 筆的狀態。</p>
 <aside class="brief" aria-label="工作台技術與實測資料">
   <div class="byline"><span>Next.js、TypeScript、Node.js、Playwright</span><a href="#workbench">看 40 筆實測紀錄 ↓</a></div>
 </aside>

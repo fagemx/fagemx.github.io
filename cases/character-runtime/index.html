@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Character Runtime｜互動劇情後端 · Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-1214">
-<script defer src="../../assets/site.js?v=kai-1214"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
+<script defer src="../../assets/site.js?v=kai-v16"></script>
 </head>
 <body data-view="character-runtime" data-root="../../">
 <header class="head"><div class="wrap">
@@ -28,8 +28,8 @@
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
 <p class="line">個人原型 · 互動敘事</p>
 <h1><span style="display:inline-block">Character Runtime</span> <span style="display:inline-block">互動劇情後端</span></h1>
-<p class="lede">玩家可以向 AI 角色追問線索，也能換一版回答接著玩。我和 AI 程式代理一起開發這套後端，讓每版回答都保留當時的人物關係和劇情進度。</p>
-<p>測試劇本《雨夜的懷錶》裡，玩家帶著一只停在三點十七分的懷錶來修。修錶師傅宋衡應該先問錶是誰的，再談內蓋的刻字。第一次試玩，他一開口就把刻字念了出來。</p>
+<p class="lede">玩家可以向 AI 角色追問線索，也能回到上一輪，換個回答接著玩。每個回答都留著當時的人物關係和劇情進度。換一條分支，角色知道的事也得跟著變。</p>
+<p>第一次試玩《雨夜的懷錶》，玩家還沒說錶是誰的，修錶師傅宋衡一開口就把內蓋的刻字念了出來。我把線索交給 FastAPI 後端分輪管理，再和 AI 程式代理逐輪核對送給角色的內容。</p>
 <aside class="brief" aria-label="調整後的劇本測試">
   <dl>
     <div><dt>修改方式</dt><dd>把完整劇本留在伺服器，每輪只送出角色可以知道的部分。</dd></div>
@@ -47,7 +47,7 @@
 </nav>
 <section id="separation">
   <h2>第一輪的劇本先拿掉刻字</h2>
-  <p>提示詞已經寫了要慢慢透露線索，演宋衡的模型卻從開場就看得到刻字。我決定改由後端分輪發劇本，再讓記錄員讀完對話，提出劇情進度的修改建議。</p>
+  <p>玩家帶著一只停在三點十七分的懷錶來修。提示詞已經寫了要慢慢透露線索，演宋衡的模型卻從開場就看得到刻字。我決定改由後端分輪發劇本，再讓記錄員讀完對話，提出劇情進度的修改建議。</p>
   <figure class="flowchart">
     <ol>
       <li><b>發劇本</b><span>伺服器讀取上一輪進度，選出這一輪能給的線索。</span></li>

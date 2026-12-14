@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AD Growth · 廣告素材交件與營運平台 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-1214">
-<script defer src="../../assets/site.js?v=kai-1214"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
+<script defer src="../../assets/site.js?v=kai-v16"></script>
 <link rel="stylesheet" href="growth.css">
 <script defer src="growth.js"></script>
 </head>
@@ -29,13 +29,13 @@
 <main class="wrap story growth-story" id="top">
 <div class="growth-intro">
   <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-  <p class="line">遊戲公司美術部門</p>
+  <p class="line">部門內部系統</p>
   <h1>AD Growth <span>廣告素材交件與營運平台</span></h1>
-  <p class="lede">設計師和行銷照常在 OneDrive 更新製作表。主管每週收到交件統計，想知道哪支廣告改過、影片生成花了多少錢，打開儀表板就能查。以下畫面用示意資料呈現部門的工作流程。</p>
-  <p>我負責平台的開發與維護。先和主管確認怎麼算一件，再和 AI 程式代理一起實作，請設計師試用。切換資料流程前，<a href="#migration">逐一核對了 24 份 CSV</a>。</p>
+  <p class="lede">設計師和行銷照常在 OneDrive 更新製作表。主管每週收到交件統計，想知道哪支廣告改過、影片生成花了多少錢，打開儀表板就能查。AI 助理也透過唯讀 MCP 查同一份資料快照。</p>
+  <p>我和主管逐筆確認哪些素材算新交件，再把規則寫進週報。開發時有 AI 程式代理協助，部署、教學和維護由我負責。切換前，<a href="#migration">逐一核對了 24 份 CSV</a>。以下畫面使用示意資料。</p>
   <div class="byline"><span>Python · PostgreSQL · PowerShell · React · Docker · 唯讀 MCP</span></div>
   <nav class="outline" aria-label="本文目錄">
-    <a href="#count">交件計算</a><a href="#judgment">主管判斷</a><a href="#cost">影片與點數</a><a href="#pipeline">共用快照</a><a href="#migration">上線對帳</a><a href="#incident">同步測試</a><a href="#handover">交接演練</a><a href="#query">中文查週報</a>
+    <a href="#count">交件週報</a><a href="#rules">計件 SQL</a><a href="#judgment">主管判斷</a><a href="#cost">影片與點數</a><a href="#pipeline">共用快照</a><a href="#migration">上線對帳</a><a href="#incident">同步測試</a><a href="#handover">交接演練</a><a href="#query">中文查週報</a>
   </nav>
 </div>
 <section class="growth-pair" id="count">
@@ -195,7 +195,8 @@ GROUP BY project, ad_id, media_type</code></pre></div>
 </section>
 <section id="query">
   <h2>延伸實驗 · 用中文查週報</h2>
-  <p>另外，我用合成資料做了一個中文查詢原型，獨立於公司的交件平台。計件沿用上面的規則，每週從台北時間星期一開始。模型只負責辨認要查的指標、條件和日期。伺服器先核對允許的欄位和工作區權限，再組成參數化 SQL，透過唯讀帳號在唯讀交易裡執行。</p>
+  <p>「這週交了幾件？」一張圖上週交過，這週又補了尺寸，要算在上週，不能算成本週的新交件。我把這套計件規則用在個人的中文查詢原型，以合成資料測試，沒有連到公司的平台。</p>
+  <p>模型負責辨認指標、條件和日期。後端依台北時間從週一開始算，核對允許的欄位和工作區權限後，才組成參數化 SQL，透過唯讀帳號在唯讀交易裡執行。</p>
   <p>固定回放的 24 題都通過，包括遇到條件不清時要追問、超出權限時要拒絕。本機模型能不能把中文問句轉對，還要另測。</p>
 </section>
 </div>

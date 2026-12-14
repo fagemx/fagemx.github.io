@@ -154,7 +154,12 @@ body:has(#player[open]){overflow:hidden}
 .story{max-width:810px;padding-block:42px 76px}
 .story .return{display:inline-block;margin-bottom:34px;font-size:15px;text-decoration:none}
 .story .return:hover{text-decoration:underline}
+.story .case-overview{display:block;width:fit-content;margin-bottom:10px;font-size:15px;font-weight:500}
+@media print{.story .case-overview{display:none}}
 .story h1{font-size:clamp(30px,4.15vw,50px);line-height:1.37;letter-spacing:-.045em}
+.story h1.case-title span{display:inline-block;font-size:.76em;letter-spacing:-.03em;margin-inline-start:.6em}
+@media(max-width:720px){.story h1.case-title span{display:block;margin:4px 0 0;font-size:.71em;letter-spacing:-.02em}}
+
 .story p{font-size:17px;line-height:1.95;text-wrap:pretty}
 .story p+p,.story .lede{margin-top:16px}
 .story .lede{font-size:clamp(18px,1.64vw,22px);line-height:1.82}

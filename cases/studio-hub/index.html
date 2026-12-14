@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="studio-hub｜生成任務與點數帳本 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-1214">
-<script defer src="../../assets/site.js?v=kai-1214"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
+<script defer src="../../assets/site.js?v=kai-v16"></script>
 </head>
 <body data-view="studio-hub" data-root="../../">
 <header class="head"><div class="wrap">
@@ -26,16 +26,16 @@
 </div></header>
 <main class="wrap story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">個人後端專案</p>
-<h1>studio-hub｜生成任務與點數帳本</h1>
-<p class="lede">製作團隊共用一筆點數，可以同時送出多個算圖和影片生成任務。我和 AI 程式代理一起開發 studio-hub，讓團隊能查進度、核對每筆花費，機器中斷時也能把任務交給另一台接手。</p>
-<p>影片排隊時，下一筆任務也可能進來。等所有影片做完才扣點，餘額可能早就不夠了。所以送單時先預留點數，完工才結算，失敗就退回。</p>
+<p class="line">個人後端原型</p>
+<h1 class="case-title">studio-hub<span>生成任務與點數帳本</span></h1>
+<p class="lede">studio-hub 管理影像製作團隊的算圖和影片生成任務。同一個工作區裡，成員能查每筆任務的進度和花費。碰到機器斷線，另一台可以接手，原來那台晚交的檔案也不會蓋掉新成品。</p>
+<p>幾個人同時按下生成，都看到錢包裡還有 100 點。等到影片做完才扣款，可能早就超支了。我把扣款拆成兩步，排隊先預留點數，完工再結算，失敗就退回。</p>
 <aside class="brief" aria-label="預扣結果">
   <dl>
     <div><dt>併發測試</dt><dd>同一個錢包有 100 點。50 筆請求同時送出，每筆要預留 7 點。</dd></div>
     <div><dt>帳本結果</dt><dd>14 筆成功，36 筆餘額不足。凍結 98 點，剩 2 點可用。</dd></div>
   </dl>
-  <div class="byline"><span>Go（Gin）、PostgreSQL、Redis、MinIO、Docker Compose、Go MCP SDK</span><a href="#ledger-lab">看錢包怎麼變 ↓</a></div>
+  <div class="byline"><span>Go（Gin）、PostgreSQL、Redis、MinIO · 與 AI 程式代理協作開發</span><a href="#ledger-lab">看錢包怎麼變 ↓</a></div>
 </aside>
 <nav class="outline" aria-label="本文目錄">
   <a href="#ledger">預扣與退款</a>
