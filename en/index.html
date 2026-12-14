@@ -70,7 +70,10 @@
     <div>
       <p>I built a job queue for teams that share a balance of video generation credits. When a job enters the queue, a PostgreSQL transaction reserves the credits and records the amount in the ledger. If the job fails, the service returns the credits.</p>
       <p>In a concurrency test, <strong>50 requests</strong> each tried to reserve 7 credits from a balance of 100. Fourteen succeeded, 36 were declined, and 2 credits remained available.</p>
-      <a class="read" href="../cases/studio-hub/index.html?via=en#ledger" hreflang="zh-Hant">Check the ledger (Chinese) →</a>
+      <div class="linkrow">
+        <a class="read" href="../cases/studio-hub/index.html?via=en#ledger" hreflang="zh-Hant">Check the ledger (Chinese) →</a>
+        <a class="read" href="https://github.com/fagemx/studio-hub-demo">Go code and concurrency tests ↗</a>
+      </div>
     </div>
   </article>
   <article class="storyline product">
@@ -78,7 +81,27 @@
     <div>
       <p>In this prototype, operators can look up device events, search runbooks and ask the assistant to draft a configuration change. During testing, the assistant cited valid log IDs but submitted an unrequested proposal.</p>
       <p>I worked with coding agents to test a rule that checks whether the user requested a change. Across three runs of nine prompts, unwanted proposals fell from <strong>14 to 4</strong>. In one case, the rule let the wrong target through all three times, so I left it off by default. Every change requires administrator approval.</p>
-      <a class="read" href="../cases/sentinel-ops/index.html?via=en#results" hreflang="zh-Hant">Compare the model responses (Chinese) →</a>
+      <div class="linkrow">
+        <a class="read" href="../cases/sentinel-ops/index.html?via=en#results" hreflang="zh-Hant">Compare the model responses (Chinese) →</a>
+        <a class="read" href="https://github.com/fagemx/sentinel-ops-demo">Code and replay tests ↗</a>
+      </div>
+    </div>
+  </article>
+  <article class="storyline product">
+    <h2><a href="../cases/character-runtime/index.html?via=en" hreflang="zh-Hant">Character Runtime</a><span>Interactive fiction · Python</span></h2>
+    <div>
+      <p>In a mystery story, the AI watchmaker gave away a clue in his first reply. I changed the server to withhold the inscription inside the watch until the second turn. The offline demo uses scripted lines to show what happens when a proposed update cites words nobody said.</p>
+      <div class="linkrow">
+        <a class="read" href="../cases/character-runtime/index.html?via=en#reveal-lab" hreflang="zh-Hant">Compare two turns (Chinese) →</a>
+        <a class="read" href="https://github.com/fagemx/character-runtime-demo">Offline code and tests ↗</a>
+      </div>
+    </div>
+  </article>
+  <article class="storyline product">
+    <h2><a href="https://github.com/fagemx/arch-skill-public">Arch ↗</a><span>Architecture review · Agent skills</span></h2>
+    <div>
+      <p>I use Arch to review designs with a coding agent. In the sample review, a customer’s browser times out after the server reserves credits for a video job. How should a retry differ from an order for a second copy?</p>
+      <a class="read" href="https://github.com/fagemx/arch-skill-public">Read the review exercise on GitHub ↗</a>
     </div>
   </article>
 </section>
