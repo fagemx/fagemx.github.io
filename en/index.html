@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Kai Chen · AI Application Engineer</title>
-<meta name="description" content="Tools I built for a game studio’s art team, two backend projects, and my contributions to Okou.">
+<meta name="description" content="Production tools for a game studio, AI evaluation and fine-tuning experiments, backend projects and my contributions to Okou.">
 <meta property="og:title" content="Kai Chen · AI Application Engineer">
 <meta property="og:description" content="Production tools for a game studio, a Go job queue, AI evaluations and contributions to Okou.">
 <meta property="og:type" content="website">
@@ -83,6 +83,7 @@
       <p>I worked with coding agents to test a rule that checks whether the user requested a change. Across three runs of nine prompts, unwanted proposals fell from <strong>14 to 4</strong>. In one case, the rule let the wrong target through all three times, so I left it off by default. Every change requires administrator approval.</p>
       <div class="linkrow">
         <a class="read" href="../cases/sentinel-ops/index.html?via=en#results" hreflang="zh-Hant">Compare the model responses (Chinese) →</a>
+        <a class="read" href="../cases/sentinel-ops/index.html?via=en#recovery" hreflang="zh-Hant">Restart tests (Chinese) →</a>
         <a class="read" href="https://github.com/fagemx/sentinel-ops-demo">Code and replay tests ↗</a>
       </div>
     </div>
@@ -94,6 +95,17 @@
       <div class="linkrow">
         <a class="read" href="../cases/character-runtime/index.html?via=en#reveal-lab" hreflang="zh-Hant">Compare two turns (Chinese) →</a>
         <a class="read" href="https://github.com/fagemx/character-runtime-demo">Offline code and tests ↗</a>
+      </div>
+    </div>
+  </article>
+  <article class="storyline product">
+    <h2><a href="../cases/model-tuning/index.html?via=en" hreflang="zh-Hant">Character memory</a><span>LoRA fine-tuning · Qwen2.5-7B, vLLM</span></h2>
+    <div>
+      <p>A character sometimes told the player it had saved something even when the write failed. In a 24-case validation subset, the base model made that mistake 15 times. Three LoRA runs brought the count down to 4, 2 and 4.</p>
+      <p>All three introduced a new error on at least one payment scenario. One version told the user their upgrade was active without confirmation. Under the rules set before training, none qualified for deployment. AI agents graded the examples. The holdout results remain sealed.</p>
+      <div class="linkrow">
+        <a class="read" href="../cases/model-tuning/index.html?via=en#decision" hreflang="zh-Hant">Compare the runs (Chinese) →</a>
+        <a class="read" href="https://github.com/fagemx/character-runtime-demo/blob/main/EVALUATION.md">Evaluation notes and code ↗</a>
       </div>
     </div>
   </article>

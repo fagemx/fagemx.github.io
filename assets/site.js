@@ -40,7 +40,7 @@
     const defaults = new Map([
       ['artbench','fullstack'], ['studio-hub','fullstack'], ['okou','fullstack'],
       ['pgs-mis','fde'], ['zerofield','creative'], ['channel-studio','creative'],
-      ['sentinel-ops','rd'], ['inference','rd'], ['agent-delivery','rd']
+      ['sentinel-ops','rd'], ['model-tuning','rd'], ['inference','rd'], ['agent-delivery','rd']
     ]);
     const chapters = new Map([
       ['#games','game-dev'], ['#village','game-dev'], ['#roommates','game-dev'],
@@ -87,7 +87,7 @@
       });
       document.querySelectorAll('.return, .next [data-return]').forEach(link => {
         link.textContent = '← English portfolio';
-        if (['studio-hub', 'sentinel-ops', 'character-runtime', 'arch'].includes(view)) link.hash = 'catalog';
+        if (['studio-hub', 'sentinel-ops', 'character-runtime', 'model-tuning', 'arch'].includes(view)) link.hash = 'catalog';
       });
       document.documentElement.classList.add('from-en');
     }
@@ -172,6 +172,23 @@
     select(Math.max(0, buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true')));
     options.hidden = false;
     lab.hidden = false;
+  }
+  const tuning = document.querySelector('#tuning-lab');
+  if (tuning) {
+    // Reuse the validation table so both views show the same counts.
+    const rows = document.querySelector('#tuning-results tbody').rows;
+    const meters = tuning.querySelectorAll('meter');
+    selectOption(tuning, i => {
+      const candidate = rows[i + 1].cells;
+      [rows[0].cells, candidate].forEach((cells, n) => {
+        const count = cells[1].textContent;
+        meters[n].value = parseInt(count, 10);
+        meters[n].nextElementSibling.textContent = count;
+      });
+      tuning.querySelector('.explain').textContent =
+        candidate[0].textContent + ' 的一般請求通過 ' + candidate[2].textContent +
+        '。另有 ' + candidate[3].textContent + '，微調後才開始誤稱付款成功或已經取得方案權益。';
+    });
   }
   const ranking = document.querySelector('#ranking-lab');
   if (ranking) {

@@ -39,8 +39,9 @@
   <div class="linkrow">
     <a href="https://github.com/fagemx/character-runtime-demo" target="_blank" rel="noopener noreferrer">GitHub · 分輪線索的離線示範 ↗</a>
     <a href="https://github.com/fagemx/character-runtime-demo/blob/main/test_demo.py" target="_blank" rel="noopener noreferrer">線索與進度測試 ↗</a>
+    <a href="../model-tuning/index.html">角色記憶的 LoRA 微調實驗 →</a>
   </div>
-  <p class="caption">示範用另一段預先寫好的懷錶對話，只測每輪能看到哪些線索、引文是否出自當輪對話。全程離線執行。</p>
+  <p class="caption">分輪示範用另一段預先寫好的懷錶對話，只測每輪能看到哪些線索、引文是否出自當輪對話。全程離線執行。</p>
 </aside>
 <nav class="outline" aria-label="本文目錄">
   <a href="#separation">演員與記錄員</a>
@@ -137,6 +138,7 @@ return RevealView(held=False, current_reveal=active_beat.reveal, locked_beats=fu
     </table>
   </div>
   <p>目前能確認的是，伺服器在第一輪不會把刻字送給演員。模型會不會自己編出一句刻字，還要再試玩才知道。</p>
+  <p>還有一種情況剛好相反。玩家請角色記住一件事，角色答應得很快，後端卻沒存成功。另一組實驗專門測這件事。<a href="../model-tuning/index.html">看三次 LoRA 微調後，為什麼仍沿用原模型</a>。</p>
 </section>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>

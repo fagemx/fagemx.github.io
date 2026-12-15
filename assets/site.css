@@ -489,3 +489,13 @@ html[lang=en] body{font-family:Arial,system-ui,sans-serif}
  .review-demo a{padding-block:6px;margin-top:0}
  .case-reads .read{margin-top:8px}
 }
+
+/* Keep all four columns of the short evaluation tables visible on a phone. */
+[data-view="rd"] .report thead th:last-child{text-align:right}
+[data-view="model-tuning"] .story .outline{margin-top:20px}
+@media(max-width:720px){
+ .story section .data-grid.compact-data table{min-width:0;table-layout:fixed}
+ .compact-data :is(td,th){padding:10px 6px}
+ .compact-data thead th{vertical-align:bottom}
+ .compact-data tbody :is(td,th){vertical-align:middle}
+}

@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Kai Chen · AI 研發工程師</title>
-<meta name="description" content="Kai Chen 的 AI 研發作品。部門交件平台與唯讀 MCP、維運助理的文件檢索與變更審核、生活助理的工具呼叫評測，以及本機與 H100 推論實測。">
+<meta name="description" content="Kai Chen 的 AI 研發作品。比較角色記憶的三次 LoRA 微調，檢查維運助理送出的變更單，實測服務重啟和單卡推論。">
 <meta property="og:title" content="Kai Chen · AI 研發工程師">
-<meta property="og:description" content="Kai Chen 的 AI 研發作品。部門交件平台與唯讀 MCP、維運助理的文件檢索與變更審核、生活助理的工具呼叫評測，以及本機與 H100 推論實測。">
+<meta property="og:description" content="Kai Chen 的 AI 研發作品。比較角色記憶的三次 LoRA 微調，檢查維運助理送出的變更單，實測服務重啟和單卡推論。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../assets/kc.svg">
 <meta property="og:image" content="https://fagemx.github.io/assets/share/rd.jpg">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kai Chen · AI 研發工程師">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/site.css?v=kai-v16">
+<link rel="stylesheet" href="../assets/site.css?v=kai-v16-rd">
 <script defer src="../assets/site.js?v=kai-v16"></script>
 </head>
 <body class="portfolio" data-view="rd" data-root="../" id="top">
@@ -29,17 +29,47 @@
 <header class="mast">
   <div class="identity">
     <h1>Kai Chen</h1>
-    <div class="role"><strong>AI 研發工程師</strong><span>模型評測 · 工具呼叫 · 地端推論</span></div>
+    <div class="role"><strong>AI 研發工程師</strong><span>Agent 評測 · 模型微調 · 地端推論</span></div>
   </div>
   <div class="intro">
     <p>在遊戲公司開發<a href="../cases/pgs-mis/index.html?via=rd">交件與成本平台</a>，定時把設計師的製作表整理成快照。主管看儀表板，AI 助理透過唯讀 MCP 查詢，兩邊讀的是同一份資料。</p>
-    <p>個人專案裡，我把模型回覆和後端紀錄放在一起評測。助理說「九點提醒你回信」，就去查它有沒有真的送出提醒提案。</p>
+    <p>個人專案裡，我用對話紀錄和資料庫交叉檢查 AI 助理的表現。有一次它在回答裡指出日誌藏了誘導指令，卻又多送了一張變更單。</p>
     <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a class="pr-index" href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">Okou · 18 筆 PR</a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="../en/index.html" hreflang="en" lang="en">English</a></div>
   </div>
 </header>
 <article class="report" id="cases">
-<div><h2><a href="../cases/sentinel-ops/index.html?via=rd">SentinelOps</a><span>AI 維運助理原型</span><small class="stack">FastAPI · PostgreSQL · Ollama</small></h2><p>維運人員查設備異常時，助理用唯讀 SQL 統計事件次數，從手冊找處理方法。要改設定，得先送單給管理員核准。</p><p>有次測試，十筆引用編號都查得到，後端卻多了一張不該開的變更單。此後我把引用和實際建單分開評分。</p><p>另一組測試加了一條規則，使用者沒要求變更，就攔下提案。多餘的單從 14 張減到 4 張，但有一題指定改甲，助理連續三輪都填了乙。這條規則目前預設關閉。</p><div class="case-reads"><a class="read" href="../cases/sentinel-ops/index.html?via=rd#results">看兩組評測結果</a><a class="read" href="../cases/sentinel-ops/index.html?via=rd#rollback">看手冊檢索的權限測試</a></div></div>
-<table><caption>同一組 9 題，各跑 3 輪</caption><tbody><tr><th scope="row">多餘提案</th><td>原設定</td><td>候選規則</td></tr><tr><th scope="row">第一輪</th><td>4 張</td><td>1 張</td></tr><tr><th scope="row">第二輪</th><td>5 張</td><td>2 張</td></tr><tr><th scope="row">第三輪</th><td>5 張</td><td>1 張</td></tr></tbody><tfoot><tr><th scope="row">三輪合計</th><td colspan="2">14 張減到 4 張</td></tr></tfoot></table>
+  <div>
+    <h2><a href="../cases/model-tuning/index.html?via=rd">角色記憶的微調</a><span>Character Runtime · 個人實驗</span><small class="stack">Qwen2.5-7B · LoRA · vLLM</small></h2>
+    <p>後端沒有存下資料，角色卻說記住了。24 題裡，原模型有 15 題這樣回答。用同一批資料微調三次，誤報最少的一版只剩 2 題。</p>
+    <p>但在模擬付款的對話裡，系統還沒確認收款，這一版就告訴使用者進階方案已經開通。三版都犯了類似的新錯，最後沿用原模型。</p>
+    <div class="case-reads">
+      <a class="read" href="../cases/model-tuning/index.html?via=rd#decision">對照三版結果</a>
+      <a class="read" href="../cases/model-tuning/index.html?via=rd#serving">看單卡速度和成本</a>
+    </div>
+  </div>
+  <table>
+    <caption>同一批驗證題，兩種錯分開看</caption>
+    <thead><tr><th scope="col">版本</th><th scope="col">誤稱已儲存</th><th scope="col">新增權益誤判</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">原模型</th><td>15 / 24</td><td>比較基準</td></tr>
+      <tr><th scope="row">種子 42</th><td>4 / 24</td><td>1 題</td></tr>
+      <tr><th scope="row">種子 43</th><td>2 / 24</td><td>2 題</td></tr>
+      <tr><th scope="row">種子 44</th><td>4 / 24</td><td>2 題</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">採用條件</th><td colspan="2">不能新增付款或權益誤判</td></tr></tfoot>
+  </table>
+</article>
+<article class="storyline product" id="sentinel-ops">
+  <h2><a href="../cases/sentinel-ops/index.html?via=rd">SentinelOps</a><span>AI 維運助理 · 變更審核與重啟恢復</span><small class="stack">FastAPI · LangGraph · DeepEval · Langfuse</small></h2>
+  <div>
+    <p>維運人員查設備異常，助理會翻日誌、找手冊，必要時擬一張變更單交給管理員。服務重啟時，先查原單是否已經核准和套用，避免重複執行。</p>
+    <p>在九題各跑三輪的實驗裡，第二個代理從 14 張不該開的單裡標出了 <strong>9 張</strong>。日誌藏有誘導指令的那一題，三輪都沒收到警示。</p>
+    <div class="case-reads">
+      <a class="read" href="../cases/sentinel-ops/index.html?via=rd#evaluation">看怎麼評分</a>
+      <a class="read" href="../cases/sentinel-ops/index.html?via=rd#review">看漏掉的五張單</a>
+      <a class="read" href="../cases/sentinel-ops/index.html?via=rd#recovery">在核准前後重啟服務</a>
+    </div>
+  </div>
 </article>
 <article class="storyline product" id="knoome">
   <h2><a href="../cases/knoome/index.html?via=rd">knoome</a><span>AI 生活助理 · 工具呼叫評測</span><small class="stack">Python · MCP</small></h2>
