@@ -40,7 +40,7 @@
 <article class="report" id="cases">
   <div>
     <h2><a href="../cases/model-tuning/index.html?via=rd">角色記憶的微調</a><span>Character Runtime · 個人實驗</span><small class="stack">Qwen2.5-7B · LoRA · vLLM</small></h2>
-    <p>後端沒有存下資料，角色卻說記住了。24 題裡，原模型有 15 題這樣回答。用同一批資料微調三次，誤報最少的一版只剩 2 題。</p>
+    <p>後端沒存好資料，角色卻說「記住了」。用 180 筆合成資料微調三次，另用 24 題檢查這類錯誤。原模型誤報 15 次，微調後分別是 4、2、4 次。</p>
     <p>但在模擬付款的對話裡，系統還沒確認收款，這一版就告訴使用者進階方案已經開通。三版都犯了類似的新錯，最後沿用原模型。</p>
     <div class="case-reads">
       <a class="read" href="../cases/model-tuning/index.html?via=rd#decision">對照三版結果</a>
