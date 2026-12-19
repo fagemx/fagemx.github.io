@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>studio-hub｜生成任務與點數帳本 ｜ Kai Chen</title>
-<meta name="description" content="為影像製作工作區開發的後端原型。生成任務排隊時先預留點數，完成後結算，失敗就退回。另一台機器接手時，舊任務也不能覆蓋新成品。">
+<meta name="description" content="Studio Hub 是個人影片工作台原型。剪輯師逐鏡選版與合片，製作人看過預演和報價，再確認生成訂單。含 Go 點數帳本與任務接手測試。">
 <meta property="og:title" content="studio-hub｜生成任務與點數帳本 ｜ Kai Chen">
-<meta property="og:description" content="為影像製作工作區開發的後端原型。生成任務排隊時先預留點數，完成後結算，失敗就退回。另一台機器接手時，舊任務也不能覆蓋新成品。">
+<meta property="og:description" content="Studio Hub 是個人影片工作台原型。剪輯師逐鏡選版與合片，製作人看過預演和報價，再確認生成訂單。含 Go 點數帳本與任務接手測試。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/kc.svg">
 <meta property="og:image" content="https://fagemx.github.io/assets/share/studio-hub.jpg">
@@ -18,30 +18,55 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
 <script defer src="../../assets/site.js?v=kai-v16"></script>
+<link rel="stylesheet" href="../../assets/products.css">
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="studio-hub" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
+<main class="wrap story hub-story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">個人後端原型</p>
-<h1 class="case-title">studio-hub<span>生成任務與點數帳本</span></h1>
-<p class="lede">studio-hub 管理影像製作團隊的算圖和影片生成任務。同一個工作區裡，成員能查每筆任務的進度和花費。碰到機器斷線，另一台可以接手，原來那台晚交的檔案也不會蓋掉新成品。</p>
-<p>幾個人同時按下生成，都看到錢包裡還有 100 點。等到影片做完才扣款，可能早就超支了。我把扣款拆成兩步，排隊先預留點數，完工再結算，失敗就退回。</p>
-<aside class="brief" aria-label="預扣結果">
-  <dl>
-    <div><dt>併發測試</dt><dd>同一個錢包有 100 點。50 筆請求同時送出，每筆要預留 7 點。</dd></div>
-    <div><dt>帳本結果</dt><dd>14 筆成功，36 筆餘額不足。凍結 98 點，剩 2 點可用。</dd></div>
-  </dl>
-  <div class="byline"><span>Go（Gin）、PostgreSQL、Redis、MinIO · 與 AI 程式代理協作開發</span><a href="#ledger-lab">看錢包怎麼變 ↓</a></div>
-  <div class="linkrow">
-    <a href="https://github.com/fagemx/studio-hub-demo" target="_blank" rel="noopener noreferrer">GitHub · Go 原始碼 ↗</a>
-    <a href="https://github.com/fagemx/studio-hub-demo/blob/main/internal/billing/service_test.go" target="_blank" rel="noopener noreferrer">50 筆併發預扣測試 ↗</a>
-    <a href="https://github.com/fagemx/studio-hub-demo/blob/main/internal/engine/hardening_test.go" target="_blank" rel="noopener noreferrer">任務接手測試 ↗</a>
+<div class="product-page">
+  <header class="product-hero">
+    <div class="product-copy">
+      <p class="product-tag">個人全端原型　／　Go、React、PostgreSQL</p>
+      <h1>Studio Hub</h1>
+      <p class="product-sub">短片剪輯與生成訂單</p>
+      <p class="product-lead">改一個鏡頭，有時換回上一版就夠了。剪輯師可以翻出舊素材，重新合片。真要生成新畫面，製作人先看預演和報價，再決定要不要花點數。</p>
+      <p>我設計剪輯、下單和扣點流程，與 AI 程式代理一起開發。兩個工作區目前各自運作，測試時先下載訂單成片，再手動匯入剪輯台。</p>
+      <div class="product-links"><a href="#orders">生成訂單 ↓</a><a href="#ledger">試算點數 ↓</a><a href="https://github.com/fagemx/studio-hub-demo">GitHub 公開版 ↗</a></div>
+    </div>
+    <div><div class="product-views studio-screens" data-views="兩個工作區">
+  <figure data-view-name="製作人看報價">
+    <a class="product-shot" href="studio-quote.png" aria-label="放大製作人看報價"><img src="studio-quote.png" width="1602" height="927" fetchpriority="high" alt="製作人核對第 2 版預演與 18 點報價。公開版實際介面，訂單為示意資料。"></a>
+    <figcaption>製作人核對第 2 版預演與 18 點報價。公開版實際介面，訂單為示意資料。</figcaption>
+  </figure>
+  <figure data-view-name="剪輯師選版本">
+    <a class="product-shot" href="studio-edit.png" aria-label="放大剪輯師選版本"><img src="studio-edit.png" width="1557" height="1086" loading="lazy" alt="四個鏡頭裡只有第二鏡換成第 2 版。公開版實際介面，分鏡為示意資料。"></a>
+    <figcaption>四個鏡頭裡只有第二鏡換成第 2 版。公開版實際介面，分鏡為示意資料。</figcaption>
+  </figure>
+</div><p class="screen-note">播放器使用個人短片《蒙娜麗莎失竊》。兩張截圖以模擬資料呈現，未實際扣點或生成影片。</p></div>
+  </header>
+  <div class="product-band">
+    <div><p class="product-tag">剪輯師的工作區</p><h2>改了腳本，選過的鏡頭還在</h2>
+    <p class="product-stack">React · Go · MinIO · Python · FFmpeg</p></div>
+    <div><p>從腳本拆出分鏡後，剪輯師替每一鏡挑素材。改了其中一句，工作台會標出需要重看的鏡頭，舊版也留在旁邊。每支合成的 MP4 都附一份來源清單，能查出最後用了哪一版。</p>
+    <p>只用現有素材重新合片，工作區不收生成點數。Go 後端先核對素材歸屬，再由 Python 背景程式呼叫 FFmpeg 編碼。</p>
+    <details class="product-note"><summary>怎麼確認只換了第二鏡？</summary><p>在另一組本機測試裡，我用兩段各兩秒的色片核對來源。初剪是紅、藍兩鏡。把第二鏡換成綠色，第一鏡仍用原檔。再選回藍色，重新輸出的檔案和初剪有相同的雜湊值。</p></details></div>
   </div>
-</aside>
+  <section id="orders" class="production">
+    <p class="product-tag">製作人的工作區</p><h2>預演這一版，確認後再扣點</h2>
+    <div class="order-steps">
+      <div><h3>備料與預演</h3><p>可以自己建單，也可以交給獲授權的 AI 代理備料、送出預演。這一步不花生成點數。</p></div>
+      <div><h3>核對版本和報價</h3><p>報價保留 24 小時。改了內容要重新預演，由製作人登入網頁確認。後端先預留點數，再讓任務排隊。</p></div>
+      <div><h3>取片和結算</h3><p>完工後按實際用量結算，退回差額。確認失敗且不能再試，才退回全部預留點數。</p></div>
+    </div>
+  </section>
+</div>
+<div class="hub-content">
+<h2>點數帳本與背景任務</h2>
 <nav class="outline" aria-label="本文目錄">
   <a href="#ledger">預扣與退款</a>
   <a href="#settlement">帳本對帳</a>
@@ -49,8 +74,11 @@
   <a href="#mcp">代理權限</a>
   <a href="#scope">測試環境</a>
 </nav>
+
+<details class="product-drawer"><summary>預扣、重送和退款怎麼記帳</summary>
 <section id="ledger">
   <h2>把點數留給排隊中的任務</h2>
+  <p>工作區有 100 點，50 筆請求同時各要 7 點。測試中有 14 筆成功預留，36 筆因餘額不足被拒絕。帳本記下 98 點，可用餘額剩 2 點。</p>
   <p>如果兩筆請求同時讀到餘額，可能都以為還有點數可用。每次預扣，<code>ReserveCredits</code> 都會先鎖住錢包那一列，確認餘額足夠，把點數從「可用」移到「凍結」，再補一筆帳。錢包和帳本在同一筆 PostgreSQL 交易裡更新。代價是，同一個錢包的下一筆預扣得等前一筆做完。</p>
   <p>下方用四個例子重現 Go 測試裡的金額。切換按鈕只會改畫面，實際同時送出請求的是測試程式。</p>
   <div class="lab" id="ledger-lab" hidden>
@@ -83,6 +111,8 @@
   <p>所以 50 筆跑完後，測試會從頭讀一次這個工作區的 <code>ledger_entries</code>。把 <code>CreditsDelta</code> 加起來要等於可用的 2 點，再把 <code>FrozenDelta</code> 加起來，要正好是凍結的 98 點。</p>
   <p>重送時，後端靠 <code>IdempotencyKey</code> 認出同一筆請求。金額改了卻沿用舊鍵，會收到 <code>ErrIdempotencyConflict</code>。已經結算的訂單再申請退回預扣款，則會收到 <code>ErrReservationAlreadyFinalized</code>。</p>
 </section>
+</details>
+<details class="product-drawer"><summary>任務接手、代理權限與測試環境</summary>
 <section id="lease">
   <h2>同一支影片，兩台機器都傳回了成品</h2>
   <p>假設 A 領到任務後斷線，租約到期，B 接手把影片做完。過一陣子 A 又連上了。即使後端不接受 A 的完工通知，只要上傳網址還有效，A 仍然可能把 B 的檔案蓋掉。</p>
@@ -112,14 +142,24 @@ job.ExpectedMediaKey = base + "/video.mp4"</code></pre></div>
 </section>
 <section id="scope">
   <h2>這些數字怎麼測的</h2>
-  <p>測試環境用 Docker Compose 啟動 PostgreSQL、Redis、MinIO、Go API 和背景程式。測試用 <code>go test -race</code> 偵測資料競爭，另外核對成功筆數、餘額和帳本。50 筆是測試程式同時發出的預扣請求，沒有經過信用卡金流，也沒測跨機房交易。</p>
+  <p>測試環境用 Docker Compose 啟動 PostgreSQL、Redis、MinIO、Go API 和背景程式。測試用 <code>go test -race</code> 偵測資料競爭，另外核對成功筆數、餘額和帳本。這裡使用測試帳本，50 筆是測試程式同時發出的預扣請求，沒有經過信用卡金流，也沒測跨機房交易。</p>
 </section>
+</details>
+<div class="linkrow">
+  <a href="https://github.com/fagemx/studio-hub-demo/blob/main/internal/billing/service_test.go">預扣與退款測試 ↗</a>
+  <a href="https://github.com/fagemx/studio-hub-demo/blob/main/internal/engine/hardening_test.go">背景任務測試 ↗</a>
+</div>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+</div>
 </main>
 <footer class="footer"><div class="wrap">
   <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
   <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
   <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
+<dialog id="product-zoom" aria-label="檢視產品畫面">
+  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
+  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+</dialog>
 </body>
 </html>

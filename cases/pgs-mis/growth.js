@@ -31,7 +31,11 @@
   function revealSection() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
-    if (cost.contains(target)) cost.open = true;
+    let parent = target.closest('details');
+    while (parent) {
+      parent.open = true;
+      parent = parent.parentElement.closest('details');
+    }
     for (const {figures, select} of groups) {
       if (figures.includes(target)) {
         select(target);
@@ -40,6 +44,10 @@
     }
   }
   window.addEventListener('hashchange', revealSection);
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#screen-"]');
+    if (link && link.hash === location.hash && !e.defaultPrevented) revealSection();
+  });
   document.querySelector('a[href="#cost"]').addEventListener('click', () => { cost.open = true; });
   revealSection();
 

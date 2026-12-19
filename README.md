@@ -7,7 +7,7 @@ Static HTML for GitHub Pages. Open `index.html` directly or serve the repository
 | `/` | AI Application Engineer | AdFactory (featured), AD Growth, Character Runtime, knoome, SentinelOps |
 | `/fde/` | Enterprise AI & FDE | AD Growth (featured), knoome, ZeroField |
 | `/rd/` | AI Engineering, Eval & RAG | Character memory and LoRA, SentinelOps, knoome, inference workbench, Arch Skill |
-| `/fullstack/` | Backend & Full-Stack | 片場工作檯 (React + Python editing workflow), studio-hub, knoome, Okou |
+| `/fullstack/` | Backend & Full-Stack | Department tools (AD Growth, 片場工作檯 and AdFactory), personal Studio Hub prototype, knoome and Okou |
 | `/creative/` | Creative Technologist | Channel Studio (two London openings), AdFactory, 片場工作檯 (direction and shot reuse), Short-drama editing |
 | `/game-dev/` | 遊戲開發與技術美術 | 風之隘口 (折返線), 這棟樓不對勁, 借潮 · 早餐後的第一班潮 (Topple), 光網, knoome 溜搭 |
 | /en/ | English selection | AdFactory, AD Growth, studio-hub, SentinelOps, Character Runtime, LoRA validation, Arch Skill and Okou contributions |
@@ -30,7 +30,7 @@ Project case pages
 - `cases/zerofield/` — Short-drama SHA-256 partial remake (14 clips, 13 retained, only W13 replaced), cell-level optimistic concurrency, beat evaluation, and single-GPU lock scheduling.
 - `cases/pgs-mis/` — AD Growth. Department reporting, shared OneDrive snapshots, migration checks and rollback. UI captures use synthetic data. The supervisor narrative was written for the example with no inference run. Confirm interface clearance before publishing. Keep the delivery-count anchor and the separate natural-language query experiment.
 - `cases/sentinel-ops/` — SQL vs RRF hybrid retrieval split, E04 prompt-injection action boundary, live-model unauthorized proposal comparison (`14 → 4`). Keep that pre-creation rule separate from post-creation review (#review, nine warnings for 14 unwanted proposals). Also covers offline grading (#evaluation) and SQLite restart tests (#recovery).
-- `cases/studio-hub/` — Go + PostgreSQL two-phase credit ledger (`100` credits / `50` concurrent goroutines under `-race`), `LeaseToken`-isolated worker outputs, and 13-tool Go MCP bridge.
+- `cases/studio-hub/` — Screenshots of public React components at 5bf1b1a with mock orders and a personal clip. The quote and edit desk are separate views. Keep the local media test distinct from billing and API results. Go + PostgreSQL two-phase credit ledger (`100` credits / `50` concurrent goroutines under `-race`), `LeaseToken`-isolated worker outputs, and 13-tool Go MCP bridge.
 - `cases/agent-delivery/` — Python MCP multi-file delivery verification prototype (`job-queue-lab`: HTML + Excel partial-keep resubmission, hidden-table inspection boundary, Redis-down fallback to PostgreSQL, explicitly separated from Go `studio-hub`).
 - Additional engineering & open-source pages: `cases/okou/`, `cases/inference/`, `cases/gstack-game/`, `cases/edda/`.
 
@@ -50,3 +50,7 @@ The two ZeroField images are unmodified assets from [ZeroField Studio](https://g
 ## Public links and previews
 
 The six Chinese entry points link to the English selection. English links carry ?via=en to the original Chinese case. Keep the dedicated email and GitHub visible. Do not link application PDFs or phone numbers. Each public index uses a 1200 × 630 JPEG in assets/share and the shared assets/kc.svg favicon. Preview cards are metadata only. The AD Growth sync delay is a synthetic test, separate from the department deployment.
+
+## Product case navigation
+
+Keep /fullstack/ separate from the AI landing page. These case pages reuse assets/products.css and assets/products.js. Preserve existing fragments and via return links when editing technical sections. Test direct links in a new tab, including nested reports and the knoome games library. The Bop weekly assignment is a tested workflow example, with no claim of scheduled delivery in production.

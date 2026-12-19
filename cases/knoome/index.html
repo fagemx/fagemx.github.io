@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>knoome｜生活助理 Bop 與遊戲 · Kai Chen</title>
-<meta name="description" content="從生活助理 Bop 的餐廳收藏、週期委託和提醒評測，到收件匣分頁、遊戲首頁「溜搭」與一吋里的共同建造玩法。">
+<meta name="description" content="生活助理 Bop 能從食記收藏店家，接手交辦。從工單與收件匣設計，到一吋里的街坊互動與八款遊戲試玩。">
 <meta property="og:title" content="knoome｜生活助理 Bop 與遊戲 · Kai Chen">
-<meta property="og:description" content="從生活助理 Bop 的餐廳收藏、週期委託和提醒評測，到收件匣分頁、遊戲首頁「溜搭」與一吋里的共同建造玩法。">
+<meta property="og:description" content="生活助理 Bop 能從食記收藏店家，接手交辦。從工單與收件匣設計，到一吋里的街坊互動與八款遊戲試玩。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/kc.svg">
 <meta property="og:image" content="https://fagemx.github.io/assets/share/knoome.jpg">
@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="knoome.css">
 <script defer src="../../assets/site.js?v=kai-v16"></script>
 <script defer src="knoome.js?v=tracks-1"></script>
+<link rel="stylesheet" href="../../assets/products.css">
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="knoome" data-root="../../">
 <header class="head"><div class="wrap">
@@ -27,20 +29,37 @@
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story k-story" id="top">
-<div class="k-intro">
-  <div class="k-title">
-    <img src="bop.svg" alt="" width="240" height="240">
-    <div><h1>knoome</h1><p data-track-only="engineering">生活助理 Bop</p><p data-track-only="creative" hidden>溜搭與一吋里</p></div>
-  </div>
-  <div class="k-info">
-    <p class="lede" data-track-only="engineering">Bop 能把平常收藏的貼文整理成清單，再照約定的時間替你辦事。像是每個週末從「想去」清單挑一家餐廳，避開最近推薦過的店，把結果送到收件匣。</p>
-    <p class="lede" data-track-only="creative" hidden>打開「溜搭」，遊戲會隨時段換位置。只有一吋里一直在最上面，記得你上次走到哪裡，也能讓你回去看看大家這週一起搭了什麼。</p>
-    <p data-track-only="engineering">這是我和 AI 程式代理一起開發的個人產品，生活助理目前採邀請試用。設計工單時，我把「推薦過」和「去過」分開記。上週提過一家店，不能就當作你已經去吃過。</p>
-    <p data-track-only="creative" hidden>knoome 是我和 AI 程式代理一起開發的個人產品。設計「溜搭」時，我把能隨手玩一局的小遊戲放在同一頁，另外留一個固定的位置給可以天天回訪的一吋里。</p>
-    <div class="byline"><span>Python、FastAPI、PostgreSQL、MCP</span></div>
-    <div class="linkrow" data-track-only="engineering"><a href="https://knoome.app/">Bop 邀請試用 ↗</a><a href="#delivery">交付驗收</a><a href="#receipts">收件匣效能</a></div>
-    <div class="linkrow" data-track-only="creative" hidden><a href="#games">溜搭</a><a href="#village">一吋里</a><a href="#play">公開試玩</a><a href="#board">多人連線</a></div>
-  </div>
+<div class="product-page">
+  <header class="product-hero assistant-hero">
+    <div class="product-copy">
+      <p class="product-tag" data-track-only="engineering">個人產品　／　生活助理邀請試用</p>
+      <p class="product-tag" data-track-only="creative" hidden>個人產品　／　遊戲與互動設計</p>
+      <h1>knoome</h1>
+      <div data-track-only="engineering">
+        <p class="product-sub">生活助理 Bop</p>
+        <p class="product-lead">把食記傳給 Bop，說一句「第二家好想去」，就能把那家店存進清單。週末約吃飯時，可以挑幾家店交給 Bop 比較，從對話裡追蹤進度、收比較表。</p>
+        <p>我設計收藏、交辦和收件流程，與 AI 程式代理一起開發。介面用 JavaScript，後端用 Python、FastAPI 處理工單，店家和造訪紀錄則存進 PostgreSQL。</p>
+        <div class="product-links"><a href="#weekly">收藏與交辦 ↓</a><a href="#delivery">交付驗收 ↓</a><a href="#receipts">收件匣效能 ↓</a></div>
+        <div class="product-links minor"><a href="https://knoome.app/">Bop 邀請試用 ↗</a><a href="#village">逛一吋里</a><a href="#games">溜搭與遊戲</a></div>
+      </div>
+      <div data-track-only="creative" hidden>
+        <p class="product-sub">溜搭與一吋里</p>
+        <p class="product-lead">「溜搭」把隨手能玩一局的小遊戲放在一起。最上面留給一吋里。今天走到哪裡，下次還能接著逛，看看鄰居在街角添了什麼。</p>
+        <p>我用 Three.js 做一吋里的微縮街景，和 AI 程式代理一起開發。玩家無須同時上線。有人把喝完的外帶杯倒扣在桌邊，下一位路過的人就多了一張椅子。</p>
+        <div class="product-links"><a href="#games">看溜搭 ↓</a><a href="#village">一吋里 ↓</a><a href="#play">八款遊戲試玩 ↓</a><a href="#board">多人連線 ↓</a></div>
+      </div>
+    </div>
+    <div class="k-spread assistant-views" id="bop">
+      <div data-track-only="engineering"><div class="k-steps" role="group" aria-label="選擇收藏畫面" hidden><button type="button" aria-pressed="true">第一次存</button><button type="button" aria-pressed="false">又看到</button><button type="button" aria-pressed="false">吃過了</button><button type="button" aria-pressed="false">看清單</button></div>
+      <figure class="k-phone">
+      <a href="step-1-saved.jpg" class="magnify"><img width="780" height="1688" src="step-1-saved.jpg" alt="使用者傳來拉麵貼文，Bop 存下麵屋小雀的想去卡"></a>
+      <figcaption><span id="phone-note" aria-live="polite">產品示例 · 第一次收藏</span>　<a href="step-1-saved.jpg" class="magnify">放大</a></figcaption>
+    </figure></div>
+      <div data-track-only="creative" hidden>
+        <figure class="k-phone"><a class="magnify" href="liuda-1.png"><img src="liuda-1.png" width="780" height="1688" alt="溜搭首頁，一吋里固定在遊戲清單上方" loading="lazy"></a><figcaption>溜搭首頁　<a class="magnify" href="liuda-1.png">放大</a></figcaption></figure>
+      </div>
+    </div>
+  </header>
 </div>
 <div class="k-layout">
 <aside class="k-side">
@@ -55,29 +74,18 @@
 <section id="weekly" class="chapter" aria-labelledby="weekly-title">
   <div class="k-tag">knoome　/　生活助理 Bop</div>
   <h2 id="weekly-title">從「第二家好想去」到週末選餐廳</h2>
-  <div class="k-spread" id="bop">
-    <div class="k-text">
-      <p>把朋友介紹兩家餐廳的貼文轉給生活助理 Bop，補上一句「第二家好想去」。如果看到店名就全加進清單，過幾天再翻，連自己都不記得第一家為什麼在裡面。</p>
-      <p>我把「存下這篇」和「想去這家」分開。收藏裡能找回原文和兩間店，只有第二家會多一張想去卡，卡上還能查到誰推薦的。</p>
-      <a href="#assignment" class="read">直接比較收藏和代理收到的工單 ↓</a>
-      <h3>同一家店，隔幾天又看到了</h3>
-      <p>拿產品裡的「麵屋小雀」來看。第一次傳貼文時先記店名，再碰到這家店就能接著補營業時間。吃過以後，卡片會記下這一趟。</p>
-      <div class="k-steps" role="group" aria-label="選擇收藏畫面" hidden><button type="button" aria-pressed="true">第一次存</button><button type="button" aria-pressed="false">又看到</button><button type="button" aria-pressed="false">吃過了</button><button type="button" aria-pressed="false">看清單</button></div>
-    </div>
-    <figure class="k-phone">
-      <a href="step-1-saved.jpg" class="magnify"><img width="780" height="1688" src="step-1-saved.jpg" alt="使用者傳來拉麵貼文，Bop 存下麵屋小雀的想去卡"></a>
-      <figcaption><span id="phone-note" aria-live="polite">產品示例 · 第一次收藏</span>　<a href="step-1-saved.jpg" class="magnify">放大</a></figcaption>
-    </figure>
-  </div>
-  <h3>週末，把挑餐廳的事交給代理</h3>
-  <p>每週都要挑店，代理得知道上回推薦過什麼。至於我在店名旁邊寫的私人備註，挑店用不到，所以送出工單時只挑需要的欄位。</p>
+<p>一篇貼文提到兩家店，使用者只說「第二家好想去」。Bop 把文章和文中提到的兩家店都存下來，只替第二家建立「想去」卡。下次遇到同一家店，可以補上營業時間，卡片也能連回最初的推薦。</p>
+  <p>後端分開保存原文、店家卡和造訪紀錄。使用者確認「去過」才新增一次造訪，重複按同一張確認卡也只記一次。</p>
+  <h3>把週末選餐廳的事交給 Bop</h3>
+  <p>約吃飯前，可以請 Bop 比較幾家店週六的營業時間和素食選項。交辦卡留在對話裡，能追蹤進度，收到比較表後還能接著補條件。</p>
+  <p>如果每週都想換一家，工單該留下什麼？下面用週期委託的設計示例，對照收藏和代理實際需要的資料。這裡驗證的是工單內容，沒有測試每週定時送達。</p>
 <figure class="lab" id="assignment" hidden>
   <div class="lab-head"><b>這週末吃什麼？</b><span>週期委託示意</span></div>
   <div class="options" role="group" aria-label="這週末吃什麼？"><button type="button" aria-pressed="true">我的收藏</button><button type="button" aria-pressed="false">代理收到的工單</button><button type="button" aria-pressed="false">下週接著做</button></div>
   <dl class="rows"></dl>
   <p class="explain" role="status" aria-atomic="true"></p>
 </figure>
-  <p>每次委託可以帶回一份更新後的清單，分開記「推薦過」和「去過」。這週沒有新結果，代理也能安靜結案，收件匣不會多出一封空白通知。</p>
+  <p>在這組測試裡，下一張工單會帶上次推薦的店，私人備註仍留在收藏裡。當週沒有新結果，收件匣就不多一封空白通知。</p>
 <details class="evidence"><summary>工單實際帶了什麼？</summary><div class="detail"><p>店家資料只傳識別碼、名稱、地區、收藏日期和連結。週期工單另帶上次的狀態，代理透過 MCP 讀工單，完成後用 <code>next_state</code> 交回新狀態。只有週期工單能用 <code>quiet</code> 靜默結案。</p><p>收藏測試固定模型回覆，核對兩家店都連到原文、只有第二家建卡。另一組工單測試核對私人備註被排除，以及靜默結案後收件數沒有增加。</p></div></details>
 </section>
 <section id="claims" class="chapter" aria-labelledby="claims-title">
@@ -96,8 +104,8 @@
 </section>
 <section id="delivery" class="chapter" aria-labelledby="delivery-title">
   <div class="k-tag">knoome　/　委託與交付</div>
-  <h2 id="delivery-title">比較頁到了，Excel 呢？</h2>
-  <p>使用者透過生活助理 Bop 交辦工作，請代理把幾個方案整理成一頁，再附上能自己改的試算表。比較頁先送到了，委託人可以先看。至於這筆工作能不能結案，得回頭看交辦時列了哪些東西。</p>
+  <h2 id="delivery-title">交辦的兩份檔案，收到一份也能先看</h2>
+  <p>在後端測試裡，一筆委託指定要一頁比較表和一份 Excel。代理交回網頁就回報完成，收件匣仍標示「部分交付」。委託人可以先看網頁，也知道還缺哪一份檔案。</p>
 <figure class="lab" id="handover" hidden>
   <div class="lab-head"><b>這次要交兩份</b><span>委託情境示意</span></div>
   <div class="options" role="group" aria-label="選擇交付情境">
@@ -117,7 +125,7 @@
 </section>
 <section id="receipts" class="chapter" aria-labelledby="receipts-title">
   <div class="k-tag">knoome　/　收件匣與分頁</div>
-  <h2 id="receipts-title">只看前三封，為什麼讀了 88 封？</h2>
+  <h2 id="receipts-title">收件匣先顯示最新三封</h2>
   <p>在生活助理 Bop 裡，打開「我的」頁面有時得等兩秒。前端同時發出七個請求，六個在 0.35 秒內就回來了。剩下那個是為了顯示一則生日提醒，順便把「今天」的收件匣也讀了一遍。</p>
   <p>生日提醒改到背景載入，主畫面就能先顯示。再往後端查，「今天」只要最新三封，舊版卻把 88 封原文都打開了。</p>
 <figure class="lab mail-lab" id="mail" hidden>
@@ -148,6 +156,9 @@
     <div class="linkrow"><a href="#village">一吋里的設計 ↓</a><a href="#play">公開試玩 ↓</a><a href="../../game-dev/index.html" data-track-only="creative" hidden>遊戲開發與技術美術 →</a></div>
   </div>
   <p>「溜搭」是 knoome 的遊戲首頁。最上面的一吋里記著你上次走到哪裡，往下滑可以挑 11 款遊戲。沒想好要玩什麼，按「隨便去一個」就能直接進場。</p>
+  <details id="game-library" class="product-drawer" open>
+    <summary>看溜搭首頁、一吋里和八款遊戲實機畫面</summary>
+
   <div class="hub-scenes" role="group" aria-label="溜搭首頁實機畫面，由上往下依序排列">
     <figure>
       <a href="liuda-1.png" class="magnify" aria-label="放大溜搭首頁上段"><img src="liuda-1.png" width="780" height="1688" alt="一吋里顯示上次走到家門口。下方是隨便去一個、玻璃植物園、樹下棋桌、翻牌屋和暮色海岬燈塔。" loading="lazy"></a>
@@ -169,8 +180,11 @@
     <h3>《一吋里》</h3>
     <div class="linkrow"><a id="village-link" href="https://knoome.app/village/">進一吋里 ↗</a></div>
   </div>
-  <p>我把台灣的廟埕和小吃攤做成一條微縮老街。街上留了一塊空地，讓沒碰過面的玩家也能一起搭個歇腳的地方。</p>
+  <p>平常，只有自己看得到 Bop 存下的口袋名單。我想試試看，如果來串門子的朋友可以在家門口翻到幾家推薦的店，會是什麼樣子。</p>
+  <p>在一吋里的本機開發版，可以從「我的」挑幾家店，按「擺到門口」。鄰居只能看到這份清單，其他收藏仍留在自己手裡。</p>
+  <details class="evidence"><summary>收攤後，之前傳給朋友的連結還能看嗎？</summary><div class="detail"><p>收攤只會撤掉門口的展示。要讓之前傳出的連結失效，還要在分享設定撤銷連結。清單展示仍在開發中，下圖是街景。</p></div></details>
   <a class="village-view" href="https://knoome.app/village/"><img src="village.jpg" width="1200" height="630" loading="lazy" alt="進一吋里，從月下的福德祠和廟埕攤販開始逛"></a>
+  <p>用 Three.js 做這條老街時，我在廟埕旁留了一塊空地。沒見過面的玩家也能一起搭個歇腳的地方。</p>
   <div class="k-spread lot-spread">
     <div class="k-text">
       <h3>「空地缺能坐的。喝完的杯子不要丟。」</h3>
@@ -266,6 +280,7 @@
       </li>
     </ul>
   </div>
+  </details>
 </section>
 <section id="board" class="chapter" aria-labelledby="board-title">
   <div class="k-tag">knoome　/　好友五子棋</div>
