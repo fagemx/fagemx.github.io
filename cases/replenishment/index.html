@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>補貨複核台 · 採購與交班 ｜ Kai Chen</title>
+<meta name="description" content="同一批貨晚一週，買手得追貨，還是該重看訂購量？切換促銷後的買氣，再看採購和主管怎麼交班。個人產品原型，使用模擬資料。">
+<meta property="og:title" content="補貨複核台 · 哪一批貨，今天就得追？ ｜ Kai Chen">
+<meta property="og:description" content="切換促銷後的銷量，看同一批延誤的貨會怎麼影響買手的決定。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fagemx.github.io/assets/share/replenishment.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="補貨複核台，原訂的貨晚一週，新訂的貨趕得上嗎？">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../assets/kc.svg">
+<link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
+<link rel="stylesheet" href="../../assets/products.css">
+<link rel="stylesheet" href="orders.css">
+<script defer src="../../assets/site.js?v=kai-v16"></script>
+<script defer src="../../assets/products.js"></script>
+<script defer src="orders.js"></script>
+</head>
+<body data-view="replenishment" data-root="../../">
+<header class="head"><div class="wrap">
+  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
+  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+</div></header>
+<main class="wrap story orders" id="top">
+<div class="product-page">
+  <a class="return" data-return="#cases" href="../../index.html#cases">← 回到作品集</a>
+  <header class="product-hero">
+    <div class="product-copy">
+      <p class="product-tag">電商採購　／　個人原型 · 模擬資料</p>
+      <h1>補貨複核台</h1>
+      <p class="product-sub">哪一批貨，今天就得追？</p>
+      <p class="product-lead">促銷剛結束，供應商說有批貨要晚一週。買手手上還有一張補貨單沒送出。現在多訂幾箱，來得及嗎？</p>
+      <p>這套工具讓採購挑出要先查的單，比較現貨能撐多久，再把要追的事交給下一班。</p>
+      <p class="product-stack">我選定複核與交班的情境，委託 AI 程式代理開發、測試。</p>
+      <div class="product-links"><a href="#desk">看買手的工作台 ↓</a><a href="#handoff">看主管怎麼接手 ↓</a></div>
+    </div>
+    <div class="scene" id="delivery">
+      <div class="scene-head"><span>交期延後一週</span><span>情境演示</span></div>
+      <p class="situation">原訂 12 月 4 日上架的貨延到 11 日。今天加訂的貨，最快 6 日能賣。</p>
+      <div class="demand" role="group" aria-label="切換促銷結束後的銷量" hidden>
+        <button type="button" aria-pressed="true" data-choice="hot">繼續熱賣</button>
+        <button type="button" aria-pressed="false" data-choice="normal">回到平常銷量</button>
+      </div>
+      <svg class="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+        <defs>
+          <g id="box" stroke="#153e37" stroke-width="1.2" stroke-linejoin="round">
+            <path d="M0 8 15 0 30 8 15 16Z" fill="#ffeaca"/>
+            <path d="M0 8 15 16V34L0 26Z" fill="#eeb579"/>
+            <path d="M15 16 30 8V26L15 34Z" fill="#c8905d"/>
+            <path d="M5 5 20 13 24 11 9 3Z" fill="#fff9df" stroke="none"/>
+            <path d="M20 13 24 11V17L20 19Z" fill="#f7d6a3" stroke="none"/>
+            <path d="M3 17 10 21V25L3 21Z" fill="#fff9df" stroke="none"/>
+          </g>
+          <g id="pallet" stroke="#88bbae" stroke-linejoin="round" stroke-width="1.1">
+            <path d="M8 47 58 22 108 47 58 73Z" fill="#28584e"/>
+            <path d="M8 47v6l50 26 50-26v-6L58 73Z" fill="#377568"/>
+            <path d="M18 42 68 68M28 37 78 63M38 32 88 58M48 27 98 53M58 73v6" fill="none"/>
+          </g>
+          <g id="stock"><use href="#box" x="43" y="7"/><use href="#box" x="26" y="16"/><use href="#box" x="60" y="16"/><use href="#box" x="43" y="25"/></g>
+          <g id="void" fill="none" stroke="#ffc797" stroke-width="2.2" stroke-linecap="round"><circle cx="58" cy="32" r="13" fill="#123e37"/><path d="M58 25v8m0 5v.2"/></g>
+        </defs>
+      </svg>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <ol class="days">
+          <li><span>12 月 4 日</span><svg viewBox="0 -16 116 98" aria-hidden="true"><use href="#pallet"/><use class="normal-only" href="#stock"/></svg><b data-label="first">現貨賣完</b></li>
+          <li class="middle"><span>12 月 5 日</span><svg viewBox="0 -16 116 98" aria-hidden="true"><use href="#pallet"/><use class="hot-only" href="#void"/><use class="normal-only" href="#box" x="43" y="25"/></svg><b data-label="second">缺貨一天</b></li>
+          <li><span>12 月 6 日</span><svg viewBox="0 -16 116 98" aria-hidden="true"><use href="#pallet"/><use href="#stock"/><use href="#box" x="43" y="-11"/><use href="#box" x="26" y="-2"/><use href="#box" x="60" y="-2"/><use href="#box" x="43" y="7"/></svg><b>新貨上架</b></li>
+        </ol>
+        <p class="decision">先問供應商能不能提前送一部分</p>
+        <p class="why">多訂幾箱，貨一樣要等到 6 日。眼前要補的是 5 日沒貨可賣的那一天。</p>
+      </div>
+      <noscript><p>若銷量回到平常，現貨足夠撐到新貨上架。這時可以先看新訂單會不會買太多。</p></noscript>
+      <p class="key">依原型試算重畫，箱子只表示有貨或缺貨。</p>
+    </div>
+  </header>
+
+  <section class="spread" id="desk" aria-labelledby="desk-title">
+    <div>
+      <p class="product-tag">買手的工作台</p>
+      <h2 id="desk-title">先挑要查的單</h2>
+      <p>如果每筆建議都要採購重算一次，反而多了一道手續。打開工作台，就能分開看哪些單缺資料、哪些值得重看，哪些照例處理就好。</p>
+      <p>像是只知道貨已經出發，卻不知道哪天能上架，買手就先請人補日期。日期齊了，才有辦法看兩批貨之間會不會斷貨。</p>
+      <p>上面這筆補貨單有個限制，下單後不能取消。買手可以先試著調整交期，比較熱賣和平常兩種情況。試算不會改到原來的提案。</p>
+    </div>
+    <div class="product-views" data-views="買手工作台實機畫面">
+      <figure data-view-name="提案清單">
+        <a class="product-shot" href="buyer.png" aria-label="放大提案清單"><img src="buyer.png" width="1280" height="800" alt="工作台左側顯示待補資料、建議複核和例行三組，右側是原交期下的補貨建議。"></a>
+        <figcaption>原型畫面 · 左邊是買手的清單，右邊是同一張單在兩種銷量下的結果。</figcaption>
+      </figure>
+      <figure data-view-name="試改交期">
+        <a class="product-shot" href="delay.png" aria-label="放大晚一週的試算"><img src="delay.png" width="1280" height="800" loading="lazy" alt="開啟在途晚七天。常態銷量下沒有缺口，近期銷量延續則第 4 天缺 12 件。"></a>
+        <figcaption>勾選「在途晚 7 天」。如果促銷期間的買氣延續，第一個缺貨日會出現在新貨上架前一天。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="spread exchange" id="handoff" aria-labelledby="handoff-title">
+    <div>
+      <p class="product-tag">交班紀錄</p>
+      <h2 id="handoff-title">交期改了，上一班確認的是哪一天？</h2>
+      <p>買手交班時只提醒同事留意銷量和到貨情況。主管把這筆退了回去，請他寫清楚查過沒有、哪天能賣。</p>
+      <p>買手補上 12 月 4 日，主管確認收到。下一版資料卻把日期改成了 11 日。接班的人看得到這次改了什麼，也查得到上次確認用的日期。</p>
+      <p>主管確認的是已收到交班資訊。交期變了，舊紀錄仍保留，新版要重新複核。下單由採購另行處理。</p>
+    </div>
+    <div class="phones">
+      <figure data-view-name="主管退回補件">
+        <a class="product-shot" href="return.png" aria-label="放大主管退回前的畫面"><img src="return.png" loading="lazy" width="390" height="844" alt="主管準備退回，請買手補上可以開賣的日期和核對情況。"></a>
+        <figcaption>主管要求補上日期</figcaption>
+      </figure>
+      <figure data-view-name="主管回覆買手">
+        <a class="product-shot" href="review.png" aria-label="放大補件後的畫面"><img src="review.png" loading="lazy" width="390" height="844" alt="買手已補上十二月四日，主管準備回覆，交由下一班追蹤。"></a>
+        <figcaption>買手補上核對結果</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="spread outlook" id="field" aria-labelledby="next-title">
+    <div>
+      <p class="product-tag">試用規劃</p>
+      <h2 id="next-title">哪種提醒，買手會直接略過？</h2>
+    </div>
+    <div>
+      <p>我想請採購挑兩筆同樣延遲的單。一筆讓他當天就打給供應商，另一筆他卻願意等。先聽他指出差別，再看複核台有沒有把那個關鍵放在眼前。</p>
+      <p>接著用相近的提案，讓買手分別用原有表格和複核台交班。先看有沒有漏掉急單、接班人能否說出要追什麼，再比較花了多久。</p>
+      <p>如果大家在原表上就能判斷，只是常等不到交期回覆，我會把追蹤日期的功能放回原表，省下多開一套工具的麻煩。</p>
+      <details>
+        <summary>換一家電商，哪些地方需要調整？</summary>
+        <p>有的團隊收到貨就能賣，有的還要等倉庫驗收。先和團隊確認「可售日」從哪裡來，再談共用功能。比較供貨空檔、留下複核理由可以共用，何時提醒誰、誰能確認交班，得按各家的採購流程決定。</p>
+      </details>
+      <p class="screen-note">目前以模擬資料在本機操作，問答採用預先寫好的回覆。尚未訪談或邀請採購人員試用，沒有實際下單。</p>
+    </div>
+  </section>
+  <div class="next"><a href="../../index.html#cases" data-return="#cases">← 回到作品集</a><a href="../pgs-mis/index.html#count">延伸閱讀　廣告團隊的交件與成本管理 →</a></div>
+</div>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
+  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
+</div></footer>
+<dialog id="product-zoom" aria-label="檢視產品畫面">
+  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
+  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+</dialog>
+</body>
+</html>

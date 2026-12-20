@@ -1,0 +1,67 @@
+.orders.wrap {max-width:1240px}
+.orders .product-page h1 {font:700 clamp(44px,4.9vw,72px)/1.22 "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:-.04em}
+.orders .product-hero {grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:clamp(28px,4vw,65px)}
+.orders .product-page .product-stack {margin-top:16px}
+.orders .product-page .product-sub {margin-bottom:12px}
+.orders .scene {background:#123e37;color:#fffdf4;padding:clamp(22px,2.7vw,44px);position:relative}
+.scene .symbols {position:absolute}
+.scene-head {display:flex;justify-content:space-between;align-items:baseline;color:#a4daca;font-size:14px;letter-spacing:.04em}
+.scene-head span:first-child {font-weight:650;letter-spacing:.01em}
+.scene .situation {margin-top:9px;font-size:clamp(17px,1.42vw,21px);line-height:1.68}
+.demand {display:flex;align-items:center;gap:0;margin:20px 0 25px;width:max-content;max-width:100%;border:1px solid #83b8a6}
+.demand button {border:0;background:transparent;min-height:44px;padding:7px 19px;color:#fffdf4;line-height:1.4;font-size:16px}
+.demand button[aria-pressed="true"] {background:#c0efda;color:#083b31;font-weight:700}
+.demand button[aria-pressed="false"]:hover {background:#24594d}
+.demand button:focus-visible {outline:3px solid #ffd59e;outline-offset:3px}
+.days {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.days li {position:relative;display:grid;justify-items:center;gap:4px;font-size:16px}
+.days li+li {border-left:1px solid #38645a}
+.days li span {font-size:14px;font-variant-numeric:tabular-nums;color:#d3e5df}
+.days svg {max-width:119px;width:88%;display:block}
+.days b {font-size:16px;color:#dbf6e8}
+.scene:not([data-current="normal"]) .middle b {color:#ffd19b}
+.scene:not([data-current="normal"]) .normal-only,.scene[data-current="normal"] .hot-only {display:none}
+.result {min-height:0}
+.scene .decision {border-top:1px solid #50776d;margin-top:23px;padding-top:19px;font-size:clamp(19px,1.64vw,24px);line-height:1.45;font-weight:680;letter-spacing:-.01em}
+.scene .why {font-size:16px;line-height:1.75;margin-top:7px;color:#edf9f0;min-height:3.5em}
+.scene .key {margin-top:10px;color:#b1cfc6;font-size:13px;line-height:1.6}
+.orders .spread {display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);align-items:center;gap:var(--spread);margin:0;border-top:1px solid var(--rule);padding-block:var(--chapter-gap)}
+.orders .spread h2 {margin-top:10px}
+.orders .product-shot img {aspect-ratio:auto}
+.orders .product-views figcaption {min-height:0}
+.orders .exchange {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.orders .exchange>div:first-child {order:1}
+.phones {display:flex;align-items:start;gap:clamp(12px,2vw,26px);justify-content:center}
+.phones figure {width:min(43%,214px)}
+.phones figcaption {text-align:center;font-size:14px}
+.orders .outlook {align-items:start;padding-bottom:12px}
+.outlook details {margin-top:21px;border-block:1px solid var(--rule);padding:14px 0}
+.outlook summary {font-weight:630;color:var(--green)}
+.outlook details p {margin-top:10px}
+.orders .outlook .screen-note {margin-top:20px}
+.orders .next {border-top:1px solid var(--rule);padding-top:24px;margin-top:40px}
+@media(min-width:801px) and (max-width:1040px){
+  .orders .product-page {font-size:16px}
+  .orders .scene .why {min-height:5.25em}
+}
+@media(max-width:800px){
+  .orders .product-hero,.orders .spread {grid-template-columns:minmax(0,1fr);gap:22px;max-width:650px;margin-inline:auto}
+  .orders .exchange>div:first-child {order:0}
+  .orders .outlook {gap:0}
+  .orders .spread h2 {font-size:25px}
+  .orders .product-copy .product-lead {font-size:18px}
+  .orders .scene {padding:24px}
+  .orders .phones figure {width:min(47%,214px)}
+}
+@media(max-width:540px){
+  .orders .scene {margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
+  .orders .demand {width:100%}
+  .orders .demand button {flex:1;padding:9px 2px;font-size:15px}
+  .orders .days b {font-size:14px}
+  .orders .scene .why {min-height:5.25em}
+  .orders .scene .decision {min-height:4.1em;display:flex;align-items:center}
+  .orders .scene .key {font-size:12px}
+  .orders .product-links {font-size:15px}
+  .phones figcaption {font-size:13px}
+}
+@media print{.orders .scene{print-color-adjust:exact;-webkit-print-color-adjust:exact}.orders .spread,.scene{break-inside:avoid}}

@@ -4,8 +4,8 @@ Static HTML for GitHub Pages. Open `index.html` directly or serve the repository
 
 | Route | Positioning | Priority Showcase |
 | --- | --- | --- |
-| `/` | AI Application Engineer | AdFactory (featured), AD Growth, Character Runtime, knoome, SentinelOps |
-| `/fde/` | Enterprise AI & FDE | AD Growth (featured), knoome, ZeroField |
+| `/` | AI Application Engineer | AdFactory (featured), AD Growth, Character Runtime, 補貨複核台, knoome, SentinelOps |
+| `/fde/` | Enterprise AI & FDE | AD Growth (featured), 補貨複核台, knoome, ZeroField |
 | `/rd/` | AI Engineering, Eval & RAG | Character memory and LoRA, SentinelOps, knoome, inference workbench, Arch Skill |
 | `/fullstack/` | Backend & Full-Stack | Department tools (AD Growth, 片場工作檯 and AdFactory), personal Studio Hub prototype, knoome and Okou |
 | `/creative/` | Creative Technologist | Channel Studio (two London openings), AdFactory, 片場工作檯 (direction and shot reuse), Short-drama editing |
@@ -19,6 +19,7 @@ Navigation is grouped by audience. 企業工程 includes AI 應用, FDE, AI 研�
 Shared projects keep a single case URL. Use the via query parameter on incoming links to preserve the selected menu and return path, with a deterministic fallback based on the linked case or knoome chapter. A previous tab visit never chooses the return path. The 片場工作檯 links go to #race or #retake. The knoome introduction follows the selected group and all six chapters remain accessible.
 
 Project case pages
+- `cases/replenishment/` — Buyer review and handoff. The interactive timeline illustrates two demand scenarios for a delayed shipment in a local prototype. Use #desk for buyer screens, #handoff for the supervisor example and #field for the planned user study. All records are synthetic. Neither a live purchase nor a user trial took place.
 - `cases/arch/` — Arch Skill review notes. The independent delivery prototype (#delivery) and synthetic workbench test (#workbench) cover an early revision. The offline deployment review (#decision) records a rejected finding. The video order (#retry) is a public exercise. Keep these four destinations stable for shared links and use ?via= for role-specific return paths.
 - cases/artbench/ — The FDE dashboard and this editing workspace are different views of departmental work. Full-stack focuses on draft saving, guarded prompt updates and a concurrent edit test. Creative links to #retake for direction and partial storyboard regeneration. The three UI captures contain a fictional story and a fixed response. Check interface clearance before publishing.
 - cases/adfactory/ — Ad production, shot reuse and review markers. The screenshots show real UI components with personal footage and simulated project data. The five-clip production example is separately reconstructed. Check permission for the interface before publishing.
