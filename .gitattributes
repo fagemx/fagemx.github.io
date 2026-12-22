@@ -1,0 +1,2 @@
+# The trial page checks its data byte for byte, so git must not rewrite line endings here.
+cases/replenishment/try/** -text

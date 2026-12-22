@@ -15,4 +15,13 @@
   }
   buttons.forEach(button => button.addEventListener('click', () => select(button)));
   group.hidden = false;
+  // Keep the way back to the entry this reader came from.
+  const via = new URLSearchParams(location.search).get('via');
+  if (['home', 'fde', 'en'].includes(via)) {
+    for (const link of document.querySelectorAll('[data-try]')) {
+      const url = new URL(link.href);
+      url.searchParams.set('via', via);
+      link.href = url.href;
+    }
+  }
 })();
