@@ -81,7 +81,7 @@
       link.href = path(entry === 'home' ? '' : entry) + link.dataset.return;
     });
     if (entry === 'en') {
-      const labels = {'#cases':'Studio tools', '#catalog':'Projects', '#notes':'Open source', '#contact':'Contact'};
+      const labels = {'#cases':'Selected work', '#catalog':'Projects', '#notes':'Open source', '#contact':'Contact'};
       document.querySelectorAll('.head nav [data-return]').forEach(link => {
         if (labels[link.dataset.return]) link.textContent = labels[link.dataset.return];
       });
