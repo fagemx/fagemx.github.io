@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="補貨複核台，原訂的貨晚一週，新訂的貨趕得上嗎？">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../assets/kc.svg">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-v16">
+<link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
 <link rel="stylesheet" href="../../assets/products.css">
 <link rel="stylesheet" href="orders.css">
 <script defer src="../../assets/site.js?v=kai-v16"></script>
@@ -31,16 +31,33 @@
 <main class="wrap story orders" id="top">
 <div class="product-page">
   <a class="return" data-return="#cases" href="../../index.html#cases">← 回到作品集</a>
-  <header class="product-hero">
-    <div class="product-copy">
-      <p class="product-tag">電商採購　／　個人原型 · 模擬資料</p>
+  <header class="case-top">
+    <div class="case-name">
+      <p class="product-tag">電商採購　／　個人原型</p>
       <h1>補貨複核台</h1>
       <p class="product-sub">哪一批貨，今天就得追？</p>
-      <p class="product-lead">促銷剛結束，供應商說有批貨要晚一週。買手手上還有一張補貨單沒送出。現在多訂幾箱，來得及嗎？</p>
-      <p>這套工具讓採購挑出要先查的單，比較現貨能撐多久，再把要追的事交給下一班。</p>
-      <p class="product-stack">我選定複核與交班的情境，委託 AI 程式代理開發、測試。</p>
-      <div class="product-links"><a href="try/index.html" data-try>試做一筆補貨</a><a href="try/index.html?lang=en" data-try hreflang="en" lang="en">English</a><a href="#desk">看買手的工作台 ↓</a><a href="#handoff">看主管怎麼接手 ↓</a></div>
-      <p class="screen-note">這一頁的情境使用模擬資料。試做版的成交量改用英國網店的歷史交易，採購條件另外模擬，不會下單。</p>
+    </div>
+    <div class="case-go"><a class="go" href="try/index.html" data-try>試做一筆補貨</a><a class="go plain" href="try/index.html?lang=en" data-try hreflang="en" lang="en">Try it in English</a><p>不用登入，不會下單</p></div>
+    <figure class="case-shot">
+      <a href="try/index.html" data-try aria-label="打開可以操作的工作表"><img src="worksheet.webp" width="2000" height="1288" fetchpriority="high" alt="補貨工作表列出兒童碗、兒童杯和門把掛牌，每列有核對事項、十四天庫存、首缺日與試量欄，下方是選中商品的庫存走勢和供應商來信。"></a>
+      <figcaption>實際介面。成交量是英國網店 2011 年的歷史交易，供應商與庫存為模擬。</figcaption>
+    </figure>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>促銷剛結束，供應商說有批貨要晚一週。買手手上還有一張補貨單沒送出。現在多訂幾箱，來得及嗎？</dd></div>
+      <div><dt>做法</dt><dd>讓採購挑出要先查的單，比較現貨能撐多久，再把要追的事交給下一班。試算只留在買手那邊，主管收到的是原案。</dd></div>
+      <div><dt>參考依據</dt><dd>欄位和密度對照過 RestockPro、Prediko、SoStocked、Netstock、SourceDay、Dynamics 365 與鼎新 A1 的公開畫面。</dd></div>
+      <div><dt>我的角色</dt><dd>我選定複核與交班的情境，委託 AI 程式代理開發、測試。</dd></div>
+      <div><dt>目前狀態</dt><dd>個人原型。還沒有採購人員試用，也沒有真實訂單。</dd></div>
+    </dl>
+  </header>
+
+  <section class="spread story-scene" aria-labelledby="scene-title">
+    <div>
+      <p class="product-tag">同一批貨晚一週</p>
+      <h2 id="scene-title">多訂幾箱，為什麼還是會缺？</h2>
+      <p>加訂的貨要等交期，補不到新貨上架前的那一天。買氣回到平常時，問題又變成會不會買太多。切換看看，買手該做的事不一樣。</p>
+      <p class="screen-note">這一段和下面的截圖是原本的情境，使用模擬資料。</p>
+      <div class="product-links"><a href="#desk">看買手的工作台 ↓</a><a href="#handoff">看主管怎麼接手 ↓</a></div>
     </div>
     <div class="scene" id="delivery">
       <div class="scene-head"><span>交期延後一週</span><span>情境演示</span></div>
@@ -80,7 +97,7 @@
       <noscript><p>若銷量回到平常，現貨足夠撐到新貨上架。這時可以先看新訂單會不會買太多。</p></noscript>
       <p class="key">依原型試算重畫，箱子只表示有貨或缺貨。</p>
     </div>
-  </header>
+  </section>
 
   <section class="spread" id="desk" aria-labelledby="desk-title">
     <div>

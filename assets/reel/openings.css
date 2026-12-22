@@ -1,6 +1,4 @@
 /* A viewing room for the two starts of a single film. */
-[data-view="creative"] .mast{padding-block:clamp(28px,3.2vw,54px)}
-[data-view="creative"] .mast h1{font-size:clamp(60px,7.4vw,114px)}
 .cut-feature{
   --gold:#efcb83;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);
   column-gap:6%;align-items:center;background:#14221f;color:#fcfaf1;
@@ -42,11 +40,11 @@
 .reel-more .reel{gap:clamp(9px,1.1vw,17px)}
 .story .film-pair{margin:28px auto 24px;max-width:min(100%,calc(67dvh + 26px))}
 .story .film-pair .film-note{margin:0}
-.story .film-heading{font-size:17px;color:var(--green)}
+.story .film-heading{font-size:17px;color:var(--accent)}
 .story .film-line{font-size:16px;line-height:1.7;margin-top:9px;color:var(--ink)}
 .story .edit-strip{margin:24px 0;background:var(--soft);padding:22px}
 .edit-strip ol{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,69fr) minmax(0,51fr) minmax(0,75fr);gap:4px}
-.edit-strip li{display:flex;flex-direction:column;padding:12px 6px;background:var(--tint);color:var(--green);text-align:center}
+.edit-strip li{display:flex;flex-direction:column;padding:12px 6px;background:var(--tint);color:var(--accent);text-align:center}
 .edit-strip li:last-child{background:var(--surface);color:var(--ink)}
 .edit-strip li span{font-size:14px;font-variant-numeric:tabular-nums}
 .edit-strip li b{margin-block:4px}
@@ -73,7 +71,6 @@
  .cut-feature .film-heading{font-size:16px}
 }
 @media(max-width:800px){
- [data-view="creative"] .mast{padding-block:24px;gap:12px}
  .reel-more .still{width:clamp(152px,38vw,232px)}
 }
 @media(max-width:560px){

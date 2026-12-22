@@ -1,6 +1,6 @@
 .mail-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,48px);background:var(--surface);padding:clamp(15px,2.6vw,28px)}
 .mail-old{--active:var(--amber)}
-.mail-new{--active:var(--green)}
+.mail-new{--active:var(--accent)}
 .mail-label{color:var(--muted);font-size:15px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .mail-label b{font-size:24px;color:var(--active);font-variant-numeric:tabular-nums;line-height:1.35}
 .letters{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(3px,0.67vw,7px);margin-top:16px}
@@ -8,14 +8,14 @@
 .letters svg.opened{color:var(--active)}
 .mail-board.small .letters{grid-template-columns:repeat(4,minmax(0,1fr));max-width:188px}
 .mail-controls{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0;font-size:15px;gap:6px}
-.mail-controls button{background:var(--surface);color:var(--green);border:none;padding:8px 14px;min-height:44px;font-weight:600}
+.mail-controls button{background:var(--surface);color:var(--accent);border:none;padding:8px 14px;min-height:44px;font-weight:600}
 .mail-controls button:disabled{color:var(--muted);opacity:.6;cursor:default}
 .mail-controls button:enabled:hover{text-decoration:underline}
 .mail-controls span{font-variant-numeric:tabular-nums;text-align:center}
 .manifest{display:grid;grid-template-columns:1fr 1fr;gap:3px}
 .manifest>div{background:var(--surface);padding:14px 18px}
 .manifest dt{color:var(--muted);font-size:15px}
-.manifest dd{font-weight:650;font-size:19px;color:var(--green)}
+.manifest dd{font-weight:650;font-size:19px;color:var(--accent)}
 .manifest dd.wait{color:var(--amber)}
 @media(max-width:590px){
  .mail-board{gap:18px;grid-template-columns:1fr}
@@ -36,7 +36,7 @@
 .k-title{display:flex;gap:clamp(16px,2vw,28px);align-items:center}
 .k-title img{width:clamp(86px,9.6vw,136px)}
 .k-title h1{font:700 clamp(48px,5vw,74px)/1.04 Arial,sans-serif;letter-spacing:-.065em}
-.k-title p{font-weight:550;color:var(--green);line-height:1.6;margin-top:7px}
+.k-title p{font-weight:550;color:var(--accent);line-height:1.6;margin-top:7px}
 .k-info .lede{margin:0}
 .k-info .byline,.k-info .linkrow{margin-top:14px}
 .k-layout{grid-template-columns:minmax(174px,1fr) minmax(0,810px);gap:var(--gap);border-top:1px solid var(--rule);padding-top:var(--edge)}
@@ -48,14 +48,14 @@
 #chapters{margin-top:20px}
 #chapters a{display:flex;gap:18px;align-items:center;font-size:16px;min-height:46px;color:var(--muted)}
 #chapters a span{font:13px/1.3 var(--mono);color:var(--muted)}
-#chapters a[aria-current]{color:var(--green);font-weight:700}
+#chapters a[aria-current]{color:var(--accent);font-weight:700}
 #chapters a[aria-current] span{color:inherit;font-weight:bold}
-.k-tools button{background:none;border:none;color:var(--green);padding:0;display:none;min-height:44px;font-size:15px}
+.k-tools button{background:none;border:none;color:var(--accent);padding:0;display:none;min-height:44px;font-size:15px}
 .k-tools button::after{content:"⌄";margin-left:7px;display:inline-block;translate:0 -2px}
 .k-tools button[aria-expanded="true"]::after{rotate:180deg;translate:0 3px}
 .k-story .chapter{margin:0;scroll-margin-top:12px}
 .k-story .chapter+.chapter{margin-top:var(--edge);padding-top:var(--edge);border-top:1px solid var(--rule);scroll-margin-top:calc(12px - var(--edge))}
-.k-tag,.game-stage{font-weight:600;color:var(--green);font-size:15px;line-height:1.6;margin-bottom:10px}
+.k-tag,.game-stage{font-weight:600;color:var(--accent);font-size:15px;line-height:1.6;margin-bottom:10px}
 .k-story h2{font-size:clamp(27px,2.68vw,38px);margin-bottom:25px;text-wrap:pretty}
 .k-story .k-try{margin-top:36px}
 #assignment{scroll-margin-top:72px}
@@ -63,7 +63,7 @@
 .k-story h3{font-size:clamp(20px,1.8vw,24px);margin:34px 0 12px;line-height:1.5}
 .k-story h3:first-child{margin-top:0}
 .k-story .chapter>p{max-width:43em}
-.k-story .evidence{margin-top:24px;border-block:1px solid var(--rule);color:var(--green)}
+.k-story .evidence{margin-top:24px;border-block:1px solid var(--rule);color:var(--accent)}
 .k-story .evidence summary{gap:18px}
 .k-story .evidence .detail{max-width:43em;color:var(--ink);margin:3px 0 22px}
 .evidence .detail p{font-size:16px}
@@ -74,7 +74,7 @@
 .k-phone figcaption{font-size:14px;text-align:center}
 .k-steps,.k-scenes{display:flex;align-items:stretch;gap:4px 17px;margin:18px 0 0;flex-wrap:wrap}
 .k-steps button,.k-scenes button{color:var(--muted);background:none;font-size:16px;min-height:43px;border:0;border-bottom:2px solid transparent;padding:3px 0;font-weight:500}
-.k-steps button[aria-pressed="true"],.k-scenes button[aria-pressed="true"]{font-weight:700;color:var(--green);border-color:currentColor}
+.k-steps button[aria-pressed="true"],.k-scenes button[aria-pressed="true"]{font-weight:700;color:var(--accent);border-color:currentColor}
 .k-steps button:hover,.k-scenes button:hover{color:var(--ink)}
 .k-story .lab{padding:clamp(18px,2.8vw,32px)}
 .k-story .lab .options{gap:6px}
@@ -84,9 +84,9 @@
 .rows div+div{border-top:1px solid var(--rule)}
 .rows dt{color:var(--muted);font-size:15px}
 .rows dd{font-weight:560;font-variant-numeric:tabular-nums}
-.rows dd.match{color:var(--green)}
+.rows dd.match{color:var(--accent)}
 .rows dd.notice{color:var(--amber)}
-.dialogue{display:block;padding:18px 12px;font-size:18px;font-weight:600;background:var(--tint);color:var(--green)}
+.dialogue{display:block;padding:18px 12px;font-size:18px;font-weight:600;background:var(--tint);color:var(--accent)}
 .boards{background:var(--surface);display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:18px 0 23px}
 .boards>div{display:grid;justify-items:center;gap:12px}
 .boards>div+div{border-left:1px solid var(--rule)}
@@ -180,22 +180,22 @@ html:has(#enlarge[open]){overflow:hidden}
 .lot-screen figcaption{text-align:center;font-size:14px}
 .lot-scenes{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
 .lot-scenes button,.copy-play{padding:4px 0;font-weight:550;background:none;border:0;color:var(--muted);min-height:44px;font-size:16px}
-.lot-scenes button[aria-pressed=true]{color:var(--green);border-bottom:2px solid currentColor;font-weight:700}
+.lot-scenes button[aria-pressed=true]{color:var(--accent);border-bottom:2px solid currentColor;font-weight:700}
 .lot-scenes button:hover,.copy-play:hover{color:var(--ink)}
 .k-subgame,.play-library{margin-top:clamp(40px,5vw,64px);scroll-margin-top:65px}
 .k-story .k-subgame>h3{margin-top:0;margin-bottom:20px}
 .k-subgame .play-spread h4{font-size:19px;margin:26px 0 10px}
 .play-library .play-head{margin-bottom:4px}
-.copy-play{color:var(--green);text-decoration:underline;text-underline-offset:.25em}
+.copy-play{color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
 .play-library .play-where,.play-library .play-status{font-size:15px;color:var(--muted)}
-.play-library .play-status{color:var(--green)}
+.play-library .play-status{color:var(--accent)}
 .play-library textarea{box-sizing:border-box;background:var(--surface);color:var(--ink);font:inherit;width:100%;padding:8px;border:1px solid var(--rule)}
 .play-grid{list-style:none;margin-top:22px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px}
 .play-grid a{text-decoration:none;display:block;color:var(--ink);line-height:1.55}
 .play-grid figure{margin:0}
 .play-grid .magnify{cursor:zoom-in}
 .play-grid img{aspect-ratio:780/1688;border-radius:9px}
-.play-grid img:hover{outline:2px solid var(--green);outline-offset:2px}
+.play-grid img:hover{outline:2px solid var(--accent);outline-offset:2px}
 .k-story .play-grid figcaption{margin:8px 0 0}
 .play-grid a.play-link{display:inline-block;padding:4px 0}
 #enlarge .modal-play{margin-right:auto;align-self:center;font-size:15px;padding:6px 10px}
@@ -204,7 +204,7 @@ html:has(#enlarge[open]){overflow:hidden}
 @media(max-height:520px){
  #enlarge:has(.modal-play:not([hidden])){min-width:min(94vw,310px)}
 }
-.play-grid b{font-size:16px;color:var(--green)}
+.play-grid b{font-size:16px;color:var(--accent)}
 .play-grid b::after{content:" ↗";font-size:14px;white-space:nowrap}
 .play-grid a:hover b{text-decoration:underline}
 .play-grid span{color:var(--muted);display:block;font-size:14px;line-height:1.55;text-wrap:pretty}

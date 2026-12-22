@@ -4,13 +4,13 @@ Static HTML for GitHub Pages. Open `index.html` directly or serve the repository
 
 | Route | Positioning | Priority Showcase |
 | --- | --- | --- |
-| `/` | AI Application Engineer | AdFactory (featured), AD Growth, Character Runtime, 補貨複核台, knoome, SentinelOps |
+| `/` | AI Application Engineer | AdFactory, 補貨複核台, AD Growth, knoome (lead covers), then Character Runtime, SentinelOps, Arch Skill |
 | `/fde/` | Enterprise AI & FDE | AD Growth (featured), 補貨複核台, knoome, ZeroField |
 | `/rd/` | AI Engineering, Eval & RAG | Character memory and LoRA, SentinelOps, knoome, inference workbench, Arch Skill |
 | `/fullstack/` | Backend & Full-Stack | Department tools (AD Growth, 片場工作檯 and AdFactory), personal Studio Hub prototype, knoome and Okou |
 | `/creative/` | Creative Technologist | Channel Studio (two London openings), AdFactory, 片場工作檯 (direction and shot reuse), Short-drama editing |
 | `/game-dev/` | 遊戲開發與技術美術 | 風之隘口 (折返線), 這棟樓不對勁, 借潮 · 早餐後的第一班潮 (Topple), 光網, knoome 溜搭 |
-| /en/ | English selection | AdFactory, AD Growth, studio-hub, SentinelOps, Character Runtime, LoRA validation, Arch Skill and Okou contributions |
+| /en/ | English selection | Replenishment review (English interface), AdFactory, AD Growth, studio-hub, SentinelOps, Character Runtime, LoRA validation, Arch Skill and Okou contributions |
 
 The game portfolio uses a pinned game index and five deep links (`#wind`, `#building`, `#topple`, `#lightnet`, `#knoome`). Four are development builds. The playable links go through knoome or straight to 一吋里. The creative route focuses on directing, editing and video production.
 
@@ -19,7 +19,7 @@ Navigation is grouped by audience. 企業工程 includes AI 應用, FDE, AI 研�
 Shared projects keep a single case URL. Use the via query parameter on incoming links to preserve the selected menu and return path, with a deterministic fallback based on the linked case or knoome chapter. A previous tab visit never chooses the return path. The 片場工作檯 links go to #race or #retake. The knoome introduction follows the selected group and all six chapters remain accessible.
 
 Project case pages
-- `cases/replenishment/` — Buyer review and handoff. The interactive timeline illustrates two demand scenarios for a delayed shipment in a local prototype. Use #desk for buyer screens, #handoff for the supervisor example and #field for the planned user study. All records are synthetic. Neither a live purchase nor a user trial took place.
+- `cases/replenishment/` — Buyer review and handoff. The interactive timeline illustrates two demand scenarios for a delayed shipment in a local prototype. The page opens on the current worksheet, then the facts, then the earlier synthetic story. Use #desk for the earlier buyer screens, #handoff for the supervisor example and #field for the planned user study. All records are synthetic. Neither a live purchase nor a user trial took place.
 - `cases/replenishment/try/` — Bilingual browser trial of the same desk with 300 products. Built from the private `commerce_public` tool, so do not edit the hashed files by hand. Only `lang`, `via` and `sku` are read from the address. Unit sales come from Daqing Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered to UK customers, aggregated by product and day, and sampled. Suppliers, inventory, costs, orders and messages are simulated.
 - `cases/arch/` — Arch Skill review notes. The independent delivery prototype (#delivery) and synthetic workbench test (#workbench) cover an early revision. The offline deployment review (#decision) records a rejected finding. The video order (#retry) is a public exercise. Keep these four destinations stable for shared links and use ?via= for role-specific return paths.
 - cases/artbench/ — The FDE dashboard and this editing workspace are different views of departmental work. Full-stack focuses on draft saving, guarded prompt updates and a concurrent edit test. Creative links to #retake for direction and partial storyboard regeneration. The three UI captures contain a fictional story and a fixed response. Check interface clearance before publishing.
@@ -48,6 +48,12 @@ The London comparison on the creative and Channel Studio pages uses two excerpts
 The five short previews under `assets/reel/` each use the first eight seconds of a local Channel Studio master. They play on request. The posters are stills from the same five films. Check publishing clearance before deploying the clips.
 
 The two ZeroField images are unmodified assets from [ZeroField Studio](https://github.com/fagemx/ZeroField/tree/61fe3c212807288e4b5100559284bbed26886bdb/docs/media). Internal system examples use synthetic data and generic identifiers; do not include confidential company metrics, employer job codes, or contact details beyond the approved email.
+
+## Covers and colour
+
+Lead work uses `.work` cards: a cover, the name, the field, one or two paragraphs and links. Each cover is cut from the real interface or from a demo on the case page, saved in `assets/covers/`. Keep the page palette neutral with one accent (`--accent`) and let the covers carry colour, one tint per project. Do not add a cover that is only a title. Projects without a real screen stay in the text directory.
+
+This layout follows a comparison with other live portfolios: a small name and two finished projects in the first screen, one fixed pattern per entry, and the product before the explanation on a case page.
 
 ## Public links and previews
 
