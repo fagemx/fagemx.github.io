@@ -173,3 +173,40 @@ body:has(#product-zoom[open]){overflow:hidden}
   .product-page{--chapter-gap:20px}
   .product-shot::after,.product-tabs,.channel .screen-note span{display:none}
 }
+
+/* Case opening: what it is, the real screen, then the same facts in the same order on every page. */
+.case-top {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 30px;padding-bottom:var(--chapter-gap)}
+.story .product-page .case-top h1 {font:700 clamp(34px,3.2vw,46px)/1.22 "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:-.04em;margin:6px 0 2px}
+.story .product-page .case-name .product-sub {margin:0;font-size:20px;font-weight:500;color:var(--muted)}
+.case-go {display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.case-go p {flex-basis:100%;text-align:right;font-size:14px!important;color:var(--muted)}
+.product-page .go {display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--accent);color:var(--button);font-weight:650;text-decoration:none;border:1px solid var(--accent)}
+.product-page .go.plain {background:none;color:var(--accent)}
+.product-page .go:hover {filter:brightness(1.08);text-decoration:underline}
+.case-shot,.case-facts {grid-column:1/-1}
+.case-shot a {display:block;padding:clamp(10px,2.4vw,34px) clamp(10px,2.4vw,34px) 0;background:var(--shot,#cfe6df);border-radius:12px;overflow:hidden}
+.case-shot img {border-radius:8px 8px 0 0;box-shadow:0 1px 2px #10151c24,0 14px 38px #10151c2e}
+.case-shot figcaption {margin-top:10px;font-size:14px;color:var(--muted)}
+.case-facts {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px clamp(20px,2.6vw,40px);margin-top:8px}
+.case-facts>div {grid-column:span 2}
+.case-facts>div:nth-child(-n+2) {grid-column:span 3}
+.case-facts dt {font-size:14px;color:var(--muted);margin-bottom:3px}
+.case-facts dd {font-size:16px;line-height:1.75;text-wrap:pretty}
+.case-facts>div:nth-child(-n+2) dd {font-size:18px}
+@media(max-width:800px){
+  .case-top {grid-template-columns:minmax(0,1fr);gap:16px}
+  .case-go {justify-content:flex-start}
+  .case-go p {text-align:left}
+  .case-facts {grid-template-columns:minmax(0,1fr);gap:16px}
+  .case-facts>div:nth-child(n) {grid-column:auto}
+  /* A phone cannot show the whole worksheet at a readable size, so show its left part. */
+  .case-shot a {padding:14px 0 0 14px}
+  .case-shot img {width:190%;max-width:none;border-radius:8px 0 0 0}
+}
+/* Several screens of one tool: the tabs sit above the picture. Each picture is cut to the same height so the facts follow soon; opening it shows all of it. */
+.case-shot.product-views .product-shot {border:0}
+.case-shot.product-views .product-shot img {aspect-ratio:1600/620;object-fit:cover;object-position:top}
+.story .product-page .case-shot.product-views figcaption {min-height:0}
+.case-links {display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end;font-weight:650}
+.case-facts dd a {white-space:nowrap;font-size:15px}
+@media(max-width:800px){.case-links {justify-content:flex-start}}

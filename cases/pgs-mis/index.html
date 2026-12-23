@@ -31,17 +31,14 @@
 <main class="wrap story growth-story" id="top">
 <div class="product-page">
   <a class="return" data-return="#cases" href="../../index.html#cases">← 回到作品集</a>
-  <header class="product-hero">
-    <div class="product-copy">
+  <header class="case-top" style="--shot:#d9d6f0">
+    <div class="case-name">
       <p class="product-tag">遊戲公司　／　部門內部系統</p>
       <h1>AD Growth</h1>
       <p class="product-sub">廣告交件與製作成本管理</p>
-      <p class="product-lead">設計師交了新廣告，或替舊圖多做一個尺寸，主管在週報上一眼就能分清楚。月報則按遊戲列出影片生成次數、總花費和每支成片的平均成本。</p>
-      <p>我和主管一起訂計件規則，開發資料處理程式、儀表板和 AI 助理的查詢工具。系統上線後，也由我負責教學和維護。</p>
-      <p class="product-stack">Python · PostgreSQL · React · Docker · 唯讀 MCP</p>
-      <div class="product-links"><a href="#production">設計師怎麼用 ↓</a><a href="#pipeline">看資料怎麼更新 ↓</a></div>
     </div>
-    <div class="product-views " data-views="主管的報表">
+    <div class="case-links"><a href="#production">設計師怎麼用 ↓</a><a href="#count">看一週的交件示例 ↓</a></div>
+    <div class="case-shot product-views" data-views="主管的報表">
   <figure data-view-name="本週交件">
     <a class="product-shot" href="delivery.png" aria-label="放大本週交件"><img src="delivery.png" width="1600" height="860" fetchpriority="high" alt="示意週報　8 筆檔案異動，整理成 6 筆工作，其中 4 件是首次交件。"></a>
     <figcaption>示意週報　8 筆檔案異動，整理成 6 筆工作，其中 4 件是首次交件。</figcaption>
@@ -58,10 +55,18 @@
     <a class="product-shot" href="credit.png" aria-label="放大生成點數"><img src="credit.png" width="1600" height="620" loading="lazy" alt="示意週報　把帳戶餘額和這週還能用的點數分開列。"></a>
     <figcaption>示意週報　把帳戶餘額和這週還能用的點數分開列。</figcaption>
   </figure>
-</div>
+    </div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>主管每週要分清楚哪些是新交件、哪些是舊稿改版，也要知道花了多少錢。但要行銷和設計師為了週報再填一張表，很難長久。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>不另做填報表，改讀大家原本的製作表，再核對成品資料夾，有成品才算交件。儀表板和 AI 助理讀同一份定時快照，代價是剛填的內容要等下一輪更新才看得到。<a href="#pipeline">看資料怎麼更新 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>和主管一起訂計件規則，與 AI 程式代理協作開發資料處理、儀表板和 AI 助理的查詢工具。上線後也負責教學和維護。</dd></div>
+      <div><dt>結果</dt><dd>已在部門上線。切換資料流程前，新舊兩套各跑一輪，24 份輸出除了執行時間和檔案路徑，內容都一致。<a href="#migration">看上線對帳 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>把投放表現帶回來，幫團隊選下一支廣告的題材。</dd></div>
+    </dl>
+    <p class="product-stack">Python · PostgreSQL · React · Docker · 唯讀 MCP</p>
   </header>
   <div class="product-band">
-    <div><p class="product-tag">部門導入</p><h2>同事沿用原來的製作表</h2>
+    <div><p class="product-tag">取捨　／　部門導入</p><h2>同事沿用原來的製作表</h2>
     <p>行銷和設計師已經在 OneDrive 上安排工作。要大家為了週報再填一次交件表，很難長久。於是我讓後端讀取現有的表，再去成品資料夾核對。</p></div>
     <div><h3>製作表寫計畫，成品才算交件</h3>
     <p>同一張圖交了三種尺寸，週報算一件。下週改字重交，修改明細會多一筆，第一次交件的日期仍留在上週。碰到歷史資料不夠的素材，就列出來請同事確認。</p>
@@ -70,7 +75,7 @@
     <div class="product-links"><a href="#count">看一週的交件示例</a><a href="#migration">切換前的 24 份報表對帳</a></div></div>
   </div>
   <section id="production" class="production">
-    <p class="product-tag">設計師的工作</p><h2>同一份廣告文案，兩種做法</h2>
+    <p class="product-tag">使用方式　／　設計師的工作</p><h2>同一份廣告文案，兩種做法</h2>
     <p class="product-lead">還在改腳本、挑分鏡時，可以直接在 AD Growth 裡開片場工作檯。需要試剪、估價和審片時，可以從獨立的 AdFactory 開案。兩套工具都能用行銷整理好的文案，專案各自保存。</p>
     <div class="product-pair">
       <div><h3>片場工作檯</h3><p>設計師常常只想重畫其中一段。我把選版做到每一段分鏡上，其他段落選過的圖、手改的台詞都留著。等 AI 回稿時也能繼續寫，晚到的回覆不會直接蓋掉手稿。</p>
@@ -107,7 +112,7 @@
     </div>
   </section>
   <div class="product-band">
-    <div><p class="product-tag">工具採用與分工</p><h2>一支廣告會用到好幾種工具</h2></div>
+    <div><p class="product-tag">決定　／　工具採用與分工</p><h2>一支廣告會用到好幾種工具</h2></div>
     <div><p>向總監提案時，我會把幾種搭配放在一起比較。除了生成費用，還要估幾位設計師會參與、每一步要操作多久，以及改稿時得重做多少。總監選定方案後，我再和同事試做、調整，安排教學。</p>
     <p>平台能追蹤製作量和成本。原先也想把投放表現帶回來，幫團隊選下一支廣告的題材，這部分還沒完成。</p>
     <p class="product-stack">開發時與 AI 程式代理協作。畫面以示意資料或個人短片重現。</p></div>
@@ -202,6 +207,7 @@
 <details class="product-drawer"><summary>交件規則、資料更新與上線對帳</summary>
 <div class="growth-article">
 <section id="rules">
+  <p class="growth-kicker">規則</p>
   <h2>先查第一次交件的日期，再篩選本週</h2>
   <p>週報按遊戲、廣告編號和動靜態分組。每一組都要有合格成品才算交件。只建好資料夾，或把同一張圖輸出成不同尺寸，都不會多算。</p>
   <div class="data-grid growth-data">
@@ -224,6 +230,7 @@ GROUP BY project, ad_id, media_type</code></pre></div>
   <p>交件和投放分開審核。程式檢查檔名和規格，AI 協助初審，設計師自檢後還得由主管放行。</p>
 </section>
 <section id="pipeline">
+  <p class="growth-kicker">取捨</p>
   <h2>讓儀表板和助理共用一份快照</h2>
   <p>如果儀表板和助理各自開啟 OneDrive 原檔，設計師剛好在兩次查詢之間改了表，主管就可能看到兩個答案。我決定定時擷取快照，整理好再讓兩邊讀同一份資料。</p>
   <p>PowerShell 定時把同步到本機的製作表複製一份，留下當時的快照。Python 再把每週任務對到廣告編號，儀表板負責計算，助理透過唯讀 MCP 查詢。</p>
@@ -231,6 +238,7 @@ GROUP BY project, ad_id, media_type</code></pre></div>
   <p>保留每次的快照會占硬碟空間，好處是出了問題，還能打開當次的檔案看排程讀到了什麼。複製失敗時，腳本會找上一份可用的快照，記下 <code>fallback_snapshot</code>。這時報表還能用，但得留意資料是哪一版。</p>
 </section>
 <section id="migration">
+  <p class="growth-kicker">驗證</p>
   <h2>把新舊流程的 24 份輸出逐一對過</h2>
   <p>正式環境換資料處理流程時，我讓新舊兩套流程各跑一輪，逐一比對輸出的 24 份 CSV。排除執行時間和檔案路徑的差異，內容全部一致。上線後每天備份，驗證成功才輪替舊檔。還原演練時，另開一個暫存資料庫讀回備份，逐表核對結果。</p>
   <p>這份資料也用在廣告製作。<a href="../adfactory/index.html">AdFactory</a> 讀取定時匯出的待製作文案和製作表快照。設計師開案時直接挑本週文案，製作工具只讀整理好的檔案，不必改動行銷同事的原表。</p>
@@ -239,6 +247,7 @@ GROUP BY project, ad_id, media_type</code></pre></div>
 <details class="product-drawer"><summary>同步延遲、交接演練與查詢原型</summary>
 <div class="growth-article">
 <section id="results">
+  <p class="growth-kicker">運作方式</p>
   <h2>新編號在第 8 版才出現</h2>
   <p>以一次更新為例，四個地方原先都讀第 7 版。同事補上新編號後，先看本機有沒有收到第 8 版，再看排程讀了哪一版。</p>
   <div class="sim">
@@ -259,6 +268,7 @@ GROUP BY project, ad_id, media_type</code></pre></div>
   </div>
 </section>
 <section id="incident">
+  <p class="growth-kicker">問題 · 原型測試</p>
   <h2>排程都跑完了，報表怎麼還少一筆？</h2>
   <p>上面的交件流程來自團隊實際使用的平台。為了測試同步中斷時報表會顯示什麼，我和 AI 代理另外做了一個原型，用<strong>合成資料</strong>模擬本機副本落後兩天的情況。</p>
   <p>測試裡，原檔已經到第 4 版，本機只收到第 3 版。排程連跑兩次都成功，因為它每次都能讀到檔案。主管如果只看排程完成時間，可能會把兩天前的件數當成今天的進度。</p>
@@ -271,11 +281,13 @@ GROUP BY project, ad_id, media_type</code></pre></div>
   <p>所以原型把三個時間分開顯示。排程何時完成，方便維護的人查作業。來源何時更新、報表最後核對到何時，才是主管決定要不要採用這份週報的依據。</p>
 </section>
 <section id="time">
+  <p class="growth-kicker">問題</p>
   <h2>補縮圖也會改到資料夾的日期</h2>
   <p>有次替舊素材補縮圖，這週要掃的資料夾突然多了一大批。下載縮圖改了資料夾的修改時間，舊案全被挑了出來。好在後面還會核對成品、排除重複，週報件數沒跟著增加。</p>
   <p>後來掃描時優先看檔案時間。遇到空資料夾才看建立日期。發布報表前，也會先看這一批待掃的資料夾有沒有多得不尋常。</p>
 </section>
 <section id="handover">
+  <p class="growth-kicker">問題</p>
   <h2>交接演練時，上一版不見了</h2>
   <p>部署 A，再升到 B，接著重部署一次 B。三次都成功，最後目前版本和上一版卻都變成 B。每次部署都把手上的版本往前推一格，第二次部署 B 就把 A 擠掉了。</p>
   <figure class="flowchart"><ol><li><b>首次部署 A</b><span>目前 A，尚無上一版</span></li><li><b>升級到 B</b><span>目前 B，上一版 A</span></li><li><b>重新部署 B</b><span>保留 A 作為回滾目標</span></li></ol><figcaption>修正後，重複部署同一版只算重啟。還原時也會跳過目前正在跑的版本。</figcaption></figure>
