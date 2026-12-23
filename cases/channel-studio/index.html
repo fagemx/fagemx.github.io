@@ -17,7 +17,9 @@
 <meta property="og:image:alt" content="Channel Studio ·《偷看底牌》短片製作 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 <link rel="stylesheet" href="../../assets/reel/openings.css">
 <script defer src="../../assets/reel/openings.js"></script>
 </head>
@@ -26,12 +28,44 @@
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">個人專案 · 影音製作</p>
-<h1><span style="display:inline-block">Channel Studio</span> <span style="display:inline-block">短片自動製作工具</span></h1>
-<p class="lede">《偷看底牌》是我經營的歷史短片頻道。我先和 AI 試剪一支樣片，定下旁白節奏和字幕樣式，再用 Channel Studio 批次剪輯、對齊字幕、混音。首批做了 15 支母片，每支上架前再由我看一遍。</p>
-<p>前兩集上架後，看了觀眾的續看率，我想把後面的故事倒過來講。拿第三集《倫敦啤酒洪災》試剪，讓同一支片有兩種進入故事的方式。</p>
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#1d2230">
+    <div class="case-name">
+      <p class="product-tag">個人專案　／　影音製作</p>
+      <h1>Channel Studio</h1>
+      <p class="product-sub">短片自動製作工具</p>
+    </div>
+    <div class="case-links"><a href="https://www.youtube.com/shorts/QXpwOXzPdt0">到 YouTube 看短片 ↗</a><a href="#opening">比較兩種片頭 ↓</a></div>
+    <figure class="case-shot">
+      <div class="strip">
+        <img src="../../assets/reel/louvre.webp" width="576" height="1024" alt="《蒙娜麗莎失竊》">
+        <img src="../../assets/reel/london.webp" width="576" height="1024" alt="《倫敦啤酒洪災》">
+        <img src="../../assets/reel/paris.webp" width="576" height="1024" alt="《賣掉艾菲爾鐵塔》">
+        <img src="../../assets/reel/ice.webp" width="576" height="1024" alt="《唐朝的冰窖》">
+        <img src="../../assets/reel/clock.webp" width="576" height="1024" alt="《蘇頌的水運儀象臺》">
+      </div>
+      <figcaption>《偷看底牌》的五集成片畫面。左起《蒙娜麗莎失竊》、《倫敦啤酒洪災》、《賣掉艾菲爾鐵塔》、《唐朝的冰窖》、《蘇頌的水運儀象臺》。</figcaption>
+    </figure>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>《偷看底牌》是我經營的歷史短片頻道。前兩集上架後看了續看率，我想把後面的故事倒過來講，這時其他 13 支都已經剪完。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>先從原片找得出結局畫面的，直接重剪。單看幾秒讀不懂的，才補拍新鏡頭。配音會扣點，所以獨立成一步，之後改字幕不用再付一次。<a href="#coldopen">看 13 支怎麼分 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我和 AI 試剪樣片，定下旁白節奏和字幕樣式，再用這套工具批次剪輯、對齊字幕、混音。每支上架前由我看過。</dd></div>
+      <div><dt>結果</dt><dd>首批做了 15 支母片。改片頭的 13 支裡，11 支用原有素材就夠，只有 2 支補了新鏡頭。截至 2026 年 12 月 12 日已公開 5 支。</dd></div>
+      <div><dt>還沒做到</dt><dd>哪一種開頭更能留住觀眾，還不能下結論。要等各集上架滿相同天數，再比續看率。<a href="#limits">看目前進度 ↓</a></dd></div>
+    </dl>
+    <p class="product-stack">Python · TypeScript · FFmpeg · ComfyUI API · 語音分離與字幕對齊</p>
+    <nav class="outline" aria-label="本文目錄">
+  <a href="#opening">五秒剪輯表</a><a href="#coldopen">整批重剪</a><a href="#pipeline">排字幕</a>
+  <a href="#gates">配音費用</a><a href="#human">看片</a><a href="#limits">上架後</a>
+</nav>
+  </header>
+</div>
+<section id="opening">
+  <p class="case-kicker">做法</p>
+  <h2>先把觀眾帶進洪水裡</h2>
+  <p>拿第三集《倫敦啤酒洪災》試剪，讓同一支片有兩種進入故事的方式。</p>
 <div class="film-pair" role="group" aria-label="《倫敦啤酒洪災》兩種敘事起點，含旁白與中文字幕">
   <figure>
     <figcaption class="film-heading">先聽見悶響<span>4.67 秒</span></figcaption>
@@ -53,13 +87,6 @@
   </figure>
   <p class="film-note">兩段都取自現行成片。左邊從第 5 秒聽原稿首句，右邊看重剪後的前 5 秒。</p>
 </div>
-<div class="byline"><span>Python、TypeScript、FFmpeg、ComfyUI API、語音分離與字幕對齊</span><a href="https://www.youtube.com/shorts/QXpwOXzPdt0" target="_blank" rel="noopener noreferrer">到 YouTube 看短片 ↗</a></div>
-<nav class="outline" aria-label="本文目錄">
-  <a href="#opening">五秒剪輯表</a><a href="#coldopen">整批重剪</a><a href="#pipeline">排字幕</a>
-  <a href="#gates">配音費用</a><a href="#human">看片</a><a href="#limits">上架後</a>
-</nav>
-<section id="opening">
-  <h2>先把觀眾帶進洪水裡</h2>
   <p>從日期講起，觀眾先看到潮濕的地窖，再聽工人發現鐵箍掉了。新版先把街上的洪水和地窖裡翻起的浪接在一起。旁白說完「明天再修」，畫面回到安靜的地窖。這時再聽見那一聲悶響，就知道要注意它了。</p>
   <figure class="edit-strip">
     <ol>
@@ -72,6 +99,7 @@
   <p>比對這一集的剪輯表，原稿有 13 段，新版有 15 段。新增的兩段放在最前面。後面 13 段的剪法和原來 18 段旁白的文字都保留了。</p>
 </section>
 <section id="coldopen">
+  <p class="case-kicker">取捨</p>
   <h2>改 13 支片頭，只有兩支需要新鏡頭</h2>
   <p>當時還沒上架的 13 支都已經剪完。要把結局放到第一秒，先得找出每一集裡最能讓人看懂結果的畫面。</p>
   <p>像洪災這樣，光看兩個鏡頭就能明白發生了什麼，直接從原片取畫面就夠了。其他集先挑出候選片段，單獨放一次，看看離開前面的故事還讀不讀得懂。</p>
@@ -100,6 +128,7 @@
   <p>13 支裡有 11 支用原片就夠了。講艾菲爾鐵塔和宋朝紙被的那兩集，光看抽出來的幾秒，很難懂發生了什麼。這兩集才各補一個新鏡頭。</p>
 </section>
 <section id="pipeline">
+  <p class="case-kicker">問題</p>
   <h2>「公升」兩個字，得留在同一行</h2>
   <p>重剪時碰到一個小問題。旁白念「一百四十七萬公升」，程式剛好把「公」留在前一行，「升」落到下一行。「橡木巨槽」也曾被拆成「橡」和「木巨槽」。</p>
   <p>斷句時先把「公升」這類單位當成一整個詞。開場白長短不同，字幕就跟著新的錄音重排。</p>
@@ -114,6 +143,7 @@
   </figure>
 </section>
 <section id="gates">
+  <p class="case-kicker">取捨</p>
   <h2>重排字幕不用再付一次配音費</h2>
   <p>配音會扣點，所以這一步獨立執行。先檢查素材和預估用量，確認預算後才送出配音。人聲存下來，後來要改斷句或調配樂，在本機重新合成就好。</p>
   <div class="sql"><span>這次重剪用的三個指令</span><pre role="region" aria-label="檢查素材、產生配音與重新合成的指令" tabindex="0"><code># 先查影格數、聲線設定和預估用量
@@ -127,11 +157,13 @@ python scripts/batch_cold_open_patch.py --remaster-all</code></pre></div>
   <p>離線測試會把 <code>FACTORY_NO_SPEND</code> 設成 <code>1</code>。在字卡繪製測試裡，同樣的輸入和隨機種子要畫出完全相同的像素，這樣才能查出修改斷句時有沒有連其他畫面一起改掉。</p>
 </section>
 <section id="human">
+  <p class="case-kicker">問題</p>
   <h2>第八集的條紋警告</h2>
   <p>有一集的檢查結果很有意思。程式判定畫面可能有條紋，回頭看抽出的影格，看到的是底片顆粒。這集走真人電影的質感，沿用其他集平塗動畫的判斷標準，就容易誤報。</p>
   <p>因此我會把檢查標記的片段和前後鏡頭放在一起看。這一集特地保留的顆粒感，換到平塗動畫裡就可能真的需要修。</p>
 </section>
 <section id="limits">
+  <p class="case-kicker">還沒做到</p>
   <h2>還在看觀眾願不願意留下來</h2>
   <p>截至 2026 年 12 月 12 日，首批 15 支裡已公開 5 支。兩種剪法的續看率還不能直接比，得等各集上架滿相同天數，再看 YouTube 後台的紀錄。</p>
   <div class="linkrow">

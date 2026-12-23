@@ -184,7 +184,7 @@ body:has(#product-zoom[open]){overflow:hidden}
 .product-page .go.plain {background:none;color:var(--accent)}
 .product-page .go:hover {filter:brightness(1.08);text-decoration:underline}
 .case-shot,.case-facts {grid-column:1/-1}
-.case-shot a {display:block;padding:clamp(10px,2.4vw,34px) clamp(10px,2.4vw,34px) 0;background:var(--shot,#cfe6df);border-radius:12px;overflow:hidden}
+.case-shot a,.case-shot .term {display:block;padding:clamp(10px,2.4vw,34px) clamp(10px,2.4vw,34px) 0;background:var(--shot,#cfe6df);border-radius:12px;overflow:hidden}
 .case-shot img {border-radius:8px 8px 0 0;box-shadow:0 1px 2px #10151c24,0 14px 38px #10151c2e}
 .case-shot figcaption {margin-top:10px;font-size:14px;color:var(--muted)}
 .case-facts {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px clamp(20px,2.6vw,40px);margin-top:8px}
@@ -205,8 +205,38 @@ body:has(#product-zoom[open]){overflow:hidden}
 }
 /* Several screens of one tool: the tabs sit above the picture. Each picture is cut to the same height so the facts follow soon; opening it shows all of it. */
 .case-shot.product-views .product-shot {border:0}
-.case-shot.product-views .product-shot img {aspect-ratio:1600/620;object-fit:cover;object-position:top}
+.case-shot .product-shot img {aspect-ratio:1600/620;object-fit:cover;object-position:top}
 .story .product-page .case-shot.product-views figcaption {min-height:0}
 .case-links {display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end;font-weight:650}
 .case-facts dd a {white-space:nowrap;font-size:15px}
 @media(max-width:800px){.case-links {justify-content:flex-start}}
+/* The opening is wide. The article below it keeps its reading width. */
+.story.case-story {max-width:1240px}
+.case-story>:not(.product-page,dialog) {max-width:810px;margin-inline:auto}
+.case-top>.outline {grid-column:1/-1}
+.story p.case-kicker {font-size:15px;line-height:1.7;font-weight:600;color:var(--accent);margin:0 0 7px}
+/* Command line tools have no screen, so the opening shows their real output. */
+.case-shot .term pre,.case-panel {margin:0;padding:clamp(16px,2.2vw,30px);border-radius:8px 8px 0 0;box-shadow:0 1px 2px #10151c24,0 14px 38px #10151c2e}
+.case-shot .term pre {background:#10151c;color:#d5dce6;font:500 14px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.case-shot .term pre b {color:#fff;font-weight:700}
+.case-panel {background:var(--paper);color:var(--ink)}
+.case-panel>p:first-child {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-bottom:18px}
+.case-panel>p:first-child span {font-size:14px;color:var(--muted)}
+.case-panel .meters+p {margin-top:18px}
+.case-panel .meters b {font-variant-numeric:tabular-nums}
+.case-panel meter {height:1rem}
+/* Tall pictures side by side: phone screens and vertical films. */
+.case-shot .strip {display:flex;justify-content:center;gap:clamp(10px,2.2vw,32px);aspect-ratio:1600/620;padding:clamp(14px,2.6vw,38px) clamp(10px,2.4vw,34px) 0;background:var(--shot);border-radius:12px;overflow:hidden}
+.case-shot .strip>* {flex:0 1 250px;min-width:0;padding:0;background:none;border-radius:12px 12px 0 0}
+.case-shot .strip img {display:block;width:100%;height:auto;align-self:flex-start;border-radius:12px 12px 0 0}
+.case-shot .strip>img {width:auto}
+@media(max-width:800px){
+  .case-shot .term {padding:14px 0 0 14px}
+  .case-shot .term pre,.case-panel {border-radius:8px 0 0 0}
+  .case-shot .term pre {font-size:12.5px;line-height:1.7}
+  .case-shot .strip {aspect-ratio:auto;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 14px 0;scroll-padding-left:14px}
+  .case-shot .strip>* {flex:0 0 46%;max-height:300px;overflow:hidden;scroll-snap-align:start}
+  .case-shot .strip img {width:100%;object-fit:cover;object-position:top}
+}
+.case-shot .strip figure {margin:0}
+.story .product-page .shot-cap {margin-top:10px;font-size:14px;line-height:1.75;color:var(--muted)}

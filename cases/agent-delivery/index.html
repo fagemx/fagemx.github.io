@@ -17,33 +17,54 @@
 <meta property="og:image:alt" content="AI 代理交付與補件驗收 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="agent-delivery" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">job-queue-lab · 個人原型</p>
-<h1>AI 代理交付與補件驗收</h1>
-<p class="lede">委託 AI 代理比較三款素材，約好要交一頁能分享的比較表，還要附一份可改數字的 Excel。我做了一個後端原型，照工單逐項核對檔案、欄位和金額。已經合格的網頁留下來，只請代理補交試算表。</p>
-<p>這個實驗延伸自 <a href="../knoome/index.html#delivery">knoome 的委託功能</a>。助理可以檢查指定的檔案是否到齊，我想再試一步，看看空白試算表或加錯的總額能不能在交件前被攔下。實驗在獨立環境用示意檔案執行，沒有連到試用服務。</p>
-<aside class="brief" aria-label="案例摘要">
-  <dl>
-    <div><dt>補件規則</dt><dd>保留合格檔案，兩次補交都不合格就轉交人工處理。</dd></div>
-    <div><dt>測試範圍</dt><dd>本機隔離容器中有 87 項自動化測試通過，包含 21 項佇列回歸與列鎖測試。</dd></div>
-  </dl>
-  <div class="byline"><span>Python、FastAPI、asyncpg、PostgreSQL、Redis、stdio MCP、openpyxl</span><a href="#delivery-lab">逐步看一次缺件補交 ↓</a></div>
-</aside>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#d6e4d2">
+    <div class="case-name">
+      <p class="product-tag">個人原型　／　job-queue-lab</p>
+      <h1>代理交付驗收</h1>
+      <p class="product-sub">AI 代理交件後，逐項核對檔案與金額</p>
+    </div>
+    <div class="case-links"><a href="#delivery-lab">逐步看一次缺件補交 ↓</a></div>
+    <figure class="case-shot">
+      <div class="term"><pre aria-label="缺件補交的示範輸出"><b>$ python scripts/s12_demo.py</b>
+t+   0s  #3   task  submitted            {'check': ['page', 'sheet'], 'kept': [], 'submission_no': 1}
+t+   0s  #5   queue succeeded            {'job': 'J1', 'worker': 'A'}
+t+   0s  #6   task  needs_fix            {'code': 'MISSING_SHEET', 'missing': ['sheet'], 'submission_no': 1, 'checked': ['page', 'sheet']}
+t+  60s  #8   task  submitted            {'check': ['sheet'], 'kept': ['page'], 'submission_no': 2}
+t+  60s  #10  queue succeeded            {'job': 'J2', 'worker': 'A'}
+t+  60s  #11  task  accepted             {'code': 'ACCEPT', 'missing': [], 'submission_no': 2, 'checked': ['sheet']}
+RECOVERED: accepted, page kept from submission 1</pre></div>
+      <figcaption>示範程式的實際輸出，節錄。代理第一次只交網頁（page），被退回。第二次補上試算表（sheet），只檢查這一份就通過。使用示意檔案。</figcaption>
+    </figure>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>AI 代理回報「已完成」，交來的可能少一份檔案、是一張空白試算表，或總額加錯。委託人得自己打開檔案才會發現。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>不採信代理的回報，由後端照工單核對檔案、欄位和金額。合格的檔案留下，只請代理補缺的那份。補交兩次仍不合格就轉給人處理，不讓代理一直重試。<a href="#partial">看三次交件 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我做了這個後端原型，延伸自 <a href="../knoome/index.html#delivery">knoome 的委託功能</a>。</dd></div>
+      <div><dt>結果</dt><dd>在本機隔離容器裡，87 項自動化測試通過，其中 21 項驗證佇列和資料庫列鎖。</dd></div>
+      <div><dt>還沒做到</dt><dd>只讀 HTML，仍可能漏掉被樣式藏起來的錯誤表格，還得在瀏覽器裡檢查。這個實驗也沒有接上試用服務。<a href="#hidden">看漏掉的情況 ↓</a></dd></div>
+    </dl>
+    <p class="product-stack">Python · FastAPI · asyncpg · PostgreSQL · Redis · stdio MCP · openpyxl</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#partial">缺件與補交</a>
   <a href="#hidden">隱藏表格漏洞</a>
   <a href="#guard">任務接手與查詢</a>
   <a href="#split">兩個佇列的分工</a>
 </nav>
+  </header>
+</div>
 <section id="partial">
+  <p class="case-kicker">做法</p>
   <h2>三次交件，保留同一份比較頁</h2>
   <p>代理透過 MCP 交件後，系統安排背景工作解析檔案、核對數字。一次檢查可以順利跑完，結果卻是「缺件」。因此，佇列記錄檢查有沒有跑完，委託另外記錄成果合不合格。</p>
   <p>第一次，代理回報「已完成」，卻只交了比較頁。佇列工作記為 <code>succeeded</code>，任務轉成 <code>needs_fix</code>（<code>MISSING_SHEET</code>），並把已合格的比較頁放進保留清單。</p>
@@ -73,17 +94,20 @@
   </div>
 </section>
 <section id="hidden">
+  <p class="case-kicker">問題</p>
   <h2>網頁上有兩張表，程式讀到的是隱藏的那張</h2>
   <p>獨立驗收時，一份測試網頁放了兩張表。看得見的那張金額算錯了，另一張算對了，卻用 <code>display:none</code> 藏起來。初版程式只檢查標有 <code>data-role="delivery"</code> 的表格，剛好讀到隱藏的那張，結果判定可以交件。</p>
   <p>修改後，程式會檢查表格和內外層元素的 <code>hidden</code> 屬性，以及行內樣式的 <code>display:none</code> 和 <code>visibility:hidden</code>。再交一次同一份網頁，後端就會退回，註明 <code>PAGE_TABLE_HIDDEN</code>。這批 13 項變異測試都抓到了預期的錯誤。</p>
   <p>複查時還是有漏網的情況。樣式裡夾了註解、用了跳脫字元，或把表格放進未展開的 <code>&lt;details&gt;</code>，光讀 HTML 都可能漏掉。外部樣式表也會改變顯示結果。要確認使用者打開網頁究竟看到哪一張表，還得在瀏覽器裡檢查。</p>
 </section>
 <section id="guard">
+  <p class="case-kicker">問題</p>
   <h2>工作已經交給別人，原來的檢查結果還能寫回嗎？</h2>
   <p>一台機器斷線，另一台接手後，舊結果就不能再寫回去。背景程式送回檢查結果時，佇列先用 <code>FOR UPDATE</code> 鎖住這筆工作，再核對狀態、租約識別碼、到期時間和修訂號。測試時拿掉這把鎖，兩筆同時回寫的測試就會失敗。領取任務時若拿掉 <code>SKIP LOCKED</code>，另一項測試會因為等鎖超過 5 秒而失敗。</p>
   <p>進度查詢可以讀 Redis 快取，完成、失敗和取消的結果則直接查 PostgreSQL。整合測試把 Redis 容器停掉後，查詢仍然讀到最後的結果，畫面沒有停在「排隊中」。</p>
 </section>
 <section id="split">
+  <p class="case-kicker">比較</p>
   <h2>同樣是排隊，一邊驗檔案，另一邊管點數</h2>
   <p>這裡的 Python 佇列負責檢查交件內容。另一個專案 <a href="../studio-hub/index.html">studio-hub</a> 用 Go 處理影片生成的預扣、結算和退款。兩個專案各自執行，沒有串成同一套服務。</p>
   <div tabindex="0" role="region" aria-label="job-queue-lab 與 studio-hub 差異對照表" class="data-grid">

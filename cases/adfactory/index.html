@@ -17,7 +17,9 @@
 <meta property="og:image:alt" content="AdFactory｜AI 廣告製作與審片工具 · Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 <link rel="stylesheet" href="./adfactory.css">
 <script defer src="./adfactory.js"></script>
 <style>
@@ -39,19 +41,41 @@
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story ad-story" id="top">
-<div class="ad-intro">
+<div class="product-page">
   <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-  <p class="line">部門內部工具</p>
-  <h1>AdFactory <span>AI 廣告製作與審片工具</span></h1>
-  <p class="lede">設計師從行銷部的文案清單開案，挑分鏡、試剪，再看哪些鏡頭需要花點數補拍。審片時，想改主角的一個表情，直接在畫面上圈出來，重剪後標記還會跟著那一鏡走。</p>
-  <div class="byline"><span>這套工具由我設計，和 AI 程式代理一起開發。部署到部門主機、教同事操作後，又依設計師的回報調整了<a href="#upload">上傳圖片的處理流程</a>。</span><span>Python · MCP · 影音剪輯</span></div>
-  <nav class="outline" aria-label="本文目錄">
+  <header class="case-top" style="--shot:#ead9bf">
+    <div class="case-name">
+      <p class="product-tag">遊戲公司　／　部門內部系統</p>
+      <h1>AdFactory</h1>
+      <p class="product-sub">AI 廣告製作與審片工具</p>
+    </div>
+    <div class="case-links"><a href="#review">試試審片標記 ↓</a><a href="#cut">看一支廣告怎麼剪 ↓</a></div>
+    <div class="case-shot product-views" data-views="工作台畫面">
+  <figure data-view-name="分鏡選版">
+    <a class="product-shot" href="storyboard.png" data-detail="分鏡選版" aria-label="放大分鏡選版"><img src="storyboard.png" width="1920" height="1095" fetchpriority="high" alt="分鏡工作台。四個鏡頭裡選了第三鏡，下方可以比較三個版本。實際介面，使用個人短片《蒙娜麗莎失竊》。"></a>
+    <figcaption>分鏡工作台。四個鏡頭裡選了第三鏡，下方可以比較三個版本。實際介面，使用個人短片《蒙娜麗莎失竊》。</figcaption>
+  </figure>
+  <figure data-view-name="時間軸審片">
+    <a class="product-shot" href="review.png" data-detail="時間軸審片" aria-label="放大時間軸審片"><img src="review.png" width="1575" height="1791" loading="lazy" alt="剪接台。在畫面上圈出想改的地方，意見就跟著那一鏡走。實際介面，審片意見為示意資料。"></a>
+    <figcaption>剪接台。在畫面上圈出想改的地方，意見就跟著那一鏡走。實際介面，審片意見為示意資料。</figcaption>
+  </figure>
+    </div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>設計師做短片廣告，常常只想改其中一鏡。重新生成要花點數，片子重剪以後，原本圈好的修改標記也會對不到位置。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>標記存的是鏡頭編號和鏡內時間，不是整支片的第幾秒。前一鏡剪長或剪短，圈選都會跟著走。代價是那一鏡換了素材，舊圈選就只留在原截圖上。<a href="#review">試試看 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>這套工具由我設計，和 AI 程式代理一起開發。我部署到部門主機、教同事操作，再依設計師的回報調整。<a href="#upload">看上線回饋 ↓</a></dd></div>
+      <div><dt>結果</dt><dd>已部署到部門使用。一支 12.51 秒的時裝廣告，正片五段沿用了四段，只補拍 1.3 秒的反應鏡頭。<a href="#cut">看剪輯表 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>換上新角色後，畫風和原片搭不搭，工具還判斷不了，仍由設計師看過決定。</dd></div>
+    </dl>
+    <p class="product-stack">Python · MCP · 影音剪輯</p>
+    <nav class="outline" aria-label="本文目錄">
     <a href="#storyboard">分鏡選版</a><a href="#review">審片標記</a><a href="#copy">廣告製作流程</a><a href="#cut">剪輯表</a><a href="#upload">上線回饋</a>
   </nav>
+  </header>
 </div>
 <section id="storyboard" class="ad-illustration">
   <div class="ad-notes">
-    <p class="ad-label">操作示範　01 / 02</p>
+    <p class="ad-label">使用方式　／　操作示範</p>
     <h2>四個鏡頭，先挑第三鏡</h2>
     <p>以《蒙娜麗莎失竊》的八秒片頭為例。白衣男子走近畫作，伸手取畫，牆上只剩下畫框的輪廓。</p>
     <p>取畫的動作有三個候選畫面。點第三鏡就能在下方比較，選好後在右側寫下調整方向，其他三鏡保留原來的安排。</p>
@@ -66,7 +90,7 @@
 </section>
 <section id="review" class="ad-illustration ad-review">
   <div class="ad-notes">
-    <p class="ad-label">操作示範　02 / 02</p>
+    <p class="ad-label">取捨　／　操作示範</p>
     <h2>「取畫這一鏡，再多留半秒。」</h2>
     <p>設計師在第 4.45 秒暫停，圈出男子手上的畫框。希望取畫多留半秒、空牆少半秒，片長維持八秒。配樂要在哪裡停，可以另留一條意見。</p>
     <h3>重剪後，標記會落在哪裡？</h3>
@@ -97,13 +121,13 @@
 </section>
 <div class="ad-article">
 <section id="copy">
-  <p class="ad-label">部門製作紀錄</p>
+  <p class="ad-label">使用方式　／　部門製作紀錄</p>
   <h2>從行銷文案到時裝廣告</h2>
   <p>行銷和美術共用一份製作表。<a href="../pgs-mis/index.html#pipeline">交件平台定時整理製作表</a>，另外匯出本週待做的文案。AdFactory 讀取這份清單，設計師選一列就能開案，想找以往拍過的題目也可以查歷史文案。</p>
   <p>選好拍法後，先看分鏡和粗剪，再決定哪些片段可以沿用。工具會列出還要拍幾鏡、預計花多少點數，設計師確認後才開始付費生成。</p>
 </section>
 <section id="cut">
-<p class="ad-label">實際案例 · 12.51 秒時裝廣告</p>
+<p class="ad-label">結果　／　12.51 秒時裝廣告</p>
 <h2>五段畫面，只補拍了回頭瞪人的那一鏡</h2>
 <p>這支廣告要在十幾秒內展示三套時裝。最初有三種拍法。一種讓相機逐套對焦，最後攤開三張照片。另一種讓主角選不出要穿哪一套，乾脆全拍。最後採用的版本讓攝影師犯了個小錯。</p>
 <p>快門按早了，第一張只拍到背影。主角回頭瞪了鏡頭一眼，攝影師才乖乖重拍。接下來三套時裝各有一張好照片，也就有了連拍三次的理由。</p>
@@ -124,7 +148,7 @@
 <p>如果設計師想把瞪人的表情再誇張一點，選中第二段就能提出修改。其他四段都可以保留。</p>
 </section>
 <section id="upload">
-<p class="ad-label">上線後的調整</p>
+<p class="ad-label">問題　／　上線後的調整</p>
 <h2>設計師上傳了角色圖，挑圖時卻一片空白</h2>
 <p>工具上線後，設計師回報上傳的圖一直沒出現。查了那幾筆紀錄，檔案各花約一秒就收到了。問題出在挑圖面板。縮圖要等背景工作，最久得等 30 秒。更麻煩的是，代理還沒註明圖片用途時，工作程式會直接略過這張圖，再等也看不到。</p>
 <p>我把「產生縮圖」和「判斷用途」拆開。上傳時先產生兩種尺寸的縮圖，連同網址一起回傳，讓圖片立刻出現在「剛上傳」。等設計師把圖換到角色或場景的位置，系統再記下這張圖的用途。</p>

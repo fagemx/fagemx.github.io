@@ -17,34 +17,55 @@
 <meta property="og:image:alt" content="gstack-game｜遊戲企劃審稿工具 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="gstack-game" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">開源工具 · Claude Code</p>
-<h1 class="case-title">gstack-game<span>遊戲企劃審稿工具</span></h1>
-<p class="lede">我把 gstack 的審稿流程改成給遊戲企劃使用的工具。設計者可以和 AI 逐題討論玩法，也可以讓它連續改幾版，對照每輪的稿件和評語，再決定要採用哪些修改。</p>
-<p>批次改稿時，程式會另開一次模型呼叫，按核心玩法、目標玩家等六項標準打分。設計者可以設定要改幾輪、幾分能交稿。一次離線測試裡，螢幕明明顯示還差半分，輸出目錄裡卻已有定稿。</p>
-<aside class="brief" aria-label="案例摘要">
-  <dl>
-    <div><dt>重現方式</dt><dd>用同一組分數跑兩次，只把通過門檻從 7 改成 8。</dd></div>
-    <div><dt>預期</dt><dd>第一次可以交稿。第二次分數不夠，應該再改一輪。</dd></div>
-    <div><dt>實際</dt><dd>兩次都只跑一輪。畫面顯示的結果有讀到設定，程式卻照原來的 7 分決定要不要停。</dd></div>
-  </dl>
-  <div class="byline"><span>Claude Code、TypeScript、Bun、範本產生器</span><a href="#threshold">看門檻測試 ↓</a></div>
-</aside>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#dcd3ea">
+    <div class="case-name">
+      <p class="product-tag">開源工具　／　Claude Code</p>
+      <h1>gstack-game</h1>
+      <p class="product-sub">遊戲企劃審稿工具</p>
+    </div>
+    <div class="case-links"><a href="https://github.com/fagemx/gstack-game/blob/main/README.zh-TW.md">GitHub 中文說明 ↗</a><a href="#threshold">看門檻測試 ↓</a></div>
+    <figure class="case-shot">
+      <div class="term"><pre aria-label="門檻設為 8 分的離線執行輸出">  Max loops: 3
+  Threshold: 8
+
+Starting: rainy-platform.md
+  [rainy-platform] Stage 1: Interrogating...
+  [rainy-platform] Stage 2 (round 1): Fixing...
+  [rainy-platform] Stage 3 (round 1): Scoring...
+  [rainy-platform] Round 1 score: 7.5 ✗
+Done: rainy-platform [✓] score=7.5 rounds=1</pre></div>
+      <figcaption>公開版程式的離線執行輸出，節錄，模型回覆換成固定分數。門檻是 8 分，7.5 分標了 ✗，最後一行卻以通過收尾，也沒有再改一輪。</figcaption>
+    </figure>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>遊戲企劃常寫「玩家每天都會回來」，卻沒說明天回來有什麼不同。設計者想讓 AI 連續改幾版，也得知道每一版憑什麼通過。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>修稿叫一次模型，評分再另外叫一次，評分時只給當輪稿件，不附上一輪的分數。代價是稿子裡還留著修改註解，評分仍讀得到部分理由。<a href="#scoring">看評分依據 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我把 <a href="https://github.com/garrytan/gstack">gstack</a> 的審稿流程改成給遊戲企劃用的工具，再用離線測試檢查交稿條件。</dd></div>
+      <div><dt>結果</dt><dd>開源工具。固定六項分數重跑，找到一個會提早交稿的錯。門檻設 8 分，7.5 分也被放行。<a href="#threshold">看重現方式 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>這個錯只重現了，還沒修。現有的範本測試也沒讓一份企劃從頭跑到交稿。</dd></div>
+    </dl>
+    <p class="product-stack">Claude Code · TypeScript · Bun · 範本產生器</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#threshold"><span aria-hidden="true">01</span>重現錯誤</a>
   <a href="#workflow"><span aria-hidden="true">02</span>企劃改稿</a>
   <a href="#scoring"><span aria-hidden="true">03</span>評分依據</a>
   <a href="#templates"><span aria-hidden="true">04</span>範本測試</a>
 </nav>
+  </header>
+</div>
 <section id="threshold">
+  <p class="case-kicker">問題</p>
   <h2>門檻設 8 分，7.5 分卻交稿了</h2>
   <p>這份稿子最多能改三輪。第一輪跑完，終端機在 7.5 旁邊印了個 <code>✗</code>，程式卻寫好 <code>final.md</code>，狀態也變成了 <code>pass</code>。</p>
   <p>為了重現這個錯誤，離線測試保留原來的修稿流程和評分程式，模型則一律回傳同一份答案。六項分數填 <b>8、8、8、7、7、7</b>，平均欄位刻意填成 10。</p>
@@ -55,18 +76,21 @@
   <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/stage-score.ts#L19-L33" target="_blank" rel="noopener noreferrer">平均分數判定 ↗</a>　<a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/runner.ts#L124-L166" target="_blank" rel="noopener noreferrer">停止條件 ↗</a>　<a download href="../../assets/review-check.json">下載測試摘要 JSON ↓</a></p>
 </section>
 <section id="workflow">
+  <p class="case-kicker">使用方式</p>
   <h2>企劃裡的「玩家每天都會回來」</h2>
   <p>假設企劃裡寫了「玩家每天回來解任務」。今天已經解過了，明天回來有什麼不同？多送一份登入獎勵跟多一種解法，做起來差很多。</p>
   <p>討論模式會停在這裡，讓設計者先選擇下一輪要試哪一種玩法。批次模式則會把每一輪的稿件和評語留下來，方便回頭檢查，改稿有沒有真的回答「明天為什麼要再玩」。</p>
   <figure class="flowchart"><ol><li><b>讀原稿</b><span>列出企劃裡還說不清楚的地方。</span></li><li><b>改一版</b><span>參考上一輪評語，留下完整新稿。</span></li><li><b>另外評分</b><span>六項各自打分，附上稿子裡的依據。</span></li><li><b>選稿</b><span>從跑過的幾輪裡挑平均分數最高的一稿。</span></li></ol><figcaption>第一輪的修訂稿和評語會存成 <code>revised-v1.md</code> 和 <code>score-v1.json</code>。第二輪的檔名就換成 v2。</figcaption></figure>
 </section>
 <section id="scoring">
+  <p class="case-kicker">取捨</p>
   <h2>評分時看得到哪些東西</h2>
   <p>修稿要叫一次模型，打分再叫一次。第二次只拿當輪稿件，沒有直接給它上一輪分數或原稿的問題清單。評分分成六項，分別看核心玩法、玩家留存、目標玩家、製作範圍、試玩紀錄和遊戲特色。</p>
   <p>有個細節會影響判斷。修稿指令要求保留修改註解，所以評分時還是讀得到部分理由。兩次也可能用同一個模型。如果要跟設計者做盲評比較，還得先移除註解，把新舊稿打散再評。</p>
   <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/prompts.ts#L142" target="_blank" rel="noopener noreferrer">修訂註解 ↗</a>　<a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/prompts.ts#L170-L244" target="_blank" rel="noopener noreferrer">六項評分標準 ↗</a></p>
 </section>
 <section id="templates">
+  <p class="case-kicker">限制</p>
   <h2>範本測試漏掉了交稿這一步</h2>
   <p>共用文字放在範本裡，改一處就能重建各份指令。重跑的 15 項測試全過了。它們會抓缺欄位、版本不同、變數沒填，也會比對重新產生的檔案跟 Git 裡的版本是否一致。</p>
   <p>這些測試都沒讓一份企劃從頭跑到交稿。這次只要固定六個分數，改一次門檻，就能離線重現。 <a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/test/gen-skill-docs.test.ts" target="_blank" rel="noopener noreferrer">檢查程式 ↗</a></p>

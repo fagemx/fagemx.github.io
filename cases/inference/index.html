@@ -17,24 +17,41 @@
 <meta property="og:image:alt" content="地端推論工作台 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <style>#h100 .data-grid table{min-width:0}#h100 .data-grid :is(th,td):not(:first-child){text-align:right;white-space:nowrap}</style>
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="inference" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">個人專案 · 模型測試</p>
-<h1>地端推論工作台</h1>
-<p class="lede">跑本機模型時，畫面空白可能是連線逾時，也可能是模型用完額度還沒寫出正文。我用 Next.js 做了這個工作台，方便逐筆查原因。匯入本機測試的 JSON 紀錄後，點開一筆就能對照模型設定、各階段耗時和用戶端最後收到的結果。</p>
-<p>第一批 40 筆紀錄裡，有 7 筆在伺服器上都顯示 HTTP 200，用戶端卻已逾時。因此工作台依用戶端的紀錄判定這 7 筆的狀態。</p>
-<aside class="brief" aria-label="工作台技術與實測資料">
-  <div class="byline"><span>Next.js、TypeScript、Node.js、Playwright</span><a href="#workbench">看 40 筆實測紀錄 ↓</a></div>
-</aside>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#e3dccd">
+    <div class="case-name">
+      <p class="product-tag">個人專案　／　模型測試</p>
+      <h1>地端推論工作台</h1>
+      <p class="product-sub">逐筆查出模型請求停在哪裡</p>
+    </div>
+    <div class="case-links"><a href="#workbench">看 40 筆實測紀錄 ↓</a><a href="#h100">看 H100 對話實測 ↓</a></div>
+    <div class="case-shot product-views">
+  <figure data-view-name="地端推論工作台">
+    <a class="product-shot" href="workbench.png" aria-label="放大地端推論工作台"><img src="workbench.png" width="1440" height="900" fetchpriority="high" alt="左欄列出 40 筆請求的狀態，右欄是選到的這筆，等了 12 秒後逾時。實際介面，紀錄來自本機測試。"></a>
+    <figcaption>左欄列出 40 筆請求的狀態，右欄是選到的這筆，等了 12 秒後逾時。實際介面，紀錄來自本機測試。</figcaption>
+  </figure>
+    </div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>跑本機模型時，畫面空白可能是連線逾時，也可能是模型用完額度還沒寫出正文。只看伺服器回傳的 HTTP 200，分不出來。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>以用戶端的紀錄判定狀態，不採用伺服器的 HTTP 200。沒有量到的耗時就顯示「無資料」，不填成 0 秒。<a href="#workbench">看逾時的請求 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我做了這個工作台，也負責量測，包括本機 Ollama 和租用 H100 上的兩款模型。</dd></div>
+      <div><dt>結果</dt><dd>第一批 40 筆紀錄裡，找出 7 筆伺服器顯示成功、用戶端卻已逾時的請求。抽查三筆共 27 個欄位，畫面都和來源檔一致。<a href="#check">看怎麼核對 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>串流實驗每組只跑三次，還不夠決定預設值。這批紀錄也沒有替回答的品質評分。<a href="#limits">看樣本限制 ↓</a></dd></div>
+    </dl>
+    <p class="product-stack">Next.js · TypeScript · Node.js · Playwright · Ollama · vLLM</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#workbench">工作台畫面</a>
   <a href="#check">資料核對</a>
   <a href="#h100">遠端 H100 對話實測</a>
@@ -45,7 +62,10 @@
   <a href="#heartbeat">長回答</a>
   <a href="#limits">樣本限制</a>
 </nav>
+  </header>
+</div>
 <section id="workbench">
+  <p class="case-kicker">使用方式</p>
   <h2>從 40 筆紀錄裡找出逾時的請求</h2>
   <p>這批 Qwen 測試有 32 筆完成、7 筆降級、1 筆失敗。圖中選到的這筆等了 12 秒，用戶端逾時斷線，紀錄標成「降級」。下一筆收到了回覆，卻在 JSON 還沒寫完時用盡 1,200 個 token，標成「失敗」。</p>
   <figure>
@@ -56,11 +76,13 @@
   <p>圖中這筆從送出到逾時共花了 12,012 毫秒。排隊時間確實是 0 毫秒，模型實際跑了多久，來源檔卻沒有記錄。工作台把推論耗時顯示為「無資料（未量測）」，避免把缺值算成零秒。</p>
 </section>
 <section id="check">
+  <p class="case-kicker">驗證</p>
   <h2>核對檔案、API 和畫面上的數字</h2>
   <p>Node.js API 讀進 40 筆紀錄，逐筆比對都與來源檔相符。再從完成、降級、失敗各挑一筆，用 Playwright 在瀏覽器核對任務編號、狀態、模型、量化方式、三項耗時、品質分數和更新時間。每筆 9 個欄位，<b>共 27 格，全部一致</b>。這批沒有替回答評分，品質欄核對的是畫面有沒有正確顯示「未評分」。</p>
   <p>快速切換任務時，上一筆的更新可能晚到。這部分另外用模擬事件測試。畫面只接受目前任務和版本的下一個序號，重複的更新直接略過，跳號就重新讀取整筆資料。實測檔只含最終結果，沒有即時串流。</p>
 </section>
 <section id="h100">
+  <p class="case-kicker">驗證</p>
   <h2>遠端 H100 實測｜同樣 24 輪角色對話，換個模型再跑一次</h2>
   <p>替角色對話後端挑模型時，我另外租了一張 H100 NVL，用 vLLM 0.28 跑 Qwen3.6-35B-A3B（MoE）和 Qwen3.8-27B（Dense）。兩次都用同一個虛構角色，分別記下多久收到第一段資料，以及多久能讀回整輪對話紀錄。</p>
   <p>MoE 一次跑完。Dense 第一次只完成 19 輪，2 輪失敗，剩下 3 輪沒跑。應用程式只記到模型服務出錯，對照連線紀錄才發現遠端關閉了 SSH 通道。我保留這次失敗的紀錄，加上通道監控，換一個空資料庫從頭重跑。</p>
@@ -79,6 +101,7 @@
   <p>讀回台詞時，發現 Dense 有一輪把 <code>&lt;/think&gt;</code> 混進正文。MoE 也有一次說「我記下了」，實際上卻沒有寫入。後續容量測試先用 MoE。這輪回答只經過單人初讀，還不足以判斷哪一款更適合演這個角色。</p>
 </section>
 <section id="setup">
+  <p class="case-kicker">問題</p>
   <h2>Ollama 串流實驗｜等了 27 秒，對話框仍是空白</h2>
   <p>開發對話摘要功能時，為了查出使用者為什麼等不到文字，我用 Python 逐段記錄 Ollama 送回的內容、耗時和結束原因。下面這 12 次是在 RTX 4090 上用 Ollama 0.33.3 跑的 Gemma 4 26B，和工作台匯入的 40 筆 Qwen 紀錄分開量測。</p>
   <p>第一次請 Gemma 4 26B 整理對話，等了 27.5 秒，第二次等了 27.4 秒。兩次都收到了串流結束訊號，工具卻記成零段推理、零字正文。這半分鐘花在哪裡？</p>
@@ -93,12 +116,14 @@
   </figure>
 </section>
 <section id="fields">
+  <p class="case-kicker">問題</p>
   <h2>工具少讀了一欄</h2>
   <p>原來 12 次推理片段全都記成零，是工具只看了 <code>reasoning_content</code>。這版 Ollama 把推理放在 <code>reasoning</code>，同一段裡的正文 <code>content</code> 還是空字串。</p>
   <p>把漏掉的欄位算回去，那兩次分別收到 <b>3,484</b> 和 <b>3,549</b> 個推理片段。正文還是零。兩次的 <code>finish_reason</code> 都是 <code>length</code>，模型還在推理就用完了生成額度。其餘十次都有正文，最後收到的是 <code>stop</code>。</p>
   <p>工具改成兩欄都讀。如果同一片段的兩欄都有字，計一次、取第一欄的字元數，另外標記兩欄同時出現。這批串流沒附 token 用量，不能拿片段數當 token 數。</p>
 </section>
 <section id="results">
+  <p class="case-kicker">驗證</p>
   <h2>把上限從 4,096 調到 8,192</h2>
   <p>A 是剛才的對話整理題。B 是先前能正常回答的另一題，用來對照。每題的輸入固定，只改 <code>max_tokens</code>。兩題各有兩種設定，每組跑三次，四組穿插著跑。</p>
   <div class="data-grid">
@@ -124,17 +149,20 @@
   <p>上限加倍後，A 題三次都有字。耗時中位數從 27.4 秒降到 26.2 秒，看起來還快一點。可是第三次等了 <b>54.2 秒</b>。如果畫面只等 30 秒，三次裡就只能收到兩次完整回覆，比原來多一次。</p>
 </section>
 <section id="reply">
+  <p class="case-kicker">取捨</p>
   <h2>空白回覆不寫進對話紀錄</h2>
   <p>一旦額度用完、正文仍是空的，伺服器就把這輪標成失敗，記下結束原因，停掉後續動作。用一樣的上限重送，很可能又讓人白等半分鐘，所以這種情況不自動重試。</p>
   <p>如果使用者已經看了半句，就保留那半句，另外記下截斷原因。診斷紀錄只留推理片段數和字元數，不存推理原文。</p>
 </section>
 <section id="heartbeat">
+  <p class="case-kicker">取捨</p>
   <h2>模型還在打字，就讓它繼續</h2>
   <p>服務原本只在開始輸出時記一次時間。答案寫了五分鐘還在繼續，可能被判成卡住。改用定時器也有問題，模型停了，定時器卻會繼續更新。</p>
   <p>後來改成每收到一段正文才看時間，距離上次寫入滿 30 秒就更新一次心跳。這樣不用每段都寫資料庫。</p>
   <p>模擬測試把時間縮短，持續輸出的請求保留，程式中止或模型停止輸出都能回收。但在第一個字出現前，這套方法還沒辦法分辨模型想得久，還是真的卡住。</p>
 </section>
 <section id="limits">
+  <p class="case-kicker">還沒做到</p>
   <h2>這 12 次還不夠決定預設值</h2>
   <p>暖機那次，A 題用 4,096 的上限也寫出了 68 個字元。這筆沒算進上表。每組才三次，A 和 B 的指令和對話歷史也不同，要用它們估平常遇到空白的機率，樣本還太少。</p>
   <p>表中 54.2 秒是從送出到全部結束的時間，看不出使用者等多久才看到第一個字。下次得分開記這兩個時間，再拿沒測過的問題檢查回答是否正確。</p>
@@ -146,5 +174,9 @@
   <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
   <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
+<dialog id="product-zoom" aria-label="檢視產品畫面">
+  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
+  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+</dialog>
 </body>
 </html>

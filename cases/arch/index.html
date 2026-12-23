@@ -17,7 +17,9 @@
 <meta property="og:image:alt" content="Arch Skill｜AI 程式審查與測試設計 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-arch1"></script>
+<script defer src="../../assets/products.js"></script>
 <link rel="stylesheet" href="arch.css">
 <script defer src="arch.js"></script>
 </head>
@@ -26,20 +28,37 @@
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">個人開發工具</p>
-<h1 class="case-title">Arch Skill<span>AI 程式審查與測試設計</span></h1>
-<p class="lede">Arch 是我寫給 AI 程式代理的開發指引。改一句按鈕文案，確認畫面就夠了。改到影片生成的扣點流程，連線逾時、重送訂單、兩筆請求同時進來，都得分開驗。</p>
-<p>我先寫下哪些行為要保留，再請代理沿著程式查出哪些情況會違反這些條件，列出重現步驟。遇到會影響扣款或交件的問題，會再請另一個代理試著推翻原先的判斷。</p>
-<div class="linkrow">
-  <a href="https://github.com/fagemx/arch-skill-public/blob/main/README.zh-TW.md">GitHub 中文說明 ↗</a>
-  <a href="https://github.com/fagemx/arch-skill-public/blob/main/skills/arch/SKILL.md">給程式代理的指引 ↗</a>
-</div>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#dfe6c4">
+    <div class="case-name">
+      <p class="product-tag">個人開發工具　／　公開預覽版</p>
+      <h1>Arch Skill</h1>
+      <p class="product-sub">AI 程式審查與測試設計</p>
+    </div>
+    <div class="case-links"><a href="https://github.com/fagemx/arch-skill-public/blob/main/README.zh-TW.md">GitHub 中文說明 ↗</a><a href="https://github.com/fagemx/arch-skill-public/blob/main/skills/arch/SKILL.md">給程式代理的指引 ↗</a></div>
+    <div class="case-shot product-views">
+  <figure data-view-name="GitHub 中文說明">
+    <a class="product-shot" href="readme.webp" aria-label="放大GitHub 中文說明"><img src="readme.webp" width="1618" height="1102" fetchpriority="high" alt="Arch 公開版的說明頁，從一筆逾時的影片訂單談起，附一道可以自己試的審查練習。"></a>
+    <figcaption>Arch 公開版的說明頁，從一筆逾時的影片訂單談起，附一道可以自己試的審查練習。</figcaption>
+  </figure>
+    </div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>程式改完，原有測試都通過，切回上一筆紀錄時畫面卻顯示錯誤。逾時、重送、兩筆請求同時進來，都是一般測試容易漏掉的情況。<a href="#workbench">看 73 項測試漏掉什麼 ↓</a></dd></div>
+      <div><dt>關鍵取捨</dt><dd>依風險決定查多深。只改按鈕文案，確認畫面就夠。改到扣點流程，逾時、重送和同時請求都要分開驗，再請另一個代理試著推翻原先的判斷。</dd></div>
+      <div><dt>我的角色</dt><dd>這份指引由我撰寫。我先寫下哪些行為要保留，再請代理沿著程式找出會違反的情況，列出重現步驟。</dd></div>
+      <div><dt>結果</dt><dd>早期版用在四組原型，列出三項優先修正的問題。其中一項在刻意換檔的 300 次檢查裡重現 21 次，雜湊和合計各屬不同版本的檔案。<a href="#delivery">看怎麼重現 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>公開版目前只附一個評測範例，還沒有成效數據。審查列出的問題，修正後也還要再驗。</dd></div>
+    </dl>
+    <p class="product-stack">Markdown 指引 · 參考文件與範本 · 評測範例</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#delivery">交件檔案</a><a href="#workbench">工作台測試</a><a href="#decision">撤回的判斷</a><a href="#retry">影片訂單練習</a>
 </nav>
+  </header>
+</div>
 <section id="delivery">
+  <p class="case-kicker">問題</p>
   <h2>補交試算表，會動到已經驗過的檔案嗎？</h2>
   <p>我做了一個<a href="../agent-delivery/index.html">交件驗收原型</a>。委託人要一份比較網頁和一份 Excel，網頁已經交了，試算表的合計卻不對。這時只需要補交試算表，已經通過的網頁應該原樣保留。</p>
   <p>用早期版 Arch 審查時，代理發現兩個檔案都存在原來的路徑。補件程式如果把整個資料夾重做一次，網頁就可能被換掉。再往下查，還發現驗收試算表時，程式會開兩次檔案。第一次算雜湊，記下檔案版本，第二次才檢查合計。</p>
@@ -62,6 +81,7 @@
   <p>這裡我會改成只讀一次檔案，用同一份內容計算雜湊、檢查合計，通過後另存一份。驗收時再跑一次補件，打開先前的網頁，確認使用者拿到的仍是原來那版。</p>
 </section>
 <section id="workbench">
+  <p class="case-kicker">問題</p>
   <h2>73 項測試都過了，切回同一筆紀錄卻顯示斷線</h2>
   <p><a href="../inference/index.html#workbench">地端推論工作台</a>讓開發者逐筆查看模型請求。有一次改了連線狀態的顯示方式，原有 73 項測試全部通過。代理在複核時多試了一個動作，切到別筆紀錄，再切回來。</p>
   <figure class="arch-panel">
@@ -75,6 +95,7 @@
   <p>要驗這次修改，我會讓測試跟著使用者走一遍。先看 A，等串流結束，切到 B 再回 A，核對連線標示。這次重現的範圍是顯示錯誤和多餘的重試，模型的輸出沒有改變。</p>
 </section>
 <section id="decision">
+  <p class="case-kicker">取捨</p>
   <h2>有一條審查意見，後來撤回了</h2>
   <p>審查部署設定時，代理認為舊的任務定義版本一旦停用，服務就回不到上一版，建議保留舊版本。</p>
   <p>重新核對部署流程，才看出回復時用的是上一版的映像檔。只要映像檔還在，Terraform 就能用它註冊新的任務版本。為了保留舊版本去改設定，測試環境拆除後反倒會留下原本該清掉的項目。</p>
@@ -82,6 +103,7 @@
   <aside class="arch-scope"><strong>這輪審查的範圍</strong><p>早期版 Arch 用於四組原型。不同代理交叉複核後，列出三項優先修正的問題，兩項與交件有關，一項與部署有關。工作台的顯示問題另列。上面記錄的是審查當時的結果，修正後還要再驗。</p></aside>
 </section>
 <section id="retry">
+  <p class="case-kicker">練習</p>
   <h2>影片送出後逾時，再按一次要扣幾點？</h2>
   <p>我在 Arch 公開版放了一道審查練習。做一支影片要 7 點。伺服器已經預扣點數，瀏覽器卻沒收到回覆。第二次送來的影片設定一模一樣，後端怎麼知道該不該再扣？</p>
   <figure class="arch-panel" data-example="orders">
@@ -109,5 +131,9 @@
   <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
   <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
+<dialog id="product-zoom" aria-label="檢視產品畫面">
+  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
+  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+</dialog>
 </body>
 </html>

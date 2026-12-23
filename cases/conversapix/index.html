@@ -17,20 +17,52 @@
 <meta property="og:image:alt" content="ConversaPix｜AI 分鏡與圖像編輯 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <link rel="stylesheet" href="tutorial.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="conversapix" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">部門內部工具</p>
-<h1 class="case-title">ConversaPix<span>AI 分鏡與圖像編輯</span></h1>
-<p class="lede">廣告分鏡排好後，設計師常想試試另一個角度，或是留下背景，只換人物的造型。ConversaPix 把每一版都留在原來那一鏡，方便來回比較。</p>
-<p>我負責梳理部門的製作流程，和 AI 程式代理一起開發分鏡、批次出圖和局部修圖功能，也把設計師常用的操作整理成站內教學。</p>
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#d5dbe8">
+    <div class="case-name">
+      <p class="product-tag">遊戲公司　／　部門內部工具</p>
+      <h1>ConversaPix</h1>
+      <p class="product-sub">AI 分鏡與圖像編輯</p>
+    </div>
+    <div class="case-links"><a href="#board">比較兩種拍法 ↓</a><a href="#operations">看教學中心 ↓</a></div>
+    <div class="case-shot product-views" data-views="工作台畫面">
+  <figure data-view-name="分鏡板">
+    <a class="product-shot" href="board-full.png?v=ep01" aria-label="放大分鏡板"><img src="board-full.png?v=ep01" width="1456" height="1424" fetchpriority="high" alt="從角色庫和場景庫指定參考圖，逐鏡確認構圖，再批次出圖。畫面使用個人動畫《台灣敘事》第一集。"></a>
+    <figcaption>從角色庫和場景庫指定參考圖，逐鏡確認構圖，再批次出圖。畫面使用個人動畫《台灣敘事》第一集。</figcaption>
+  </figure>
+  <figure data-view-name="教學中心">
+    <a class="product-shot" href="tutorial.png" aria-label="放大教學中心"><img src="tutorial.png" width="2880" height="1800" loading="lazy" alt="教學放在工作台裡。左欄是工具目錄，右欄可以直接問 AI 助理。"></a>
+    <figcaption>教學放在工作台裡。左欄是工具目錄，右欄可以直接問 AI 助理。</figcaption>
+  </figure>
+    </div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>分鏡排好後，設計師常想換個角度，或留下背景只換人物造型。整張圖一起重繪，背景的光線和擺設也會跟著變。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>把人物和背景拆開重繪，再合回同一張。每一版都留在原來那一鏡，方便來回比較。代價是合成後要多檢查一次邊緣和位置。<a href="#workflow">看怎麼拆 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我梳理部門的製作流程，和 AI 程式代理一起開發分鏡、批次出圖和局部修圖，也把常用操作整理成站內教學。</dd></div>
+      <div><dt>結果</dt><dd>已部署給部門使用。設計師和 AI 助理共用 31 份教材。測試也確認，停止後才送回來的舊圖不會混進新的一批。</dd></div>
+      <div><dt>還沒做到</dt><dd>按停止只管畫面上的清單。已經送去算圖的工作可能繼續執行，先前存好的檔案也可能保留。<a href="#batch">看重跑時的情況 ↓</a></dd></div>
+    </dl>
+    <p class="product-stack">React · TypeScript · Express · PostgreSQL · MinIO · RunningHub（ComfyUI）</p>
+    <nav class="outline" aria-label="本文目錄">
+  <a href="#workflow">設計師怎麼改圖</a>
+  <a href="#batch">試跑兩批分鏡</a>
+  <a href="#operations">教學中心與 AI 助理</a>
+  <a href="#deployment">部署與維護</a>
+</nav>
+  </header>
+</div>
 <figure class="board-preview" id="board">
   <h2>第二鏡，觀眾該看誰？</h2>
   <p>「那他現在開保時捷了吧？」阿凱笑著問。小琪回話時，要讓觀眾看見阿凱有多期待，還是看見小琪連頭都沒抬？下面的分鏡板只換第二鏡，其餘三鏡照舊。</p>
@@ -46,20 +78,8 @@
     <p>這段保留了 B 版的停頓。小琪說完話，鏡頭才切回阿凱僵住的笑臉。等她終於抬頭，卻只是要提醒他拿找零。</p>
   </details>
 </figure>
-<aside class="brief" aria-label="工作台功能">
-  <dl>
-    <div><dt>分鏡製作</dt><dd>從角色庫和場景庫指定參考圖，逐鏡確認構圖，再批次出圖。</dd></div>
-    <div><dt>教學中心</dt><dd>設計師和 AI 助理共用 31 份教材。設計師可以照著步驟操作，也能邊讀邊問。<a href="#operations">看實際畫面</a></dd></div>
-  </dl>
-  <div class="byline"><span>React、TypeScript、Express、PostgreSQL、MinIO、RunningHub（ComfyUI）</span></div>
-</aside>
-<nav class="outline" aria-label="本文目錄">
-  <a href="#workflow">設計師怎麼改圖</a>
-  <a href="#batch">試跑兩批分鏡</a>
-  <a href="#operations">教學中心與 AI 助理</a>
-  <a href="#deployment">部署與維護</a>
-</nav>
 <section id="workflow">
+  <p class="case-kicker">取捨</p>
   <h2>換一套造型，保留選好的背景</h2>
   <p>整張圖一起重繪，衣服換好了，背景的光線和擺設也可能跟著變。教學裡的「組合重繪」把這個工作拆成兩部分。</p>
   <figure class="flowchart">
@@ -73,6 +93,7 @@
   <p>如果只想再換一次衣服，前面補好的背景就能沿用。分鏡板也能預覽不同版本的縮圖，選定之後再套回那一鏡。</p>
 </section>
 <section id="batch">
+  <p class="case-kicker">問題</p>
   <h2>重跑分鏡時，上一批的圖才送回來</h2>
   <p>設計師發現參考圖選錯了，按停止，換圖後重新生成。這時上一批的圖有可能已經在存檔。如果每張圖存完就直接放進結果清單，設計師會在新的一批裡看見舊圖。</p>
   <div class="lab" id="batch-lab" hidden>
@@ -116,6 +137,7 @@
   <p class="privacy">這個檢查管的是前端清單。已經送去算圖的工作可能繼續執行，先前存好的檔案也可能保留。</p>
 </section>
 <section id="operations">
+  <p class="case-kicker">使用方式</p>
   <h2>把教學放在工作台裡</h2>
   <p>「去背後，頭髮邊緣還是有鋸齒。」設計師看得出哪裡要修，卻未必知道該找「摳圖」還是「細節修復」。教學中心左欄列出 8 項圖庫工具和 4 套常用流程。還拿不定主意，也能在右欄直接問。</p>
   <figure class="tutorial-tour" data-view="all">
@@ -167,6 +189,7 @@
   </details>
 </section>
 <section id="deployment">
+  <p class="case-kicker">維護</p>
   <h2>部門部署與維護</h2>
   <p>部門使用的版本以 Docker Compose 部署。PostgreSQL 存分鏡紀錄，MinIO 放圖片。兩邊都通過健康檢查後，應用程式才啟動。維運文件列出檢查服務狀態、備份和還原資料庫的步驟。</p>
 </section>
@@ -235,5 +258,9 @@
   <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
   <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
+<dialog id="product-zoom" aria-label="檢視產品畫面">
+  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
+  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+</dialog>
 </body>
 </html>

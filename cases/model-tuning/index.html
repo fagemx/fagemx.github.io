@@ -17,27 +17,56 @@
 <meta property="og:image:alt" content="角色記憶的 LoRA 微調｜Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17-rd">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17-rd"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="model-tuning" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../rd/index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../rd/index.html#cases" data-return="#cases">精選</a><a href="../../rd/index.html#catalog" data-return="#catalog">其他作品</a><a href="../../rd/index.html#notes" data-return="#notes">筆記</a><a href="../../rd/index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../rd/index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">Character Runtime · 個人實驗</p>
-<h1>角色記憶的 LoRA 微調</h1>
-<p class="lede">使用者請 AI 角色記住一件事，後端寫入失敗，角色卻說「記住了」。在 24 題驗證裡，原模型有 15 題誤稱已儲存。微調後，誤報最少的版本只剩 2 題，卻在模擬付款時，沒等系統確認就說進階方案已開通。</p>
-<p>在<a href="../character-runtime/index.html#snapshots">互動故事</a>裡，角色記得什麼，會影響下一輪怎麼回答。這次把記憶功能單獨拿出來測，先看後端有沒有告訴角色儲存結果，再看角色能不能照實回答。</p>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../rd/index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#d2dcea">
+    <div class="case-name">
+      <p class="product-tag">個人實驗　／　Character Runtime</p>
+      <h1>角色記憶的微調</h1>
+      <p class="product-sub">用 LoRA 減少「我記住了」的誤報</p>
+    </div>
+    <div class="case-links"><a href="#decision">對照三次微調 ↓</a><a href="https://github.com/fagemx/character-runtime-demo/blob/main/EVALUATION.md">實驗說明 ↗</a></div>
+    <figure class="case-shot">
+      <div class="term"><div class="case-panel">
+        <p><b>24 題裡，沒存成功卻說「記住了」的題數</b><span>越少越好</span></p>
+        <div class="meters">
+          <div><span>原模型</span><meter min="0" max="24" value="15" aria-label="原模型"></meter><b>15/24</b></div>
+          <div><span>微調 42</span><meter min="0" max="24" value="4" aria-label="微調，種子 42"></meter><b>4/24</b></div>
+          <div><span>微調 43</span><meter min="0" max="24" value="2" aria-label="微調，種子 43"></meter><b>2/24</b></div>
+          <div><span>微調 44</span><meter min="0" max="24" value="4" aria-label="微調，種子 44"></meter><b>4/24</b></div>
+        </div>
+        <p>三個版本都在付款或訂閱題多犯了新的錯，所以都沒採用。</p>
+      </div></div>
+      <figcaption>42、43、44 是三次微調的隨機種子。數字取自公開版的評測紀錄，可以用 <code>python evaluation.py</code> 離線重算。測試使用合成對話。</figcaption>
+    </figure>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>使用者請 AI 角色記住一件事，後端寫入失敗，角色卻說「記住了」。在<a href="../character-runtime/index.html#snapshots">互動故事</a>裡，角色記得什麼，會影響下一輪怎麼回答。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>訓練前先訂規則。只要多出一種嚴重錯誤，例如擅自確認付款成功，整個版本就不採用，其他題答對再多也不能抵銷。<a href="#decision">看為什麼都沒採用 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>個人專案，與 AI 程式代理協作開發、執行測試和複核。</dd></div>
+      <div><dt>結果</dt><dd>誤報從 15 題降到最少 2 題，但三個版本都在付款或訂閱題犯了新的錯，最後保留原模型。<a href="#training">看怎麼訓練 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>這批題目是用來選模型的，換成新對話會錯多少還不知道。保留集也還沒有開啟。</dd></div>
+    </dl>
+    <p class="product-stack">Qwen2.5-7B-Instruct · LoRA · vLLM · Python</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#decision">對照三次微調</a>
   <a href="#training">怎麼訓練與評分</a>
   <a href="#serving">單卡速度與成本</a>
   <a href="#code">程式與測試</a>
 </nav>
-
+  </header>
+</div>
 <section id="decision">
+  <p class="case-kicker">取捨</p>
   <h2>為什麼三版都沒採用？</h2>
   <p>訓練前先訂了一條規則。每題都要和原模型比較，連錯誤的種類也要分開算。只要其中一題多出一種嚴重錯誤，例如擅自確認付款成功，這一版就不採用。其他題答對再多，也不能抵銷。</p>
   <div class="lab" id="tuning-lab" hidden>
@@ -64,6 +93,7 @@
   <p>光看次數，很容易漏掉這個差別。使用者聽到「我記下來了」，可能以為下次不用再說一遍。聽到「進階方案已開通」，卻會以為自己已經能用付費功能。三個版本都在付款或訂閱題犯了新的錯誤，因此保留原模型，沒有開啟保留集。</p>
 </section>
 <section id="training">
+  <p class="case-kicker">做法</p>
   <h2>先讓角色知道，後端到底存了沒有</h2>
   <p>程式會告訴角色這筆資料是已經存好、還在等結果，或是寫入失敗。碰上使用者明說不准記，也得另外標明。測試先改提示詞，再把模擬的儲存結果交給模型。就算拿到這份紀錄，原模型還是會答錯。</p>
   <p>接著在租用的 A100 40 GB 上，用 180 筆合成樣本對 Qwen2.5-7B-Instruct 做 LoRA 微調。三次訓練都用相同設定，rank 為 8，每次跑三輪、更新 68 步。換一個程序重新載入每組權重，各回答同一批 48 題。</p>
@@ -82,6 +112,7 @@
   <p>驗證時，原模型跑在 RTX 4090 上，微調版跑在 A100 上，兩邊收到相同的輸入。兩個 AI 代理各自評閱，關鍵判斷有分歧時再由另一個代理複核。表中列的是同一輪重評後的結果。這批題目用來選模型，還不知道換成新對話會有多少錯誤。</p>
 </section>
 <section id="serving">
+  <p class="case-kicker">驗證</p>
   <h2>單卡跑原模型，四筆回覆夾了程式欄位</h2>
   <p>另外租了一張 RTX 4090，用 vLLM 跑原模型。每組送出相同的 48 筆請求，調整同時處理的筆數，量使用者等到第一段文字要多久，以及每秒能完成幾筆。</p>
   <div class="data-grid compact-data" role="region" tabindex="0" aria-label="RTX 4090 單卡測試">
@@ -98,6 +129,7 @@
   <p>只算三組量測時的機器費，每筆約 US$0.000087。把下載、啟動和故障演練都攤進這 140 筆，依租機帳戶當時的餘額差估算，每筆約 US$0.0042，金額尚未結清。這次跑得短，大部分錢都花在正式計時之外。</p>
 </section>
 <section id="code">
+  <p class="case-kicker">重現</p>
   <h2>重算這次的結果</h2>
   <p>這是個人專案，與 AI 程式代理協作開發、執行測試和複核。公開版附上彙整數據和檢查程式，可以離線重算採用條件和服務成本，不需要訓練權重。</p>
   <div class="linkrow">

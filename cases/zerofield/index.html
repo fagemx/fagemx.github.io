@@ -17,22 +17,48 @@
 <meta property="og:image:alt" content="ZeroField Studio｜分鏡協作工具 · Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="zerofield" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">開源專案 · 影像製作</p>
-<h1><span style="display:inline-block">ZeroField Studio</span> <span style="display:inline-block">分鏡協作工具</span></h1>
-<p class="lede">製作短片時，編劇在改台詞，導演在調鏡頭，AI 也可能同時提出運鏡建議。開發 ZeroField 時，我把這些修改放在同一張分鏡表裡。改到不同欄位就一起保留，改到同一格才請導演選。</p>
-<aside class="brief" aria-label="分鏡工作台">
-  <div class="byline"><span>Python、ComfyUI API、Ollama、MCP、PostgreSQL</span><a href="https://github.com/fagemx/ZeroField" target="_blank" rel="noopener noreferrer">ZeroField 原始碼 ↗</a></div>
-</aside>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#1d2230">
+    <div class="case-name">
+      <p class="product-tag">開源專案　／　影像製作</p>
+      <h1>ZeroField Studio</h1>
+      <p class="product-sub">分鏡協作工具</p>
+    </div>
+    <div class="case-links"><a href="https://github.com/fagemx/ZeroField">原始碼 ↗</a><a href="#preview">看預演與成片 ↓</a></div>
+    <div class="case-shot product-views" data-views="分鏡工作台">
+  <figure data-view-name="分鏡總覽">
+    <a class="product-shot" href="../../assets/studio-shot-stage.jpg" aria-label="放大分鏡總覽"><img src="../../assets/studio-shot-stage.jpg" width="1600" height="900" fetchpriority="high" alt="短片《Updraft》的分鏡總覽。每一格列出角色、場景和鏡頭設定。實際介面。"></a>
+    <figcaption>短片《Updraft》的分鏡總覽。每一格列出角色、場景和鏡頭設定。實際介面。</figcaption>
+  </figure>
+  <figure data-view-name="單鏡編輯">
+    <a class="product-shot" href="studio-composer.jpg" aria-label="放大單鏡編輯"><img src="studio-composer.jpg" width="1600" height="900" loading="lazy" alt="單一鏡頭的編輯畫面。下方逐秒寫動作，右側比較三次生成的版本。實際介面。"></a>
+    <figcaption>單一鏡頭的編輯畫面。下方逐秒寫動作，右側比較三次生成的版本。實際介面。</figcaption>
+  </figure>
+  <figure data-view-name="角色與場景">
+    <a class="product-shot" href="studio-cast-wall.jpg" aria-label="放大角色與場景"><img src="studio-cast-wall.jpg" width="1600" height="900" loading="lazy" alt="角色、場景和道具的參考圖集中管理，分鏡直接引用。實際介面。"></a>
+    <figcaption>角色、場景和道具的參考圖集中管理，分鏡直接引用。實際介面。</figcaption>
+  </figure>
+    </div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>製作短片時，編劇在改台詞，導演在調鏡頭，AI 也同時提出運鏡建議。舊版只看整頁的版本號，採用一份修改，其他提案就可能全部過期。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>改成逐格比對。改到不同欄位就一起保留，改到同一格才請導演選。代價是每份提案要多存一份原值，還要核對欄位順序。<a href="#merge">看怎麼合併 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>開源專案，由我開發分鏡編輯、預演和生成流程，也用它做短片。</dd></div>
+      <div><dt>結果</dt><dd>用這套流程做了短片《Updraft》，可以逐列對照預演和生成畫面裡，角色與熱氣球的位置。<a href="#preview">看對照 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>同一台機器開兩套工作台、連不同資料庫時，兩邊仍可能同時占用同一張顯卡。<a href="#gpu">看量測紀錄 ↓</a></dd></div>
+    </dl>
+    <p class="product-stack">Python · ComfyUI API · Ollama · MCP · PostgreSQL</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#merge">分鏡修改</a>
   <a href="#conflict">同時改兩列</a>
   <a href="#preview">預演與成片</a>
@@ -40,7 +66,10 @@
   <a href="#gpu">共用顯卡</a>
   <a href="#remake">另案 · 短劇換鏡</a>
 </nav>
+  </header>
+</div>
 <section id="merge">
+  <p class="case-kicker">取捨</p>
   <h2>編劇改完台詞，運鏡提案還能用嗎？</h2>
   <p>假設 AI 建議鏡頭從「固定」改成「推近」。導演還在考慮的時候，編劇先把台詞改成「先別走」。</p>
   <p>舊版只看整頁的版本號。第一份修改一採用，其他提案就可能全過期，連不同鏡頭都受影響。現在每份提案會記下原來那一列的內容和要改的欄位，採用時才比對。</p>
@@ -63,17 +92,20 @@
   <div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/specs/SPEC_20_PLANNING_AGENT_LAYER_AND_PROVIDER_PRINCIPLES.md#L72" target="_blank" rel="noopener noreferrer">舊版失效情境 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/table_edits.py#L139-L178" target="_blank" rel="noopener noreferrer">逐格合併邏輯 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/table_edits.py#L271-L297" target="_blank" rel="noopener noreferrer">鎖定頁面與衝突處理 ↗</a></div>
 </section>
 <section id="conflict">
+  <p class="case-kicker">問題</p>
   <h2>一份提案改兩列，要一起存</h2>
   <p>逐格比對還有一個例外。假如提案一次改兩列，兩列第一次檢查都能寫入，但存檔前有人鎖住了第二列，只存第一列就會留下一半的修改。測試特地把衝突安排在這個時候，確認整份提案回傳 409，儲存函式一次也沒執行。</p>
   <p>這種做法要多存一份原值，還要核對欄位順序和提案參照的其他頁面。至於改成「先別走」以後，鏡頭該推近，還是留在原地多等一拍，得讓導演讀過新台詞再選。</p>
   <div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py#L72-L92" target="_blank" rel="noopener noreferrer">同格與不同列測試 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py#L126-L146" target="_blank" rel="noopener noreferrer">刪列與整批寫入測試 ↗</a></div>
 </section>
 <section id="preview">
+  <p class="case-kicker">結果</p>
   <h2>《Updraft》的預演與成片</h2>
   <p>分鏡確定後，先用預演看構圖和角色位置，再透過 ComfyUI 生成畫面。短片《Updraft》裡的熱氣球，正好可以看出兩個階段的對應關係。</p>
   <figure><img src="../../assets/updraft-previs-to-render.jpg" alt="Updraft 左側為熱氣球與角色的預演，右側是對應的最終畫面" width="1280" height="1056"><figcaption>左邊是預演，右邊是生成畫面。可以沿著同一列看角色和熱氣球的位置。<a href="https://youtu.be/RbmwLYLcuCA" target="_blank" rel="noopener noreferrer">看短片 ↗</a></figcaption></figure>
 </section>
 <section id="beats">
+  <p class="case-kicker">問題</p>
   <h2>四秒鐘的鏡頭，切了四拍卻被扣分</h2>
   <p>分拍表會列出一個鏡頭裡的幾段動作，各從哪一秒開始、在哪一秒結束。有次用本機模型試了八題，八份表都能讀，卻只有兩題通過。其餘六題栽在同一個地方，拍數跟評分規則對不上。</p>
   <p>提示詞建議模型每拍安排一秒到一秒半。四秒的鏡頭切成四拍，每拍一秒，完全說得通。偏偏測試只收兩到三拍。</p>
@@ -90,6 +122,7 @@
   <div class="linkrow"><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/crew_planning.py#L263-L325" target="_blank" rel="noopener noreferrer">分拍規則與提示詞 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/crew_jobs.py#L275-L308" target="_blank" rel="noopener noreferrer">修正流程 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_crew_jobs.py#L206-L233" target="_blank" rel="noopener noreferrer">錯誤分流測試 ↗</a><a href="https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/spec20-verification.json#L142-L151" target="_blank" rel="noopener noreferrer">八題評測紀錄 ↗</a></div>
 </section>
 <section id="gpu">
+  <p class="case-kicker">限制</p>
   <h2>兩套工作台，各自以為顯卡是空的</h2>
   <p>ComfyUI 算圖和 Ollama 評分共用同一張 RTX 4090。兩邊都吃顯示記憶體。ZeroField 在 PostgreSQL 裡用顯卡所在的主機識別同一把鎖，讓兩邊輪流用。</p>
   <p>連著評幾次分，模型可以留著，輪到算圖時再卸載。代價是遇到一段很長的算圖工作，臨時問模型一句話也可能等到逾時。測試讓持有鎖的程序突然結束，確認資料庫連線斷了，下一個工作還能接手。</p>
@@ -99,6 +132,7 @@
 </section>
 <div class="linkrow"><a href="https://github.com/fagemx/ZeroField" target="_blank" rel="noopener noreferrer">專案首頁 ↗</a><a href="https://youtu.be/17MUH505j3s" target="_blank" rel="noopener noreferrer">操作影片 ↗</a></div>
 <section id="remake">
+  <p class="case-kicker">驗證　／　另案</p>
   <h2>短劇返修紀錄｜只換一段原片，重看三個鏡頭</h2>
   <p>這份紀錄來自獨立的短劇製作專案。第三集從第 28 鏡切到第 29 鏡，兩個人突然左右換了位置。為了確認返修影響了哪些鏡頭，我比對了第八版和第九版的原片與剪輯表。</p>
   <p>兩版各有 14 段原片。逐檔比對 SHA-256，13 段完全相同，只有 W13 換了。第三集片長則從 76.08 秒變成 76.38 秒。</p>
@@ -123,5 +157,9 @@
   <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
   <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
+<dialog id="product-zoom" aria-label="檢視產品畫面">
+  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
+  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+</dialog>
 </body>
 </html>

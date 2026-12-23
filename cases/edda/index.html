@@ -17,34 +17,57 @@
 <meta property="og:image:alt" content="edda｜開發決策紀錄與搜尋 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="edda" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">開源工具 · Rust</p>
-<h1 class="case-title">edda<span>開發決策紀錄與搜尋</span></h1>
-<p class="lede">開發一個專案時，程式碼留得住最後的做法，當時為什麼這樣選，往往散在幾段對話裡。我做了 edda，讓開發者和程式代理在本機記下決定與理由。換人接手或重開對話時，都能用自己的話查找。</p>
-<p>接手的人很少記得原來的用詞。為了知道搜尋究竟有沒有幫上忙，我用每次定案的紀錄編號核對結果，看看正確的那一筆排在多前面。</p>
-<aside class="brief" aria-label="案例摘要">
-  <dl>
-    <div><dt>寫入</dt><dd>把最後採用的做法和原因一起存進本機的 SQLite。往後改了主意，就多留一筆。</dd></div>
-    <div><dt>查詢</dt><dd>換個說法問同一件事，看看舊決定排在第幾筆。</dd></div>
-    <div><dt>評測</dt><dd>用事件 ID 比對結果。即使搜出一篇很像的討論，也得找到當初定案的那一筆。</dd></div>
-  </dl>
-  <div class="byline"><span>Rust、SQLite、MCP、CLI、Agent hooks</span><a href="https://github.com/fagemx/edda/tree/main/evals/recall" target="_blank" rel="noopener noreferrer">查看檢索評測 ↗</a></div>
-</aside>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#e2d6c8">
+    <div class="case-name">
+      <p class="product-tag">開源工具　／　Rust</p>
+      <h1>edda</h1>
+      <p class="product-sub">開發決策紀錄與搜尋</p>
+    </div>
+    <div class="case-links"><a href="https://github.com/fagemx/edda">GitHub ↗</a><a href="https://github.com/fagemx/edda/tree/main/evals/recall">檢索評測 ↗</a></div>
+    <figure class="case-shot">
+      <div class="term"><pre aria-label="記下並查詢一條決定的輸出"><b>$ edda decide "report.revision_date=改尺寸沿用第一次交件日" --reason "週報統計新交件，修稿不再算一件"</b>
+Decision recorded: report.revision_date = 改尺寸沿用第一次交件日
+  reason: 週報統計新交件，修稿不再算一件
+
+<b>$ edda ask "改尺寸"</b>
+── Decisions ──────────────────────────
+  report.revision_date = 改尺寸沿用第一次交件日 — 週報統計新交件，修稿不再算一件
+  branch: main | 2026-12-23T04:30:11.2115399Z | active | unratified
+
+<b>$ edda verify</b>
+ledger chain OK: 2 event(s), last event evt_01magjkx8bgb386qz5bpmb7dtb</pre></div>
+      <figcaption>edda 0.6.2 的實際輸出，節錄。記下一條交件規則，再用關鍵字查回當時的決定和理由。</figcaption>
+    </figure>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>程式碼留得住最後的做法，當時為什麼這樣選，往往散在幾段對話裡。換人接手或重開對話後，就很難找回來。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>紀錄只追加、不覆寫。改了主意就多留一筆，每一筆的雜湊都帶入前一筆，接不起來時能定位是哪一段。代價是光靠雜湊，查不出那些字是誰寫的。<a href="#ledger">看一條規則怎麼留 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我做了 edda，也寫了檢索評測。評測拿定案時的紀錄編號當答案，不用「看起來很像」來算分。</dd></div>
+      <div><dt>結果</dt><dd>開源工具，在本機執行。評測計分的九項單元測試都通過，包含排第五、第六和找不到的情況。<a href="#tests">看測試範圍 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>關鍵字查得到，整句口語還不行。拿下面的例句「上週那張圖，今天改完要列進這週嗎？」去問，就沒有查到這條規則。</dd></div>
+    </dl>
+    <p class="product-stack">Rust · SQLite · MCP · CLI · Agent hooks</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#ledger"><span aria-hidden="true">01</span>留下決定</a>
   <a href="#evaluation"><span aria-hidden="true">02</span>比對紀錄</a>
   <a href="#metrics"><span aria-hidden="true">03</span>算一次分數</a>
   <a href="#tests"><span aria-hidden="true">04</span>測試範圍</a>
 </nav>
+  </header>
+</div>
 <section id="ledger">
+  <p class="case-kicker">使用方式</p>
   <h2>用一條交件規則試試看</h2>
   <p>假設接手的人問「上週那張圖，今天改完要列進這週嗎？」原因得從週報的用途說起。主管要看新交付的作品，星期五交圖、星期一改尺寸，若兩次都算，同一張圖就會在兩週各記一次。</p>
   <p>這條規則值得留著。至於昨天整理週報的代理每幾秒回報一次「還在跑」，接手時只要知道它現在還有沒有占著工作。edda 另外存心跳訊號和工作分配，過期的資料還要另行處理。</p>
@@ -52,11 +75,13 @@
   <p>決策帳本只追加紀錄。每一筆算雜湊時，都會帶入前一筆的雜湊。哪一段接不起來，重算一次就能定位。至於這些字是誰寫的，光靠雜湊查不出來。</p>
 </section>
 <section id="evaluation">
+  <p class="case-kicker">問題</p>
   <h2>同一筆決定，有時會出現兩次</h2>
   <p>評測的每一題都配了一個決策鍵。程式先用鍵查出正確的事件 ID，記下來當答案。實際搜尋時只拿問題去問，再找這個 ID 排在第幾筆。</p>
   <p>麻煩的是，搜尋結果有決策清單，也有時間軸。假設清單列出甲、乙，時間軸接著列出甲、丙。甲是同一筆，所以程式按 ID 只留第一次出現的位置。要找的丙就排第三，沒有被擠到第四。 <a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/run.mjs#L70-L95" target="_blank" rel="noopener noreferrer">查詢與合併程式 ↗</a></p>
 </section>
 <section id="metrics">
+  <p class="case-kicker">驗證</p>
   <h2>排第六和沒找到，都拿不到分</h2>
   <p>排在第一筆就能找到，算進 R@1。往下翻五筆才找得到，則只算進 R@5。下面用六題示範計分，數字只用來演算。</p>
   <div class="data-grid"><table aria-label="六筆評分示意"><thead><tr><th scope="col">目標狀態</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">計入分母</th></tr></thead><tbody><tr><th scope="row">第 1 名</th><td>命中</td><td>命中</td><td>是</td></tr><tr><th scope="row">第 3 名</th><td>未命中</td><td>命中</td><td>是</td></tr><tr><th scope="row">第 5 名</th><td>未命中</td><td>命中</td><td>是</td></tr><tr><th scope="row">第 6 名</th><td>未命中</td><td>未命中</td><td>是</td></tr><tr><th scope="row">查詢沒回傳目標</th><td>未命中</td><td>未命中</td><td>是</td></tr><tr><th scope="row">無法解析目標事件</th><td>跳過</td><td>跳過</td><td>否</td></tr></tbody></table></div>
@@ -64,6 +89,7 @@
   <p>最後一題得另外看。評測程式連標準答案的事件 ID 都找不到，所以跳過。要是新版剛好少了幾筆難找的決定，比率就可能變好看。比較兩版時，先核對跳過了哪些題。全數跳過時，程式回傳 <code>null</code>，以免跟整批都沒命中的 0 混在一起。 <a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/scoring.mjs" target="_blank" rel="noopener noreferrer">評分函式 ↗</a></p>
 </section>
 <section id="tests">
+  <p class="case-kicker">驗證</p>
   <h2>把答案放在第五筆和第六筆</h2>
   <p>九項單元測試都通過了。其中幾題特別把答案放在第一、第五和第六筆，看計分有沒有差一位。還有找不到、跳過，以及整批沒有一題能評的情況。</p>
   <p>至於換一種問法能不能找回決定，得拿同一份帳本和題庫跑兩版才知道。出題時可以只看決策鍵，先遮住原來的理由。照著舊紀錄抄一遍，很難看出搜尋能不能應付「上週那張圖」這種問法。 <a href="https://github.com/fagemx/edda/blob/46bf30ec215546912a1833b3c3b808e53f9e0025/evals/recall/scoring.test.mjs" target="_blank" rel="noopener noreferrer">查看九項測試 ↗</a></p>

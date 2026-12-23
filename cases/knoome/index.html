@@ -30,35 +30,50 @@
 </div></header>
 <main class="wrap story k-story" id="top">
 <div class="product-page">
-  <header class="product-hero assistant-hero">
-    <div class="product-copy">
-      <p class="product-tag" data-track-only="engineering">個人產品　／　生活助理邀請試用</p>
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" id="bop" style="--shot:#f0cfc4">
+    <div class="case-name">
+      <p class="product-tag" data-track-only="engineering">個人產品　／　邀請試用中</p>
       <p class="product-tag" data-track-only="creative" hidden>個人產品　／　遊戲與互動設計</p>
       <h1>knoome</h1>
-      <div data-track-only="engineering">
-        <p class="product-sub">生活助理 Bop</p>
-        <p class="product-lead">把食記傳給 Bop，說一句「第二家好想去」，就能把那家店存進清單。週末約吃飯時，可以挑幾家店交給 Bop 比較，從對話裡追蹤進度、收比較表。</p>
-        <p>我設計收藏、交辦和收件流程，與 AI 程式代理一起開發。介面用 JavaScript，後端用 Python、FastAPI 處理工單，店家和造訪紀錄則存進 PostgreSQL。</p>
-        <div class="product-links"><a href="#weekly">收藏與交辦 ↓</a><a href="#delivery">交付驗收 ↓</a><a href="#receipts">收件匣效能 ↓</a></div>
-        <div class="product-links minor"><a href="https://knoome.app/">Bop 邀請試用 ↗</a><a href="#village">逛一吋里</a><a href="#games">溜搭與遊戲</a></div>
-      </div>
-      <div data-track-only="creative" hidden>
-        <p class="product-sub">溜搭與一吋里</p>
-        <p class="product-lead">「溜搭」把隨手能玩一局的小遊戲放在一起。最上面留給一吋里。今天走到哪裡，下次還能接著逛，看看鄰居在街角添了什麼。</p>
-        <p>我用 Three.js 做一吋里的微縮街景，和 AI 程式代理一起開發。玩家無須同時上線。有人把喝完的外帶杯倒扣在桌邊，下一位路過的人就多了一張椅子。</p>
-        <div class="product-links"><a href="#games">看溜搭 ↓</a><a href="#village">一吋里 ↓</a><a href="#play">八款遊戲試玩 ↓</a><a href="#board">多人連線 ↓</a></div>
-      </div>
+      <p class="product-sub" data-track-only="engineering">生活助理 Bop</p>
+      <p class="product-sub" data-track-only="creative" hidden>溜搭與一吋里</p>
     </div>
-    <div class="k-spread assistant-views" id="bop">
-      <div data-track-only="engineering"><div class="k-steps" role="group" aria-label="選擇收藏畫面" hidden><button type="button" aria-pressed="true">第一次存</button><button type="button" aria-pressed="false">又看到</button><button type="button" aria-pressed="false">吃過了</button><button type="button" aria-pressed="false">看清單</button></div>
-      <figure class="k-phone">
-      <a href="step-1-saved.jpg" class="magnify"><img width="780" height="1688" src="step-1-saved.jpg" alt="使用者傳來拉麵貼文，Bop 存下麵屋小雀的想去卡"></a>
-      <figcaption><span id="phone-note" aria-live="polite">產品示例 · 第一次收藏</span>　<a href="step-1-saved.jpg" class="magnify">放大</a></figcaption>
-    </figure></div>
-      <div data-track-only="creative" hidden>
-        <figure class="k-phone"><a class="magnify" href="liuda-1.png"><img src="liuda-1.png" width="780" height="1688" alt="溜搭首頁，一吋里固定在遊戲清單上方" loading="lazy"></a><figcaption>溜搭首頁　<a class="magnify" href="liuda-1.png">放大</a></figcaption></figure>
+    <div class="case-links" data-track-only="engineering"><a href="https://knoome.app/">Bop 邀請試用 ↗</a><a href="#weekly">看收藏與交辦 ↓</a></div>
+    <div class="case-links" data-track-only="creative" hidden><a href="#play">八款遊戲試玩 ↓</a><a href="#village">逛一吋里 ↓</a></div>
+    <div class="case-shot" data-track-only="engineering">
+      <div class="strip">
+          <figure><a class="magnify" href="step-1-saved.jpg"><img src="step-1-saved.jpg" width="780" height="1688" alt="使用者傳來拉麵貼文，Bop 存下麵屋小雀的想去卡"></a></figure>
+          <figure><a class="magnify" href="step-2-again.jpg"><img src="step-2-again.jpg" width="780" height="1688" alt="同一家店又出現，Bop 找回舊卡並補上營業時間"></a></figure>
+          <figure><a class="magnify" href="step-3-visited.jpg"><img src="step-3-visited.jpg" width="780" height="1688" alt="吃完以後傳回拉麵照片，卡片上多了一次造訪紀錄"></a></figure>
+          <figure><a class="magnify" href="step-4-list.jpg"><img src="step-4-list.jpg" width="780" height="1688" alt="永康街的店家清單和地圖，能按想去和去過篩選"></a></figure>
       </div>
+      <p class="shot-cap">產品示例。左起第一次收藏、又看到同一家、吃過了、打開街區清單。點圖可以放大。</p>
     </div>
+    <div class="case-shot" data-track-only="creative" hidden>
+      <div class="strip">
+          <figure><a class="magnify" href="liuda-1.png"><img src="liuda-1.png" width="780" height="1688" alt="溜搭首頁，一吋里固定在遊戲清單上方"></a></figure>
+          <figure><a class="magnify" href="lot-seat.jpg"><img src="lot-seat.jpg" width="780" height="1688" alt="一吋里的空地，角色坐在倒扣的外帶杯上"></a></figure>
+          <figure><a class="magnify" href="ramen.jpg?v=6ba07d8d"><img src="ramen.jpg?v=6ba07d8d" width="780" height="1688" alt="拉麵攤前，兩根筷子正從叉燒和溏心蛋中間拉起麵條"></a></figure>
+          <figure><a class="magnify" href="onsen.jpg?v=1bd8d7f6"><img src="onsen.jpg?v=1bd8d7f6" width="780" height="1688" alt="泡湯的 Bop 閉著眼，頭上疊了三顆橘子、一塊肥皂和一個杯子"></a></figure>
+      </div>
+      <p class="shot-cap">實機畫面。左起溜搭首頁、一吋里的空地、巷尾拉麵攤、雪夜秘湯。點圖可以放大。</p>
+    </div>
+    <dl class="case-facts" data-track-only="engineering">
+      <div><dt>要解決的事</dt><dd>存了很多想去的店，週末約吃飯時還是得一家家比。交給 AI 代理去查，它回報「完成」，檔案卻可能沒有交齊。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>把「有東西可以看」和「都交齊了」分成兩個狀態。代理回報完成後，後端再核對項目和格式，缺一份就不結案，先收到的照樣能看。代價是檔案裡的數字對不對，還得另外檢查。<a href="#delivery">看怎麼驗收 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我設計收藏、交辦和收件流程，與 AI 程式代理一起開發。</dd></div>
+      <div><dt>結果</dt><dd>生活助理邀請試用中。收件匣改版後，「今天」只讀最新三封原文，舊版要讀 88 封。<a href="#receipts">看收件匣 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>每週定時送達還沒有測試，提醒到點會不會跳通知，也要另外驗證。</dd></div>
+    </dl>
+    <dl class="case-facts" data-track-only="creative" hidden>
+      <div><dt>要解決的事</dt><dd>想讓沒見過面、也不會同時上線的玩家，一起在老街上留下東西。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>空地的進度看四類材料裡最少的那一類，不看總數。只算總數，玩家反覆跑最近的攤位就好，看最少的那類，別人帶來什麼才會影響你下一步去哪裡。<a href="#village">看一吋里 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我用 Three.js 做一吋里的微縮街景，與 AI 程式代理一起開發。</dd></div>
+      <div><dt>結果</dt><dd>溜搭收了 11 款小遊戲，其中八款可以直接試玩，一吋里也能從瀏覽器進去逛。<a href="#play">看八款遊戲 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>把口袋名單擺到門口的功能還在開發，室友模擬《屋簷下》也是。</dd></div>
+    </dl>
+    <p class="product-stack">JavaScript · Python · FastAPI · PostgreSQL · MCP · Three.js</p>
   </header>
 </div>
 <div class="k-layout">
@@ -72,7 +87,7 @@
 </aside>
 <div class="k-content">
 <section id="weekly" class="chapter" aria-labelledby="weekly-title">
-  <div class="k-tag">knoome　/　生活助理 Bop</div>
+  <div class="k-tag">使用方式　／　生活助理 Bop</div>
   <h2 id="weekly-title">從「第二家好想去」到週末選餐廳</h2>
 <p>一篇貼文提到兩家店，使用者只說「第二家好想去」。Bop 把文章和文中提到的兩家店都存下來，只替第二家建立「想去」卡。下次遇到同一家店，可以補上營業時間，卡片也能連回最初的推薦。</p>
   <p>後端分開保存原文、店家卡和造訪紀錄。使用者確認「去過」才新增一次造訪，重複按同一張確認卡也只記一次。</p>
@@ -89,7 +104,7 @@
 <details class="evidence"><summary>工單實際帶了什麼？</summary><div class="detail"><p>店家資料只傳識別碼、名稱、地區、收藏日期和連結。週期工單另帶上次的狀態，代理透過 MCP 讀工單，完成後用 <code>next_state</code> 交回新狀態。只有週期工單能用 <code>quiet</code> 靜默結案。</p><p>收藏測試固定模型回覆，核對兩家店都連到原文、只有第二家建卡。另一組工單測試核對私人備註被排除，以及靜默結案後收件數沒有增加。</p></div></details>
 </section>
 <section id="claims" class="chapter" aria-labelledby="claims-title">
-  <div class="k-tag">knoome　/　工具呼叫評測</div>
+  <div class="k-tag">驗證　／　工具呼叫評測</div>
   <h2 id="claims-title">九點提醒我回信</h2>
   <p>在一組測試裡，生活助理 Bop 回「好，九點提醒你回信」。這話讀起來很自然，打開工具紀錄，卻找不到提醒卡。要是只看對話，很容易把這輪判成成功。</p>
 <figure class="lab" id="check-claim" hidden>
@@ -103,7 +118,7 @@
 <details class="evidence"><summary>三次額度怎麼算？還測了哪些記憶問題？</summary><div class="detail"><p>同一輪對話裡，每一次工具嘗試都計入額度，重複呼叫同一工具也算。評測用固定工具結果，確認分幾次送出都只能算前三次，超額的呼叫不能拿來佐證回覆。</p><p>記憶也有類似的問題。使用者說某一則「別記」，測試會檢查重新整理摘要時，送給模型的內容有沒有排除這句，以及當天的對話摘要和日誌是否還留著它。</p></div></details>
 </section>
 <section id="delivery" class="chapter" aria-labelledby="delivery-title">
-  <div class="k-tag">knoome　/　委託與交付</div>
+  <div class="k-tag">取捨　／　委託與交付</div>
   <h2 id="delivery-title">交辦的兩份檔案，收到一份也能先看</h2>
   <p>在後端測試裡，一筆委託指定要一頁比較表和一份 Excel。代理交回網頁就回報完成，收件匣仍標示「部分交付」。委託人可以先看網頁，也知道還缺哪一份檔案。</p>
 <figure class="lab" id="handover" hidden>
@@ -124,7 +139,7 @@
 <details class="evidence"><summary>取消委託後，先交的成果怎麼辦？</summary><div class="detail"><p>部分交付時，收件人已經能打開先送來的頁面。取消只停止後續寫入，已交成果留著。缺件測試用比較頁與 Excel，取消測試則用頁面和收藏，分別驗證結案條件與取消後的寫入。</p></div></details>
 </section>
 <section id="receipts" class="chapter" aria-labelledby="receipts-title">
-  <div class="k-tag">knoome　/　收件匣與分頁</div>
+  <div class="k-tag">問題　／　收件匣與分頁</div>
   <h2 id="receipts-title">收件匣先顯示最新三封</h2>
   <p>在生活助理 Bop 裡，打開「我的」頁面有時得等兩秒。前端同時發出七個請求，六個在 0.35 秒內就回來了。剩下那個是為了顯示一則生日提醒，順便把「今天」的收件匣也讀了一遍。</p>
   <p>生日提醒改到背景載入，主畫面就能先顯示。再往後端查，「今天」只要最新三封，舊版卻把 88 封原文都打開了。</p>
@@ -150,7 +165,7 @@
 <details class="evidence"><summary>畫面看起來都一樣，怎麼驗出差別？</summary><div class="detail"><p>回歸測試放四封信，每頁取兩封，直接記錄讀取原文的函式被叫了幾次。第一頁只讀兩份，未讀總數仍是四。接著用游標翻到下一頁，兩頁拼起來的順序要等於完整清單。</p><p>88 和 3 是同一頁開啟的原文份數。這個測量沒有換算成 SQL 次數或整頁載入時間。</p></div></details>
 </section>
 <section id="games" class="chapter" aria-labelledby="games-title">
-  <div class="k-tag">knoome　/　遊戲設計</div>
+  <div class="k-tag">使用方式　／　遊戲設計</div>
   <div class="game-heading">
     <h2 id="games-title">溜搭</h2>
     <div class="linkrow"><a href="#village">一吋里的設計 ↓</a><a href="#play">公開試玩 ↓</a><a href="../../game-dev/index.html" data-track-only="creative" hidden>遊戲開發與技術美術 →</a></div>
@@ -283,7 +298,7 @@
   </details>
 </section>
 <section id="board" class="chapter" aria-labelledby="board-title">
-  <div class="k-tag">knoome　/　好友五子棋</div>
+  <div class="k-tag">問題　／　好友五子棋</div>
   <h2 id="board-title">同一局棋，兩個人看到的進度不同</h2>
   <p>好友五子棋裡，黑棋剛下在正中央。輪到白棋，另一台手機還停在空棋盤。即使白棋選的位置沒人占，伺服器也會請他先看一眼最新的局面。</p>
 <figure class="lab" id="moves" hidden>

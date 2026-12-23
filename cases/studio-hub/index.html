@@ -29,16 +29,14 @@
 <main class="wrap story hub-story" id="top">
 <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
 <div class="product-page">
-  <header class="product-hero">
-    <div class="product-copy">
-      <p class="product-tag">個人全端原型　／　Go、React、PostgreSQL</p>
+  <header class="case-top" style="--shot:#1d2230">
+    <div class="case-name">
+      <p class="product-tag">個人全端原型　／　影片製作</p>
       <h1>Studio Hub</h1>
       <p class="product-sub">短片剪輯與生成訂單</p>
-      <p class="product-lead">改一個鏡頭，有時換回上一版就夠了。剪輯師可以翻出舊素材，重新合片。真要生成新畫面，製作人先看預演和報價，再決定要不要花點數。</p>
-      <p>我設計剪輯、下單和扣點流程，與 AI 程式代理一起開發。兩個工作區目前各自運作，測試時先下載訂單成片，再手動匯入剪輯台。</p>
-      <div class="product-links"><a href="#orders">生成訂單 ↓</a><a href="#ledger">試算點數 ↓</a><a href="https://github.com/fagemx/studio-hub-demo">GitHub 公開版 ↗</a></div>
     </div>
-    <div><div class="product-views studio-screens" data-views="兩個工作區">
+    <div class="case-links"><a href="https://github.com/fagemx/studio-hub-demo">GitHub 公開版 ↗</a><a href="#ledger">試算點數 ↓</a></div>
+    <div class="case-shot product-views" data-views="兩個工作區">
   <figure data-view-name="製作人看報價">
     <a class="product-shot" href="studio-quote.png" aria-label="放大製作人看報價"><img src="studio-quote.png" width="1602" height="927" fetchpriority="high" alt="製作人核對第 2 版預演與 18 點報價。公開版實際介面，訂單為示意資料。"></a>
     <figcaption>製作人核對第 2 版預演與 18 點報價。公開版實際介面，訂單為示意資料。</figcaption>
@@ -47,17 +45,25 @@
     <a class="product-shot" href="studio-edit.png" aria-label="放大剪輯師選版本"><img src="studio-edit.png" width="1557" height="1086" loading="lazy" alt="四個鏡頭裡只有第二鏡換成第 2 版。公開版實際介面，分鏡為示意資料。"></a>
     <figcaption>四個鏡頭裡只有第二鏡換成第 2 版。公開版實際介面，分鏡為示意資料。</figcaption>
   </figure>
-</div><p class="screen-note">播放器使用個人短片《蒙娜麗莎失竊》。兩張截圖以模擬資料呈現，未實際扣點或生成影片。</p></div>
+</div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>改一個鏡頭，有時換回上一版就夠了。真要生成新畫面，製作人得先知道要花多少點。好幾筆請求同時扣點時，帳也容易算錯。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>先預留點數，任務才能排隊，完工後按實際用量結算、退回差額。代價是同一個錢包的下一筆預扣，得等前一筆做完。<a href="#ledger">看預扣與退款 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我設計剪輯、下單和扣點流程，與 AI 程式代理一起開發。</dd></div>
+      <div><dt>結果</dt><dd>100 點的錢包同時收到 50 筆、每筆 7 點的預扣，14 筆成功，36 筆因餘額不足被拒絕，帳本逐筆加總和錢包一致。<a href="#settlement">看怎麼對帳 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>兩個工作區還各自運作，訂單成片要下載後再手動匯入剪輯台。測試用的是測試帳本，沒有接信用卡金流。<a href="#scope">看測試環境 ↓</a></dd></div>
+    </dl>
+    <p class="product-stack">Go · React · PostgreSQL · Redis · MinIO · Python · FFmpeg。播放器使用個人短片《蒙娜麗莎失竊》，兩張截圖以模擬資料呈現，未實際扣點或生成影片。</p>
   </header>
   <div class="product-band">
-    <div><p class="product-tag">剪輯師的工作區</p><h2>改了腳本，選過的鏡頭還在</h2>
+    <div><p class="product-tag">使用方式　／　剪輯師的工作區</p><h2>改了腳本，選過的鏡頭還在</h2>
     <p class="product-stack">React · Go · MinIO · Python · FFmpeg</p></div>
     <div><p>從腳本拆出分鏡後，剪輯師替每一鏡挑素材。改了其中一句，工作台會標出需要重看的鏡頭，舊版也留在旁邊。每支合成的 MP4 都附一份來源清單，能查出最後用了哪一版。</p>
     <p>只用現有素材重新合片，工作區不收生成點數。Go 後端先核對素材歸屬，再由 Python 背景程式呼叫 FFmpeg 編碼。</p>
     <details class="product-note"><summary>怎麼確認只換了第二鏡？</summary><p>在另一組本機測試裡，我用兩段各兩秒的色片核對來源。初剪是紅、藍兩鏡。把第二鏡換成綠色，第一鏡仍用原檔。再選回藍色，重新輸出的檔案和初剪有相同的雜湊值。</p></details></div>
   </div>
   <section id="orders" class="production">
-    <p class="product-tag">製作人的工作區</p><h2>預演這一版，確認後再扣點</h2>
+    <p class="product-tag">使用方式　／　製作人的工作區</p><h2>預演這一版，確認後再扣點</h2>
     <div class="order-steps">
       <div><h3>備料與預演</h3><p>可以自己建單，也可以交給獲授權的 AI 代理備料、送出預演。這一步不花生成點數。</p></div>
       <div><h3>核對版本和報價</h3><p>報價保留 24 小時。改了內容要重新預演，由製作人登入網頁確認。後端先預留點數，再讓任務排隊。</p></div>
@@ -77,6 +83,7 @@
 
 <details class="product-drawer"><summary>預扣、重送和退款怎麼記帳</summary>
 <section id="ledger">
+  <p class="case-kicker">取捨</p>
   <h2>把點數留給排隊中的任務</h2>
   <p>工作區有 100 點，50 筆請求同時各要 7 點。測試中有 14 筆成功預留，36 筆因餘額不足被拒絕。帳本記下 98 點，可用餘額剩 2 點。</p>
   <p>如果兩筆請求同時讀到餘額，可能都以為還有點數可用。每次預扣，<code>ReserveCredits</code> 都會先鎖住錢包那一列，確認餘額足夠，把點數從「可用」移到「凍結」，再補一筆帳。錢包和帳本在同一筆 PostgreSQL 交易裡更新。代價是，同一個錢包的下一筆預扣得等前一筆做完。</p>
@@ -106,6 +113,7 @@
   </div>
 </section>
 <section id="settlement">
+  <p class="case-kicker">驗證</p>
   <h2>錢包剩 2 點，帳上也得算出 2 點</h2>
   <p>假設最後一筆預扣成功，錢包扣了 7 點，帳本卻漏了這筆。測試只檢查餘額，照樣會過。等到對帳才發現，明細加起來還有 9 點能花。</p>
   <p>所以 50 筆跑完後，測試會從頭讀一次這個工作區的 <code>ledger_entries</code>。把 <code>CreditsDelta</code> 加起來要等於可用的 2 點，再把 <code>FrozenDelta</code> 加起來，要正好是凍結的 98 點。</p>
@@ -114,6 +122,7 @@
 </details>
 <details class="product-drawer"><summary>任務接手、代理權限與測試環境</summary>
 <section id="lease">
+  <p class="case-kicker">問題</p>
   <h2>同一支影片，兩台機器都傳回了成品</h2>
   <p>假設 A 領到任務後斷線，租約到期，B 接手把影片做完。過一陣子 A 又連上了。即使後端不接受 A 的完工通知，只要上傳網址還有效，A 仍然可能把 B 的檔案蓋掉。</p>
   <figure class="flowchart">
@@ -137,10 +146,12 @@ job.ExpectedMediaKey = base + "/video.mp4"</code></pre></div>
   <p>所以我把租約編號 <code>LeaseToken</code> 放進 MinIO 路徑。就算 A 真的傳完了，檔案也只會留在 A 的目錄。A 再呼叫 <code>CompleteProjectJob</code>，因為租約已經換成 B 的，會收到 <code>ErrLeaseMismatch</code>，鏡頭仍然指向 B 的影片。</p>
 </section>
 <section id="mcp">
+  <p class="case-kicker">取捨</p>
   <h2>代理可以送單，不能自行核准花費</h2>
   <p><code>studio-bridge</code> 用 Go 的 MCP SDK 做成單一執行檔。外部代理可以從 13 個工具裡選擇列出範本、同步素材、建立訂單或查進度。工具裡沒有直接改點數、執行 SQL 或核准花費的選項。</p>
 </section>
 <section id="scope">
+  <p class="case-kicker">測試範圍</p>
   <h2>這些數字怎麼測的</h2>
   <p>測試環境用 Docker Compose 啟動 PostgreSQL、Redis、MinIO、Go API 和背景程式。測試用 <code>go test -race</code> 偵測資料競爭，另外核對成功筆數、餘額和帳本。這裡使用測試帳本，50 筆是測試程式同時發出的預扣請求，沒有經過信用卡金流，也沒測跨機房交易。</p>
 </section>

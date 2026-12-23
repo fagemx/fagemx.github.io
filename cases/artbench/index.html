@@ -17,7 +17,9 @@
 <meta property="og:image:alt" content="片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 <link rel="stylesheet" href="bench.css">
 <script defer src="bench.js"></script>
 </head>
@@ -27,18 +29,35 @@
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
 <main class="wrap story bench-story" id="top">
-<div class="bench-intro">
+<div class="product-page">
   <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-  <p class="line">部門內部工具</p>
-  <h1>片場工作檯 <span>分鏡與影片提示詞編輯</span></h1>
-  <p class="lede">片場工作檯讓設計師逐段編輯廣告分鏡和影片提示詞。前一段表演選好了，下一段還想換個拍法，可以單獨重畫、比較新舊版本，再挑出要送去生成影片的那一版。</p>
-  <p>設計師等 AI 回覆時還會改稿，這些字得留下來。我把這條要求寫進存稿流程，請 AI 程式代理協助實作，再用兩次交錯寫入檢查結果。以下用虛構廣告《雨夜月台》示範。</p>
-  <div class="byline"><span>React · JavaScript · Vite · Python · JSON 與文字檔</span></div>
-  <nav class="outline" aria-label="本文目錄"><a href="#editor">改稿畫面</a><a href="#race">回覆晚到</a><a href="#guard">保留台詞</a><a href="#retake">只重做第二段</a><a href="#resume">中斷後接續</a></nav>
+  <header class="case-top" style="--shot:#cfe0d2">
+    <div class="case-name">
+      <p class="product-tag">遊戲公司　／　部門內部工具</p>
+      <h1>片場工作檯</h1>
+      <p class="product-sub">分鏡與影片提示詞編輯</p>
+    </div>
+    <div class="case-links"><a href="#editor">看改稿畫面 ↓</a><a href="#retake">只重做一段 ↓</a></div>
+    <div class="case-shot product-views">
+  <figure data-view-name="片場工作檯">
+    <a class="product-shot" href="storyboard.png" aria-label="放大片場工作檯"><img src="storyboard.png" width="1440" height="950" fetchpriority="high" alt="中間逐段編輯分鏡和影片提示詞，上方可以切換兩次生成的版本。實際介面，《雨夜月台》為示意專案。"></a>
+    <figcaption>中間逐段編輯分鏡和影片提示詞，上方可以切換兩次生成的版本。實際介面，《雨夜月台》為示意專案。</figcaption>
+  </figure>
+    </div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>設計師改了分鏡圖，影片提示詞卻還寫著舊的拍法。等 AI 回覆時順手多寫一句，也可能被晚到的回覆蓋掉。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>等 AI 回覆時不鎖稿，讓設計師繼續寫。回覆到了再比對全文，有人改過就不寫回。代價是設計師得用最新的稿子再按一次更新。<a href="#race">看兩次寫入的順序 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我把「等待時寫的字要留下來」定成存稿流程的條件，請 AI 程式代理協助實作，再用兩次交錯寫入檢查結果。</dd></div>
+      <div><dt>結果</dt><dd>測試裡，晚到的回覆被拒絕，手稿逐字相同。只重做第二段時，第一段手改的文字還在，也能切回舊版。<a href="#retake">看只重做一段 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>目前的寫入檢查只管同一個服務內、同一段影片文字。分鏡、角色圖和其他機器上的程序還沒納入。</dd></div>
+    </dl>
+    <p class="product-stack">React · JavaScript · Vite · Python · JSON 與文字檔</p>
+    <nav class="outline" aria-label="本文目錄"><a href="#editor">改稿畫面</a><a href="#race">回覆晚到</a><a href="#guard">保留台詞</a><a href="#retake">只重做第二段</a><a href="#resume">中斷後接續</a></nav>
+  </header>
 </div>
 <section class="bench-tour" id="editor">
   <div class="bench-copy">
-    <p class="bench-label">《雨夜月台》 · 第 2 段，4 至 8 秒</p>
+    <p class="bench-label">問題　／　《雨夜月台》第 2 段</p>
     <h2>分鏡改成背影，影片還在拍正面</h2>
     <p>原本要跟著主角上車。後來決定把鏡頭留在月台，讓觀眾看著他走遠。設計師先改了分鏡圖的描述，影片提示詞裡卻還留著「正面跟拍」。</p>
     <p>工作檯會提醒這兩份稿還沒對齊。設計師按下更新，前端先存好兩個文字框的草稿。任何一份沒存好，都先停在這裡。更新後能核對哪些句子改過，也能按「改回更新前」。</p>
@@ -67,6 +86,7 @@
 </section>
 <div class="bench-detail">
 <section id="race">
+  <p class="case-kicker">取捨</p>
   <h2>等 AI 回覆時，設計師又多寫了一句</h2>
   <p>美術同事等 AI 回覆時，常會順手再修一個字。為了讓大家能繼續改稿，我讓後端在送出提示詞前先放開鎖。等回覆到了，再鎖住同一份稿子，核對這段時間有沒有人改過。</p>
   <div class="bench-replay" data-switch="bench-select" data-label="比較兩種寫回順序">
@@ -96,6 +116,7 @@
   </details>
 </section>
 <section id="guard">
+  <p class="case-kicker">驗證</p>
   <h2>換了運鏡，站務員的台詞要照舊</h2>
   <p>拿同一份影片提示詞做測試，故意讓固定回覆提出三個修改。程式逐句檢查，只有運鏡那一項能寫進去。</p>
   <dl class="bench-changes" aria-label="三項建議與實際套用結果">
@@ -107,7 +128,7 @@
   <a class="read" href="#view-after">回到工作檯看這次的更新結果 ↑</a>
 </section>
 <section id="retake">
-  <p class="bench-label">分鏡取捨 ·《雨夜月台》示例</p>
+  <p class="bench-label">取捨　／　《雨夜月台》示例</p>
   <h2>保留雨傘遮臉的四秒，只改上車那一段</h2>
   <p>前四秒，雨傘一直擋著主角的臉。原稿安排他收傘，觀眾就能看清他是誰。如果故事要讓人猜他還會不會回來，我會讓攝影機留在月台，看他背對我們走進車廂。</p>
   <div class="bench-cuts">
@@ -119,6 +140,7 @@
   <a class="read" href="#view-storyboard">看兩次生成的版本紀錄 ↑</a>
 </section>
 <section id="resume">
+  <p class="case-kicker">問題</p>
   <h2>中斷後接著做，先看上次停在哪裡</h2>
   <p>有時候分鏡圖已經畫好，下一步卻還沒開始。重新啟動時，服務會先檢查留存的進度。測試裡，有效的結果能直接沿用，已完成的圖也沒有再畫一次。已經送出、後來失敗的繪圖工作，則留待檢查，避免重複付費。</p>
   <p>在另一個專案 <a href="../studio-hub/index.html">studio-hub</a>，同樣得處理任務重送。那裡要核對的是錢包預扣、失敗退款，以及接手工作的機器還有沒有權限交件。</p>
@@ -135,5 +157,9 @@
   <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
   <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
+<dialog id="product-zoom" aria-label="檢視產品畫面">
+  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
+  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+</dialog>
 </body>
 </html>

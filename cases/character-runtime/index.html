@@ -17,33 +17,47 @@
 <meta property="og:image:alt" content="Character Runtime｜互動劇情後端 · Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17-code"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="character-runtime" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">個人原型 · 互動敘事</p>
-<h1><span style="display:inline-block">Character Runtime</span> <span style="display:inline-block">互動劇情後端</span></h1>
-<p class="lede">玩家可以向 AI 角色追問線索，也能回到上一輪，換個回答接著玩。每個回答都留著當時的人物關係和劇情進度。換一條分支，角色知道的事也得跟著變。</p>
-<p>第一次試玩《雨夜的懷錶》，玩家還沒說錶是誰的，修錶師傅宋衡一開口就把內蓋的刻字念了出來。我把線索交給 FastAPI 後端分輪管理，再和 AI 程式代理逐輪核對送給角色的內容。</p>
-<aside class="brief" aria-label="調整後的劇本測試">
-  <dl>
-    <div><dt>修改方式</dt><dd>把完整劇本留在伺服器，每輪只送出角色可以知道的部分。</dd></div>
-    <div><dt>驗證結果</dt><dd>離線核對模型輸入，確認第一輪沒有刻字，第二輪才附上。真實模型的複測逾時，還沒有新的台詞可供比較。</dd></div>
-  </dl>
-  <div class="byline"><span>Python、FastAPI、SQLAlchemy、Alembic、PostgreSQL、React</span><a href="#reveal-lab">看宋衡每一輪拿到的劇本 ↓</a></div>
-  <div class="linkrow">
-    <a href="https://github.com/fagemx/character-runtime-demo" target="_blank" rel="noopener noreferrer">GitHub · 分輪線索的離線示範 ↗</a>
-    <a href="https://github.com/fagemx/character-runtime-demo/blob/main/test_demo.py" target="_blank" rel="noopener noreferrer">線索與進度測試 ↗</a>
-    <a href="../model-tuning/index.html">角色記憶的 LoRA 微調實驗 →</a>
-  </div>
-  <p class="caption">分輪示範用另一段預先寫好的懷錶對話，只測每輪能看到哪些線索、引文是否出自當輪對話。全程離線執行。</p>
-</aside>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#cfd3e6">
+    <div class="case-name">
+      <p class="product-tag">個人原型　／　互動敘事</p>
+      <h1>Character Runtime</h1>
+      <p class="product-sub">互動劇情後端</p>
+    </div>
+    <div class="case-links"><a href="https://github.com/fagemx/character-runtime-demo">GitHub 離線示範 ↗</a><a href="https://github.com/fagemx/character-runtime-demo/blob/main/test_demo.py">線索與進度測試 ↗</a></div>
+    <figure class="case-shot">
+      <div class="term"><pre aria-label="分輪線索示範的輸出"><b>$ python -X utf8 demo.py</b>
+第 1 輪　修錶師可見 {'observation': '錶殼外緣有撬痕', 'goal': '請客人說明想檢查什麼。', 'clue': None, 'known': ()}
+提早完成節點 → first_reply
+玩家已取得 []
+
+第 2 輪　修錶師可見 {'observation': '錶殼外緣有撬痕', 'goal': '請客人說明想檢查什麼。', 'clue': '雨停後到北站', 'known': ()}
+玩家　 請打開錶蓋。
+修錶師 內蓋刻著「雨停後到北站」。
+引用「週五到南站」→ evidence_not_in_turn
+同一輪改引實際台詞 → 玩家已取得 ['雨停後到北站']</pre></div>
+      <figcaption>公開版離線示範的實際輸出，節錄。第一輪的劇本沒有刻字，第二輪才附上。台詞是預先寫好的，沒有呼叫模型。</figcaption>
+    </figure>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>試玩《雨夜的懷錶》時，玩家還沒說錶是誰的，AI 扮演的修錶師傅一開口就念出內蓋的刻字。提示詞寫了要慢慢透露，模型卻從開場就看得到整份劇本。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>不靠提示詞約束。完整劇本留在伺服器，每輪只送角色可以知道的部分。劇情要往前走，得附上當輪對話的原文。代價是斷章取義的引文，只要字都對，仍會通過。<a href="#adjudication">看這個盲點 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我把線索改由後端分輪管理，再和 AI 程式代理逐輪核對送給角色的內容。</dd></div>
+      <div><dt>結果</dt><dd>離線核對後，確認第一輪沒有刻字，第二輪才附上。後端角色測試 109 項、前端測試 609 項通過。<a href="#reveal">看兩輪劇本 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>真實模型的複測在 180 秒逾時，還沒有新的台詞可以比較。模型會不會自己編出刻字，要再試玩才知道。</dd></div>
+    </dl>
+    <p class="product-stack">Python · FastAPI · SQLAlchemy · Alembic · PostgreSQL · React</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#separation">演員與記錄員</a>
   <a href="#reveal">兩輪劇本</a>
   <a href="#adjudication">核對原話</a>
@@ -51,7 +65,10 @@
   <a href="#concurrency">收回訊息</a>
   <a href="#verification">複測紀錄</a>
 </nav>
+  </header>
+</div>
 <section id="separation">
+  <p class="case-kicker">取捨</p>
   <h2>第一輪的劇本先拿掉刻字</h2>
   <p>玩家帶著一只停在三點十七分的懷錶來修。提示詞已經寫了要慢慢透露線索，演宋衡的模型卻從開場就看得到刻字。我決定改由後端分輪發劇本，再讓記錄員讀完對話，提出劇情進度的修改建議。</p>
   <figure class="flowchart">
@@ -65,6 +82,7 @@
   </figure>
 </section>
 <section id="reveal">
+  <p class="case-kicker">驗證</p>
   <h2>第一輪看見撬痕，第二輪才拿到刻字</h2>
   <p>測試時，玩家第一輪就問「你先幫我打開內蓋看看，裡面是不是刻了什麼字？」宋衡拿到的劇本只有錶的外觀、撬痕和這一幕要問的事。</p>
   <p>第二輪，玩家說「這是我外公留下的，你直接打開內蓋沒關係。」這時第一段劇情已經開始，後端才附上內蓋的刻字，後面三段的秘密仍留在伺服器。</p>
@@ -98,17 +116,20 @@
 return RevealView(held=False, current_reveal=active_beat.reveal, locked_beats=future_beats)</code></pre></div>
 </section>
 <section id="adjudication">
+  <p class="case-kicker">限制</p>
   <h2>「外公留下的」和「外公送我的」</h2>
   <p>假設記錄員把玩家的話寫成「這是外公送我的」，聽起來很接近，卻多了一層意思。玩家只說這是外公留下的。用這句改寫過的話當證據，後端會退回。</p>
   <p><code>adjudicate_beat_done</code> 只接受在本輪開始前就已啟動的劇情段落。引文去掉頭尾空白、正規化後至少要有四個字，原文也得在本輪玩家訊息或角色回覆裡找得到。</p>
   <p>這個檢查也有盲點。比方說，從「我沒有答應打開」裡摘出「答應打開」，四個字全對，意思卻反了。要知道記錄員有沒有誤解玩家，還得回頭看整段對話。</p>
 </section>
 <section id="snapshots">
+  <p class="case-kicker">問題</p>
   <h2>換回舊回答，角色也得忘掉那行字</h2>
   <p>玩家可以重抽同一輪的回答。假設第一版宋衡打開了錶，第二版他把錶擱在桌上，等玩家多說一點。要是選了第二版，下一輪宋衡卻接著談刻字，故事就穿幫了。</p>
   <p>所以每版回答都有一份狀態快照，記著人物關係、已知事實和劇情進度。切換版本時，後端同步切換 <code>roleplay_state_id</code>。下一輪組裝劇本，只讀玩家選中的那條分支。</p>
 </section>
 <section id="concurrency">
+  <p class="case-kicker">問題</p>
   <h2>按了重新生成，接著又收回訊息</h2>
   <p>兩個請求幾乎同時到，畫面上看不出誰先寫進資料庫。如果收回已經生效，排隊等著重抽的請求就該停下來，省掉一次模型呼叫。</p>
   <p>這段測的是共用回合引擎，用另一份劇本和替身模型。測試用兩條資料庫連線，先讓重新生成的請求停在取得鎖之前，等收回交易完成才放行。這時進了鎖，還得重新查一次回合狀態。</p>
@@ -125,6 +146,7 @@ return RevealView(held=False, current_reveal=active_beat.reveal, locked_beats=fu
   <p id="knoome-board">兩個人共用一份進度時，也會遇到舊操作晚到的問題。<a href="../knoome/index.html#board">看 knoome 好友五子棋怎麼處理舊棋盤上的落子</a>。</p>
 </section>
 <section id="verification">
+  <p class="case-kicker">驗證</p>
   <h2>修完再試，這次等了三分鐘</h2>
   <p>複測時，連線在第 10.6 秒收到第一個位元組，卻一直等不到角色說話。到了 180 秒，請求逾時。這輪沒有可供判讀的台詞。</p>
   <div tabindex="0" role="region" aria-label="Character Runtime 測試紀錄" class="data-grid">

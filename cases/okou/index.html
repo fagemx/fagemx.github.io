@@ -17,29 +17,40 @@
 <meta property="og:image:alt" content="Okou｜用量報表與任務查詢 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
+<script defer src="../../assets/products.js"></script>
 </head>
 <body data-view="okou" data-root="../../">
 <header class="head"><div class="wrap">
   <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
   <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
 </div></header>
-<main class="wrap story" id="top">
-<a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-<p class="line">開源貢獻 · 原 vm0</p>
-<h1 class="case-title">Okou<span>用量報表與任務查詢</span></h1>
-<p class="lede">Okou 是開源的 AI 代理平台。使用者可以查看代理接了哪些任務、每次執行花了多久，也能在任務進行中追蹤日誌。維護者已合併我提交的 <a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged" target="_blank" rel="noopener noreferrer">18 筆 PR</a>，這裡挑出其中四筆，從用量報表談起。</p>
-<p>為了減少重複計算，我在用量 API 加入每日彙總。查整天的用量可以直接讀總數，若使用者只想看下午兩點以後的紀錄，就得回到明細。</p>
-<aside class="brief" aria-label="案例摘要">
-  <dl>
-    <div><dt>測試資料</dt><dd>上午八點的任務跑了 3 秒，下午兩點整的跑了 5 秒。全天共 8 秒。</dd></div>
-    <div><dt>多算</dt><dd>下午的報表若拿全天的總數來填，上午的 3 秒也跟著進來了。</dd></div>
-    <div><dt>漏算</dt><dd>把 SQL 的 <code>&gt;=</code> 寫成 <code>&gt;</code>，剛好兩點那筆也會被排除。</dd></div>
-    <div><dt>預期結果</dt><dd>從 14:00 起查，API 應該只回傳 1 筆，共 5,000 毫秒。</dd></div>
-  </dl>
-  <div class="byline"><span>TypeScript、SQL、HTTP API、整合測試</span><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311" target="_blank" rel="noopener noreferrer">查看 API 測試 ↗</a></div>
-</aside>
-<nav class="outline" aria-label="本文目錄">
+<main class="wrap story case-story" id="top">
+<div class="product-page">
+  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
+  <header class="case-top" style="--shot:#d3dfe9">
+    <div class="case-name">
+      <p class="product-tag">開源貢獻　／　原 vm0</p>
+      <h1>Okou</h1>
+      <p class="product-sub">用量報表與任務查詢</p>
+    </div>
+    <div class="case-links"><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">18 筆已合併 PR ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311">API 測試 ↗</a></div>
+    <div class="case-shot product-views">
+  <figure data-view-name="GitHub 合併紀錄">
+    <a class="product-shot" href="merged-prs.webp" aria-label="放大GitHub 合併紀錄"><img src="merged-prs.webp" width="1625" height="1000" fetchpriority="high" alt="GitHub 上我提交且已合併的 18 筆 PR。畫面擷取於 2026 年 12 月 23 日。"></a>
+    <figcaption>GitHub 上我提交且已合併的 18 筆 PR。畫面擷取於 2026 年 12 月 23 日。</figcaption>
+  </figure>
+    </div>
+    <dl class="case-facts">
+      <div><dt>要解決的事</dt><dd>Okou 是開源的 AI 代理平台。每次打開用量報表，同一批已經結束的任務都要翻出執行紀錄，重新加總次數和耗時。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>加入每日彙總。完整的一天直接讀總數，頭尾不足一天的部分回到明細，才不會多算或漏算。代價是一次查詢要分三段再合併。<a href="#range">看跨日查詢 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>開源貢獻者。我提交程式修改，多數附上測試，由維護者合併。</dd></div>
+      <div><dt>結果</dt><dd>18 筆 PR 已合併。這裡挑出四筆說明，包括用量彙總、日誌更新、清單查詢和併發名額。</dd></div>
+      <div><dt>還沒做到</dt><dd>若使用者有一天沒跑任務，那一週的報表仍會整週重算。日誌頁剛打開時沒有紀錄，也等不到第一筆。<a href="#cache">看缺一天的情況 ↓</a></dd></div>
+    </dl>
+    <p class="product-stack">TypeScript · SQL · HTTP API · 整合測試</p>
+    <nav class="outline" aria-label="本文目錄">
   <a href="#range"><span aria-hidden="true">01</span>跨日查詢</a>
   <a href="#boundary"><span aria-hidden="true">02</span>兩筆試算</a>
   <a href="#cache"><span aria-hidden="true">03</span>漏掉的日報</a>
@@ -47,7 +58,10 @@
   <a href="#joins"><span aria-hidden="true">05</span>清單查詢</a>
   <a href="#queue"><span aria-hidden="true">06</span>併發名額</a>
 </nav>
+  </header>
+</div>
 <section id="range">
+  <p class="case-kicker">取捨</p>
   <h2>跨了三天，只用到一張日報</h2>
   <p>假設早上查了上週的用量，下午再開一次。同一批已經結束的任務，原本每次都要翻出執行紀錄，重新加總次數和耗時。</p>
   <p>這次修改（#2587）新增了每日彙總表 <code>usage_daily</code>，每人每天存一筆總數。查詢從前天下午兩點到現在，API 會按 UTC 把時間切成三段。</p>
@@ -62,6 +76,7 @@
   <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/c18ed1b1407a1240c3aa79e6eda9eb547b95323a/turbo/apps/web/app/api/usage/route.ts#L128-L149" target="_blank" rel="noopener noreferrer">原查詢 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/route.ts#L175-L275" target="_blank" rel="noopener noreferrer">分段查詢與合併 ↗</a></div>
 </section>
 <section id="boundary">
+  <p class="case-kicker">驗證</p>
   <h2>剛好落在起點的那一筆</h2>
   <p>起點算進去，終點留給下一段。這樣一來，午夜建立的任務就只會出現在第二天。</p>
   <div class="data-grid">
@@ -86,6 +101,7 @@
   <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/route.ts#L38-L77" target="_blank" rel="noopener noreferrer">時間條件與耗時計算 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L269-L311" target="_blank" rel="noopener noreferrer">查看原提交的 API 測試 ↗</a></div>
 </section>
 <section id="cache">
+  <p class="case-kicker">限制</p>
   <h2>缺一天日報，整週都得重算</h2>
   <p>每天排程會算好昨天的用量。資料庫限定每人每天只能有一列，重跑就更新原來那列。排程測試放進一筆 5 秒的任務，連跑兩次，結果仍是 1 筆、5 秒。</p>
   <p>這版有個麻煩。查七天只拿到六列時，程式會沿用原本的查詢重算七天，最後只補缺的那一天。偏偏使用者如果星期天都沒跑任務，那天就不會有日報。下次再開同一份週報，還是缺星期天。</p>
@@ -93,6 +109,7 @@
   <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/cron/aggregate-usage/route.ts#L21-L69" target="_blank" rel="noopener noreferrer">每日排程 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/cron/aggregate-usage/__tests__/route.test.ts#L111-L132" target="_blank" rel="noopener noreferrer">排程重跑測試 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L313-L354" target="_blank" rel="noopener noreferrer">補算寫回測試 ↗</a></div>
 </section>
 <section id="polling">
+  <p class="case-kicker">做法</p>
   <h2>日誌頁每三秒更新一次</h2>
   <p>另一筆修改 #2716 處理的是日誌。原本要切換任務，頁面才會載入新紀錄。現在留在原頁就能等到下一筆。前端會把最後一筆事件的建立時間當成 <code>since</code> 傳回去，已經顯示過的就不用再抓。</p>
   <p>畫面會比實際進度慢一點。預設每 3 秒查一次任務狀態，還在跑才接著抓新事件。連續出錯就把間隔加倍，最長等 30 秒。任務結束或離開頁面就停。</p>
@@ -100,6 +117,7 @@
   <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/aad0134608f0d8af1f55bbe6cda6bcac8972d451/turbo/apps/platform/src/signals/logs-page/log-detail-signals.ts#L128-L204" target="_blank" rel="noopener noreferrer">查看前端輪詢程式 ↗</a><a href="https://github.com/okou-ai/okou/blob/aad0134608f0d8af1f55bbe6cda6bcac8972d451/turbo/apps/platform/src/signals/logs-page/log-detail-signals.ts#L190-L218" target="_blank" rel="noopener noreferrer">停止與重試條件 ↗</a><a href="https://github.com/okou-ai/okou/blob/aad0134608f0d8af1f55bbe6cda6bcac8972d451/turbo/apps/platform/src/views/logs-page/__tests__/log-detail-page.test.tsx#L1037-L1119" target="_blank" rel="noopener noreferrer">日誌畫面測試 ↗</a></div>
 </section>
 <section id="joins">
+  <p class="case-kicker">做法</p>
   <h2>任務清單從三次查詢減到一次</h2>
   <p>#2501 的標題寫了 N+1。翻回舊程式，版本編號其實早就去重、整批查了。就算一頁列出一百筆任務，讀清單、找版本、拿代理名稱，這段最多也只會查三次。</p>
   <p>改用兩個 <code>LEFT JOIN</code>，一次就能查完三張表。即使找不到對應的代理名稱，清單還會保留那筆執行紀錄，名稱欄顯示 <code>unknown</code>。換成 <code>INNER JOIN</code>，整列就會消失。</p>
@@ -107,6 +125,7 @@
   <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/f63ae575aff0b7d4549abdf141af5ebe05086a7d/turbo/apps/web/app/api/agent/runs/route.ts#L59-L113" target="_blank" rel="noopener noreferrer">原本的批次查詢 ↗</a><a href="https://github.com/okou-ai/okou/blob/e426b595771fc6348a45d5fe843e68c2134af358/turbo/apps/web/app/api/agent/runs/route.ts#L59-L92" target="_blank" rel="noopener noreferrer">兩個左外部聯結 ↗</a><a href="https://github.com/okou-ai/okou/blob/e426b595771fc6348a45d5fe843e68c2134af358/turbo/apps/cli/src/commands/run/__tests__/list.test.ts#L36-L74" target="_blank" rel="noopener noreferrer">既有命令列測試 ↗</a></div>
 </section>
 <section id="queue">
+  <p class="case-kicker">問題</p>
   <h2>一個任務都沒在跑，為什麼還是額滿？</h2>
   <p>假設帳號一次只能跑一個任務。上一筆建立後一直卡在排隊，清理排程又漏掉了它。原本查詢會把排隊和執行中的任務都算進去，使用者再送一次，仍然會被擋下來。</p>
   <p>我在 #2445 改了計算併發名額的條件。任務建立滿 <b>15 分鐘</b>仍在排隊（<code>pending</code>），就不再占名額。已經開始執行（<code>running</code>）的任務，跑多久都算。這次只改計數，原任務不會因此被取消。</p>
@@ -122,5 +141,9 @@
   <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
   <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
+<dialog id="product-zoom" aria-label="檢視產品畫面">
+  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
+  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+</dialog>
 </body>
 </html>
