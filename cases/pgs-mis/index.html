@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
 <script defer src="../../assets/site.js?v=kai-v17"></script>
 <link rel="stylesheet" href="growth.css">
-<script defer src="growth.js?v=products-1"></script>
+<script defer src="growth.js?v=report-1"></script>
 <link rel="stylesheet" href="../../assets/products.css">
 <script defer src="../../assets/products.js"></script>
 </head>
@@ -37,7 +37,11 @@
       <h1>AD Growth</h1>
       <p class="product-sub">廣告交件與製作成本管理</p>
     </div>
-    <div class="case-links"><a href="#production">設計師怎麼用 ↓</a><a href="#count">看一週的交件示例 ↓</a></div>
+    <div class="case-go">
+      <a class="go" href="try/index.html" data-growth-try>試查交件週報 →</a>
+      <a class="go plain" href="#production">看設計師怎麼用 ↓</a>
+      <p>8 週模擬資料 · 免登入 · 查詢在瀏覽器內完成</p>
+    </div>
     <div class="case-shot product-views" data-views="主管的報表">
   <figure data-view-name="本週交件">
     <a class="product-shot" href="delivery.png" aria-label="放大本週交件"><img src="delivery.png" width="1600" height="860" fetchpriority="high" alt="示意週報　8 筆檔案異動，整理成 6 筆工作，其中 4 件是首次交件。"></a>
@@ -60,10 +64,11 @@
       <div><dt>要解決的事</dt><dd>主管每週要分清楚哪些是新交件、哪些是舊稿改版，也要知道花了多少錢。但要行銷和設計師為了週報再填一張表，很難長久。</dd></div>
       <div><dt>關鍵取捨</dt><dd>不另做填報表，改讀大家原本的製作表，再核對成品資料夾，有成品才算交件。儀表板和 AI 助理讀同一份定時快照，代價是剛填的內容要等下一輪更新才看得到。<a href="#pipeline">看資料怎麼更新 ↓</a></dd></div>
       <div><dt>我的角色</dt><dd>和主管一起訂計件規則，與 AI 程式代理協作開發資料處理、儀表板和 AI 助理的查詢工具。上線後也負責教學和維護。</dd></div>
-      <div><dt>結果</dt><dd>已在部門上線。切換資料流程前，新舊兩套各跑一輪，24 份輸出除了執行時間和檔案路徑，內容都一致。<a href="#migration">看上線對帳 ↓</a></dd></div>
+      <div><dt>結果</dt><dd>這套系統曾在部門上線使用。切換資料流程前，新舊兩套各跑一輪，24 份輸出除了執行時間和檔案路徑，內容都一致。<a href="#migration">看上線對帳 ↓</a></dd></div>
       <div><dt>還沒做到</dt><dd>把投放表現帶回來，幫團隊選下一支廣告的題材。</dd></div>
     </dl>
     <p class="product-stack">Python · PostgreSQL · React · Docker · 唯讀 MCP</p>
+    <div class="product-links"><a href="#count">看一週的交件示例 ↓</a><a href="try/index.html#3" data-growth-try>試著比較兩週的交件數 →</a></div>
   </header>
   <div class="product-band">
     <div><p class="product-tag">取捨　／　部門導入</p><h2>同事沿用原來的製作表</h2>
@@ -138,6 +143,7 @@
     </dl>
     <p>還有兩筆工作跟上週的舊稿有關。《末班車》補了一種尺寸，《雲上的信箱》重新上傳了影片。兩筆都保留在工作明細裡。</p>
     <a class="read" href="#rules">看這六筆工作怎麼分組 ↓</a>
+    <p>想自己核對？<a href="try/index.html#2" data-growth-try>用另一組模擬資料查交件明細 →</a></p>
   </div>
   <div class="growth-gallery" role="group" aria-label="交件統計與舊作更新">
     <figure id="screen-delivery" data-screen="交件數量">

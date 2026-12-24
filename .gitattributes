@@ -1,2 +1,4 @@
 # The trial page checks its data byte for byte, so git must not rewrite line endings here.
 cases/replenishment/try/** -text
+# Inline CSP covers the verified single-file interactive report.
+cases/pgs-mis/try/index.html -text

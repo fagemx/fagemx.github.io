@@ -1,5 +1,11 @@
 // Keep all examples readable as static HTML. Each set of controls only changes its own screenshots.
 (() => {
+  // site.js resolves the incoming portfolio section before this script runs.
+  for (const link of document.querySelectorAll('[data-growth-try]')) {
+    const url = new URL(link.href);
+    url.searchParams.set('via', document.body.dataset.entry || 'fde');
+    link.href = url.href;
+  }
   const groups = [];
   for (const gallery of document.querySelectorAll('.growth-gallery')) {
     const figures = [...gallery.querySelectorAll('figure[data-screen]')];

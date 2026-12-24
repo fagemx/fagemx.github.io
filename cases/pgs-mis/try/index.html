@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-fooQVYgUVTK9ki+sWx+VvcZpEt4DgfFTlEtDVCFDhf4='; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="description" content="試著核對一份廣告交件週報。用八週模擬資料查明細、比較兩週，看看漏了一個資料夾會發生什麼事。">
+<title>AD Growth｜互動交件週報</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f40;--muted:#4a6071;--edge:#d5e0e5;--paper:#fff;--teal:#08695e;--light:#e0f5ec;--orange:#934512;--wash:#f2f6f7;--dark:#0c2c3d;--soft:#f6f9fa}
+body,button,input,select{font:16px/1.5 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink)}
+body{margin:0;background:var(--wash);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{max-width:1232px;width:calc(100% - 88px);margin:auto}
+button,input,select{border:1px solid transparent;border-radius:10px;background:none;min-height:42px;max-width:100%}
+button,select{cursor:pointer;font-weight:650}
+button{padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.36}
+button:hover{background:#e9f3f1;color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible:not(h1){outline:3px solid #d47610;outline-offset:2px}
+h1:focus{outline:none}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(28px,2.4vw,36px);line-height:1.33;letter-spacing:.02em}
+h2{font-size:21px;line-height:1.4}
+h3{font-size:18px}
+p,small{color:var(--muted)}
+p{line-height:1.6;margin-top:6px}
+small{font-size:14px;display:block;font-weight:500}
+.icon{display:inline-block;height:1.14em;width:1.14em;flex:none;vertical-align:middle}
+header{background:var(--dark);color:white}
+.head,.status,.tools,.controls,.badges,.time,.brand,.pager,.line,.filters,.examples,.refs,.math,.flags,.srcHead,.dialogHead,.logBtn,footer{display:flex;align-items:center;gap:10px}
+.head,.status,.line,.dialogHead,footer{justify-content:space-between}
+.head{min-height:69px}
+.brand>svg{width:36px;flex:none}
+.brand strong{font-size:22px;letter-spacing:-.025em}
+.brand span{font-size:17px;font-weight:650}
+.ghost{color:#fff;padding:8px}
+.ghost:hover{color:#fff;background:#214658}
+.light{background:#fff;color:var(--dark)}
+.primary{background:var(--teal);border-color:var(--teal);color:white}
+.primary:hover{background:#054f49;color:white}
+.quiet,.smallBtn{border-color:#c3d3d9;background:#fff;color:#244555}
+.quiet[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.link,.warnBtn{color:var(--teal);padding:5px 7px}
+.warnBtn,.alert,.missing{color:var(--orange);background:#fff1d9}
+.meta{background:white;border-bottom:1px solid var(--edge)}
+.status{min-height:49px;font-size:15px;font-weight:600}
+.badges b{font-size:14px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:7px;background:#edf2f5;color:#354f61;font-size:14px;font-weight:700;line-height:1.45}
+.mint{background:#d6f4e9;color:#075e50}
+.blue{background:#e6edfe;color:#30518e}
+.gold{background:#fff0ce;color:#884715}
+nav{display:grid;grid-template-columns:repeat(5,1fr);margin-top:17px;border:1px solid var(--edge);border-radius:14px;padding:5px;background:white;gap:4px}
+.step{color:var(--muted);font-size:17px;gap:9px}
+.step span{font-size:14px;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;background:#e6edf0;color:var(--ink);flex:none}
+.step[aria-current]{background:var(--dark);color:white}
+.step[aria-current] span{background:#8be5c6}
+.tools{margin:12px 0 14px;flex-wrap:wrap}
+.tools label{color:var(--muted);font-weight:600}
+select{background:white;padding:6px 9px;border-color:#c3d3d9;margin-left:4px}
+.push{margin-left:auto}
+.intro{margin-bottom:17px}
+.intro p{font-size:17px}
+.stats,.cards,.matrix,.split,.snapshots,.sim,.citations{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{margin-bottom:18px}
+.stat,.panel,.cell{padding:20px 22px;border-radius:16px;border:1px solid var(--edge);background:white;box-shadow:0 2px 4px #17344805;min-width:0}
+.stat,.cell{text-align:left;display:block;position:relative}
+.stat{padding:14px 20px}
+.stat>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+.stat>span{font-size:15px;color:var(--muted);font-weight:500}
+.stat.accent{background:#0b625c;color:white;border-color:#0b625c}
+.stat.accent>span,.stat.accent small{color:#d2f5ee}
+.stat:hover,.cell:hover,.work:hover{border-color:var(--teal);box-shadow:0 3px 10px #1d665824}
+.stat.accent:hover{background:#064940}
+.stat[aria-pressed=true]{outline:2px solid var(--teal);outline-offset:2px}
+.value{display:flex;align-items:baseline;gap:7px;margin:3px 0}
+.value strong{font-size:36px;line-height:1.23;font-weight:700}
+.split{grid-template-columns:minmax(0,10fr) minmax(0,13fr);align-items:start}
+.line,.filters,.refs,.examples{flex-wrap:wrap;gap:8px}
+.works{padding:10px 14px 14px}
+.works>.line{padding:0 5px 6px}
+.worklist{display:grid;gap:6px;max-height:414px;overflow-y:auto;padding:5px;scrollbar-color:#a9bdc6 transparent}
+.work{padding:10px;gap:13px;text-align:left;justify-content:start;min-width:0;border:1px solid var(--edge);width:100%;border-radius:12px;background:white}
+.work[aria-pressed=true]{background:#ecfaf5;border-color:#0c8276;box-shadow:inset 3px 0 var(--teal)}
+.work>.icon{color:#527184}
+.thumb,.poster{display:flex;overflow:hidden;border-radius:9px;flex:none}
+.thumb{width:84px;height:62px}
+.poster{width:138px;height:98px}
+.thumb svg,.poster svg{display:block;width:100%;height:100%}
+.desc{flex:1;min-width:0}
+.desc b{font-size:17px;line-height:1.35}
+.desc small{margin-top:5px}
+.detailTitle{display:flex;gap:18px;align-items:center}
+.detailTitle h2{margin-top:4px;font-size:23px}
+.detailTitle p{margin-top:2px}
+.sources{margin-top:15px;border-top:1px solid var(--edge)}
+.srcHead{font-weight:bold;margin:14px 0 8px;color:var(--teal)}
+.srcHead b{font-size:15px;color:var(--muted);margin-left:auto}
+dl{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--soft);padding:10px 13px;gap:10px;border-radius:10px}
+dt{color:var(--muted);font-size:14px}
+dd{font-weight:650}
+.event{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 0;border-bottom:1px solid var(--edge);text-align:left}
+.event time{font-size:15px;color:var(--muted);white-space:nowrap}
+.wide{width:100%;margin-top:8px}
+.cards,.matrix,.snapshots,.loglist,.examples,form,.citations,.sim .filters,.sim button[data-do=fault]{margin-top:14px}
+.flags{margin-top:8px;font-size:14px;font-weight:500}
+.cards .thumb{width:99px;height:79px}
+.logBtn{width:100%;text-align:left;justify-content:space-between}
+.logBtn>.event{width:58%;padding:4px}
+.logBtn+.logBtn{border-top:1px solid var(--edge)}
+.below{margin-top:16px}
+form{display:flex;gap:10px}
+input{width:100%;flex:1;min-width:0;background:var(--soft);border-color:#9fb6c2;padding:10px 13px;font-size:17px}
+input::placeholder{color:#516675}
+.examples button{font-size:15px;padding:7px 11px}
+.note,.alert,.result,.snap{padding:16px 18px;border-radius:13px;background:var(--soft);margin-top:16px}
+.alert{display:flex;gap:8px;align-items:center;background:#fff2da;flex-wrap:wrap;margin-bottom:15px}
+.result{background:#e1f5ec;color:#0a544c;padding:20px}
+.result h2{font-size:30px;margin-top:3px}
+.math{font-size:18px;gap:16px}
+.math strong{font-size:25px}
+.citations,.snapshots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cite{background:white;padding:15px;border-radius:12px;color:var(--ink)}
+.refs{gap:6px;margin-top:10px}
+.smallBtn{padding:6px 10px;min-height:38px}
+.matrix{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cell{padding:14px 16px;background:var(--soft);box-shadow:none}
+.cell:first-child{background:var(--light);color:#10564d}
+.cell.missing{background:#fff3d9;color:var(--orange)}
+.cell .value{flex-wrap:wrap}
+.cell strong{font-size:30px}
+.snap{margin:0}
+.snap>b{font-size:22px;display:block;margin-top:7px}
+.sim{grid-template-columns:1.65fr 1fr;margin-bottom:18px}
+.sim button{padding:8px 12px}
+footer{padding:20px 0 34px;color:var(--muted);font-size:15px;flex-wrap:wrap}
+dialog{color:var(--ink);border:none;border-radius:17px;width:min(680px,94vw);max-height:90dvh;padding:0;box-shadow:0 18px 50px #0b2c3e3b;overscroll-behavior:contain}
+dialog::backdrop{background:#0d263ab0}
+body:has(dialog[open]){overflow:hidden}
+.dialogHead{background:white;position:sticky;top:0;padding:14px 21px;border-bottom:1px solid var(--edge);z-index:1}
+.modalMeta{font-size:14px;margin:0 0 16px;background:var(--soft);padding:10px 13px;border-radius:9px}
+.modalBody{padding:16px 22px 22px}
+.modalBody h3,.receipt,.evidence{margin-top:14px}
+.evidence{border-bottom:1px solid var(--edge);padding-bottom:10px}
+@media(max-height:820px) and (min-width:1050px){
+.head{min-height:58px}.status{min-height:43px}nav{margin-top:10px;padding:4px}.tools{margin:8px 0}
+h1{font-size:29px}.intro{margin-bottom:12px}.intro p{font-size:16px;margin-top:2px}.stat{padding:11px 16px}
+.stats{margin-bottom:13px}.value strong{font-size:32px}.value{margin:1px 0}
+.panel{padding:15px 18px}.works{padding:9px 13px}.srcHead{margin:10px 0 6px}
+.event{padding:6px 0}.detailTitle p{font-size:15px}.poster{width:126px;height:89px}
+}
+@media(max-width:1100px){
+.wrap{width:calc(100% - 40px)}.brand span{font-size:15px}.controls{gap:2px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.status{flex-wrap:wrap;gap:4px}.split{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr)}.work{gap:8px}.thumb{width:68px;height:58px}
+}
+@media(max-width:920px){
+.head{flex-wrap:wrap;gap:7px;padding:10px 0}.status{padding:6px 0}.matrix{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat,.panel,.cell{padding:13px}.step{font-size:15px;padding:7px;gap:5px}.value{flex-wrap:wrap}
+}
+@media(max-width:820px){
+.split,.sim,.snapshots,.citations{grid-template-columns:minmax(0,1fr)}.worklist{max-height:325px}
+.stats{gap:8px}.intro p{font-size:16px}.role{order:2}.time{order:3}.cards{grid-template-columns:minmax(0,1fr)}
+.stat>span{font-size:14px}.tools{gap:6px}.step{flex-direction:column;font-size:14px;padding:6px 2px}
+}
+@media(max-width:600px){
+.wrap{width:calc(100% - 28px)}.brand{gap:7px}.brand strong{font-size:18px}.brand span{font-size:14px;display:block}.brand span::first-letter{font-size:0}
+.brand>svg{width:34px}.controls{width:100%;justify-content:space-between}.controls button,.tools button,.tools label,select{font-size:14px;padding:7px 6px}
+.tools label{padding:0}.status{font-size:13px;gap:4px}.time{width:100%;gap:6px}.badges{gap:4px}.role button{font-size:13px;padding:3px 1px;gap:4px;min-height:34px}
+.chip,.badges b{font-size:12px;padding:3px 6px}
+nav{margin-top:10px;padding:3px;gap:2px}.step{font-size:13px;letter-spacing:-.04em}.step span{font-size:12px;width:20px;height:20px}
+h1{font-size:25px}h2{font-size:19px}h3{font-size:16px}
+.intro{margin-bottom:12px}.intro p,p{font-size:15px}
+.stat{padding:9px 7px;text-align:center}.stat>div:first-child{font-size:14px;justify-content:center}.stat>div:first-child svg,.stat>span{display:none}
+.stat .value{justify-content:center}.value strong{font-size:24px}.value small{font-size:12px;width:100%}
+.stats{gap:6px;margin-bottom:12px}.work{padding:8px;gap:8px}.works{padding:8px}.worklist{max-height:268px}
+.thumb,.cards .thumb{width:65px;height:56px}.work>.icon{width:14px}.desc small{font-size:12px}.desc b{font-size:15px}
+.detailTitle{gap:10px}.detailTitle h2{font-size:19px}.poster{width:86px;height:82px}
+.event{font-size:14px;flex-wrap:wrap;gap:3px}.event time{font-size:13px}.logBtn{align-items:start;flex-wrap:wrap}.logBtn>.event{width:100%}
+select{margin:0}.tools{margin:8px 0 12px}.pager{gap:4px}.filters{gap:6px}.quiet,.smallBtn,.examples button{font-size:14px;padding:6px 9px}
+.note,.alert,.result,.snap,.cite{padding:12px}.result h2{font-size:25px}.math{gap:9px;font-size:16px}
+.cell{padding:10px}.cell small{font-size:13px}.matrix{gap:8px}.cell.missing .value small{min-height:20px}
+.modalBody,.dialogHead{padding:12px}.modalMeta{font-size:13px}.srcHead{font-size:15px}.srcHead b{font-size:13px}
+footer{font-size:14px;gap:5px}footer span{display:block}
+}
+@media(max-height:820px) and (min-width:1050px){
+#inspector{padding:12px 16px}.sources{margin-top:10px}
+#inspector dl{padding:6px 10px}.srcHead{margin:7px 0 5px}
+#inspector .event{padding:4px 0}.intro{margin-bottom:9px}
+#inspector .poster{height:78px;width:112px}.stats{margin-bottom:11px}
+}
+@media(min-height:821px) and (max-height:960px) and (min-width:1050px){
+#inspector{padding:16px 20px}.srcHead{margin:10px 0 5px}.sources{margin-top:10px}
+#inspector .event{padding:6px 0}#inspector dl{padding:8px 12px}.tools{margin:10px 0}.intro{margin-bottom:13px}
+}
+.meta{position:sticky;top:0;z-index:3}
+html{scroll-padding-top:58px}
+@media(max-width:920px){html{scroll-padding-top:95px}}
+@media(max-width:600px){.status{padding:4px 0}}
+
+.dialogHead{display:block;padding:9px 20px 12px}
+.dialogHead .line{flex-wrap:nowrap}
+.dialogHead button{flex:none}
+.modalMeta{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px;row-gap:2px;color:var(--muted);margin:5px 0 0;background:var(--soft);padding:8px 12px}
+.modalMeta b{color:var(--teal)}
+.modalMeta div:nth-child(2){font-weight:650;color:var(--ink)}
+.answerSlot{overflow-anchor:none}
+html{scrollbar-gutter:stable}
+@media(max-width:600px){
+.dialogHead{padding:6px 11px 8px}.modalMeta{display:block;font-size:13px;line-height:1.48;margin:2px 0 0;padding:6px 9px}
+.dialogHead h2{font-size:18px}.modalBody{padding:12px}
+}
+@media(max-height:540px){
+.dialogHead{padding:3px 12px}.modalMeta{padding:2px 6px;margin:0;font-size:12px;line-height:1.35;display:flex}
+.dialogHead button{min-height:34px;padding:4px 8px}
+}
+
+.back{display:inline-flex;align-items:center;gap:6px;color:#c0f6e3;border-radius:8px;min-height:42px;font-weight:650;text-decoration:none}
+.back:hover{text-decoration:underline}
+.back:focus-visible{outline:3px solid #83e1c1;outline-offset:2px}
+@media(max-width:600px){.back{font-size:14px}.step{letter-spacing:0}.step:last-child{letter-spacing:-.03em}}
+@media(max-width:360px){.controls{gap:0}.controls button{gap:4px;padding-inline:3px}.back{gap:2px}.step{font-size:12px}}
+</style>
+</head>
+<body>
+<div id="app"><p>請開啟 JavaScript 操作模擬週報，或<a href="../index.html">閱讀 AD Growth 案例</a>。</p></div>
+<dialog id="pop" aria-labelledby="popTitle" aria-describedby="basis"></dialog>
+<script>(()=>{
+'use strict'
+const DB={"version":"v46.1.1","seed":8462103,"games":["潮汐驛站","琥珀飛行社","菇傘夜市"],"people":["海豆","柚點","桃墨","栗芽","星絨","苔球"],"weeks":[{"start":"2031-04-07","end":"2031-04-11","thu":"2031-04-10","wed":"2031-04-09"},{"start":"2031-04-14","end":"2031-04-18","thu":"2031-04-17","wed":"2031-04-16"},{"start":"2031-04-21","end":"2031-04-25","thu":"2031-04-24","wed":"2031-04-23"},{"start":"2031-04-28","end":"2031-05-02","thu":"2031-05-01","wed":"2031-04-30"},{"start":"2031-05-05","end":"2031-05-09","thu":"2031-05-08","wed":"2031-05-07"},{"start":"2031-05-12","end":"2031-05-16","thu":"2031-05-15","wed":"2031-05-14"},{"start":"2031-05-19","end":"2031-05-23","thu":"2031-05-22","wed":"2031-05-21"},{"start":"2031-05-26","end":"2031-05-30","thu":"2031-05-29","wed":"2031-05-28"}],"rows":[{"key":"汐642","game":0,"owner":0,"title":"浪花交換日記","at":"2031-04-07 09:02","due":"2031-04-08"},{"key":"汐371","game":0,"owner":1,"title":"藍鯨迎新禮","at":"2031-04-07 09:03","due":"2031-04-09"},{"key":"汐495","game":0,"owner":2,"title":"風帆邀請函","at":"2031-04-07 09:04","due":"2031-04-10"},{"key":"汐407","game":0,"owner":3,"title":"小貓迎新禮","at":"2031-04-07 09:05","due":"2031-04-10"},{"key":"翼696","game":1,"owner":3,"title":"熱氣球迎新禮","at":"2031-04-07 09:14","due":"2031-04-09"},{"key":"翼509","game":1,"owner":4,"title":"銀翼尋寶季","at":"2031-04-07 09:15","due":"2031-04-11"},{"key":"翼833","game":1,"owner":5,"title":"飛行員大巡遊","at":"2031-04-07 09:16","due":"2031-04-11"},{"key":"菇680","game":2,"owner":0,"title":"星火大巡遊","at":"2031-04-07 09:26","due":"2031-04-11"},{"key":"菇308","game":2,"owner":1,"title":"草莓尋寶季","at":"2031-04-07 09:27","due":"2031-04-07"},{"key":"汐409","game":0,"owner":2,"title":"水手手帳","at":"2031-04-14 09:02","due":"2031-04-18"},{"key":"汐971","game":0,"owner":3,"title":"藍鯨邀請函","at":"2031-04-14 09:03","due":"2031-04-18"},{"key":"汐653","game":0,"owner":4,"title":"藍鯨的假日","at":"2031-04-14 09:04","due":"2031-04-14"},{"key":"汐920","game":0,"owner":5,"title":"海星遠行","at":"2031-04-14 09:05","due":"2031-04-16"},{"key":"汐343","game":0,"owner":0,"title":"小貓探險記","at":"2031-04-14 09:06","due":"2031-04-17"},{"key":"翼225","game":1,"owner":5,"title":"飛行員邀請函","at":"2031-04-14 09:14","due":"2031-04-15"},{"key":"翼818","game":1,"owner":0,"title":"郵差邀請函","at":"2031-04-14 09:15","due":"2031-04-15"},{"key":"菇531","game":2,"owner":2,"title":"小販迎新禮","at":"2031-04-14 09:26","due":"2031-04-16"},{"key":"菇766","game":2,"owner":3,"title":"蘑菇集點卡","at":"2031-04-14 09:27","due":"2031-04-17"},{"key":"菇742","game":2,"owner":4,"title":"月兔遠行","at":"2031-04-14 09:28","due":"2031-04-18"},{"key":"菇353","game":2,"owner":5,"title":"月兔集點卡","at":"2031-04-14 09:29","due":"2031-04-14"},{"key":"汐251","game":0,"owner":4,"title":"風帆交換日記","at":"2031-04-21 09:02","due":"2031-04-22"},{"key":"汐424","game":0,"owner":5,"title":"貝殼邀請函","at":"2031-04-21 09:03","due":"2031-04-24"},{"key":"汐796","game":0,"owner":0,"title":"水手遠行","at":"2031-04-21 09:04","due":"2031-04-25"},{"key":"翼492","game":1,"owner":1,"title":"熱氣球集點卡","at":"2031-04-21 09:14","due":"2031-04-24"},{"key":"翼656","game":1,"owner":2,"title":"飛行員交換日記","at":"2031-04-21 09:15","due":"2031-04-25"},{"key":"翼883","game":1,"owner":3,"title":"雲豹尋寶季","at":"2031-04-21 09:16","due":"2031-04-21"},{"key":"翼959","game":1,"owner":4,"title":"熱氣球尋寶季","at":"2031-04-21 09:17","due":"2031-04-22"},{"key":"翼297","game":1,"owner":5,"title":"熱氣球探險記","at":"2031-04-21 09:18","due":"2031-04-24"},{"key":"菇196","game":2,"owner":4,"title":"竹簍大巡遊","at":"2031-04-21 09:26","due":"2031-04-21"},{"key":"菇463","game":2,"owner":5,"title":"紅傘尋寶季","at":"2031-04-21 09:27","due":"2031-04-22"},{"key":"菇144","game":2,"owner":0,"title":"紅傘的假日","at":"2031-04-21 09:28","due":"2031-04-24"},{"key":"汐382","game":0,"owner":0,"title":"浪花探險記","at":"2031-04-28 09:02","due":"2031-05-02"},{"key":"汐970","game":0,"owner":1,"title":"燈塔遠行","at":"2031-04-28 09:03","due":"2031-04-29"},{"key":"翼267","game":1,"owner":3,"title":"飛行員迎新禮","at":"2031-04-28 09:14","due":"2031-04-30"},{"key":"翼254","game":1,"owner":4,"title":"飛行員遠行","at":"2031-04-28 09:15","due":"2031-04-30"},{"key":"翼869","game":1,"owner":5,"title":"流星迎新禮","at":"2031-04-28 09:16","due":"2031-05-01"},{"key":"翼687","game":1,"owner":0,"title":"郵差交換日記","at":"2031-04-28 09:17","due":"2031-05-02"},{"key":"翼834","game":1,"owner":1,"title":"流星的假日","at":"2031-04-28 09:18","due":"2031-04-28"},{"key":"翼667","game":1,"owner":2,"title":"流星集點卡","at":"2031-04-28 09:19","due":"2031-04-29"},{"key":"菇369","game":2,"owner":0,"title":"小販手帳","at":"2031-04-28 09:26","due":"2031-05-01"},{"key":"菇399","game":2,"owner":1,"title":"草莓探險記","at":"2031-04-28 09:27","due":"2031-05-02"},{"key":"汐425","game":0,"owner":2,"title":"海星手帳","at":"2031-05-05 09:02","due":"2031-05-07"},{"key":"汐138","game":0,"owner":3,"title":"海星的假日","at":"2031-05-05 09:03","due":"2031-05-09"},{"key":"汐882","game":0,"owner":4,"title":"浪花手帳","at":"2031-05-05 09:04","due":"2031-05-09"},{"key":"翼236","game":1,"owner":5,"title":"飛行員的假日","at":"2031-05-05 09:14","due":"2031-05-09"},{"key":"翼126","game":1,"owner":0,"title":"飛行員手帳","at":"2031-05-05 09:15","due":"2031-05-05"},{"key":"翼770","game":1,"owner":1,"title":"鳴笛交換日記","at":"2031-05-05 09:16","due":"2031-05-06"},{"key":"菇800","game":2,"owner":2,"title":"紅傘探險記","at":"2031-05-05 09:26","due":"2031-05-06"},{"key":"菇195","game":2,"owner":3,"title":"蘑菇的假日","at":"2031-05-05 09:27","due":"2031-05-07"},{"key":"菇757","game":2,"owner":4,"title":"月兔大巡遊","at":"2031-05-05 09:28","due":"2031-05-08"},{"key":"菇930","game":2,"owner":5,"title":"小販遠行","at":"2031-05-05 09:29","due":"2031-05-09"},{"key":"菇824","game":2,"owner":0,"title":"星火集點卡","at":"2031-05-05 09:30","due":"2031-05-06"},{"key":"菇136","game":2,"owner":1,"title":"草莓集點卡","at":"2031-05-05 09:31","due":"2031-05-06"},{"key":"汐318","game":0,"owner":4,"title":"藍鯨手帳","at":"2031-05-12 09:02","due":"2031-05-12"},{"key":"汐347","game":0,"owner":5,"title":"貝殼探險記","at":"2031-05-12 09:03","due":"2031-05-13"},{"key":"汐376","game":0,"owner":0,"title":"風帆迎新禮","at":"2031-05-12 09:04","due":"2031-05-14"},{"key":"汐517","game":0,"owner":1,"title":"燈塔尋寶季","at":"2031-05-12 09:05","due":"2031-05-15"},{"key":"汐585","game":0,"owner":2,"title":"小貓大巡遊","at":"2031-05-12 09:06","due":"2031-05-16"},{"key":"汐130","game":0,"owner":3,"title":"風帆集點卡","at":"2031-05-12 09:07","due":"2031-05-13"},{"key":"翼309","game":1,"owner":1,"title":"鳴笛大巡遊","at":"2031-05-12 09:14","due":"2031-05-15"},{"key":"翼703","game":1,"owner":2,"title":"郵差尋寶季","at":"2031-05-12 09:15","due":"2031-05-15"},{"key":"翼191","game":1,"owner":3,"title":"雲豹的假日","at":"2031-05-12 09:16","due":"2031-05-16"},{"key":"翼198","game":1,"owner":4,"title":"飛行員尋寶季","at":"2031-05-12 09:17","due":"2031-05-13"},{"key":"菇381","game":2,"owner":4,"title":"花燈大巡遊","at":"2031-05-12 09:26","due":"2031-05-16"},{"key":"菇626","game":2,"owner":5,"title":"竹簍的假日","at":"2031-05-12 09:27","due":"2031-05-13"},{"key":"菇301","game":2,"owner":0,"title":"花燈交換日記","at":"2031-05-12 09:28","due":"2031-05-13"},{"key":"汐286","game":0,"owner":0,"title":"水手探險記","at":"2031-05-19 09:02","due":"2031-05-23"},{"key":"汐574","game":0,"owner":1,"title":"燈塔手帳","at":"2031-05-19 09:03","due":"2031-05-23"},{"key":"汐720","game":0,"owner":2,"title":"小貓邀請函","at":"2031-05-19 09:04","due":"2031-05-19"},{"key":"汐253","game":0,"owner":3,"title":"燈塔的假日","at":"2031-05-19 09:05","due":"2031-05-21"},{"key":"汐539","game":0,"owner":4,"title":"海星迎新禮","at":"2031-05-19 09:06","due":"2031-05-21"},{"key":"汐963","game":0,"owner":5,"title":"藍鯨探險記","at":"2031-05-19 09:07","due":"2031-05-23"},{"key":"汐291","game":0,"owner":0,"title":"小貓的假日","at":"2031-05-19 09:08","due":"2031-05-23"},{"key":"翼147","game":1,"owner":3,"title":"雲豹集點卡","at":"2031-05-19 09:14","due":"2031-05-20"},{"key":"翼910","game":1,"owner":4,"title":"流星尋寶季","at":"2031-05-19 09:15","due":"2031-05-20"},{"key":"菇452","game":2,"owner":0,"title":"竹簍尋寶季","at":"2031-05-19 09:26","due":"2031-05-21"},{"key":"菇468","game":2,"owner":1,"title":"花燈邀請函","at":"2031-05-19 09:27","due":"2031-05-22"},{"key":"菇840","game":2,"owner":2,"title":"小販交換日記","at":"2031-05-19 09:28","due":"2031-05-23"},{"key":"菇616","game":2,"owner":3,"title":"月兔尋寶季","at":"2031-05-19 09:29","due":"2031-05-19"},{"key":"菇893","game":2,"owner":4,"title":"蘑菇尋寶季","at":"2031-05-19 09:30","due":"2031-05-20"},{"key":"汐719","game":0,"owner":2,"title":"風帆尋寶季","at":"2031-05-26 09:02","due":"2031-05-27"},{"key":"汐182","game":0,"owner":3,"title":"海星集點卡","at":"2031-05-26 09:03","due":"2031-05-28"},{"key":"汐215","game":0,"owner":4,"title":"水手集點卡","at":"2031-05-26 09:04","due":"2031-05-29"},{"key":"汐414","game":0,"owner":5,"title":"浪花迎新禮","at":"2031-05-26 09:05","due":"2031-05-29"},{"key":"汐454","game":0,"owner":0,"title":"小貓手帳","at":"2031-05-26 09:06","due":"2031-05-30"},{"key":"翼815","game":1,"owner":5,"title":"鳴笛遠行","at":"2031-05-26 09:14","due":"2031-05-28"},{"key":"翼614","game":1,"owner":0,"title":"流星大巡遊","at":"2031-05-26 09:15","due":"2031-05-29"},{"key":"翼227","game":1,"owner":1,"title":"雲豹手帳","at":"2031-05-26 09:16","due":"2031-05-29"},{"key":"翼384","game":1,"owner":2,"title":"熱氣球交換日記","at":"2031-05-26 09:17","due":"2031-05-30"},{"key":"翼247","game":1,"owner":3,"title":"郵差遠行","at":"2031-05-26 09:18","due":"2031-05-30"},{"key":"翼458","game":1,"owner":4,"title":"鳴笛邀請函","at":"2031-05-26 09:19","due":"2031-05-30"},{"key":"翼784","game":1,"owner":5,"title":"銀翼的假日","at":"2031-05-26 09:20","due":"2031-05-30"}],"files":[{"key":"汐642","at":"2031-04-07 10:05","size":"1080×1350","revision":1,"id":"印5001"},{"key":"汐642","at":"2031-04-07 10:16","size":"1080×1920","revision":1,"id":"印5002"},{"key":"汐642","at":"2031-04-07 10:27","size":"1200×628","revision":1,"id":"印5003"},{"key":"菇308","at":"2031-04-07 14:05","size":"1080×1350","revision":1,"id":"印5004"},{"key":"汐371","at":"2031-04-08 12:05","size":"1080×1350","revision":1,"id":"印5005"},{"key":"翼696","at":"2031-04-09 11:05","size":"1080×1350","revision":1,"id":"印5006"},{"key":"汐495","at":"2031-04-09 14:05","size":"1080×1350","revision":1,"id":"印5007"},{"key":"汐407","at":"2031-04-10 10:05","size":"1080×1350","revision":1,"id":"印5008"},{"key":"翼509","at":"2031-04-10 13:05","size":"1080×1350","revision":1,"id":"印5009"},{"key":"菇680","at":"2031-04-11 12:05","size":"1080×1350","revision":1,"id":"印5010"},{"key":"翼833","at":"2031-04-11 15:05","size":"1080×1350","revision":1,"id":"印5011"},{"key":"翼225","at":"2031-04-14 12:05","size":"1080×1350","revision":1,"id":"印5012"},{"key":"菇353","at":"2031-04-14 13:05","size":"1080×1350","revision":1,"id":"印5013"},{"key":"汐653","at":"2031-04-14 15:05","size":"1080×1350","revision":1,"id":"印5014"},{"key":"汐920","at":"2031-04-15 11:05","size":"1080×1350","revision":1,"id":"印5015"},{"key":"汐920","at":"2031-04-15 11:16","size":"1080×1920","revision":1,"id":"印5016"},{"key":"翼818","at":"2031-04-15 14:05","size":"1080×1350","revision":1,"id":"印5017"},{"key":"菇680","at":"2031-04-15 16:00","size":"1080×1920","revision":1,"id":"印5018"},{"key":"汐343","at":"2031-04-16 13:05","size":"1080×1350","revision":1,"id":"印5019"},{"key":"菇531","at":"2031-04-16 13:05","size":"1080×1350","revision":1,"id":"印5020"},{"key":"翼509","at":"2031-04-16 16:09","size":"1080×1350","revision":2,"id":"印5021"},{"key":"汐409","at":"2031-04-17 11:05","size":"1080×1350","revision":1,"id":"印5022"},{"key":"汐409","at":"2031-04-17 11:16","size":"1080×1920","revision":1,"id":"印5023"},{"key":"汐409","at":"2031-04-17 11:27","size":"1200×628","revision":1,"id":"印5024"},{"key":"菇766","at":"2031-04-17 15:05","size":"1080×1350","revision":1,"id":"印5025"},{"key":"菇766","at":"2031-04-17 15:16","size":"1080×1920","revision":1,"id":"印5026"},{"key":"汐371","at":"2031-04-17 16:18","size":"1080×1920","revision":1,"id":"印5027"},{"key":"菇742","at":"2031-04-18 11:05","size":"1080×1350","revision":1,"id":"印5028"},{"key":"汐971","at":"2031-04-18 13:05","size":"1080×1350","revision":1,"id":"印5029"},{"key":"菇308","at":"2031-04-18 16:27","size":"1080×1350","revision":2,"id":"印5030"},{"key":"翼883","at":"2031-04-21 11:05","size":"1080×1350","revision":1,"id":"印5031"},{"key":"菇196","at":"2031-04-21 14:05","size":"1080×1350","revision":1,"id":"印5032"},{"key":"菇196","at":"2031-04-21 14:16","size":"1080×1920","revision":1,"id":"印5033"},{"key":"翼225","at":"2031-04-21 16:36","size":"1080×1920","revision":1,"id":"印5034"},{"key":"菇463","at":"2031-04-22 10:05","size":"1080×1350","revision":1,"id":"印5035"},{"key":"汐251","at":"2031-04-22 12:05","size":"1080×1350","revision":1,"id":"印5036"},{"key":"汐251","at":"2031-04-22 12:16","size":"1080×1920","revision":1,"id":"印5037"},{"key":"汐251","at":"2031-04-22 12:27","size":"1200×628","revision":1,"id":"印5038"},{"key":"翼959","at":"2031-04-22 13:05","size":"1080×1350","revision":1,"id":"印5039"},{"key":"菇766","at":"2031-04-22 16:00","size":"1200×628","revision":1,"id":"印5040"},{"key":"菇144","at":"2031-04-23 12:05","size":"1080×1350","revision":1,"id":"印5041"},{"key":"汐424","at":"2031-04-23 14:05","size":"1080×1350","revision":1,"id":"印5042"},{"key":"翼297","at":"2031-04-23 15:05","size":"1080×1350","revision":1,"id":"印5043"},{"key":"翼833","at":"2031-04-23 16:09","size":"1080×1350","revision":2,"id":"印5044"},{"key":"汐796","at":"2031-04-24 10:05","size":"1080×1350","revision":1,"id":"印5045"},{"key":"汐796","at":"2031-04-24 10:16","size":"1080×1920","revision":1,"id":"印5046"},{"key":"翼492","at":"2031-04-24 13:05","size":"1080×1350","revision":1,"id":"印5047"},{"key":"汐371","at":"2031-04-24 16:18","size":"1200×628","revision":1,"id":"印5048"},{"key":"翼656","at":"2031-04-25 15:05","size":"1080×1350","revision":1,"id":"印5049"},{"key":"翼656","at":"2031-04-25 15:16","size":"1080×1920","revision":1,"id":"印5050"},{"key":"菇742","at":"2031-04-25 16:27","size":"1080×1350","revision":2,"id":"印5051"},{"key":"翼834","at":"2031-04-28 10:05","size":"1080×1350","revision":1,"id":"印5052"},{"key":"翼834","at":"2031-04-28 10:16","size":"1080×1920","revision":1,"id":"印5053"},{"key":"汐970","at":"2031-04-28 15:05","size":"1080×1350","revision":1,"id":"印5054"},{"key":"汐970","at":"2031-04-28 15:16","size":"1080×1920","revision":1,"id":"印5055"},{"key":"翼667","at":"2031-04-29 12:05","size":"1080×1350","revision":1,"id":"印5056"},{"key":"翼267","at":"2031-04-29 14:05","size":"1080×1350","revision":1,"id":"印5057"},{"key":"翼267","at":"2031-04-29 14:16","size":"1080×1920","revision":1,"id":"印5058"},{"key":"菇353","at":"2031-04-29 16:00","size":"1080×1920","revision":1,"id":"印5059"},{"key":"翼254","at":"2031-04-30 10:05","size":"1080×1350","revision":1,"id":"印5060"},{"key":"翼225","at":"2031-04-30 16:09","size":"1080×1350","revision":2,"id":"印5061"},{"key":"翼869","at":"2031-05-01 12:05","size":"1080×1350","revision":1,"id":"印5062"},{"key":"菇369","at":"2031-05-01 15:05","size":"1080×1350","revision":1,"id":"印5063"},{"key":"汐971","at":"2031-05-01 16:18","size":"1080×1920","revision":1,"id":"印5064"},{"key":"菇399","at":"2031-05-02 11:05","size":"1080×1350","revision":1,"id":"印5065"},{"key":"汐382","at":"2031-05-02 13:05","size":"1080×1350","revision":1,"id":"印5066"},{"key":"汐382","at":"2031-05-02 13:16","size":"1080×1920","revision":1,"id":"印5067"},{"key":"汐382","at":"2031-05-02 13:27","size":"1200×628","revision":1,"id":"印5068"},{"key":"翼687","at":"2031-05-02 14:05","size":"1080×1350","revision":1,"id":"印5069"},{"key":"翼126","at":"2031-05-05 11:05","size":"1080×1350","revision":1,"id":"印5070"},{"key":"菇824","at":"2031-05-05 12:05","size":"1080×1350","revision":1,"id":"印5071"},{"key":"菇800","at":"2031-05-06 10:05","size":"1080×1350","revision":1,"id":"印5072"},{"key":"翼770","at":"2031-05-06 13:05","size":"1080×1350","revision":1,"id":"印5073"},{"key":"菇136","at":"2031-05-06 14:05","size":"1080×1350","revision":1,"id":"印5074"},{"key":"菇369","at":"2031-05-06 16:00","size":"1080×1920","revision":1,"id":"印5075"},{"key":"菇195","at":"2031-05-07 12:05","size":"1080×1350","revision":1,"id":"印5076"},{"key":"汐425","at":"2031-05-07 14:05","size":"1080×1350","revision":1,"id":"印5077"},{"key":"汐425","at":"2031-05-07 14:16","size":"1080×1920","revision":1,"id":"印5078"},{"key":"汐425","at":"2031-05-07 14:27","size":"1200×628","revision":1,"id":"印5079"},{"key":"翼667","at":"2031-05-07 16:09","size":"1080×1350","revision":2,"id":"印5080"},{"key":"汐138","at":"2031-05-08 10:05","size":"1080×1350","revision":1,"id":"印5081"},{"key":"菇757","at":"2031-05-08 14:05","size":"1080×1350","revision":1,"id":"印5082"},{"key":"菇757","at":"2031-05-08 14:16","size":"1080×1920","revision":1,"id":"印5083"},{"key":"汐653","at":"2031-05-08 16:18","size":"1080×1920","revision":1,"id":"印5084"},{"key":"菇930","at":"2031-05-09 10:05","size":"1080×1350","revision":1,"id":"印5085"},{"key":"汐882","at":"2031-05-09 12:05","size":"1080×1350","revision":1,"id":"印5086"},{"key":"翼236","at":"2031-05-09 15:05","size":"1080×1350","revision":1,"id":"印5087"},{"key":"菇463","at":"2031-05-09 16:27","size":"1080×1350","revision":2,"id":"印5088"},{"key":"翼198","at":"2031-05-12 10:05","size":"1080×1350","revision":1,"id":"印5089"},{"key":"汐130","at":"2031-05-12 13:05","size":"1080×1350","revision":1,"id":"印5090"},{"key":"菇626","at":"2031-05-12 13:05","size":"1080×1350","revision":1,"id":"印5091"},{"key":"菇626","at":"2031-05-12 13:16","size":"1080×1920","revision":1,"id":"印5092"},{"key":"汐318","at":"2031-05-12 15:05","size":"1080×1350","revision":1,"id":"印5093"},{"key":"汐318","at":"2031-05-12 15:16","size":"1080×1920","revision":1,"id":"印5094"},{"key":"汐318","at":"2031-05-12 15:27","size":"1200×628","revision":1,"id":"印5095"},{"key":"翼254","at":"2031-05-12 16:36","size":"1080×1920","revision":1,"id":"印5096"},{"key":"汐347","at":"2031-05-13 11:05","size":"1080×1350","revision":1,"id":"印5097"},{"key":"菇301","at":"2031-05-13 15:05","size":"1080×1350","revision":1,"id":"印5098"},{"key":"菇369","at":"2031-05-13 16:00","size":"1200×628","revision":1,"id":"印5099"},{"key":"翼309","at":"2031-05-14 10:05","size":"1080×1350","revision":1,"id":"印5100"},{"key":"汐376","at":"2031-05-14 13:05","size":"1080×1350","revision":1,"id":"印5101"},{"key":"翼869","at":"2031-05-14 16:09","size":"1080×1350","revision":2,"id":"印5102"},{"key":"翼703","at":"2031-05-15 12:05","size":"1080×1350","revision":1,"id":"印5103"},{"key":"汐517","at":"2031-05-15 15:05","size":"1080×1350","revision":1,"id":"印5104"},{"key":"汐517","at":"2031-05-15 15:16","size":"1080×1920","revision":1,"id":"印5105"},{"key":"汐920","at":"2031-05-15 16:18","size":"1200×628","revision":1,"id":"印5106"},{"key":"汐585","at":"2031-05-16 11:05","size":"1080×1350","revision":1,"id":"印5107"},{"key":"菇381","at":"2031-05-16 11:05","size":"1080×1350","revision":1,"id":"印5108"},{"key":"翼191","at":"2031-05-16 14:05","size":"1080×1350","revision":1,"id":"印5109"},{"key":"翼191","at":"2031-05-16 14:16","size":"1080×1920","revision":1,"id":"印5110"},{"key":"菇824","at":"2031-05-16 16:27","size":"1080×1350","revision":2,"id":"印5111"},{"key":"翼147","at":"2031-05-19 11:05","size":"1080×1350","revision":1,"id":"印5112"},{"key":"菇616","at":"2031-05-19 12:05","size":"1080×1350","revision":1,"id":"印5113"},{"key":"汐720","at":"2031-05-19 14:05","size":"1080×1350","revision":1,"id":"印5114"},{"key":"汐720","at":"2031-05-19 14:16","size":"1080×1920","revision":1,"id":"印5115"},{"key":"汐253","at":"2031-05-20 10:05","size":"1080×1350","revision":1,"id":"印5116"},{"key":"翼910","at":"2031-05-20 13:05","size":"1080×1350","revision":1,"id":"印5117"},{"key":"翼910","at":"2031-05-20 13:16","size":"1080×1920","revision":1,"id":"印5118"},{"key":"菇893","at":"2031-05-20 14:05","size":"1080×1350","revision":1,"id":"印5119"},{"key":"菇893","at":"2031-05-20 14:16","size":"1080×1920","revision":1,"id":"印5120"},{"key":"菇301","at":"2031-05-20 16:00","size":"1080×1920","revision":1,"id":"印5121"},{"key":"汐539","at":"2031-05-21 12:05","size":"1080×1350","revision":1,"id":"印5122"},{"key":"菇452","at":"2031-05-21 12:05","size":"1080×1350","revision":1,"id":"印5123"},{"key":"菇452","at":"2031-05-21 12:16","size":"1080×1920","revision":1,"id":"印5124"},{"key":"翼696","at":"2031-05-21 16:09","size":"1080×1350","revision":2,"id":"印5125"},{"key":"汐286","at":"2031-05-22 10:05","size":"1080×1350","revision":1,"id":"印5126"},{"key":"汐286","at":"2031-05-22 10:16","size":"1080×1920","revision":1,"id":"印5127"},{"key":"汐286","at":"2031-05-22 10:27","size":"1200×628","revision":1,"id":"印5128"},{"key":"汐963","at":"2031-05-22 14:05","size":"1080×1350","revision":1,"id":"印5129"},{"key":"菇468","at":"2031-05-22 14:05","size":"1080×1350","revision":1,"id":"印5130"},{"key":"汐971","at":"2031-05-22 16:18","size":"1200×628","revision":1,"id":"印5131"},{"key":"汐291","at":"2031-05-23 10:05","size":"1080×1350","revision":1,"id":"印5132"},{"key":"菇840","at":"2031-05-23 10:05","size":"1080×1350","revision":1,"id":"印5133"},{"key":"汐291","at":"2031-05-23 10:16","size":"1080×1920","revision":1,"id":"印5134"},{"key":"汐574","at":"2031-05-23 12:05","size":"1080×1350","revision":1,"id":"印5135"},{"key":"汐719","at":"2031-05-26 11:05","size":"1080×1350","revision":1,"id":"印5136"},{"key":"汐719","at":"2031-05-26 11:16","size":"1080×1920","revision":1,"id":"印5137"},{"key":"汐719","at":"2031-05-26 11:27","size":"1200×628","revision":1,"id":"印5138"},{"key":"翼254","at":"2031-05-26 16:36","size":"1200×628","revision":1,"id":"印5139"},{"key":"翼815","at":"2031-05-27 12:05","size":"1080×1350","revision":1,"id":"印5140"},{"key":"翼815","at":"2031-05-27 12:16","size":"1080×1920","revision":1,"id":"印5141"},{"key":"汐182","at":"2031-05-27 13:05","size":"1080×1350","revision":1,"id":"印5142"},{"key":"汐182","at":"2031-05-27 13:16","size":"1080×1920","revision":1,"id":"印5143"},{"key":"菇800","at":"2031-05-27 16:00","size":"1080×1920","revision":1,"id":"印5144"},{"key":"翼227","at":"2031-05-28 10:05","size":"1080×1350","revision":1,"id":"印5145"},{"key":"翼614","at":"2031-05-28 14:05","size":"1080×1350","revision":1,"id":"印5146"},{"key":"汐215","at":"2031-05-28 15:05","size":"1080×1350","revision":1,"id":"印5147"},{"key":"翼869","at":"2031-05-28 16:09","size":"1080×1350","revision":3,"id":"印5148"},{"key":"汐414","at":"2031-05-29 11:05","size":"1080×1350","revision":1,"id":"印5149"},{"key":"翼384","at":"2031-05-29 12:05","size":"1080×1350","revision":1,"id":"印5150"},{"key":"翼247","at":"2031-05-29 14:05","size":"1080×1350","revision":1,"id":"印5151"},{"key":"翼247","at":"2031-05-29 14:16","size":"1080×1920","revision":1,"id":"印5152"},{"key":"汐347","at":"2031-05-29 16:18","size":"1080×1920","revision":1,"id":"印5153"},{"key":"翼458","at":"2031-05-30 10:05","size":"1080×1350","revision":1,"id":"印5154"},{"key":"翼784","at":"2031-05-30 12:05","size":"1080×1350","revision":1,"id":"印5155"},{"key":"汐454","at":"2031-05-30 13:05","size":"1080×1350","revision":1,"id":"印5156"},{"key":"菇840","at":"2031-05-30 16:27","size":"1080×1350","revision":2,"id":"印5157"}],"coverage":[{"game":0,"source":"sheet","week":0,"through":"2031-04-10 18:00"},{"game":0,"source":"sheet","week":0,"through":"2031-04-11 18:00"},{"game":0,"source":"folder","week":0,"through":"2031-04-10 18:00"},{"game":0,"source":"folder","week":0,"through":"2031-04-11 18:00"},{"game":1,"source":"sheet","week":0,"through":"2031-04-10 18:00"},{"game":1,"source":"sheet","week":0,"through":"2031-04-11 18:00"},{"game":1,"source":"folder","week":0,"through":"2031-04-10 18:00"},{"game":1,"source":"folder","week":0,"through":"2031-04-11 18:00"},{"game":2,"source":"sheet","week":0,"through":"2031-04-10 18:00"},{"game":2,"source":"sheet","week":0,"through":"2031-04-11 18:00"},{"game":2,"source":"folder","week":0,"through":"2031-04-10 18:00"},{"game":2,"source":"folder","week":0,"through":"2031-04-11 18:00"},{"game":0,"source":"sheet","week":1,"through":"2031-04-17 18:00"},{"game":0,"source":"sheet","week":1,"through":"2031-04-18 18:00"},{"game":0,"source":"folder","week":1,"through":"2031-04-17 18:00"},{"game":0,"source":"folder","week":1,"through":"2031-04-18 18:00"},{"game":1,"source":"sheet","week":1,"through":"2031-04-17 18:00"},{"game":1,"source":"sheet","week":1,"through":"2031-04-18 18:00"},{"game":1,"source":"folder","week":1,"through":"2031-04-17 18:00"},{"game":1,"source":"folder","week":1,"through":"2031-04-18 18:00"},{"game":2,"source":"sheet","week":1,"through":"2031-04-17 18:00"},{"game":2,"source":"sheet","week":1,"through":"2031-04-18 18:00"},{"game":2,"source":"folder","week":1,"through":"2031-04-17 18:00"},{"game":2,"source":"folder","week":1,"through":"2031-04-18 18:00"},{"game":0,"source":"sheet","week":2,"through":"2031-04-24 18:00"},{"game":0,"source":"sheet","week":2,"through":"2031-04-25 18:00"},{"game":0,"source":"folder","week":2,"through":"2031-04-24 18:00"},{"game":0,"source":"folder","week":2,"through":"2031-04-25 18:00"},{"game":1,"source":"sheet","week":2,"through":"2031-04-24 18:00"},{"game":1,"source":"sheet","week":2,"through":"2031-04-25 18:00"},{"game":1,"source":"folder","week":2,"through":"2031-04-24 18:00"},{"game":1,"source":"folder","week":2,"through":"2031-04-25 18:00"},{"game":2,"source":"sheet","week":2,"through":"2031-04-24 18:00"},{"game":2,"source":"sheet","week":2,"through":"2031-04-25 18:00"},{"game":2,"source":"folder","week":2,"through":"2031-04-24 18:00"},{"game":2,"source":"folder","week":2,"through":"2031-04-25 18:00"},{"game":0,"source":"sheet","week":3,"through":"2031-05-01 18:00"},{"game":0,"source":"sheet","week":3,"through":"2031-05-02 18:00"},{"game":0,"source":"folder","week":3,"through":"2031-05-01 18:00"},{"game":0,"source":"folder","week":3,"through":"2031-05-02 18:00"},{"game":1,"source":"sheet","week":3,"through":"2031-05-01 18:00"},{"game":1,"source":"sheet","week":3,"through":"2031-05-02 18:00"},{"game":1,"source":"folder","week":3,"through":"2031-05-01 18:00"},{"game":1,"source":"folder","week":3,"through":"2031-05-02 18:00"},{"game":2,"source":"sheet","week":3,"through":"2031-05-01 18:00"},{"game":2,"source":"sheet","week":3,"through":"2031-05-02 18:00"},{"game":2,"source":"folder","week":3,"through":"2031-05-01 18:00"},{"game":2,"source":"folder","week":3,"through":"2031-05-02 18:00"},{"game":0,"source":"sheet","week":4,"through":"2031-05-08 18:00"},{"game":0,"source":"sheet","week":4,"through":"2031-05-09 18:00"},{"game":0,"source":"folder","week":4,"through":"2031-05-08 18:00"},{"game":0,"source":"folder","week":4,"through":"2031-05-09 18:00"},{"game":1,"source":"sheet","week":4,"through":"2031-05-08 18:00"},{"game":1,"source":"sheet","week":4,"through":"2031-05-09 18:00"},{"game":1,"source":"folder","week":4,"through":"2031-05-08 18:00"},{"game":1,"source":"folder","week":4,"through":"2031-05-09 18:00"},{"game":2,"source":"sheet","week":4,"through":"2031-05-08 18:00"},{"game":2,"source":"sheet","week":4,"through":"2031-05-09 18:00"},{"game":2,"source":"folder","week":4,"through":"2031-05-08 18:00"},{"game":2,"source":"folder","week":4,"through":"2031-05-09 18:00"},{"game":0,"source":"sheet","week":5,"through":"2031-05-15 18:00"},{"game":0,"source":"sheet","week":5,"through":"2031-05-16 18:00"},{"game":0,"source":"folder","week":5,"through":"2031-05-15 18:00"},{"game":0,"source":"folder","week":5,"through":"2031-05-16 18:00"},{"game":1,"source":"sheet","week":5,"through":"2031-05-15 18:00"},{"game":1,"source":"sheet","week":5,"through":"2031-05-16 18:00"},{"game":1,"source":"folder","week":5,"through":"2031-05-15 18:00"},{"game":1,"source":"folder","week":5,"through":"2031-05-16 18:00"},{"game":2,"source":"sheet","week":5,"through":"2031-05-15 18:00"},{"game":2,"source":"sheet","week":5,"through":"2031-05-16 18:00"},{"game":2,"source":"folder","week":5,"through":"2031-05-15 18:00"},{"game":2,"source":"folder","week":5,"through":"2031-05-16 18:00"},{"game":0,"source":"sheet","week":6,"through":"2031-05-22 18:00"},{"game":0,"source":"sheet","week":6,"through":"2031-05-23 18:00"},{"game":0,"source":"folder","week":6,"through":"2031-05-22 18:00"},{"game":0,"source":"folder","week":6,"through":"2031-05-23 18:00"},{"game":1,"source":"sheet","week":6,"through":"2031-05-22 18:00"},{"game":1,"source":"sheet","week":6,"through":"2031-05-23 18:00"},{"game":1,"source":"folder","week":6,"through":"2031-05-22 18:00"},{"game":1,"source":"folder","week":6,"through":"2031-05-23 18:00"},{"game":2,"source":"sheet","week":6,"through":"2031-05-22 18:00"},{"game":2,"source":"sheet","week":6,"through":"2031-05-23 18:00"},{"game":2,"source":"folder","week":6,"through":"2031-05-22 18:00"},{"game":2,"source":"folder","week":6,"through":"2031-05-23 18:00"},{"game":0,"source":"sheet","week":7,"through":"2031-05-29 18:00"},{"game":0,"source":"sheet","week":7,"through":"2031-05-30 18:00"},{"game":0,"source":"folder","week":7,"through":"2031-05-29 18:00"},{"game":0,"source":"folder","week":7,"through":"2031-05-30 18:00"},{"game":1,"source":"sheet","week":7,"through":"2031-05-29 18:00"},{"game":1,"source":"sheet","week":7,"through":"2031-05-30 18:00"},{"game":1,"source":"folder","week":7,"through":"2031-05-29 18:00"},{"game":1,"source":"folder","week":7,"through":"2031-05-30 18:00"},{"game":2,"source":"sheet","week":7,"through":"2031-05-29 18:00"},{"game":2,"source":"sheet","week":7,"through":"2031-05-30 18:00"},{"game":2,"source":"folder","week":7,"through":"2031-05-29 18:00"},{"game":2,"source":"folder","week":7,"through":"2031-05-30 18:00"}],"snapshots":[{"week":0,"at":"2031-04-09 18:00","pending":["汐407","翼509","翼833","菇680"],"first":["汐642","汐371","汐495","翼696","菇308"]},{"week":0,"at":"2031-04-11 18:00","pending":[],"first":["汐642","汐371","汐495","汐407","翼696","翼509","翼833","菇680","菇308"]},{"week":1,"at":"2031-04-16 18:00","pending":["汐409","汐971","菇766","菇742"],"first":["汐653","汐920","汐343","翼225","翼818","菇531","菇353"]},{"week":1,"at":"2031-04-18 18:00","pending":[],"first":["汐409","汐971","汐653","汐920","汐343","翼225","翼818","菇531","菇766","菇742","菇353"]},{"week":2,"at":"2031-04-23 18:00","pending":["汐796","翼492","翼656"],"first":["汐251","汐424","翼883","翼959","翼297","菇196","菇463","菇144"]},{"week":2,"at":"2031-04-25 18:00","pending":[],"first":["汐251","汐424","汐796","翼492","翼656","翼883","翼959","翼297","菇196","菇463","菇144"]},{"week":3,"at":"2031-04-30 18:00","pending":["汐382","翼869","翼687","菇369","菇399"],"first":["汐970","翼267","翼254","翼834","翼667"]},{"week":3,"at":"2031-05-02 18:00","pending":[],"first":["汐382","汐970","翼267","翼254","翼869","翼687","翼834","翼667","菇369","菇399"]},{"week":4,"at":"2031-05-07 18:00","pending":["汐138","汐882","翼236","菇757","菇930"],"first":["汐425","翼126","翼770","菇800","菇195","菇824","菇136"]},{"week":4,"at":"2031-05-09 18:00","pending":[],"first":["汐425","汐138","汐882","翼236","翼126","翼770","菇800","菇195","菇757","菇930","菇824","菇136"]},{"week":5,"at":"2031-05-14 18:00","pending":["汐517","汐585","翼703","翼191","菇381"],"first":["汐318","汐347","汐376","汐130","翼309","翼198","菇626","菇301"]},{"week":5,"at":"2031-05-16 18:00","pending":[],"first":["汐318","汐347","汐376","汐517","汐585","汐130","翼309","翼703","翼191","翼198","菇381","菇626","菇301"]},{"week":6,"at":"2031-05-21 18:00","pending":["汐286","汐574","汐963","汐291","菇468","菇840"],"first":["汐720","汐253","汐539","翼147","翼910","菇452","菇616","菇893"]},{"week":6,"at":"2031-05-23 18:00","pending":[],"first":["汐286","汐574","汐720","汐253","汐539","汐963","汐291","翼147","翼910","菇452","菇468","菇840","菇616","菇893"]},{"week":7,"at":"2031-05-28 18:00","pending":["汐414","汐454","翼384","翼247","翼458","翼784"],"first":["汐719","汐182","汐215","翼815","翼614","翼227"]},{"week":7,"at":"2031-05-30 18:00","pending":[],"first":["汐719","汐182","汐215","汐414","汐454","翼815","翼614","翼227","翼384","翼247","翼458","翼784"]}]}
+function freeze(o){
+  if(o && typeof o==='object' && !Object.isFrozen(o)){Object.values(o).forEach(freeze);Object.freeze(o)}
+  return o
+}
+const {games,people,weeks,rows,files,coverage,snapshots}=freeze(DB)
+const first='首次交件',more='補尺寸',edit='內容修改'
+const eachGame=fn=>games.map((name,g)=>fn(g,name))
+const match=(r,p,g)=> (p<0||r.owner===p)&&(g<0||r.game===g)
+const rowOf=k=>rows.find(r=>r.key===k)
+const dates=w=>weeks[w].start.slice(5).replace('-','/')+' – '+weeks[w].end.slice(5).replace('-','/')
+const clock=(w,m)=>weeks[w][m==='thu'?'thu':'end']+' 18:00'
+function receipt(w,m,g,source){
+  if(m==='lost' && g===1 && source==='folder')return null
+  return coverage.find(x=>x.week===w&&x.game===g&&x.source===source&&x.through===clock(w,m))?.through||null
+}
+function report(w,m,p=-1,g=-1){
+  const start=weeks[w].start, end=clock(w,'full')
+  const cert=eachGame(i=>({sheet:receipt(w,m,i,'sheet'),folder:receipt(w,m,i,'folder'),game:i}))
+  const valid=cert.filter(c=>g<0||c.game===g)
+  const closed=valid.every(c=>c.sheet===end&&c.folder===end)
+  const list=[],pending=[]
+  for(const r of rows){
+    const c=cert[r.game]
+    if(!match(r,p,g)||!c.sheet||r.at>c.sheet)continue
+    const hist=files.filter(f=>f.key===r.key&&((f.at<start)||(c.folder&&f.at<=c.folder)))
+    const now=hist.filter(f=>f.at>=start)
+    const old=hist.filter(f=>f.at<start)
+    if(!now.length){
+      if(r.at>=start)pending.push(r)
+      continue
+    }
+    const kind=!old.length?first:now.some(f=>f.revision>Math.max(...old.map(d=>d.revision)))?edit:more
+    list.push({r,kind,old,now})
+  }
+  const ids=k=>list.filter(a=>a.kind===k).map(a=>a.r.key)
+  const fresh=ids(first),supplement=ids(more),changes=ids(edit)
+  const logs=list.flatMap(a=>a.now.map(f=>f.id))
+  return {list,logs,fresh,supplement,changes,pending,closed,cert:valid,n:fresh.length,total:closed?fresh.length:null}
+}
+function locked(w,p,g=-1){
+  return snapshots.filter(s=>s.week===w).map(s=>({at:s.at,
+    pending:s.pending.filter(k=>match(rowOf(k),p,g)),
+    first:s.first.filter(k=>match(rowOf(k),p,g))}))
+}
+function compare(w,m,p,g){
+  if(w<1)return null
+  const a=report(w-1,'full',p,g),b=report(w,m,p,g)
+  return {a,b,diff:a.closed&&b.closed?b.n-a.n:null}
+}
+const question='上週和這週首次交件差幾件？'
+const follow=g=>'那只看'+games[g]+'呢？'
+function parse(raw,prior){
+  const q=raw.normalize('NFKC').replace(/[\s，,?。!、]/gu,'')
+  if(!q)return {error:'請輸入兩週比較問題，或按下方範例。'}
+  if(/工時|耗時|加班|慢|花幾小時|人時|時間成本|成本|時數|效率|績效|速度|人力|變快|快了|為什麼|原因|成效|轉換|營收|產能|效益|花多久|多久|難度|品質|好壞|表現|投放|廣告費/.test(q))
+    return {error:'資料不足，無法判斷。這裡只有製作表與交件紀錄，沒有工時、難度、排程或成效資料。'}
+  const hit=games.filter(name=>q.includes(name))
+  const g=games.indexOf(hit[0])
+  if(g<0&&q.includes('遊戲')&&!/全部遊戲|所有遊戲/.test(q))return {error:'請選擇這份合成資料中的遊戲名稱。'}
+  const text=(g<0?q:q.replace(games[g],'遊戲')).replace(/(最近|近|這|前後)?兩[週周]/,'上週和本週')
+  if(g>=0&&/^(那|如果|改成|再|換成)?(只看|只算|看|限定|只查)?遊戲(的|呢|呢請問|如何|的呢|怎麼樣|好嗎|差幾件|差多少)?$/.test(text)){
+    return prior?{g,follow:true}:{error:'請先比較兩週首次交件，再指定一款遊戲。'}
+  }
+  const normalized=text
+    .replace(/(各自|分別|各)?(新增|新交|新交付|首次交件|首次交付|首交)(了)?(幾|多少)(件|個|支)?(新)?(廣告素材|廣告|素材|作品)?$/,'首次交件差幾件')
+    .replace(/(新增|首交|首次交件|首次交付)(的)?(廣告素材|廣告|素材|作品)(件數|數量|數)?(相差|差了|差|各有|各是|有)(幾|多少)(件|支|個)?$/,'首次交件差幾件')
+    .replace(/(各自|分別|各)有(幾|多少)(件|支|個)(新|首次交付的|首次交件的)(廣告素材|廣告|作品|素材)$/,'首次交件各有幾件')
+    .replace(/(多|少|相差|差)(了)?(多少|幾)(件|個|支)(新|新增的?)?(廣告素材|廣告|素材|作品)$/,'首次交件差幾件')
+  const compareText=/^(請問|想知道|幫我|請|我想看)?(比較|查詢|請比較|看|只看)?(全部遊戲|全部|全體|遊戲的?|所有遊戲)?(這週|本週|上週|這周|本周|上周)(和|跟|與|到|對比|比|相比|以及|、)?(這週|本週|上週|這周|本周|上周)(相比|比較|相較)?(遊戲的?)?的?(首次交件數量|首次交件數|首次交件|首交件數|首交數|首交|有效交件|新增件數|新交件|新素材|新增素材|首次件數|交件數|交件|件數)?(相差幾件|差幾件|差多少件|差多少個|多了幾件|少了幾件|差多少|差異|比較|多幾件|多多少件|少幾件|各幾件|各有幾件|各是多少|差距|的差異|有什麼差異|有何差異|相差多少|相差多少件|差了幾件|差了多少件)?$/
+  if(hit.length<=1&&/上[週周]/.test(text)&&/[本這][週周]/.test(text)&&/(件|幾|多少|首交|差異|差距|素材|有何差異|各是多少)/.test(normalized)&&compareText.test(normalized)){
+    return {g,follow:false}
+  }
+  return {error:'這個問法不在規則內。可查本週與上週的首次交件差異，再追問一款遊戲。'}
+}
+function route(input,prior,bad){
+  if(!bad)return parse(input,prior)
+  try{
+    throw new Error('SIMULATED_UNAVAILABLE')
+  }catch(e){
+    if(e.message!=='SIMULATED_UNAVAILABLE')throw e
+    return {...parse(input,prior),fallback:true}
+  }
+}
+const icons={
+ home:'M3 10 12 3 21 10V21H15V14H9V21H3Z',
+ reset:'M4 11A8 8 0 1 1 6 18M4 4V11H11',
+ next:'M4 12H20M14 6 20 12 14 18',
+ prev:'M20 12H4M10 6 4 12 10 18',
+ arrow:'M9 5 16 12 9 19',
+ close:'M5 5 19 19M19 5 5 19',
+ sheet:'M4 3H20V21H4ZM4 9H20M4 15H20M10 9V21',
+ folder:'M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18ZM2 11H22',
+ inspect:'M10.5 3A7.5 7.5 0 1 0 10.6 3ZM16 16 21 21',
+ clock:'M12 3A9 9 0 1 0 12.1 3ZM12 7V12L16 14',
+ person:'M12 3A4 4 0 1 0 12.1 3ZM4 21V19Q4 14 12 14T20 19V21',
+ info:'M12 3A9 9 0 1 0 12.1 3ZM12 12V17M12 7V8',
+ verified:'M3 12 9 18 21 5',
+ layers:'M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17',
+ offline:'M2 4 21 22M4 8Q3 8 2 9M9 5Q16 4 22 9M6 13Q8 11 10 11M16 11 18 13M10 17Q12 15 14 17M12 20V21'
+}
+function icon(k){
+  return '<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
+}
+function art(r){
+  const n=Number(r.key.slice(1)),x=19+n%96,y=13+n%30
+  const skies=[['#77d6cd','#69cbea','#9fdfcf'],['#ffad68','#ffc75b','#ff9470'],['#463672','#214668','#413565']]
+  const color=skies[r.game][n%3]
+  const base='<svg role="img" aria-label="'+games[r.game]+'原創示意" viewBox="0 0 160 112" preserveAspectRatio="xMidYMid slice"><rect width="160" height="112" fill="'+color+'"/><circle cx="'+x+'" cy="'+y+'" r="21" fill="#ffec9c"/><path d="M19 15v10m-5-5h10M137 50v8m-4-4h8M104 11v8m-4-4h8" stroke="white" stroke-width="2"/>'
+  const sea='<path d="M0 69Q28 52 52 68T100 67T160 62V112H0" fill="#2588b3"/><g stroke="#193e64" stroke-width="3" stroke-linejoin="round"><path fill="#fff3d1" d="M49 44 52 21 71 35Q80 33 87 35L105 20 109 45Q126 76 80 80T49 44Z"/><path fill="#f7a060" d="M58 36 58 32 64 37M98 35 101 32 101 36"/><path fill="#f9f9ef" d="M62 31 59 19 79 11 96 19 93 31Z"/><path stroke-width="6" d="M61 29 96 27"/><path d="M73 58Q76 64 79 57Q82 64 86 58M78 55H80"/><path fill="#fc7258" d="M30 71Q76 77 128 66L112 94H53Z"/></g><g fill="#193e64"><ellipse cx="64" cy="50" rx="3" ry="5"/><ellipse cx="94" cy="50" rx="3" ry="5"/><circle cx="80" cy="20" r="3"/></g><path fill="#0c557b" d="M0 95Q17 80 42 93T90 93T135 91T166 93V112H0"/><path stroke="#abeeee" fill="none" stroke-width="4" d="M12 80Q22 77 30 81M76 102Q88 93 105 98M127 77Q140 75 156 80"/>'
+  const air='<path fill="#fff2cd" d="M0 48Q10 30 27 43Q41 40 48 51H0M103 91Q112 72 130 82Q143 68 160 82V91ZM122 35Q126 24 135 30Q150 21 160 35Z"/><g transform="rotate(-14 80 56)" stroke="#5b3240" stroke-width="3" stroke-linejoin="round"><path d="M5 58H25M2 66H31M13 74H42" stroke="#fff7c5"/><path fill="#b44a37" d="M77 51 44 18 66 15 102 50Z"/><circle cx="82" cy="45" r="15" fill="#b1ebe7"/><path fill="#f9f4dc" d="M78 42Q82 35 88 41" stroke="white"/><path fill="#e45032" d="M114 49Q127 60 113 69Q92 77 31 62L25 36 36 36 47 50Z"/><path fill="#ffe08e" d="M102 48V72M60 49V67" stroke="#ffedb1" stroke-width="7"/><path fill="#ef7040" d="M68 61 44 91 65 95 96 62Z"/><ellipse cx="127" cy="59" rx="4" ry="27" fill="#57384c"/><circle cx="124" cy="59" r="7" fill="#fff1a9"/></g>'
+  const market='<path fill="#261e47" d="M0 65 20 43 50 67 80 49 106 65 143 44 160 64V112H0"/><path stroke="#281f48" stroke-width="3" fill="none" d="M0 9Q80 46 160 9"/><g fill="#ffd477"><circle cx="16" cy="19" r="7"/><circle cx="41" cy="25" r="5"/><circle cx="119" cy="25" r="5"/><circle cx="145" cy="19" r="7"/></g><g stroke="#382444" stroke-width="3"><path fill="#ffedbc" d="M57 60 48 90Q80 102 112 90L103 60Z"/><path fill="#fb7562" d="M34 59Q40 18 80 18T126 59Q128 71 80 68T34 59Z"/><path d="M65 74v6M94 74v6M75 80Q79 85 84 80" stroke-width="4" fill="none"/></g><g fill="#ffdfa3"><circle cx="58" cy="45" r="9"/><circle cx="84" cy="31" r="7"/><circle cx="104" cy="48" r="8"/><path d="M0 92H160V102H0Z"/></g><path d="M17 85V61M141 86V61" stroke="#ed825e" stroke-width="14" stroke-linecap="round"/>'
+  return base+[sea,air,market][r.game]+'</svg>'
+}
+const app=document.getElementById('app'),pop=document.getElementById('pop')
+const steps=['核對來源','拆解件數','比較兩週','資料缺漏','切換角色']
+const home=()=>({w:weeks.length-1,m:'full',p:-1,bad:false,category:'all',selected:'',q:null,prior:false})
+let state=home(),screen=1,opener=null
+const btn=(action,label,cls='',attrs='')=>`<button type="button" data-do="${action}" class="${cls}" ${attrs}>${label}</button>`
+const chip=(label,cls='')=>`<span class="chip ${cls}">${label}</span>`
+const who=()=>state.p<0?'主管 · 全體':'設計師 · '+people[state.p]
+const current=(g=-1)=>report(state.w,state.m,state.p,g)
+const scope=g=>g<0?'全部遊戲':games[g]
+const scene=m=>m==='lost'?'琥珀飛行社缺本週資料夾':m==='thu'?'只到週四':'來源完整'
+const sourceName=s=>s==='sheet'?'製作表':'成品資料夾'
+const nextBtn=()=>screen===5?btn('reset',icon('reset')+'重設週報','primary'):btn('go:'+(screen+1),'下一頁'+icon('next'),'primary')
+const period=w=>dates(w)+' 工作週'
+const timeText=(w,m)=>clock(w,m).replaceAll('-','/')+'（週'+(m==='thu'?'四':'五')+'）'
+const via=new URLSearchParams(location.search).get('via')
+const entry=['home','fde','rd','fullstack','creative','game-dev','en'].includes(via)?via:'fde'
+const caseUrl='../'+(location.protocol==='file:'?'index.html':'')+'?via='+entry
+function head(){
+ const {w,p,m,bad}=state
+ return `<header><div class="wrap head">
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect fill="#83e1c1" width="36" height="36" rx="10"/><path d="M7 27 14 10H20L13 27ZM18 27 24 13 30 27Z" fill="#123241"/><circle cx="26" cy="8" r="3" fill="#123241"/></svg>
+ <div><strong>AD Growth</strong><span>｜廣告素材交件週報</span></div></div>
+ <div class="controls"><a class="back" href="${caseUrl}">${icon('prev')}回案例</a>${btn('info',icon('info')+'使用說明','ghost')}${btn('reset',icon('reset')+'重設','light')}</div>
+ </div></header>
+ <div class="meta"><div class="wrap status">
+ <div class="badges">${chip('模擬資料','mint')}${chip('本機計算')}</div>
+ <div class="time">${icon('clock')}資料截至 ${timeText(w,m)} UTC+8</div>
+ <div class="role">${btn('go:5',icon('person')+'角色模擬　'+who(),'link')}</div>
+ </div></div>
+ <div class="wrap"><nav aria-label="交件週報功能">${steps.map((t,i)=>btn('go:'+(i+1),`<span>${i+1}</span>${t}`,'step',screen===i+1?'aria-current="step"':'')).join('')}</nav>
+ <div class="tools"><label>工作週 <select id="week" aria-label="選擇工作週">${weeks.map((x,k)=>`<option value="${k}" ${w===k?'selected':''}>${dates(k)}</option>`).reverse().join('')}</select></label>
+ ${btn('go:4',icon(m==='full'?'verified':'info')+scene(m),m==='full'?'link':'warnBtn')}
+ ${bad?btn('go:5','故障模擬中','warnBtn'):''}
+ <div class="push pager">${screen>1?btn('go:'+(screen-1),icon('prev')+'上一頁','quiet'):''}${nextBtn()}</div></div></div>`
+}
+function foot(){
+ return `<footer class="wrap"><div>第 ${screen} / ${steps.length} 頁　<span>← → 換頁　Esc 關閉明細</span></div>
+ ${btn('info','計件規則與限制','link')} </footer>`
+}
+const title=(text,sub)=>`<div class="intro"><h1 tabindex="-1">${text}</h1><p>${sub}</p></div>`
+function count(n,closed,unit='件'){
+ return closed?`<strong>${n}</strong> ${unit}`:`<strong>未知</strong><small>${n?'已核實 '+n+' '+unit:'尚無可核實項'}</small>`
+}
+function totals(a){
+ const stats=[['fresh',first,a.n,'件','同件只算最早一次'],['all','有異動的作品',a.list.length,'組','每週按作品編號合併'],['logs','檔案異動',a.logs.length,'筆','每次交檔各留一筆']]
+ return `<div class="stats">${stats.map(([key,name,n,u,hint])=>btn('stat:'+key,`<div>${name}${icon('arrow')}</div><div class="value">${count(n,a.closed,u)}</div><span>${hint}</span>`,'stat'+(key==='fresh'?' accent':''),screen===2&&state.category===key?'aria-pressed="true"':'')).join('')}</div>`
+}
+function flag(a){
+ return a.closed?'':`<div class="alert">${icon('info')}${scene(state.m)}。整週合計未知，以下只列已核實的部分。${btn('go:4','檢查缺口','link')}</div>`
+}
+const tag=k=>chip(k,k===first?'mint':k===more?'blue':'gold')
+const label=r=>`<b>${r.title}</b><small>${games[r.game]} · ${r.key} · ${people[r.owner]}</small>`
+function selectedRows(a){
+ const picks=[a.list.find(x=>x.now.length>=3&&x.kind===first),a.list.find(x=>x.kind===more&&x.r.game===2)||a.list.find(x=>x.kind===more),a.list.find(x=>x.kind===edit),...eachGame(g=>a.list.find(x=>x.r.game===g))]
+ return [...new Set([...picks,...a.list].filter(Boolean))]
+}
+function workButton(x,active=false,open=false){
+ const r=x.r
+ return btn((open?'open:':'pick:')+r.key,`<span class="thumb">${art(r)}</span><span class="desc">${label(r)}</span>${tag(x.kind)}${icon('arrow')}`,'work',active?'aria-pressed="true"':'')
+}
+function eventLine(r,f,full=false){
+ return `<div class="event"><span><b>${r.key}_${f.size}_v${f.revision}.png</b>${full?'<small>'+f.id+' · 畫稿第 '+f.revision+' 版</small>':''}</span><time>${f.at.slice(5).replace('-','/')}</time></div>`
+}
+function sources(x,full=false){
+ const r=x.r
+ return `<div class="sources"><div class="srcHead">${icon('sheet')}製作表 <b>${r.key}</b></div>
+ <dl><div><dt>作品</dt><dd>${r.title}</dd></div><div><dt>負責人</dt><dd>${people[r.owner]}</dd></div><div><dt>預定日</dt><dd>${r.due.slice(5).replace('-','/')}</dd></div></dl>
+ ${full?`<p>登記時間 ${r.at}　遊戲 ${games[r.game]}</p>`:''}
+ <div class="srcHead">${icon('folder')}成品資料夾 <b>${games[r.game]} ／ ${r.key}</b></div>
+ ${x.now.map(f=>eventLine(r,f,full)).join('')}
+ ${full?`<div class="srcHead">${icon('clock')}更早的交件</div>${x.old.length?x.old.map(f=>eventLine(r,f,true)).join(''):'<p>所查工作週之前，合成資料集中尚無交檔。</p>'}`:''}</div>`
+}
+function reason(x){
+ const {kind,old,now}=x
+ if(kind===first)return `首筆交檔在 ${now[0].at.slice(5,10).replace('-','/')}。同件的 ${now.length} 筆異動合計為 1 件首交。`
+ if(kind===more)return `${old[0].at.slice(5,10).replace('-','/')} 已首交。沿用畫稿第 ${now[0].revision} 版，新增 ${now[0].size} 尺寸，只計活動。`
+ return `${old[0].at.slice(5,10).replace('-','/')} 已首交。所查週的畫稿從第 ${old.at(-1).revision} 版改為第 ${now[0].revision} 版，只計活動。`
+}
+function detail(x,full=false){
+ return `<div class="detailTitle"><span class="poster">${art(x.r)}</span><div>${tag(x.kind)}<h2>${x.r.title}</h2><p>${reason(x)}</p></div></div>
+ ${sources(x,full)}
+ ${full?'':btn('open:'+x.r.key,'查看歷次交件與判定'+icon('arrow'),'link wide')}`
+}
+function pendingSection(a){
+ if(!a.pending.length)return ''
+ return `<section class="panel below"><h2>製作表有登記，尚待核對</h2><p>本週未見可核實的交檔。不能判為未交或零件。</p>
+ <div class="cards">${a.pending.map(r=>btn('pending:'+r.key,`<span class="thumb">${art(r)}</span><span class="desc">${label(r)}</span>${chip('待核對','gold')}`,'work')).join('')}</div></section>`
+}
+function one(){
+ const data=current(),list=selectedRows(data)
+ const x=list.find(x=>x.r.key===state.selected)||list[0]
+ return title('這週交了幾件新廣告素材？','點一件作品，對照製作表和成品。同一張圖交了三種尺寸，週報只算一件。')+flag(data)+totals(data)+
+ `<div class="split"><section class="panel works"><div class="line"><h2>本週作品</h2>${btn('stat:all','全部活動'+icon('arrow'),'link')}</div>
+ ${x?`<div class="worklist">${list.map(item=>workButton(item,x===item)).join('')}</div>`:'<p>目前範圍內沒有可列的作品。</p>'}</section>
+ <section class="panel" id="inspector" tabindex="-1" aria-label="同件來源">${x?detail(x):'<p>請查看資料缺口與來源狀態。</p>'}</section></div>`+pendingSection(data)
+}
+function two(){
+ const a=current(),k=state.category
+ const by={fresh:first,more,edit}
+ const list=selectedRows(a).filter(x=>!by[k]||x.kind===by[k])
+ const filters=[['fresh',first,a.n],['more',more,a.supplement.length],['edit',edit,a.changes.length]]
+ return title('多交一張圖，就多算一件嗎？','每個編號只在首次交檔時算一件。舊稿補尺寸或換畫稿，另外列在修改紀錄。')+flag(a)+totals(a)+
+ `<section class="panel"><div class="line"><h2>${k==='logs'?'逐筆檔案':k==='all'?'全部活動':by[k]}</h2><div class="filters">
+ ${filters.map(([v,name,n])=>btn('stat:'+v,name+' '+(a.closed?n:n?'已核 '+n:'未知'),'quiet',k===v?'aria-pressed="true"':'')).join('')}
+ </div></div><p>${a.closed?`${a.n} 件首交 ＋ ${a.supplement.length} 組補尺寸 ＋ ${a.changes.length} 組內容修改 ＝ ${a.list.length} 組活動`:'完整算式需等待來源補齊'}。點作品可查表列、檔案和前次版本。</p>
+ ${!list.length?`<p class="note">${a.closed?'此範圍沒有這類活動，兩項來源皆已齊備。':'目前尚無可核實的紀錄。'}</p>`:''}
+ ${k==='logs'?`<div class="loglist">${list.flatMap(x=>x.now.map(f=>btn('open:'+x.r.key,`<span>${f.id}　${x.r.title}</span>${eventLine(x.r,f,true)}${icon('arrow')}`,'logBtn'))).join('')}</div>`:
+ `<div class="cards">${list.map(x=>btn('open:'+x.r.key,`<span class="thumb">${art(x.r)}</span><span class="desc">${label(x.r)}<span class="flags">${tag(x.kind)} ${x.now.length} 筆異動</span></span>${icon('arrow')}`,'work')).join('')}</div>`}
+ </section>`+pendingSection(a)
+}
+function cite(a,w,g,label){
+ return `<div class="cite"><h3>${label} · ${period(w)}</h3><p>${a.closed?'兩項來源皆齊備。':scene(state.m)+'，已核實部分如下。'}${a.n?'點編號看首筆。':''}</p>
+ <div class="refs">${a.fresh.map(k=>btn('ref:'+w+':'+k,k,'smallBtn')).join('')|| (a.closed?'核實為零，無首筆。':'無可核實首筆。')}</div>
+ ${btn('proof:'+w+':'+g,'查來源與活動'+icon('arrow'),'link')}</div>`
+}
+function answer(q){
+ if(q.error)return `<div role="alert" class="alert" tabindex="-1">${icon('info')}${q.error}</div>`
+ const {w,m,p}=state,{g}=q
+ const {a,b,diff}=compare(w,m,p,g)
+ const statement=diff===null?'差額未知':diff===0?'兩週持平':'本週'+(diff>0?'多 ':'少 ')+Math.abs(diff)+' 件'
+ return `<div class="result" role="status" tabindex="-1">${q.fallback?'<p>故障模擬觸發，以下由本機規則重新計算。</p>':''}
+ <div class="line"><div><span>${q.follow?'沿用兩週範圍 · ':''}${scope(g)} ｜ ${who()}</span><h2>${statement}</h2></div>
+ <div class="math"><div>上週 ${count(a.n,a.closed)}</div>${icon('next')}<div>本週 ${count(b.n,b.closed)}</div></div></div>
+ <p>${diff===null?'本週資料不齊，無法計算完整差額。':`本週 ${b.n} − 上週 ${a.n} ＝ ${diff>0?'+':''}${diff} 件。`} 以首次交件計，依編號的最早交檔日歸週，週一至週五 18:00，不含週末。</p>
+ <div class="citations">${cite(a,w-1,g,'上週')}${cite(b,w,g,'本週')}</div></div>`
+}
+function query(){
+ const q=state.q
+ return `<section class="panel ask"><div class="line"><h2>查首次交件</h2>${chip(state.bad?'故障模擬 · 已回退規則':'規則查詢 · 未連接 AI',state.bad?'gold':'mint')}</div>
+ <p>${who()}${state.p<0?' · 比較全體交件':' · 只比較本人負責的作品'}　${state.w?dates(state.w-1)+' 與 '+dates(state.w):'這是資料首週，沒有前一週可比較。'}　可點下方範例，或輸入兩週交件數的問題。只支援有限的問法。</p>
+ <form id="ask" autocomplete="off"><input id="words" aria-label="繁中規則查詢" spellcheck="false" maxlength="90" placeholder="${question}"><button class="primary" type="submit">${icon('inspect')}查詢</button></form>
+ <div class="examples">${btn('ask:main',(state.p<0?'':'本人 · ')+question,'quiet') }${eachGame(g=>btn('ask:'+g,follow(g),'quiet')).join('')}${btn('ask:why','能推論工時嗎？','quiet')}</div>
+ <div class="answerSlot">${q?answer(q):'<p class="note">先查兩週首次交件，再追問單一遊戲。切換角色、週別、資料情境或故障狀態都會清除查詢。</p>'}</div>
+ </section>`
+}
+function three(){
+ return title('和上週相比，這週差幾件？','用同一套規則比較兩個工作週。再選一款遊戲，看看差異是否一致。')+flag(current())+query()
+}
+function modeFor(w,g){
+ if(w!==state.w)return 'full'
+ if(state.m==='lost'&&g>=0&&g!==1)return 'full'
+ return state.m
+}
+function proof(w,g){
+ const m=modeFor(w,g)
+ const a=report(w,m,state.p,g)
+ return `${a.cert.map(c=>`<div class="receipt"><h3>${games[c.game]}</h3>${['sheet','folder'].map(s=>`<p>${sourceName(s)}　${c[s]?'已核至 '+c[s]:'缺來源，未知'}</p>`).join('')}</div>`).join('')}
+ <p class="note">${a.closed?`首交 ${a.n} 件，補尺寸 ${a.supplement.length} 組，內容修改 ${a.changes.length} 組。${!a.n?'來源齊全且沒有首次交件，可確認為零。':''}`:'整週未知。'+(a.n?'已核實首交 '+a.n+' 件。':'尚無可核實的首交。')}</p>
+ ${a.list.map(x=>`<div class="evidence"><p>${tag(x.kind)} ${x.r.key}　${x.r.title}　${people[x.r.owner]}</p><p>${reason(x)}</p>${x.now.map(f=>eventLine(x.r,f,true)).join('')}</div>`).join('')}
+ ${a.pending.map(r=>`<p>${r.key}　${r.title}　製作表已登記，交檔待核對。</p>`).join('')}`
+}
+function snaps(){
+ const [wed,fri]=locked(state.w,state.p)
+ return `<section class="panel below"><div class="line"><h2>當時看見什麼？</h2>${chip('固定唯讀快照','blue')}</div>
+ <p>這裡保留當時已登記的作品和進度。上方切換資料來源時，不會改寫這兩份紀錄。</p>
+ <div class="snapshots">
+ ${[wed,fri].map((s,i)=>`<div class="snap"><h3>${i?'週五結果':'週三預警'} · ${s.at}</h3>
+ <b>${i?'已首交 '+s.first.length+' 件':'仍待首交 '+s.pending.length+' 件'}</b>
+ <p>${i?'截至週五，仍待首交 '+s.pending.length+' 件。':'週三尚未首交即提示跟進，不能據此認定逾期。'}</p>
+ <div class="refs">${(i?s.first:s.pending).map(k=>chip(k)).join('')}</div></div>`).join('')}</div></section>`
+}
+function four(){
+ const {m,w}=state
+ return title('沒有數字，能當作零嗎？','只改變本週的來源條件。未知時保留已核實的部分，兩項來源齊備後才能確認整週為零。')+
+ `<section class="panel"><div class="line"><h2>來源模擬</h2><div class="filters">
+ ${['full','lost','thu'].map((k,i)=>btn('mode:'+k,['兩項完整','缺一個資料夾','截到週四'][i],'quiet',m===k?'aria-pressed="true"':'')).join('')}</div></div>
+ <div class="matrix">${[-1,0,1,2].map(g=>{
+ const a=current(g)
+ return btn('proof:'+w+':'+g,`<div class="line"><b>${scope(g)}</b>${icon('arrow')}</div><div class="value">${count(a.n,a.closed)}</div>
+ <small>${a.closed?a.n?'表與資料夾齊備':'已核實為零 · 來源齊備':m==='lost'?'資料夾缺漏':'週五尚未涵蓋'}</small>`,'cell '+(a.closed?'':'missing'))
+ }).join('')}</div><p>以上為首次交件。按數字查看各來源的截點和活動紀錄。</p></section>`+snaps()
+}
+function five(){
+ const {p,bad}=state,a=current()
+ return title('換個角色，還能看到哪些交件？','切換主管和設計師，比較各自能查到的資料。這裡只模擬畫面，沒有實際登入或呼叫模型。')+
+ `<section class="panel sim"><div><h2>角色模擬</h2><div class="filters">
+ ${[-1,...people.keys()].map(k=>btn('role:'+k,k<0?'主管':people[k],'quiet',k===p?'aria-pressed="true"':'')).join('')}</div>
+ <p>${who()} · ${p<0?'所有作品':'只列本人作品'}。切換會清除明細與查詢。</p></div>
+ <div><h2>模型故障模擬</h2>
+ ${btn('fault',bad?'結束故障模擬':'模擬失效並回退規則',bad?'warnBtn':'quiet','aria-pressed="'+bad+'"')}
+ <p>${bad?'模擬模型無回應，已改走本機規則。':'平時也只用本機規則，沒有連線。'}</p></div></section>
+ ${flag(a)}${totals(a)}${query()}`
+}
+function info(){
+ return `<h3>八週模擬資料</h3>
+ <p>這份互動週報以三款虛構遊戲、六位虛構設計師重建交件流程。所有作品、檔名、日期與紀錄都是模擬資料，與案例頁的截圖使用不同範例。查詢在瀏覽器內按規則計算，不會送到伺服器或 AI 模型。</p>
+ <h3>範圍與假設</h3><p>模擬 ${weeks[0].start} 到 ${weeks.at(-1).end}，UTC+8。工作週從週一到週五 18:00，週末不列入。第一週視為這批作品的起點。每個作品編號只有一位負責人。首交不代表通過審核、實際投放或績效。</p>
+ <p>新尺寸沿用畫稿版號，內容改動升版。按同週同編號合併，優先順序為首交、內容修改、補尺寸。預定日不決定首交。圖示只用於辨識遊戲，沒有真實圖檔。</p>
+ <h3>這裡無法驗證的事</h3><p>週三預警與週五結果各自保留。主管不能在這裡做事後校正，也不能把後來的結果回寫到既有預警。</p>
+ <p>這裡沒有連接正式資料庫。事後更正交件紀錄會如何影響過去的預警，以及系統降版再升級後能否保留正確的負責人，仍待驗證。</p>
+ <p>角色和模型故障都只做畫面與規則模擬，沒有真實授權或服務復原。資料不足以推論工時、成本或導入效果。</p>
+ <h3>操作方式</h3><p>點上方頁籤，或按左右鍵換頁。按 Esc 關閉明細。重設後會回到最後一週，顯示主管看到的完整資料。</p>`
+}
+function refresh(target='',top=false){
+ app.innerHTML=head()+'<main class="wrap">'+[one,two,three,four,five][screen-1]()+'</main>'+foot()
+ if(target)document.querySelector(target)?.focus({preventScroll:true})
+ if(top)scrollTo(0,0)
+}
+function hide(){
+ if(pop.open)pop.close()
+ pop.replaceChildren()
+ if(opener&&opener.isConnected)opener.focus({preventScroll:true})
+ opener=null
+}
+function show(label,html,w=state.w,g=-1){
+ opener=document.activeElement
+ const m=modeFor(w,g)
+ const source=m==='lost'?(g<0?games[1]:'')+'缺成品資料夾':scene(m)
+ const caption=label==='使用說明'?'目前模擬':'所查週'
+ pop.innerHTML=`<div class="dialogHead"><div class="line"><h2 id="popTitle">${label}</h2>${btn('close',icon('close')+'關閉','quiet')}</div>
+ <div class="modalMeta" id="basis"><div><b>模擬資料 · 本機計算</b>${state.bad?' · 模型故障模擬':''}</div>
+ <div>${caption} ${dates(w)} · ${scope(g)} · ${source}</div>
+ <div>截點 ${clock(w,m).replaceAll('-','/')} UTC+8</div>
+ <div>角色模擬 · ${who()}</div></div></div>
+ <div class="modalBody">${html}</div>`
+ pop.showModal()
+ pop.scrollTop=0
+ pop.querySelector('button').focus({preventScroll:true})
+}
+function readPage(){
+ hide()
+ screen=/^#[1-5]$/.test(location.hash)?Number(location.hash[1]):1
+ refresh('h1',true)
+}
+function go(k){
+ if(k===screen){refresh('h1',true);return}
+ location.hash=String(k)
+}
+function clearContext(){
+ hide()
+ Object.assign(state,{q:null,prior:false,selected:'',category:'all'})
+}
+function lookup(input,typed=false){
+ const x=route(state.p<0?input:input.replace(/^(本人\s*·\s*|我的|我負責的)/,''),state.prior,state.bad)
+ state.q=x.error?x:!state.w?{error:'資料不足。這是合成資料首週，沒有上週可比較。'}:x
+ state.prior=!state.q.error
+ const slot=document.querySelector('.answerSlot')
+ slot.innerHTML=answer(state.q)
+ const words=document.getElementById('words')
+ words.value=''
+ const result=slot.firstElementChild
+ const summary=result.querySelector('h2')?.textContent||'請看下方提示'
+ words.placeholder=matchMedia('(max-width:600px)').matches?summary+' · 詳見下方':question
+ if(typed)result.focus({preventScroll:true})
+ {
+   const top=result.getBoundingClientRect().top
+   if(top<document.querySelector('.meta').getBoundingClientRect().bottom||top>innerHeight-145)result.scrollIntoView({block:'start'})
+ }
+}
+function action(b){
+ const key=b.dataset.do
+ const [op,a,d]=key.split(':')
+ const returnTo='[data-do="'+key+'"]'
+ if(op==='close'){hide();return}
+ if(op==='info'){show('使用說明',info());return}
+ if(op==='reset'){clearContext();state=home();go(1);return}
+ if(op==='go'){go(+a);return}
+ if(op==='stat'){
+   state.category=a
+   if(screen!==2)go(2)
+   else refresh((b.closest('.filters')?'.filters ':'.stats ')+returnTo)
+   return
+ }
+ if(op==='pick'){
+   state.selected=a
+   const scroll=matchMedia('(max-width: 820px)').matches
+   refresh(scroll?'#inspector':returnTo)
+   const chosen=document.querySelector(returnTo)
+   if(chosen)chosen.scrollIntoView({block:'nearest'})
+   if(scroll)document.querySelector('#inspector').scrollIntoView({block:'start'})
+   return
+ }
+ if(op==='open'||op==='ref'){
+   const w=d?+a:state.w
+   const r=report(w,w===state.w?state.m:'full',state.p).list.find(x=>x.r.key===(d||a))
+   if(r)show('交件依據 · '+r.r.key,detail(r,true),w,r.r.game)
+   return
+ }
+ if(op==='pending'){
+   const r=current().pending.find(x=>x.key===a)
+   if(r)show('尚待核對',`<h3>${r.title}</h3><p>${r.key} · ${games[r.game]} · ${people[r.owner]}</p><p>製作表登記 ${r.at}，預定日 ${r.due}。</p><p>${scene(state.m)}，目前無法核實是否已交檔。</p>`,state.w,r.game)
+   return
+ }
+ if(op==='proof'){show('核對來源',proof(+a,+d),+a,+d);return}
+ if(op==='role'||op==='mode'||op==='fault'){
+   clearContext()
+   if(op==='role')state.p=+a
+   if(op==='mode')state.m=a
+   if(op==='fault')state.bad=!state.bad
+   refresh(returnTo);return
+ }
+ if(op==='ask'){lookup(a==='main'?question:a==='why'?'能推論工時嗎？':follow(+a))}
+}
+app.addEventListener('change',e=>{
+ if(e.target.id==='week'){clearContext();state.w=Number(e.target.value);refresh('#week')}
+})
+app.addEventListener('submit',e=>{e.preventDefault();lookup(document.getElementById('words').value,document.activeElement.matches('#words,button:focus-visible'))})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-do]')
+ if(b)action(b)
+ if(e.target===pop){
+   const r=pop.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()
+ }
+})
+pop.addEventListener('cancel',e=>{e.preventDefault();hide()})
+document.addEventListener('keydown',e=>{
+ if(pop.open&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&(e.key==='Home'||e.key==='End')){
+   e.preventDefault()
+   pop.scrollTop=e.key==='Home'?0:pop.scrollHeight
+   return
+ }
+ if(pop.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.matches('select,input,textarea')||e.isComposing)return
+ if(e.key==='ArrowRight'&&screen<5){e.preventDefault();go(screen+1)}
+ if(e.key==='ArrowLeft'&&screen>1){e.preventDefault();go(screen-1)}
+})
+window.addEventListener('hashchange',readPage)
+history.scrollRestoration='manual'
+readPage()
+
+})()</script>
+</body>
+</html>
