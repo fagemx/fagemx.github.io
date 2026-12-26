@@ -1,5 +1,29 @@
 // Product screenshots are local files. Without JavaScript each one remains a direct link.
 (() => {
+  // In long prose comparisons, reuse the native headers as visible row labels on phones.
+  // Keep scope and explicit roles so screen readers still navigate the stacked table.
+  const proseTables = ':is(#partial,#split,#reveal,#concurrency,#verification,#ledger,[data-view="inference"] #results) .data-grid table';
+  for (const table of document.querySelectorAll(proseTables)) {
+    const heads = table.tHead?.rows[0]?.cells;
+    const body = table.tBodies[0];
+    if (!heads || !body || ![...body.rows].every(r => r.cells.length === heads.length && r.cells[0].scope === 'row')) continue;
+    table.classList.add('prose-table');
+    table.setAttribute('role', 'table');
+    table.tHead.setAttribute('role', 'rowgroup');
+    body.setAttribute('role', 'rowgroup');
+    for (const row of table.rows) row.setAttribute('role', 'row');
+    for (const head of heads) head.setAttribute('role', 'columnheader');
+    for (const header of body.querySelectorAll('th')) header.setAttribute('role', 'rowheader');
+    for (const cell of body.querySelectorAll('td')) {
+      cell.setAttribute('role', 'cell');
+      const label = document.createElement('span');
+      label.className = 'cell-label';
+      label.setAttribute('aria-hidden', 'true');
+      label.textContent = heads[cell.cellIndex].textContent;
+      cell.prepend(label);
+    }
+  }
+
   const dialog = document.getElementById('product-zoom');
   if (dialog && typeof dialog.showModal === 'function') {
     const viewport = dialog.querySelector('div');

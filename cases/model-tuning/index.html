@@ -16,11 +16,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="角色記憶的 LoRA 微調｜Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=nav1">
+<link rel="stylesheet" href="../../assets/site.css?v=eng1">
 <link rel="stylesheet" href="../../assets/products.css?v=nav1">
-<script defer src="../../assets/site.js?v=nav1"></script>
-<script defer src="../../assets/products.js"></script>
-<link rel="stylesheet" href="../../assets/shell.css">
+<script defer src="../../assets/site.js?v=eng1"></script>
+<script defer src="../../assets/products.js?v=eng1"></script>
+<link rel="stylesheet" href="../../assets/shell.css?v=eng1">
 </head>
 <body id="top" data-view="model-tuning" data-root="../../">
 <header class="site-head">
@@ -66,7 +66,7 @@
     <dl class="case-facts">
       <div><dt>要解決的事</dt><dd>使用者請 AI 角色記住一件事，後端寫入失敗，角色卻說「記住了」。在<a href="../character-runtime/index.html#snapshots">互動故事</a>裡，角色記得什麼，會影響下一輪怎麼回答。</dd></div>
       <div><dt>關鍵取捨</dt><dd>訓練前先訂規則。只要多出一種嚴重錯誤，例如擅自確認付款成功，整個版本就不採用，其他題答對再多也不能抵銷。<a href="#decision">看為什麼都沒採用 ↓</a></dd></div>
-      <div><dt>我的角色</dt><dd>個人專案，與 AI 程式代理協作開發、執行測試和複核。</dd></div>
+      <div><dt>我的角色</dt><dd>我決定再做一輪訓練，請不同模型各自評閱同一批回答。AI 代理執行訓練、評分，按事先訂好的條件判定是否採用。</dd></div>
       <div><dt>結果</dt><dd>誤報從 15 題降到最少 2 題，但三個版本都在付款或訂閱題犯了新的錯，最後保留原模型。<a href="#training">看怎麼訓練 ↓</a></dd></div>
       <div><dt>還沒做到</dt><dd>這批題目是用來選模型的，換成新對話會錯多少還不知道。保留集也還沒有開啟。</dd></div>
     </dl>
@@ -145,7 +145,7 @@
 <section id="code">
   <p class="case-kicker">重現</p>
   <h2>重算這次的結果</h2>
-  <p>這是個人專案，與 AI 程式代理協作開發、執行測試和複核。公開版附上彙整數據和檢查程式，可以離線重算採用條件和服務成本，不需要訓練權重。</p>
+  <p>這是個人實驗。公開版附上彙整數據和檢查程式，可以離線重算採用條件和服務成本，不需要訓練權重。</p>
   <div class="linkrow">
     <a href="https://github.com/fagemx/character-runtime-demo/blob/main/EVALUATION.md">實驗說明 ↗</a>
     <a href="https://github.com/fagemx/character-runtime-demo/blob/main/evaluation.py">重算程式 ↗</a>

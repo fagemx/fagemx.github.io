@@ -16,11 +16,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Okou｜用量報表與任務查詢 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=nav1">
+<link rel="stylesheet" href="../../assets/site.css?v=eng1">
 <link rel="stylesheet" href="../../assets/products.css?v=nav1">
-<script defer src="../../assets/site.js?v=nav1"></script>
-<script defer src="../../assets/products.js"></script>
-<link rel="stylesheet" href="../../assets/shell.css">
+<script defer src="../../assets/site.js?v=eng1"></script>
+<script defer src="../../assets/products.js?v=eng1"></script>
+<link rel="stylesheet" href="../../assets/shell.css?v=eng1">
 </head>
 <body id="top" data-view="okou" data-root="../../">
 <header class="site-head">
@@ -53,14 +53,14 @@
     <div class="case-shot product-views">
   <figure data-view-name="GitHub 合併紀錄">
     <a class="product-shot" href="merged-prs.webp" aria-label="放大GitHub 合併紀錄"><img src="merged-prs.webp" width="1625" height="1000" fetchpriority="high" alt="GitHub 上我提交且已合併的 18 筆 PR。畫面擷取於 2026 年 12 月 23 日。"></a>
-    <figcaption>GitHub 上我提交且已合併的 18 筆 PR。畫面擷取於 2026 年 12 月 23 日。</figcaption>
+    <figcaption>我在 GitHub 的合併紀錄，擷取於 2026 年 12 月 23 日。</figcaption>
   </figure>
     </div>
     <dl class="case-facts">
       <div><dt>要解決的事</dt><dd>Okou 是開源的 AI 代理平台。每次打開用量報表，同一批已經結束的任務都要翻出執行紀錄，重新加總次數和耗時。</dd></div>
-      <div><dt>關鍵取捨</dt><dd>加入每日彙總。完整的一天直接讀總數，頭尾不足一天的部分回到明細，才不會多算或漏算。代價是一次查詢要分三段再合併。<a href="#range">看跨日查詢 ↓</a></dd></div>
-      <div><dt>我的角色</dt><dd>開源貢獻者。我提交程式修改，多數附上測試，由維護者合併。</dd></div>
-      <div><dt>結果</dt><dd>18 筆 PR 已合併。這裡挑出四筆說明，包括用量彙總、日誌更新、清單查詢和併發名額。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>我把用量按天加總。只查半天就從明細算起。整週的日報都齊全時，直接讀七筆總數就夠了。<a href="#range">看跨日查詢 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我改了用量查詢的 API，提交了跨日測試，也調整了任務清單和併發名額的計算。<a href="https://github.com/okou-ai/okou/pull/2587">看我的修改 #2587 ↗</a></dd></div>
+      <div><dt>結果</dt><dd>同一天早上 8 點和下午 2 點各跑一次任務，測試從下午 2 點整開始查，剛好只算到第二筆。<a href="#boundary">看測試資料 ↓</a></dd></div>
       <div><dt>還沒做到</dt><dd>若使用者有一天沒跑任務，那一週的報表仍會整週重算。日誌頁剛打開時沒有紀錄，也等不到第一筆。<a href="#cache">看缺一天的情況 ↓</a></dd></div>
     </dl>
     <p class="product-stack">TypeScript · SQL · HTTP API · 整合測試</p>
@@ -77,8 +77,7 @@
 <section id="range">
   <p class="case-kicker">取捨</p>
   <h2>跨了三天，只用到一張日報</h2>
-  <p>假設早上查了上週的用量，下午再開一次。同一批已經結束的任務，原本每次都要翻出執行紀錄，重新加總次數和耗時。</p>
-  <p>這次修改（#2587）新增了每日彙總表 <code>usage_daily</code>，每人每天存一筆總數。查詢從前天下午兩點到現在，API 會按 UTC 把時間切成三段。</p>
+  <p>我在 #2587 新增了每日彙總表 <code>usage_daily</code>，每人每天存一筆總數。查詢從前天下午兩點到現在，API 會按 UTC 把時間切成三段。</p>
   <figure class="flowchart">
     <ol>
       <li><b>前天 14:00 起</b><span>查明細。上午的任務留在報表外。</span></li>
@@ -118,7 +117,7 @@
   <p class="case-kicker">限制</p>
   <h2>缺一天日報，整週都得重算</h2>
   <p>每天排程會算好昨天的用量。資料庫限定每人每天只能有一列，重跑就更新原來那列。排程測試放進一筆 5 秒的任務，連跑兩次，結果仍是 1 筆、5 秒。</p>
-  <p>這版有個麻煩。查七天只拿到六列時，程式會沿用原本的查詢重算七天，最後只補缺的那一天。偏偏使用者如果星期天都沒跑任務，那天就不會有日報。下次再開同一份週報，還是缺星期天。</p>
+  <p>少了星期天的日報，光看這張表，分不出是當天沒跑任務，還是排程還沒算完。這一版會回頭查整週明細，只補缺的那一天。如果星期天確實沒有任務，依然不會留下日報，下次查詢就得再算一次。</p>
   <p>接下來值得查的是，有多少次重算只是因為當天沒人用。若要把零用量也存進去，還得處理一種例外，昨天開的任務可能到今天排程跑完才結束。這時昨天的零就得改。</p>
   <div class="linkrow"><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/cron/aggregate-usage/route.ts#L21-L69" target="_blank" rel="noopener noreferrer">每日排程 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/cron/aggregate-usage/__tests__/route.test.ts#L111-L132" target="_blank" rel="noopener noreferrer">排程重跑測試 ↗</a><a href="https://github.com/okou-ai/okou/blob/5fbacc5e68c93c5445c40ab98f6ed59c982663be/turbo/apps/web/app/api/usage/__tests__/route.test.ts#L313-L354" target="_blank" rel="noopener noreferrer">補算寫回測試 ↗</a></div>
 </section>

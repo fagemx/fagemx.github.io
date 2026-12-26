@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AdFactory｜AI 廣告製作與審片工具 · Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=nav1">
+<link rel="stylesheet" href="../../assets/site.css?v=eng1">
 <link rel="stylesheet" href="../../assets/products.css?v=nav1">
-<script defer src="../../assets/site.js?v=nav1"></script>
-<script defer src="../../assets/products.js"></script>
+<script defer src="../../assets/site.js?v=eng1"></script>
+<script defer src="../../assets/products.js?v=eng1"></script>
 <link rel="stylesheet" href="./adfactory.css">
 <script defer src="./adfactory.js"></script>
 <style>
@@ -34,8 +34,8 @@
   .ad-cut li.pick,.ad-cut li.pick span{font-weight:700;color:var(--accent)}
   @media(max-width:480px){.story .ad-cut{padding:16px}.ad-cut li{grid-template-columns:1.5em 1fr auto;gap:5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/edition.css?v=nav1">
-<link rel="stylesheet" href="../../assets/shell.css">
+<link rel="stylesheet" href="../../assets/edition.css?v=eng1">
+<link rel="stylesheet" href="../../assets/shell.css?v=eng1">
 </head>
 <body id="top" class="edition" data-view="adfactory" data-root="../../">
 <header class="site-head">
@@ -63,7 +63,7 @@
     <h1>AdFactory</h1>
     <p>以前，設計師得分開處理每份素材，剪在一起才看得出節奏。我把分鏡、生成和剪輯接起來，讓他們先試剪，再決定哪幾鏡值得花點數拍。</p>
     <p>美術部門有<strong>約 7 位設計師</strong>自己用它從文案做到粗剪。改稿時，可以只重做選中的鏡頭，其他片段照用。</p>
-    <p class="contribution">我設計這套工具，與 AI 程式代理協作開發。部署到部門主機後，我教同事操作，依他們的回饋改版。</p>
+    <p class="contribution">我負責系統設計、部署和教學，與 AI 程式代理協作開發。AI 可以準備素材，我把付費確認留在工作台，只有設計師本人能送出。</p>
     <div class="actions2"><a class="boldlink" href="#copy">看製作流程 ↓</a><a href="#review">試試審片標記 ↓</a></div>
   </div>
   <div class="product-views workspace-view" data-views="工作台畫面">
@@ -87,7 +87,7 @@
   <p>美術部門的設計師在 AdFactory 挑一列行銷排好的文案就能開案。選好拍法、看過分鏡，就可以試剪整支廣告，自己判斷哪一段要重做。</p>
   <p>為了讓設計師省去重抄文案這一步，我讓 AdFactory 直接讀取 <a href="../pgs-mis/index.html#pipeline">AD Growth 定時匯出的本週清單</a>。要查以前拍過的題目，工具會從製作表快照建立的索引裡找。</p>
   <h3>哪幾鏡要花點數，留給設計師決定</h3>
-  <p>粗剪裡能沿用的片段先留下。工作台會列出還要拍幾鏡、預估花多少點數。我在 Python 後端限制了付費操作。製作和重拍都要設計師本人登入工作台確認，對話裡的 MCP 工具無法代按。</p>
+  <p>粗剪裡能沿用的片段先留下。工作台會列出還要拍幾鏡、預估花多少點數。我把付費操作留在 Python 後端，只有登入工作台的設計師能確認製作或重拍。就算在對話裡請 AI 直接重拍，MCP 工具也沒有這個權限。</p>
 </section>
 <section id="cut">
   <p class="ad-label">AdFactory　／　美術部門試做紀錄</p>

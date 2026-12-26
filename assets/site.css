@@ -242,15 +242,31 @@ meter::-moz-meter-bar{background:var(--accent);border-radius:4px}
   .story .outline a{font-size:15px}
   .sim,.story .lab{padding:18px;margin-inline:calc(-1 * var(--gutter))}
   .sim .path{grid-template-columns:1fr 1fr}
-  .story .data-grid table{min-width:min(490px,120vw)}
-  .story .data-grid:has(th:nth-child(4)) table{min-width:560px}
-  .story .data-grid td,.story .data-grid th{font-size:14px;word-break:normal}
-  .story .data-grid{padding-bottom:3px}
+  /* Keep the result and the baseline together, even when the label wraps. */
+  .story .data-grid :is(th,td){padding:10px 6px;font-size:14px;word-break:normal}
+  .story .data-grid thead th{vertical-align:bottom;text-wrap-style:balance;min-width:3em}
+  .story .data-grid tbody :is(th,td){vertical-align:middle}
+  .story .data-grid caption{text-wrap:balance}
+  .story :is(#boundary,#approval,#results) .data-grid thead th:not(:first-child){min-width:5em}
+  .story #boundary .data-grid thead th:first-child{text-wrap-style:pretty}
+  .story #metrics .data-grid tbody td{white-space:nowrap}
+  .story #incident .data-grid thead th:nth-child(2){min-width:5em}
   .brief dl>div{grid-template-columns:1fr;gap:0}
   .options{gap:6px}
   .sim button,.options button{font-size:14px;padding:9px 11px}
   .openings{gap:10px}
   .story .openings figcaption{font-size:14px}
+}
+.prose-table .cell-label{display:none}
+@media screen and (max-width:540px){
+  .story .prose-table,.story .prose-table :is(caption,tbody,tr,th,td){display:block}
+  .story .prose-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .story .prose-table tbody tr{padding-bottom:7px}
+  .story .prose-table tbody th{background:var(--tint);color:var(--accent);padding:9px 12px;margin-bottom:6px}
+  .story .prose-table tbody td{display:flow-root;padding:6px 12px 6px 8em}
+  .prose-table .cell-label{display:block;float:left;margin-left:calc(12px - 8em);width:6.25em;font-weight:600;color:var(--muted)}
+  .story #split .prose-table tbody td{padding-left:12px}
+  .story #split .prose-table .cell-label{float:none;width:auto;margin:0 0 2px}
 }
 @media print{
  .actions,.return,.next,.outline,.lab,.signoff,.openings,#player{display:none}

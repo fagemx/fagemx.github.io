@@ -16,14 +16,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="陳凱法 Kai Chen · 創意技術工程師">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/site.css?v=nav1">
-<script defer src="../assets/site.js?v=nav1"></script>
+<link rel="stylesheet" href="../assets/site.css?v=eng1">
+<script defer src="../assets/site.js?v=eng1"></script>
 <link rel="stylesheet" href="../assets/reel/openings.css">
 <script defer src="../assets/reel/openings.js"></script>
-<link rel="stylesheet" href="../assets/edition.css?v=nav1">
-<script defer src="../assets/edition.js?v=nav1"></script>
+<link rel="stylesheet" href="../assets/edition.css?v=eng1">
+<script defer src="../assets/edition.js?v=eng1"></script>
 <link rel="stylesheet" href="../assets/showcase.css">
-<link rel="stylesheet" href="../assets/shell.css">
+<link rel="stylesheet" href="../assets/shell.css?v=eng1">
 </head>
 <body class="portfolio edition" data-view="creative" data-root="../" id="top">
 <header class="site-head">
@@ -105,7 +105,7 @@
   <footer><button type="button" data-prev>上一支</button><a href="../cases/channel-studio/index.html?via=creative">製作筆記</a><button type="button" data-next>下一支</button></footer>
 </dialog>
 </div>
-<aside class="source-line">
+<aside class="source-line" id="zerofield">
   <strong><a href="../cases/zerofield/index.html?via=creative">獨立短劇返修</a></strong>
   <span>第三集切到第 29 鏡，兩個人突然左右站反了。我比對兩版剪輯表，發現前兩鏡都剪自同一段原片。成片用到的 13 段裡，只換了這一段。</span>
   <a href="../cases/zerofield/index.html?via=creative#remake">對照兩版剪輯表 →</a>
@@ -123,7 +123,7 @@
         <p>我設計了這套工具，和 AI 程式代理一起開發，部署到部門主機後教同事使用。設計師可以先挑出能沿用的片段，確認還缺幾鏡、要花多少點數，再開始生成。</p>
         <p>一支時裝廣告裡，攝影師按快門太早，只拍到背影。我從舊素材找到主角轉身的瞬間，<strong>正片五段沿用四段</strong>，只補拍她回頭瞪人的 1.3 秒。</p>
       </div>
-      <div class="shortlinks"><a href="../cases/adfactory/index.html?via=creative#cut">對照五段素材 →</a><a href="../cases/adfactory/index.html?via=creative#review">試試審片標記</a></div>
+      <div class="shortlinks"><a href="../cases/adfactory/index.html?via=creative" aria-label="讀案例 · AdFactory">讀案例 →</a><a href="../cases/adfactory/index.html?via=creative#cut">對照五段素材</a><a href="../cases/adfactory/index.html?via=creative#review">試試審片標記</a></div>
     </article>
     <article class="team-case" id="artbench">
       <h3><a href="../cases/artbench/index.html?via=creative">片場工作檯</a><small>分鏡編輯與版本管理</small></h3>
@@ -133,9 +133,9 @@
       </figure>
       <div class="team-copy">
         <p>我負責 React 編輯器、Python 後端和版本管理。<strong>5 位設計師</strong>在 12 週內用它處理了兩款遊戲的 <strong>108 筆動態廣告需求</strong>。</p>
-        <p>《雨夜月台》裡，主角收傘後，鏡頭要跟著他上車，還是留在月台看他走遠？設計師可以只重做第二段，保留第一段手改的台詞，再切換兩版分鏡比較。</p>
+        <p>《雨夜月台》裡，主角收傘後，要從正面跟拍他上車，還是讓他背對鏡頭？設計師可以只重做第二段，保留第一段手改的台詞，再切換兩版分鏡比較。</p>
       </div>
-      <div class="shortlinks"><a href="../cases/artbench/index.html?via=creative#retake">比較兩種拍法 →</a><a href="../cases/artbench/index.html?via=creative#race">看 AI 回覆時如何保留新稿</a></div>
+      <div class="shortlinks"><a href="../cases/artbench/index.html?via=creative" aria-label="讀案例 · 片場工作檯">讀案例 →</a><a href="../cases/artbench/index.html?via=creative#retake">比較兩種拍法</a><a href="../cases/artbench/index.html?via=creative#race">看存稿衝突</a></div>
     </article>
   </div>
 </section>
@@ -153,7 +153,7 @@
 <div id="verify">
 <details><summary>「公升」被拆成了兩行</summary><div class="detail"><p>「一百四十七萬公升」太長時，字幕會把「公」留在上一行。後來斷句時先認出單位，再決定哪裡能換行。</p><a href="../cases/channel-studio/index.html?via=creative#pipeline">讀完整紀錄</a></div></details>
 <details><summary>多留 0.3 秒的後果</summary><div class="detail"><p>短劇的第 27 和 28 鏡從同一段原片剪出來，換掉原片，這兩鏡都得看。第 27 鏡又多留了 0.3 秒，連沒換素材的第 29 鏡也跟著往後移。</p><a href="../cases/zerofield/index.html?via=creative#remake">讀完整紀錄</a></div></details>
-<details><summary>八份分拍表，兩份能用</summary><div class="detail"><p>提示詞建議每拍一秒到一秒半。四秒鐘切成四拍，剛好每拍一秒，測試卻只收兩到三拍。八份分拍表有六份就這樣被扣了分。</p><a href="../cases/zerofield/index.html?via=creative#beats">讀完整紀錄</a></div></details>
+<details><summary>八份分拍表，為什麼有六份被扣分？</summary><div class="detail"><p>提示詞建議每拍一秒到一秒半。四秒鐘切成四拍，剛好每拍一秒，測試卻只收兩到三拍。八份分拍表有六份就這樣被扣了分。</p><a href="../cases/zerofield/index.html?via=creative#beats">讀完整紀錄</a></div></details>
 </div>
 </section>
 <section class="shelf creative-code" id="opensource">
