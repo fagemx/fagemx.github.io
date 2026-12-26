@@ -1,0 +1,57 @@
+/* The same reading order works for the desktop tree and the phone outline. */
+.bench-story #workflow{margin:0;padding:36px 0;border-bottom:1px solid var(--rule)}
+.work-steps,.film-paths,.map-branches{display:grid;gap:32px;line-height:1.78}
+.work-steps{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;counter-reset:shot;padding:0;margin-top:26px}
+.work-steps li{counter-increment:shot;position:relative}
+.work-steps li:before{content:counter(shot,decimal-leading-zero);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--accent);font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.work-steps li:not(:last-child):after{content:"";position:absolute;top:18px;left:46px;right:-22px;height:1px;background:var(--rule)}
+.work-steps strong,.film-paths h3{display:block;font-size:19px;line-height:1.5;margin:12px 0 5px}
+.film-paths{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px;background:var(--soft);border-radius:6px;padding:20px 25px;gap:0}
+.film-paths div:first-child{padding-right:26px}
+.film-paths div+div{border-left:1px solid var(--rule);padding-left:26px}
+.film-paths h3{color:var(--accent);font-size:17px;margin:0 0 4px}
+.bench-story p.handover{margin-top:16px;font-size:16px;color:var(--muted);line-height:1.78}
+.bench-map{--wire:color-mix(in srgb,var(--accent) 56%,var(--rule));text-align:center;line-height:1.6}
+.bench-map b,.bench-map span{display:block}
+.bench-map b{font-size:18px;font-weight:650}
+.bench-map span{font-size:15px}
+.map-client,.map-core,.map-branches>div{border-radius:6px;padding:14px;background:var(--surface);border:1px solid var(--rule)}
+.map-client,.map-core{max-width:415px;margin:auto}
+.map-core{background:var(--accent);border-color:var(--accent);color:var(--button)}
+.map-line{display:grid;justify-items:center}
+.map-line:before,.map-line:after,.map-branches:before,.map-branches>div:before{content:"";height:21px;width:1px;background:var(--wire)}
+.map-line span{color:var(--muted);font-size:14px;padding:2px 0}
+.map-branches{--gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);position:relative;padding-top:44px}
+.map-branches:before,.map-branches:after,.map-branches>div:before{position:absolute;left:50%;top:0}
+.map-branches:before{height:23px}
+.map-branches:after{content:"";height:1px;background:var(--wire);left:calc((100% - 2 * var(--gap)) / 6);right:calc((100% - 2 * var(--gap)) / 6);top:22px}
+.map-branches>div{position:relative}
+.map-branches>div:before{top:-23px;height:22px}
+.map-branches span{margin-top:6px;line-height:1.7;text-align:left}
+.map-branches svg{fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linejoin:round;width:25px;height:25px}
+.bench-story .bench-map figcaption{font-size:14px;text-align:left}
+@media(max-width:735px){
+ .bench-story #workflow{padding:24px 0}
+ .work-steps,.film-paths,.map-branches{grid-template-columns:minmax(0,1fr);gap:16px}
+ .work-steps{margin-top:20px}
+ .work-steps li{padding-left:47px}
+ .work-steps li:before{position:absolute;left:0;top:0;width:32px;height:32px}
+ .work-steps li:not(:last-child):after{top:38px;left:16px;bottom:-10px;width:1px;height:auto}
+ .work-steps strong{margin:0 0 3px;font-size:18px}
+ .film-paths{padding:15px 17px}
+ .film-paths div:first-child{padding:0}
+ .film-paths div+div{border-left:0;border-top:1px solid var(--rule);padding:13px 0 0}
+ .bench-map b{font-size:17px}
+ .map-client,.map-core{max-width:none;padding:12px}
+ .map-line:before,.map-line:after{height:13px}
+ .map-branches{padding:16px 0 0 28px;gap:12px;text-align:left}
+ .map-branches:before,.map-branches:after{display:none}
+ .map-branches>div{padding:12px 14px}
+ .map-branches>div:before{left:-17px;top:25px;width:16px;height:1px}
+ .map-branches>div:after{content:"";position:absolute;left:-17px;top:-14px;bottom:-1px;width:1px;background:var(--wire)}
+ .map-branches>div:first-child:after{top:-17px}
+ .map-branches>div:last-child:after{height:40px}
+ .map-branches svg{float:left;width:22px;height:22px;margin:3px 8px 0 0}
+ .map-branches span{margin-top:4px}
+}
+@media print{.bench-map,.work-steps,.film-paths{break-inside:avoid}}

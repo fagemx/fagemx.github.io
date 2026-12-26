@@ -1,165 +1,199 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
-<meta name="robots" content="noindex">
-<title>片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen</title>
-<meta name="description" content="美術部門的分鏡工具。設計師可以只重做一段、切回前一版。React 先存手稿，Python 後端在 AI 回覆後核對文字，避免覆蓋新稿。">
-<meta property="og:title" content="片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen">
-<meta property="og:description" content="美術部門的分鏡工具。設計師可以只重做一段、切回前一版。React 先存手稿，Python 後端在 AI 回覆後核對文字，避免覆蓋新稿。">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="../../assets/kc.svg">
-<meta property="og:image" content="https://fagemx.github.io/assets/share/artbench.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
-<link rel="stylesheet" href="../../assets/products.css">
-<script defer src="../../assets/site.js?v=kai-v17"></script>
-<script defer src="../../assets/products.js"></script>
-<link rel="stylesheet" href="bench.css">
-<script defer src="bench.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="noindex" name="robots"/>
+<title>片場工作檯 · 廣告分鏡編輯器 ｜ 陳凱法 Kai Chen</title>
+<meta content="5 位設計師用片場工作檯處理兩款遊戲的廣告分鏡。看設計師如何只重做一段、保留手稿，以及 AI 回覆晚到時後端怎麼處理。" name="description"/>
+<meta content="片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen" property="og:title"/>
+<meta content="5 位設計師用片場工作檯處理兩款遊戲的廣告分鏡。看設計師如何只重做一段、保留手稿，以及 AI 回覆晚到時後端怎麼處理。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="../../assets/kc.svg" rel="icon" type="image/svg+xml"/>
+<meta content="https://fagemx.github.io/assets/share/artbench.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../../assets/site.css?v=kai-v17" rel="stylesheet"/>
+<link href="../../assets/products.css" rel="stylesheet"/>
+<script defer="" src="../../assets/site.js?v=kai-v17"></script>
+<script defer="" src="../../assets/products.js"></script>
+<link href="bench.css" rel="stylesheet"/>
+<link href="flow.css" rel="stylesheet"/>
+<script defer="" src="bench.js?v=2"></script>
+<link href="../../assets/edition.css" rel="stylesheet"/>
+<script defer="" src="../../assets/edition.js"></script>
 </head>
-<body data-view="artbench" data-root="../../">
-<header class="head"><div class="wrap">
-  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
+<body class="edition" data-root="../../" data-view="artbench">
+<header class="edhead">
+<div class="wrap"><a class="edbrand" href="../../index.html"><span>陳凱法</span> Kai Chen</a>
+<nav aria-label="作品方向"><a href="../../index.html">AI 應用</a><a href="../../rd/index.html">AI 研發</a><details class="directions"><summary>其他方向</summary><div><a href="../../fde/index.html">FDE</a><a href="../../fullstack/index.html">全端</a><a href="../../creative/index.html">創意技術</a></div></details></nav>
+<div class="edside"><a class="backlink" data-return="#cases" href="../../index.html#cases">← 其他作品</a><a href="mailto:synvoke@gmail.com">聯絡我 ↗</a></div>
 </div></header>
 <main class="wrap story bench-story" id="top">
-<div class="product-page">
-  <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
-  <header class="case-top" style="--shot:#cfe0d2">
-    <div class="case-name">
-      <p class="product-tag">遊戲公司　／　部門內部工具</p>
-      <h1>片場工作檯</h1>
-      <p class="product-sub">分鏡與影片提示詞編輯</p>
-    </div>
-    <div class="case-links"><a href="#editor">看改稿畫面 ↓</a><a href="#retake">只重做一段 ↓</a></div>
-    <div class="case-shot product-views">
-  <figure data-view-name="片場工作檯">
-    <a class="product-shot" href="storyboard.png" aria-label="放大片場工作檯"><img src="storyboard.png" width="1440" height="950" fetchpriority="high" alt="中間逐段編輯分鏡和影片提示詞，上方可以切換兩次生成的版本。實際介面，《雨夜月台》為示意專案。"></a>
-    <figcaption>中間逐段編輯分鏡和影片提示詞，上方可以切換兩次生成的版本。實際介面，《雨夜月台》為示意專案。</figcaption>
-  </figure>
-    </div>
-    <dl class="case-facts">
-      <div><dt>要解決的事</dt><dd>設計師改了分鏡圖，影片提示詞卻還寫著舊的拍法。等 AI 回覆時順手多寫一句，也可能被晚到的回覆蓋掉。</dd></div>
-      <div><dt>關鍵取捨</dt><dd>等 AI 回覆時不鎖稿，讓設計師繼續寫。回覆到了再比對全文，有人改過就不寫回。代價是設計師得用最新的稿子再按一次更新。<a href="#race">看兩次寫入的順序 ↓</a></dd></div>
-      <div><dt>我的角色</dt><dd>我把「等待時寫的字要留下來」定成存稿流程的條件，請 AI 程式代理協助實作，再用兩次交錯寫入檢查結果。</dd></div>
-      <div><dt>結果</dt><dd>測試裡，晚到的回覆被拒絕，手稿逐字相同。只重做第二段時，第一段手改的文字還在，也能切回舊版。<a href="#retake">看只重做一段 ↓</a></dd></div>
-      <div><dt>還沒做到</dt><dd>目前的寫入檢查只管同一個服務內、同一段影片文字。分鏡、角色圖和其他機器上的程序還沒納入。</dd></div>
-    </dl>
-    <p class="product-stack">React · JavaScript · Vite · Python · JSON 與文字檔</p>
-    <nav class="outline" aria-label="本文目錄"><a href="#editor">改稿畫面</a><a href="#race">回覆晚到</a><a href="#guard">保留台詞</a><a href="#retake">只重做第二段</a><a href="#resume">中斷後接續</a></nav>
-  </header>
+<div class="aben">
+<div class="abtext">
+<p class="eyebrow">遊戲公司內部工具　／　廣告製作</p>
+<h1>片場工作檯</h1>
+<p>我把分鏡和影片提示詞放在同一個編輯器裡。設計師選好文案就能逐鏡調整拍法，改第二段時，第一段手寫的台詞和提示詞都留著。</p>
+<p><strong>5 位設計師</strong>在 12 週內用它處理了兩款遊戲的 <strong>108 筆動態廣告需求</strong>。</p>
+<p class="contribution">我負責 React 編輯介面、Python 後端和版本管理，與 AI 程式代理協作開發。</p>
+<div class="actions2"><a class="boldlink" href="#workflow">看製作流程 ↓</a><a href="#architecture">看系統架構 ↓</a></div>
 </div>
+<div class="bench-view workspace-view"><figure data-choice="完整工作檯" id="view-storyboard">
+<a aria-label="放大圖片 · 故事板" class="bench-image" href="storyboard.png">
+<img alt="故事板第二版只重做第 2 段，保留第 1 段手調過的影片提示詞。" fetchpriority="high" height="950" src="storyboard.png" width="1440"/>
+</a>
+<figcaption><span>實際編輯介面 ·示意專案《雨夜月台》</span><a href="storyboard.png">放大看圖 ↗</a></figcaption>
+</figure></div></div>
+<nav aria-label="片場案例章節" class="ablinks"><a href="#workflow">製作流程</a><a href="#editor">改稿前後</a><a href="#retake">只重做一段</a><a href="#guard">保留台詞</a><a href="#architecture">系統架構</a><a href="#race">同時改稿</a><a href="#resume">中斷後接續</a></nav>
+<section id="workflow" aria-labelledby="flow-title">
+<p class="bench-label">片場工作檯　／　設計師的工作流程</p>
+<h2 id="flow-title">從文案到第一段影片</h2>
+<ol class="work-steps">
+<li><strong>挑一份本週文案</strong>帶入台詞、角色和秒數，選好參考圖，決定在哪裡分段。</li>
+<li><strong>逐段看分鏡</strong>工作檯把分鏡圖和影片提示詞排在一起。哪一段拍法不對，就單獨改那一段。</li>
+<li><strong>決定怎麼拍</strong>設計師確認台詞和鏡頭後，可以帶走圖文，也可以在工作檯直接生成影片。</li>
+</ol>
+<div class="film-paths">
+<div><h3>帶到即夢</h3>下載這一段的分鏡原圖，複製影片提示詞，貼到即夢裡繼續調整。</div>
+<div><h3>在工作檯生成影片</h3>按「生這一段影片」，工作檯會送到 RunningHub 排隊。回到畫廊就能預覽、挑選和下載片段。</div>
+</div>
+<p class="handover">想先看整支廣告的節奏，設計師也可以在 <a href="../adfactory/index.html#copy">AdFactory</a> 選用同一份文案，確認預估點數後，直接做到第一版粗剪。</p>
+</section>
 <section class="bench-tour" id="editor">
-  <div class="bench-copy">
-    <p class="bench-label">問題　／　《雨夜月台》第 2 段</p>
-    <h2>分鏡改成背影，影片還在拍正面</h2>
-    <p>原本要跟著主角上車。後來決定把鏡頭留在月台，讓觀眾看著他走遠。設計師先改了分鏡圖的描述，影片提示詞裡卻還留著「正面跟拍」。</p>
-    <p>工作檯會提醒這兩份稿還沒對齊。設計師按下更新，前端先存好兩個文字框的草稿。任何一份沒存好，都先停在這裡。更新後能核對哪些句子改過，也能按「改回更新前」。</p>
-    <p class="bench-note">畫面來自實際前端。專案和回覆使用示意資料，未呼叫付費生成服務。</p>
-  </div>
-  <div class="bench-view" data-switch="bench-tabs" data-label="切換片場工作檯畫面">
-    <figure data-choice="故事板" id="view-storyboard">
-      <a class="bench-image" href="storyboard.png" aria-label="放大圖片 · 故事板">
-        <img src="storyboard.png" alt="故事板第二版只重做第 2 段，保留第 1 段手調過的影片提示詞。" width="1440" height="950" fetchpriority="high">
-      </a>
-      <figcaption><span>實際介面 ·《雨夜月台》為示意專案</span><a href="storyboard.png">放大看圖 ↗</a></figcaption>
-    </figure>
-    <figure data-choice="更新前" id="view-before">
-      <a class="bench-image" href="before.png" aria-label="放大圖片 · 更新前">
-        <img src="before.png" alt="設計師改過分鏡，畫面提醒影片提示詞仍是舊的正面跟拍。" width="731" height="380" loading="lazy">
-      </a>
-      <figcaption><span>實際介面 · 第二段更新前</span><a href="before.png">放大看圖 ↗</a></figcaption>
-    </figure>
-    <figure data-choice="更新後" id="view-after">
-      <a class="bench-image" href="after.png" aria-label="放大圖片 · 更新後">
-        <img src="after.png" alt="畫面列出背拍的改動和兩處未套用的建議，並提供改回更新前的按鈕。" width="731" height="429" loading="lazy">
-      </a>
-      <figcaption><span>實際介面 · 示意資料與固定回覆</span><a href="after.png">放大看圖 ↗</a></figcaption>
-    </figure>
-  </div>
+<div class="bench-copy">
+<p class="bench-label">片場工作檯　／　分鏡編輯</p>
+<h2>分鏡改拍背影，提示詞還寫著正面</h2>
+<p>《雨夜月台》的第二鏡，原本要跟著主角拍到他收傘。改稿後，鏡頭留在月台，只看他走進車廂的背影。</p>
+<p>只改分鏡，影片生成工具還是會照舊稿拍。我讓工作檯提醒設計師核對提示詞，更新後把改了哪幾句、哪些建議沒採用都列出來。</p>
+<p class="bench-note">切換更新前後的實際畫面。示意專案使用固定回覆。</p>
+<a class="read" href="#view-storyboard">看完整工作檯 ↑</a></div>
+<div class="bench-view" data-label="檢視分鏡和改稿前後畫面" data-switch="bench-tabs">
+
+<figure data-choice="更新前" id="view-before">
+<a aria-label="放大圖片 · 更新前" class="bench-image" href="before.png">
+<img alt="設計師改過分鏡，畫面提醒影片提示詞仍是舊的正面跟拍。" height="380" loading="lazy" src="before.png" width="731"/>
+</a>
+<figcaption><span>實際介面 · 第二段更新前</span><a href="before.png">放大看圖 ↗</a></figcaption>
+</figure>
+<figure data-choice="更新後" id="view-after">
+<a aria-label="放大圖片 · 更新後" class="bench-image" href="after.png">
+<img alt="畫面列出背拍的改動和兩處未套用的建議，並提供改回更新前的按鈕。" height="429" loading="lazy" src="after.png" width="731"/>
+</a>
+<figcaption><span>實際介面 · 示意資料與固定回覆</span><a href="after.png">放大看圖 ↗</a></figcaption>
+</figure>
+</div>
 </section>
 <div class="bench-detail">
-<section id="race">
-  <p class="case-kicker">取捨</p>
-  <h2>等 AI 回覆時，設計師又多寫了一句</h2>
-  <p>美術同事等 AI 回覆時，常會順手再修一個字。為了讓大家能繼續改稿，我讓後端在送出提示詞前先放開鎖。等回覆到了，再鎖住同一份稿子，核對這段時間有沒有人改過。</p>
-  <div class="bench-replay" data-switch="bench-select" data-label="比較兩種寫回順序">
-    <div data-choice="途中有人改稿" id="changed">
-      <ol>
-        <li><b>送出更新</b><span>後端讀到「鏡頭正面跟拍主角上車」，記下這一刻的影片提示詞，放開鎖後才請模型修改。</span></li>
-        <li><b>設計師存稿</b><span>設計師加了一句「鏡頭留在原地，最後多停半秒。」現在檔案裡多了這一行。</span></li>
-        <li><b>收到回覆</b><span>模型交回「背向鏡頭上車」。後端重新取得鎖，比對送出時和目前的全文，發現兩份不同。</span></li>
-      </ol>
-      <p><b class="busy">這次不寫回。</b> 手稿裡的「最後多停半秒」還在。設計師可以用最新一版再按更新。</p>
-    </div>
-    <div data-choice="途中沒人改稿" id="unchanged">
-      <ol>
-        <li><b>送出更新</b><span>後端記下影片提示詞，放開鎖後，把分鏡改動交給模型。</span></li>
-        <li><b>等待回覆</b><span>設計師沒有再修改這段影片提示詞。</span></li>
-        <li><b>收到回覆</b><span>後端重新取得鎖，確認這份影片文字和送出時一致，再寫入通過檢查的句子。</span></li>
-      </ol>
-      <p><b>更新完成。</b> 新稿改成「主角收傘，背向鏡頭上車」。設計師可以看修改清單，或回到按更新前的稿子。</p>
-    </div>
-  </div>
-  <p class="bench-note">互動示意依測試流程編排。測試在暫存目錄進行，用固定回覆控制先後順序。畫面上的月台情節供解說使用。</p>
-  <h3>怎麼確認手稿真的留下來？</h3>
-  <p>測試讓第一個執行緒停在等待回覆的地方，第二個執行緒趁這時把手稿寫進檔案。先讀檔確認新句子已經存好，再讓第一個執行緒繼續。服務拒絕這次更新，最後重讀檔案，內容和手稿逐字相同。</p>
-  <details><summary>從瀏覽器的請求追到檔案</summary>
-    <p>React 依序儲存當段草稿，再送出 <code>POST /artbench/api/storyboard/prompt-sync</code>。Python 先確認操作權限，在鎖內讀取影片原文。等模型時放開鎖，回寫前再取得鎖，比對原文。</p>
-    <p>更新後的文字另存於編輯檔。單檔寫入時先寫暫存檔，呼叫 <code>flush</code> 和 <code>fsync</code>，再用 <code>os.replace</code> 替換。這項測試涵蓋同一個服務內、同一段影片文字的兩次寫入。分鏡、角色圖和其他機器上的程序各有自己的更新時機。</p>
-  </details>
-</section>
-<section id="guard">
-  <p class="case-kicker">驗證</p>
-  <h2>換了運鏡，站務員的台詞要照舊</h2>
-  <p>拿同一份影片提示詞做測試，故意讓固定回覆提出三個修改。程式逐句檢查，只有運鏡那一項能寫進去。</p>
-  <dl class="bench-changes" aria-label="三項建議與實際套用結果">
-    <div><dt>鏡頭</dt><dd><del>正面跟拍</del><ins>主角背向鏡頭上車，鏡頭留在月台。</ins></dd><dd>已套用</dd></div>
-    <div><dt>角色圖</dt><dd>保留 @圖片1，拒絕換成 @圖片2。</dd><dd>保留原稿</dd></div>
-    <div><dt>站務員</dt><dd>保留「末班車就要開了。」沒有改成「快點，最後一班。」</dd><dd>保留原稿</dd></div>
-  </dl>
-  <p>比對的範圍包含圖片編號、引號內的台詞和段落標題。至於這一鏡拍背影好不好，最後由設計師看過再決定。</p>
-  <a class="read" href="#view-after">回到工作檯看這次的更新結果 ↑</a>
-</section>
 <section id="retake">
-  <p class="bench-label">取捨　／　《雨夜月台》示例</p>
-  <h2>保留雨傘遮臉的四秒，只改上車那一段</h2>
-  <p>前四秒，雨傘一直擋著主角的臉。原稿安排他收傘，觀眾就能看清他是誰。如果故事要讓人猜他還會不會回來，我會讓攝影機留在月台，看他背對我們走進車廂。</p>
-  <div class="bench-cuts">
-    <div><span>00–04 秒 · 沿用第一版</span><b>列車進站</b><p>固定鏡頭拍積水裡的站牌倒影。雨傘遮住主角的臉，保留手調過的提示詞。</p></div>
-    <div><span>04–08 秒 · 只重做這一段</span><b>主角上車</b><p>從正面跟拍換成背拍。主角離開畫面，鏡頭留在月台。</p></div>
-  </div>
-  <p>按「重做這一段」會另存新版。設計師能切回原來的分鏡，比較後再指定主要版本。如果連角色或分段切點都換了，兩段的條件就不一樣，工作檯會請設計師重做整組。</p>
-  <p class="bench-note">分鏡測試用替身記錄繪圖次數。只重做第二段時，多呼叫一次繪圖，第一段手改文字仍在，也能切回舊版。示例停在分鏡階段。</p>
-  <a class="read" href="#view-storyboard">看兩次生成的版本紀錄 ↑</a>
+<p class="bench-label">片場工作檯　／　局部重做</p>
+<h2>第二段換個拍法，第一段照舊</h2>
+<p>前四秒的雨景已經調好了。按下「重做這一段」，工作檯只把後四秒另存成新版。切換下方的原稿和改稿，可以看到同一個動作換了拍法。</p>
+<figure class="filmplate">
+<figcaption><b>《雨夜月台》</b><span>分鏡示意 · AI 繪製</span></figcaption>
+<div aria-label="主角撐著黑傘等車，雨水映出站燈。" class="filmframe" data-frame="0" role="img"></div>
+<div aria-label="切換示意分鏡" hidden class="cutrail" role="group">
+<button aria-pressed="true" data-still="0" type="button"><span>00 – 04 秒</span>列車進站</button>
+<button aria-pressed="false" data-still="1" type="button"><span>04 – 08 秒　原稿</span>正面跟拍</button>
+<button aria-pressed="false" data-still="2" type="button"><span>04 – 08 秒　改稿</span>背向鏡頭</button></div>
+<p aria-live="polite" class="shotline">第一段保留。列車進站，雨傘擋住了主角的臉。</p>
+<a class="all-stills" href="rain-board.webp">看完整三張分鏡圖 ↗</a>
+</figure>
+<p>設計師可以對照兩版，選一版接著做。要是換了角色，或改了兩段的分界，前後就可能接不起來，這時工作檯才會請設計師重做整組。</p>
+<p class="bench-note">我用測試程式記錄繪圖請求。只改第二段時，系統只多送了一次請求，第一段手改的文字也還在。這裡測的是分鏡，沒有生成影片。</p>
+<a class="read" href="#view-storyboard">看兩次生成的版本紀錄 ↑</a>
+</section><section id="guard">
+<p class="bench-label">片場工作檯　／　台詞和角色</p>
+<h2>換了拍法，台詞還是原來那句</h2>
+<p>只想改鏡頭，AI 卻連站務員的台詞都改了。用同一份固定回覆重播一次，可以看到工作檯採納了哪一句。</p>
+<dl aria-label="三項建議與實際套用結果" class="bench-changes">
+<div><dt>鏡頭</dt><dd><del>正面跟拍</del><ins>主角背向鏡頭上車，鏡頭留在月台。</ins></dd><dd>已套用</dd></div>
+<div><dt>角色圖</dt><dd>保留 @圖片1，拒絕換成 @圖片2。</dd><dd>保留原稿</dd></div>
+<div><dt>站務員</dt><dd>保留「末班車就要開了。」沒有改成「快點，最後一班。」</dd><dd>保留原稿</dd></div>
+</dl>
+<p>我讓後端逐句核對圖片編號和引號裡的台詞。有一項對不上，就保留那一句原文，其他通過的句子仍可更新。至於改完的動作合不合理，還是由設計師看過再決定。</p>
+<a class="read" href="#view-after">回到工作檯看這次的更新結果 ↑</a>
+</section>
+<section id="architecture" aria-labelledby="arch-title">
+<p class="bench-label">片場工作檯　／　系統架構</p>
+<h2 id="arch-title">手改的稿子，另外存一份</h2>
+<p>同一段分鏡可以重畫好幾次。我讓工作檯保留每一版，設計師隨時能翻回去比較。</p>
+<figure class="bench-map" aria-label="片場工作檯系統架構圖">
+<div class="map-client"><b>React 編輯器</b><span>編輯分鏡、儲存提示詞、預覽影片</span></div>
+<div class="map-line"><span>存稿與生成請求</span></div>
+<div class="map-core"><b>Python API</b><span>檢查操作權限、管理版本、分派生成任務</span></div>
+<div class="map-branches">
+<div>
+<svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+<b>版本檔案</b><span>JSON 記錄進度，分鏡圖、生成稿和手稿分檔保存。</span>
+</div>
+<div>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="15.5" cy="8.5" r="2"/><path d="m3 17 6-6 6 6 3-3 3 3"/></svg>
+<b>文字與圖像模型</b><span>先規劃分鏡，後端再逐段整理提示詞、送出繪圖請求。</span>
+</div>
+<div>
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 8v8l6-4z"/></svg>
+<b>影片佇列</b><span>按段送到 RunningHub，依任務編號查進度，取回影片供畫廊預覽。</span>
+</div>
+</div>
+<figcaption>影片生成由設計師選擇。只帶圖文到即夢時，工作檯不會送出影片任務。</figcaption>
+</figure>
+</section>
+<section id="race">
+<p class="bench-label">片場工作檯　／　前後端協作</p>
+<h2>兩人改同一段，哪份稿會留下來？</h2>
+<p>假設一位設計師請 AI 更新拍法，另一位剛好存了一句「最後多停半秒」。AI 讀到的舊稿裡沒有這句話。我讓後端在寫回前再讀一次影片提示詞。只要內容變了，就保留手稿，放棄這次回覆。</p>
+<div class="bench-replay" data-label="比較兩種寫回順序" data-switch="bench-select">
+<div data-choice="途中有人改稿" id="changed">
+<ol>
+<li><b>送出更新</b><span>後端讀到「鏡頭正面跟拍主角上車」，記下這一刻的影片提示詞，放開鎖後才請模型修改。</span></li>
+<li><b>設計師存稿</b><span>設計師加了一句「鏡頭留在原地，最後多停半秒。」現在檔案裡多了這一行。</span></li>
+<li><b>收到回覆</b><span>模型交回「背向鏡頭上車」。後端重新取得鎖，比對送出時和目前的全文，發現兩份不同。</span></li>
+</ol>
+<p><b class="busy">這次不寫回。</b> 手稿裡的「最後多停半秒」還在。設計師可以用最新一版再按更新。</p>
+</div>
+<div data-choice="途中沒人改稿" id="unchanged">
+<ol>
+<li><b>送出更新</b><span>後端記下影片提示詞，放開鎖後，把分鏡改動交給模型。</span></li>
+<li><b>等待回覆</b><span>設計師沒有再修改這段影片提示詞。</span></li>
+<li><b>收到回覆</b><span>後端重新取得鎖，確認這份影片文字和送出時一致，再寫入通過檢查的句子。</span></li>
+</ol>
+<p><b>更新完成。</b> 新稿改成「主角收傘，背向鏡頭上車」。設計師可以看修改清單，或回到按更新前的稿子。</p>
+</div>
+</div>
+<p class="bench-note">兩種情境都用固定回覆重現。遇到衝突，設計師得重新送出一次。要是直接套用舊稿的修改，可能等影片都拍完了，才發現少了那半秒。</p>
+<div class="limit"><h3>怎麼確認手稿還在？</h3>
+<p>我先訂下驗收條件，晚到的回覆不能改掉設計師存過的任何一個字。我讓測試停在等回覆的那一刻，從另一個執行緒存入新稿，再放行回覆。最後直接讀檔，內容和新稿逐字相同。</p>
+<p>這項保護只涵蓋同一個後端程序裡已儲存的影片提示詞。還在輸入的文字，以及多台主機同時寫入的情況，都不在這次驗證範圍內。</p></div><details><summary>從瀏覽器的請求追到檔案</summary>
+<p>React 依序儲存當段草稿，再送出 <code>POST /artbench/api/storyboard/prompt-sync</code>。Python 先確認操作權限，在鎖內讀取影片原文。等模型時放開鎖，回寫前再取得鎖，比對原文。</p>
+<p>更新後的文字另存於編輯檔。先寫入暫存檔，呼叫 <code>flush</code> 和 <code>fsync</code>，再用 <code>os.replace</code> 替換原檔。這一步只處理單一檔案，不會同時更新角色圖和分鏡。</p>
+</details>
 </section>
 <section id="resume">
-  <p class="case-kicker">問題</p>
-  <h2>中斷後接著做，先看上次停在哪裡</h2>
-  <p>有時候分鏡圖已經畫好，下一步卻還沒開始。重新啟動時，服務會先檢查留存的進度。測試裡，有效的結果能直接沿用，已完成的圖也沒有再畫一次。已經送出、後來失敗的繪圖工作，則留待檢查，避免重複付費。</p>
-  <p>在另一個專案 <a href="../studio-hub/index.html">studio-hub</a>，同樣得處理任務重送。那裡要核對的是錢包預扣、失敗退款，以及接手工作的機器還有沒有權限交件。</p>
-</section>
+<p class="bench-label">片場工作檯　／　任務接續</p>
+<h2>已經畫好的分鏡，重開後接著用</h2>
+<p>有時候分鏡圖已經畫好，下一步卻還沒開始。重新啟動時，服務會先檢查留存的進度。測試裡，有效的結果能直接沿用，已完成的圖也沒有再畫一次。已經送出、後來失敗的繪圖工作，則留待檢查，避免重複付費。</p>
+<p>影片送出後，如果已拿到任務編號，工作檯就用原編號接著查進度。若無法確定有沒有送成功，會先標記待查。</p>
+<p class="bench-note">相關作品　<a href="../studio-hub/index.html">studio-hub · 影片任務的點數預扣與失敗退款</a></p></section>
 </div>
-<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+<div class="next"><a data-return="#cases" href="../../index.html#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
 </main>
-<dialog id="bench-zoom" aria-labelledby="bench-dialog-title">
-<header><strong id="bench-dialog-title">片場工作檯</strong><button type="button" data-scale>原始尺寸</button><button type="button" data-close>關閉</button></header>
-<div class="bench-scroll" tabindex="0" aria-label="檢視工作檯截圖"><img alt=""></div>
+<dialog aria-labelledby="bench-dialog-title" id="bench-zoom">
+<header><strong id="bench-dialog-title">片場工作檯</strong><button data-scale="" type="button">原始尺寸</button><button data-close="" type="button">關閉</button></header>
+<div aria-label="檢視工作檯截圖" class="bench-scroll" tabindex="0"><img alt=""/></div>
 </dialog>
 <footer class="footer"><div class="wrap">
-  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
-  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
+<span>Kai Chen　/　<a href="https://github.com/fagemx" rel="noopener noreferrer" target="_blank">GitHub ↗</a></span>
+<nav aria-label="企業工程作品" class="meta-links" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
+<nav aria-label="創意技術作品" class="meta-links" data-track-only="creative" hidden=""><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
 </div></footer>
-<dialog id="product-zoom" aria-label="檢視產品畫面">
-  <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
-  <div tabindex="0" aria-label="產品截圖"><img alt=""></div>
+<dialog aria-label="檢視產品畫面" id="product-zoom">
+<form method="dialog"><span></span><button data-size="" type="button">原始尺寸</button><button autofocus="">關閉 ×</button></form>
+<div aria-label="產品截圖" tabindex="0"><img alt=""/></div>
 </dialog>
 </body>
 </html>
