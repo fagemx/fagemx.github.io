@@ -1,0 +1,65 @@
+{
+  "baseline": "7259ab9782fa9c17e45c16f1fb8347823ddb4379",
+  "source_commit": "aea38363af8a541f0e93b4707fd4ccae1ba8ce3b",
+  "scope": "Offline CLI replay using a synthetic game brief. Only the model adapter was replaced. Each round returned the same six scores, an incorrect average of 10 and a false pass flag. No live model or real playtest.",
+  "input": {
+    "dimension_scores": [
+      8,
+      8,
+      8,
+      7,
+      7,
+      7
+    ],
+    "average": 10,
+    "passed": false,
+    "max_loops": 3,
+    "resume": false
+  },
+  "before": [
+    {
+      "threshold": 7,
+      "computed": 7.5,
+      "rounds": 1,
+      "result": "pass",
+      "meets_threshold": true
+    },
+    {
+      "threshold": 7.5,
+      "computed": 7.5,
+      "rounds": 1,
+      "result": "pass",
+      "meets_threshold": true
+    },
+    {
+      "threshold": 8,
+      "computed": 7.5,
+      "rounds": 1,
+      "result": "pass",
+      "meets_threshold": false
+    }
+  ],
+  "after": [
+    {
+      "threshold": 7,
+      "computed": 7.5,
+      "rounds": 1,
+      "result": "pass",
+      "meets_threshold": true
+    },
+    {
+      "threshold": 7.5,
+      "computed": 7.5,
+      "rounds": 1,
+      "result": "pass",
+      "meets_threshold": true
+    },
+    {
+      "threshold": 8,
+      "computed": 7.5,
+      "rounds": 3,
+      "result": "max_loops",
+      "meets_threshold": false
+    }
+  ]
+}

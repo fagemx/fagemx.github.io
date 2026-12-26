@@ -54,45 +54,42 @@
       <h1>gstack-game</h1>
       <p class="product-sub">遊戲企劃審稿工具</p>
     </div>
-    <div class="case-links"><a href="https://github.com/fagemx/gstack-game/blob/main/README.zh-TW.md">GitHub 中文說明 ↗</a><a href="#threshold">看門檻測試 ↓</a></div>
+    <div class="case-links"><a href="https://github.com/fagemx/gstack-game/blob/main/README.zh-TW.md">GitHub 中文說明 ↗</a><a href="#scoring">看模型改稿 ↓</a></div>
     <figure class="case-shot">
-      <div class="term"><pre aria-label="門檻設為 8 分的離線執行輸出">  Max loops: 3
-  Threshold: 8
-
-Starting: rainy-platform.md
-  [rainy-platform] Stage 1: Interrogating...
-  [rainy-platform] Stage 2 (round 1): Fixing...
-  [rainy-platform] Stage 3 (round 1): Scoring...
-  [rainy-platform] Round 1 score: 7.5 ✗
-Done: rainy-platform [✓] score=7.5 rounds=1</pre></div>
-      <figcaption>公開版程式的離線執行輸出，節錄，模型回覆換成固定分數。門檻是 8 分，7.5 分標了 ✗，最後一行卻以通過收尾，也沒有再改一輪。</figcaption>
+      <div class="term"><div class="case-panel">
+        <p><b>第一關　斷橋</b><span>企劃審稿示例</span></p>
+        <p>原稿寫著「玩家走到斷橋，自然就會學會空中衝刺。」</p>
+        <dl class="case-facts">
+          <div><dt>審稿意見</dt><dd>玩家也可能以為是自己跳得不夠遠。這一段還沒找人玩過，先把「自然就會」當成假設。</dd></div>
+          <div><dt>待驗證的試玩計畫</dt><dd>先不提示按鍵。觀察玩家第一次掉下去之後，會退後幾步再跳、試著衝刺，還是回頭找別條路。</dd></div>
+        </dl>
+      </div></div>
+      <figcaption>斷橋是虛構的關卡。上方文字為審稿示例，兩次模型改稿的原文收在「試玩紀錄」。</figcaption>
     </figure>
     <dl class="case-facts">
-      <div><dt>要解決的事</dt><dd>遊戲企劃常寫「玩家每天都會回來」，卻沒說明天回來有什麼不同。設計者想讓 AI 連續改幾版，也得知道每一版憑什麼通過。</dd></div>
-      <div><dt>關鍵取捨</dt><dd>修稿叫一次模型，評分再另外叫一次，評分時只給當輪稿件，不附上一輪的分數。代價是稿子裡還留著修改註解，評分仍讀得到部分理由。<a href="#scoring">看評分依據 ↓</a></dd></div>
-      <div><dt>我的角色</dt><dd>我把 <a href="https://github.com/garrytan/gstack">gstack</a> 的審稿流程改成給遊戲企劃用的工具，再用離線測試檢查交稿條件。</dd></div>
-      <div><dt>結果</dt><dd>開源工具。固定六項分數重跑，找到一個會提早交稿的錯。門檻設 8 分，7.5 分也被放行。<a href="#threshold">看重現方式 ↓</a></dd></div>
-      <div><dt>還沒做到</dt><dd>這個錯只重現了，還沒修。現有的範本測試也沒讓一份企劃從頭跑到交稿。</dd></div>
+      <div><dt>要解決的事</dt><dd>企劃裡常把「希望玩家這樣做」寫成「玩家會這樣做」。AI 再潤飾一遍，連沒做過的試玩都有可能寫得像真的。</dd></div>
+      <div><dt>關鍵取捨</dt><dd>改稿可以提出新玩法。寫到玩家做過什麼，評分時得回頭看原稿裡的紀錄。資料不足就留下試玩計畫。<a href="#scoring">看評分依據 ↓</a></dd></div>
+      <div><dt>我的角色</dt><dd>我沿用 <a href="https://github.com/garrytan/gstack">gstack</a> 的範本引擎，為遊戲企劃設計審稿問題，和程式代理一起修正評分與交稿流程。</dd></div>
+      <div><dt>結果</dt><dd>原本設定要 8 分才通過，7.5 分就會提早交稿。修正後用同一份稿子重跑，三輪都沒達標，系統保留最佳稿供人複核。<a href="#threshold">看前後差異 ↓</a></dd></div>
+      <div><dt>還沒做到</dt><dd>只用兩份模擬稿試過模型改稿，還沒找玩家實際試玩。交稿前，設計者仍需核對引言和人數。</dd></div>
     </dl>
     <p class="product-stack">Claude Code · TypeScript · Bun · 範本產生器</p>
     <nav class="outline" aria-label="本文目錄">
-  <a href="#threshold"><span aria-hidden="true">01</span>重現錯誤</a>
+  <a href="#threshold"><span aria-hidden="true">01</span>交稿條件</a>
   <a href="#workflow"><span aria-hidden="true">02</span>企劃改稿</a>
-  <a href="#scoring"><span aria-hidden="true">03</span>評分依據</a>
-  <a href="#templates"><span aria-hidden="true">04</span>範本測試</a>
+  <a href="#scoring"><span aria-hidden="true">03</span>試玩紀錄</a>
+  <a href="#templates"><span aria-hidden="true">04</span>怎麼驗證</a>
 </nav>
   </header>
 </div>
 <section id="threshold">
-  <p class="case-kicker">問題</p>
-  <h2>門檻設 8 分，7.5 分卻交稿了</h2>
-  <p>這份稿子最多能改三輪。第一輪跑完，終端機在 7.5 旁邊印了個 <code>✗</code>，程式卻寫好 <code>final.md</code>，狀態也變成了 <code>pass</code>。</p>
-  <p>為了重現這個錯誤，離線測試保留原來的修稿流程和評分程式，模型則一律回傳同一份答案。六項分數填 <b>8、8、8、7、7、7</b>，平均欄位刻意填成 10。</p>
-  <p>兩次執行都算回 7.5 分。問題出在算完以後。</p>
-  <div class="data-grid"><table aria-label="離線固定回應測試"><thead><tr><th scope="col">設定門檻</th><th scope="col">重算平均</th><th scope="col">第一輪應有行為</th><th scope="col">實際狀態</th></tr></thead><tbody><tr><th scope="row">7 分</th><td>7.5</td><td>通過</td><td>第 1 輪通過</td></tr><tr><th scope="row">8 分</th><td>7.5</td><td>繼續修改</td><td>第 1 輪通過</td></tr></tbody></table></div>
-  <p>在這個版本裡，<code>runner.ts</code> 拿 7.5 跟設定的 8 比，所以印了 <code>✗</code>。下一行卻直接看 <code>scoreResult.data.pass</code>，這個值早在 <code>stage-score.ts</code> 就用 <code>data.average &gt;= 7</code> 算好了。平常用預設值 7 跑，兩邊恰好一致。</p>
-  <p>這次只重現了問題，沒有改上游程式。要修的話，我會讓顯示結果、停止修稿、選稿和中斷續跑共用同一個判斷，再測比門檻低、剛好相等、高於門檻的三份稿子。</p>
-  <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/stage-score.ts#L19-L33" target="_blank" rel="noopener noreferrer">平均分數判定 ↗</a>　<a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/runner.ts#L124-L166" target="_blank" rel="noopener noreferrer">停止條件 ↗</a>　<a download href="../../assets/review-check.json">下載測試摘要 JSON ↓</a></p>
+  <p class="case-kicker">交稿條件</p>
+  <h2>畫面說沒過，為什麼第一輪就停了？</h2>
+  <p>我把通過門檻調到 8 分。第一輪的稿子拿到 7.5 分，畫面打了個 ✗，最後卻顯示通過。原來畫面讀了我的設定，決定要不要繼續改稿的程式仍用預設的 7 分。</p>
+  <p>修正後，畫面、改稿和最後判定都用同一個門檻。中途換了標準再繼續，也會用新門檻重算先前的結果。</p>
+  <div class="data-grid"><table aria-label="固定每輪 7.5 分，最多修改三輪"><thead><tr><th scope="col">門檻</th><th scope="col">舊版</th><th scope="col">修正後</th></tr></thead><tbody><tr><th scope="row">7 分</th><td>第 1 輪通過</td><td>第 1 輪通過</td></tr><tr><th scope="row">7.5 分</th><td>第 1 輪通過</td><td>第 1 輪通過</td></tr><tr><th scope="row">8 分</th><td>第 1 輪通過</td><td>跑完 3 輪，未達標</td></tr></tbody></table></div>
+  <p>每輪都給同樣的六個分數，平均 7.5 分。三輪用完仍未達標，工具會保留分數最高的稿件，並在摘要標明已達輪數上限。</p>
+  <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/aea38363af8a541f0e93b4707fd4ccae1ba8ce3b/scripts/game-autoplan/stage-score.ts" target="_blank" rel="noopener noreferrer">評分判定 ↗</a>　<a href="https://github.com/fagemx/gstack-game/blob/aea38363af8a541f0e93b4707fd4ccae1ba8ce3b/scripts/game-autoplan/runner.ts" target="_blank" rel="noopener noreferrer">改稿與續跑 ↗</a>　<a download href="../../assets/review-threshold.json">下載前後對照 JSON ↓</a></p>
 </section>
 <section id="workflow">
   <p class="case-kicker">使用方式</p>
@@ -102,17 +99,21 @@ Done: rainy-platform [✓] score=7.5 rounds=1</pre></div>
   <figure class="flowchart"><ol><li><b>讀原稿</b><span>列出企劃裡還說不清楚的地方。</span></li><li><b>改一版</b><span>參考上一輪評語，留下完整新稿。</span></li><li><b>另外評分</b><span>六項各自打分，附上稿子裡的依據。</span></li><li><b>選稿</b><span>從跑過的幾輪裡挑平均分數最高的一稿。</span></li></ol><figcaption>第一輪的修訂稿和評語會存成 <code>revised-v1.md</code> 和 <code>score-v1.json</code>。第二輪的檔名就換成 v2。</figcaption></figure>
 </section>
 <section id="scoring">
-  <p class="case-kicker">取捨</p>
-  <h2>評分時看得到哪些東西</h2>
-  <p>修稿要叫一次模型，打分再叫一次。第二次只拿當輪稿件，沒有直接給它上一輪分數或原稿的問題清單。評分分成六項，分別看核心玩法、玩家留存、目標玩家、製作範圍、試玩紀錄和遊戲特色。</p>
-  <p>有個細節會影響判斷。修稿指令要求保留修改註解，所以評分時還是讀得到部分理由。兩次也可能用同一個模型。如果要跟設計者做盲評比較，還得先移除註解，把新舊稿打散再評。</p>
-  <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/prompts.ts#L142" target="_blank" rel="noopener noreferrer">修訂註解 ↗</a>　<a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/scripts/game-autoplan/prompts.ts#L170-L244" target="_blank" rel="noopener noreferrer">六項評分標準 ↗</a></p>
+  <p class="case-kicker">評分依據</p>
+  <h2>「想找五個人試玩」和「五個人玩過了」</h2>
+  <p>舊版改稿指令要求模型在缺少試玩資料時，補上一段看起來合理的觀察。企劃讀起來更完整了，設計者卻很難看出哪些事情還得找人確認。</p>
+  <p>我把這段指令改成請模型寫出要試的操作、要觀察的行為，以及不同結果會怎麼影響設計。以斷橋為例，如果玩家一直退後助跑，可以先試著調整衝刺提示。</p>
+  <p>我用同一個斷橋關卡，寫了兩份模擬稿交給 Claude 改。第一份只寫「尚未安排玩家試玩」，它建議請玩家把信送到對岸，先不提衝刺，看看玩家會用什麼方法。</p>
+  <p>另一份加了一句虛構紀錄「兩人沒發現衝刺鍵，其中一人說『我以為那是裝飾』」。模型保留這句話，也指出沒記錄總人數，無法計算比例。<a download href="../../assets/review-playtest-examples.json">下載兩份模擬稿和模型回覆 ↓</a></p>
+  <p>這兩次只試了改稿。正式流程還會從原稿找出試玩摘錄，連同標題和前後文交給評分模型。它看不到前一輪分數。能找到出處，仍然無法證明原稿裡的紀錄屬實。</p>
+  <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/aea38363af8a541f0e93b4707fd4ccae1ba8ce3b/scripts/game-autoplan/prompts.ts#L132-L139" target="_blank" rel="noopener noreferrer">缺資料時怎麼改稿 ↗</a>　<a href="https://github.com/fagemx/gstack-game/blob/aea38363af8a541f0e93b4707fd4ccae1ba8ce3b/scripts/game-autoplan/prompts.ts#L219-L227" target="_blank" rel="noopener noreferrer">試玩評分標準 ↗</a></p>
 </section>
 <section id="templates">
-  <p class="case-kicker">限制</p>
-  <h2>範本測試漏掉了交稿這一步</h2>
-  <p>共用文字放在範本裡，改一處就能重建各份指令。重跑的 15 項測試全過了。它們會抓缺欄位、版本不同、變數沒填，也會比對重新產生的檔案跟 Git 裡的版本是否一致。</p>
-  <p>這些測試都沒讓一份企劃從頭跑到交稿。這次只要固定六個分數，改一次門檻，就能離線重現。 <a href="https://github.com/fagemx/gstack-game/blob/7259ab9782fa9c17e45c16f1fb8347823ddb4379/test/gen-skill-docs.test.ts" target="_blank" rel="noopener noreferrer">檢查程式 ↗</a></p>
+  <p class="case-kicker">驗證方式</p>
+  <h2>把同一份稿子交給新舊兩版</h2>
+  <p>原有的範本測試能找出欄位遺漏、變數沒填或版本不一致，卻沒跑過交稿那一步。測交稿門檻時，我保留實際的改稿流程和檔案讀寫，只把模型換成固定回覆。</p>
+  <p>我刻意讓回覆裡的平均分寫成 10，六項分數卻填 8、8、8、7、7、7。兩版都算回 7.5 分，差別在於算完以後還會不會繼續改稿。</p>
+  <p class="refs"><a href="https://github.com/fagemx/gstack-game/blob/aea38363af8a541f0e93b4707fd4ccae1ba8ce3b/test/game-autoplan.test.ts" target="_blank" rel="noopener noreferrer">離線測試 ↗</a>　<a download href="../../assets/review-check.json">下載舊版重現紀錄 JSON ↓</a></p>
 </section>
 <div class="linkrow"><a href="https://github.com/fagemx/gstack-game/blob/main/scripts/game-autoplan.ts" target="_blank" rel="noopener noreferrer">批次審查 ↗</a><a href="https://github.com/fagemx/gstack-game/blob/main/scripts/gen-skill-docs.ts" target="_blank" rel="noopener noreferrer">範本產生器 ↗</a><a href="https://github.com/fagemx/gstack-game/blob/main/README.zh-TW.md" target="_blank" rel="noopener noreferrer">繁中說明 ↗</a><a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">上游專案 ↗</a></div>
 <div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
