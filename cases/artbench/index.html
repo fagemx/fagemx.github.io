@@ -17,16 +17,16 @@
 <meta content="630" property="og:image:height"/>
 <meta content="片場工作檯 · 分鏡與影片提示詞 ｜ Kai Chen" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<link href="../../assets/site.css?v=nav1" rel="stylesheet"/>
+<link href="../../assets/site.css?v=eng1" rel="stylesheet"/>
 <link href="../../assets/products.css?v=nav1" rel="stylesheet"/>
-<script defer="" src="../../assets/site.js?v=nav1"></script>
-<script defer="" src="../../assets/products.js"></script>
+<script defer="" src="../../assets/site.js?v=eng1"></script>
+<script defer="" src="../../assets/products.js?v=eng1"></script>
 <link href="bench.css" rel="stylesheet"/>
 <link href="flow.css" rel="stylesheet"/>
 <script defer="" src="bench.js?v=2"></script>
-<link href="../../assets/edition.css?v=nav1" rel="stylesheet"/>
-<script defer="" src="../../assets/edition.js?v=nav1"></script>
-<link rel="stylesheet" href="../../assets/shell.css">
+<link href="../../assets/edition.css?v=eng1" rel="stylesheet"/>
+<script defer="" src="../../assets/edition.js?v=eng1"></script>
+<link rel="stylesheet" href="../../assets/shell.css?v=eng1">
 </head>
 <body id="top" class="edition" data-root="../../" data-view="artbench">
 <header class="site-head">
@@ -52,9 +52,9 @@
 <div class="abtext">
 <p class="eyebrow">遊戲公司內部工具　／　廣告製作</p>
 <h1>片場工作檯</h1>
-<p>我把分鏡和影片提示詞放在同一個編輯器裡。設計師選好文案就能逐鏡調整拍法，改第二段時，第一段手寫的台詞和提示詞都留著。</p>
+<p>我替遊戲公司的設計師開發分鏡編輯器。試了新的拍法，有時才發現原來那版更好。所以我讓每段分鏡都能單獨換版。大改就另開一版，兩版放在一起看，挑喜歡的接著修。</p>
 <p><strong>5 位設計師</strong>在 12 週內用它處理了兩款遊戲的 <strong>108 筆動態廣告需求</strong>。</p>
-<p class="contribution">我負責 React 編輯介面、Python 後端和版本管理，與 AI 程式代理協作開發。</p>
+<p class="contribution">我負責 React 編輯器、Python 後端和版本管理，與 AI 程式代理協作開發。</p>
 <div class="actions2"><a class="boldlink" href="#workflow">看製作流程 ↓</a><a href="#architecture">看系統架構 ↓</a></div>
 </div>
 <div class="bench-view workspace-view"><figure data-choice="完整工作檯" id="view-storyboard">
@@ -118,7 +118,7 @@
 <a class="all-stills" href="rain-board.webp">看完整三張分鏡圖 ↗</a>
 </figure>
 <p>設計師可以對照兩版，選一版接著做。要是換了角色，或改了兩段的分界，前後就可能接不起來，這時工作檯才會請設計師重做整組。</p>
-<p class="bench-note">我用測試程式記錄繪圖請求。只改第二段時，系統只多送了一次請求，第一段手改的文字也還在。這裡測的是分鏡，沒有生成影片。</p>
+<p class="bench-note">測試紀錄顯示，只改第二段時，工作檯只多送了一次繪圖請求，第一段手改的文字也還在。這裡測的是分鏡，沒有生成影片。</p>
 <a class="read" href="#view-storyboard">看兩次生成的版本紀錄 ↑</a>
 </section><section id="guard">
 <p class="bench-label">片場工作檯　／　台詞和角色</p>
@@ -134,8 +134,8 @@
 </section>
 <section id="architecture" aria-labelledby="arch-title">
 <p class="bench-label">片場工作檯　／　系統架構</p>
-<h2 id="arch-title">手改的稿子，另外存一份</h2>
-<p>同一段分鏡可以重畫好幾次。我讓工作檯保留每一版，設計師隨時能翻回去比較。</p>
+<h2 id="arch-title">每段分鏡都有自己的版本紀錄</h2>
+<p>我把分鏡圖、AI 生成的文字和手改稿分檔保存。設計師重做第二段時，第一段選好的圖和修過的台詞都能留著。</p>
 <figure class="bench-map" aria-label="片場工作檯系統架構圖">
 <div class="map-client"><b>React 編輯器</b><span>編輯分鏡、儲存提示詞、預覽影片</span></div>
 <div class="map-line"><span>存稿與生成請求</span></div>
@@ -159,8 +159,8 @@
 </section>
 <section id="race">
 <p class="bench-label">片場工作檯　／　前後端協作</p>
-<h2>兩人改同一段，哪份稿會留下來？</h2>
-<p>假設一位設計師請 AI 更新拍法，另一位剛好存了一句「最後多停半秒」。AI 讀到的舊稿裡沒有這句話。我讓後端在寫回前再讀一次影片提示詞。只要內容變了，就保留手稿，放棄這次回覆。</p>
+<h2>等 AI 回覆時又改了稿，哪一版會留下來？</h2>
+<p>假設一位設計師請 AI 更新拍法，另一位剛好存了一句「最後多停半秒」。這次 AI 改的是舊稿，根本沒看過新加的那句。後端寫回前會再讀一次提示詞，內容有變就先保留新稿，讓設計師用新稿再試。</p>
 <div class="bench-replay" data-label="比較兩種寫回順序" data-switch="bench-select">
 <div data-choice="途中有人改稿" id="changed">
 <ol>
@@ -181,7 +181,7 @@
 </div>
 <p class="bench-note">兩種情境都用固定回覆重現。遇到衝突，設計師得重新送出一次。要是直接套用舊稿的修改，可能等影片都拍完了，才發現少了那半秒。</p>
 <div class="limit"><h3>怎麼確認手稿還在？</h3>
-<p>我先訂下驗收條件，晚到的回覆不能改掉設計師存過的任何一個字。我讓測試停在等回覆的那一刻，從另一個執行緒存入新稿，再放行回覆。最後直接讀檔，內容和新稿逐字相同。</p>
+<p>測試先停在等 AI 回覆的那一刻，從另一個執行緒存入新稿，再讓回覆進來。最後打開檔案，內容和剛存的新稿逐字相同。</p>
 <p>這項保護只涵蓋同一個後端程序裡已儲存的影片提示詞。還在輸入的文字，以及多台主機同時寫入的情況，都不在這次驗證範圍內。</p></div><details><summary>從瀏覽器的請求追到檔案</summary>
 <p>React 依序儲存當段草稿，再送出 <code>POST /artbench/api/storyboard/prompt-sync</code>。Python 先確認操作權限，在鎖內讀取影片原文。等模型時放開鎖，回寫前再取得鎖，比對原文。</p>
 <p>更新後的文字另存於編輯檔。先寫入暫存檔，呼叫 <code>flush</code> 和 <code>fsync</code>，再用 <code>os.replace</code> 替換原檔。這一步只處理單一檔案，不會同時更新角色圖和分鏡。</p>

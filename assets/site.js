@@ -79,25 +79,78 @@
     });
     const active = document.querySelector('.site-head [data-route="' + entry + '"]');
     active.setAttribute('aria-current', 'location');
-    // Deep links and direct visits use the same deterministic return path.
+    // Named cards take precedence. The four engineering directories have a row
+    // for every other case except the replenishment desk on the research page.
     const destinations = {
-      home: {adfactory:'adfactory',artbench:'artbench','pgs-mis':'ad-growth',replenishment:'replenishment',arch:'arch'},
-      rd: {'model-tuning':'tuning','sentinel-ops':'sentinel-ops',arch:'arch',inference:'more-rd'},
-      fde: {replenishment:'replenishment'},
-      fullstack: {'studio-hub':'studio'},
-      creative: {adfactory:'adfactory',artbench:'artbench','channel-studio':'cases'},
-      'game-dev': {},
-      en: {adfactory:'adfactory',artbench:'artbench','pgs-mis':'ad-growth','studio-hub':'studio',
-           'sentinel-ops':'catalog','character-runtime':'catalog','model-tuning':'catalog',arch:'catalog',replenishment:'replenishment'}
+      home: {adfactory:'adfactory',artbench:'artbench','pgs-mis':'ad-growth',okou:'okou',
+             replenishment:'replenishment',knoome:'knoome','character-runtime':'character-runtime',
+             'sentinel-ops':'sentinel-ops',arch:'arch'},
+      rd: {'model-tuning':'tuning','sentinel-ops':'sentinel-ops',arch:'arch',inference:'more-rd',
+           knoome:'knoome',replenishment:'cases'},
+      fde: {'pgs-mis':'cases',replenishment:'replenishment',knoome:'knoome',zerofield:'zerofield'},
+      fullstack: {artbench:'cases','pgs-mis':'cases',adfactory:'cases','studio-hub':'studio',knoome:'knoome',
+                  okou:'okou','channel-studio':'channel-studio'},
+      creative: {adfactory:'adfactory',artbench:'artbench','channel-studio':'cases',zerofield:'zerofield',
+                 'character-runtime':'work-character-runtime',conversapix:'work-conversapix',knoome:'knoome',
+                 'pgs-mis':'work-pgs-mis','studio-hub':'work-studio-hub','gstack-game':'opensource'},
+      'game-dev': {knoome:'knoome'},
+      en: {adfactory:'adfactory',artbench:'artbench','pgs-mis':'ad-growth','studio-hub':'studio',okou:'opensource',
+           'sentinel-ops':'sentinel-ops','character-runtime':'character-runtime','model-tuning':'model-tuning',
+           arch:'arch',replenishment:'replenishment'}
     };
-    const destination = view === 'okou' && entry !== 'game-dev' ? 'opensource' :
-      view === 'knoome' && entry !== 'en' ? 'knoome' : destinations[entry][view];
+    const directory = ['home','rd','fde','fullstack'].includes(entry);
+    const destination = destinations[entry][view] || (directory ? 'work-' + view : null);
     const label = entry === 'en' ? 'English portfolio' : active.textContent + ' 作品';
     document.querySelectorAll('[data-return]').forEach(link => {
       link.href = path(entry === 'home' ? '' : entry) + (destination ? '#' + destination : link.dataset.return);
       link.textContent = '← ' + label;
     });
     if (entry === 'en') document.documentElement.classList.add('from-en');
+
+    // Offer one concrete continuation without changing the selected role.
+    const related = {
+      adfactory: ['channel-studio', 'Channel Studio · 改片頭時，哪些畫面能沿用？', 'Channel Studio · Recutting the opening with existing footage'],
+      'channel-studio': ['zerofield', 'ZeroField Studio · 短劇只換一段，前後怎麼接？', 'ZeroField Studio · Reshooting a single scene'],
+      zerofield: ['conversapix', 'ConversaPix · 換角色造型，保留選好的背景', 'ConversaPix · Changing the costume without redrawing the set'],
+      conversapix: ['artbench', '片場工作檯 · 重畫分鏡，保留手改的台詞', 'Storyboard editor · Keeping dialogue when a shot changes'],
+      artbench: ['adfactory', 'AdFactory · 重剪後，審片意見怎麼跟著鏡頭走？', 'AdFactory · Keeping review notes on the right frame'],
+      'pgs-mis': ['okou', 'Okou · 少一天日報，整週用量重新算', 'Okou · What if a daily usage report is missing?'],
+      okou: ['studio-hub', 'Studio Hub · 把點數留給排隊中的影片任務', 'Studio Hub · Reserving credits for concurrent video jobs'],
+      'studio-hub': ['arch', 'Arch Skill · 影片送出逾時，再按一次會扣兩次嗎？', 'Arch Skill · Retrying a video order after a timeout'],
+      arch: ['agent-delivery', '代理交付驗收 · 補交試算表，保留驗過的網頁', 'Delivery checks · Replacing a missing spreadsheet'],
+      'agent-delivery': ['knoome', 'knoome · 確認助理真的排好了提醒', 'knoome · Checking whether a reminder was really saved'],
+      knoome: ['character-runtime', 'Character Runtime · 玩家收回一句話，角色還記得嗎？', 'Character Runtime · What happens when a player retracts a line?'],
+      'character-runtime': ['model-tuning', '角色記憶 · 誤報變少了，為什麼留下原模型？', 'Character memory · Why keep the original model?'],
+      'model-tuning': ['inference', '地端推論工作台 · 等了 27 秒，對話框仍是空白', 'Local inference · Why the reply was blank after 27 seconds'],
+      inference: ['sentinel-ops', 'SentinelOps · 模型逾時，變更單送出去了嗎？', 'SentinelOps · Did the request go through before the timeout?'],
+      'sentinel-ops': ['edda', 'edda · 找到正確文件，為什麼還是沒拿到分數？', 'edda · When a correct match gets no credit'],
+      edda: ['gstack-game', 'gstack-game · 找出企劃沒達標卻能交稿的原因', 'gstack-game · A game proposal that slipped past review'],
+      'gstack-game': ['arch', 'Arch Skill · 有一條審查意見，後來撤回了', 'Arch Skill · Deciding which review findings to keep'],
+      replenishment: ['pgs-mis', 'AD Growth · 同一張圖改了三種尺寸，週報算幾件？', 'AD Growth · Counting resized ads in a weekly report']
+    };
+    const next = document.querySelector('.story .next');
+    if (next && related[view]) {
+      const [slug, zh, en] = related[view];
+      const link = next.querySelector('a:not([data-return])') || document.createElement('a');
+      if (!link.hasAttribute('href')) link.href = path('cases/' + slug) + '?via=' + entry;
+      link.className = 'case-related';
+      link.hreflang = 'zh-Hant';
+      const english = entry === 'en';
+      link.lang = english ? 'en' : 'zh-Hant';
+      const caption = document.createElement('span');
+      caption.textContent = english ? 'Read next · in Chinese' : '延伸閱讀';
+      const title = document.createElement('strong');
+      title.textContent = (english ? en : zh) + '\u00a0→';
+      link.replaceChildren(caption, title);
+      next.append(link);
+    }
+  } else {
+    // Give each directory row a stable fragment even if the list is reordered.
+    document.querySelectorAll('#catalog li:not([id])').forEach(row => {
+      const link = row.querySelector('a[href*="cases/"]');
+      const item = link?.pathname.match(/\/cases\/([\w-]+)\/(?:index\.html)?$/);
+      if (item) row.id = 'work-' + item[1];
+    });
   }
 
   // Tabs, drawers and diagrams change height while a linked chapter is loading.

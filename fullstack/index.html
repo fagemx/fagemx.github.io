@@ -16,14 +16,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="陳凱法 Kai Chen · 全端工程師">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/site.css?v=nav1">
-<script defer src="../assets/site.js?v=nav1"></script>
+<link rel="stylesheet" href="../assets/site.css?v=eng1">
+<script defer src="../assets/site.js?v=eng1"></script>
 <link rel="stylesheet" href="../assets/products.css?v=nav1">
-<script defer src="../assets/products.js"></script>
-<link rel="stylesheet" href="../assets/edition.css?v=nav1">
-<script defer src="../assets/edition.js?v=nav1"></script>
+<script defer src="../assets/products.js?v=eng1"></script>
+<link rel="stylesheet" href="../assets/edition.css?v=eng1">
+<script defer src="../assets/edition.js?v=eng1"></script>
 <link rel="stylesheet" href="../assets/enterprise.css">
-<link rel="stylesheet" href="../assets/shell.css">
+<link rel="stylesheet" href="../assets/shell.css?v=eng1">
 </head>
 <body class="portfolio edition" data-view="fullstack" data-root="../" id="top">
 <header class="site-head">
@@ -45,7 +45,7 @@
 </header>
 <main class="wrap">
 <header class="introblock">
-<div><h1 id="bench-head">全端工程師</h1><p class="skillset">React　Python　Go　PostgreSQL</p><div class="quick"><a href="https://github.com/fagemx">GitHub ↗</a><a href="#opensource">Okou · 18 筆合併 PR</a><a href="#cases">看片場工作檯 ↓</a></div></div>
+<div><h1 id="bench-head">全端工程師</h1><p class="skillset">React　Python　Go　PostgreSQL</p><div class="quick"><a href="https://github.com/fagemx">GitHub ↗</a><a href="#okou">Okou · 18 筆合併 PR</a><a href="#cases">看片場工作檯 ↓</a></div></div>
 <div><div class="bykai"><p>我在遊戲公司開發廣告製作與交件工具，從 React 編輯器、Python API 到部署和維護都由我負責。</p>
 <p>我和設計師一起調整改稿流程。用片場工作檯，他們可以<strong>只重畫一段分鏡</strong>，其他段落選好的圖、改過的台詞都留著。</p></div></div>
 </header>
@@ -63,7 +63,7 @@
   </figure>
 <figure data-view-name="AD Growth">
     <a class="product-shot" href="../cases/pgs-mis/delivery.png" aria-label="放大交件週報"><img src="../cases/pgs-mis/delivery.png" width="1600" height="860" loading="lazy" alt="AD Growth　主管在同一份週報裡分開看新交件和改稿。圖中為示意資料。"></a>
-<figcaption>交件週報 · 示意資料<a href="../cases/pgs-mis/try/index.html?via=fullstack">試查模擬週報 →</a></figcaption>
+<figcaption>按交檔日模擬<a href="../cases/pgs-mis/try/index.html?via=fullstack">試查模擬週報 →</a></figcaption>
 </figure>
 <figure data-view-name="AdFactory">
 <a class="product-shot" href="../cases/adfactory/storyboard.png" aria-label="放大廣告分鏡"><img src="../cases/adfactory/storyboard.png" width="1920" height="1095" loading="lazy" alt="AdFactory 的分鏡選版介面，設計師可以逐鏡比較版本。"></a>
@@ -72,7 +72,7 @@
 </div>
 <div class="rdcopy lead-summary">
 <p><strong>5 位設計師</strong>在 12 週內用它處理了兩款遊戲的 <strong>108 筆動態廣告需求</strong>。等待 AI 回覆時，設計師可以繼續改稿。</p>
-<p>我讓編輯器先存稿再送出請求。收到回覆時，後端會重讀已儲存的提示詞。如果設計師存了新版，就保留新稿，略過這次建議。</p>
+<p>我讓每一段分鏡都有自己的版本紀錄。大改拍法可以另開一版，舊版還能選回來。等 AI 回覆時也能繼續存稿，後端會先確認剛才用的稿子有沒有變。</p>
 <div class="shortlinks"><a href="../cases/artbench/index.html?via=fullstack#race">重現存稿衝突 →</a><a href="../cases/artbench/index.html?via=fullstack#architecture">系統架構</a></div>
 </div>
 </div>
@@ -94,14 +94,14 @@
 <p>生活助理的收件匣只顯示最新三封，後端卻讀了 88 封原文。我改成先篩選、分頁，再讀當頁的三封，未讀總數仍從完整清單計算。</p>
       <div><a href="../cases/knoome/index.html?via=fullstack">看收藏與交辦 →</a><a href="../cases/knoome/index.html?via=fullstack#receipts">收件匣分頁</a></div>
     </article>
-    <article>
+    <article id="okou">
       <div><p class="product-tag">開源貢獻 · TypeScript、SQL</p><h3><a href="../cases/okou/index.html?via=fullstack">Okou</a></h3></div>
 <p>我修改任務清單的 API，讓使用者看得到還在排隊的工作。查用量時，也能指定下午的時段，排除上午的紀錄。</p>
       <div><a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">18 筆已合併的 PR ↗</a><a href="../cases/okou/index.html?via=fullstack#queue">排隊狀態與 API</a><a href="../cases/okou/index.html?via=fullstack#range">跨日查詢</a></div>
     </article>
   </section>
 <div class="product-page">
-<section class="channel">
+<section class="channel" id="channel-studio">
 <p class="product-tag">Channel Studio　／　Python · FFmpeg</p>
 <h2>重剪《偷看底牌》的片頭</h2>
 <div class="channel-description"><p>我用這套工具分兩批完成了 30 支直式母片和字幕。腳本、旁白和畫面按集保存，換旁白時，程式會重新安排字幕時間。</p>
@@ -153,7 +153,7 @@
 </section>
 <section class="shelf upstream" id="opensource">
 <h2>開源協作</h2>
-<div><p>Okou（原 vm0）的維護者合併了我提交的 <a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">18 筆 PR</a>。以下四筆可以對照修改前後的程式碼。</p>
+<div><p>Okou（原 vm0）的維護者合併了我提交的 <a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">18 筆 PR</a>。<a href="../cases/okou/index.html?via=fullstack#joins">我把任務清單最多三次的查詢合成一次</a>，找不到代理名稱的任務也要照常顯示。</p>
 <ul>
 <li><a href="https://github.com/okou-ai/okou/pull/2445"><b>#2445</b><span>修正排隊任務占用併發名額的計算</span></a></li>
 <li><a href="https://github.com/okou-ai/okou/pull/2501"><b>#2501</b><span>把清單頁最多三次查詢合成一次</span></a></li>

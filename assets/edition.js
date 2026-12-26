@@ -95,3 +95,18 @@
     }
   }
 })();
+
+/* The Tuesday and Wednesday intervals are fixed. Only Monday changes. */
+document.querySelectorAll('.usage-example').forEach(figure => {
+  const change = figure.querySelector('[data-shift]');
+  change.hidden = false;
+  change.addEventListener('click', () => {
+    const entireDay = figure.classList.toggle('is-full');
+    figure.querySelector('[data-from]').textContent = entireDay ? '00:00' : '14:00';
+    figure.querySelector('[data-source]').textContent = entireDay ? '讀日報' : '查明細';
+    change.textContent = entireDay ? '改從週一 14:00 查' : '改從週一 00:00 查';
+    figure.querySelector('[aria-live]').textContent = entireDay
+      ? '週一和週二都是完整的一天，可以直接讀兩天的日報。週三仍只算上午十點前的任務。'
+      : '週一從下午兩點起逐筆算，週二讀日報，週三只算上午十點前的任務。';
+  });
+});

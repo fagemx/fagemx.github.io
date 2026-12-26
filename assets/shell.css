@@ -102,3 +102,18 @@ body[data-view] main.story .product-page>.return,body[data-view] main.story>.ret
 @media print {
   .site-head,body[data-view] .signoff,body[data-view] main.story a.return {display:none}
 }
+
+/* Keep the existing role return opposite one more case. */
+.story .next {
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+  gap:12px 28px;
+}
+.story .next [data-return] {display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+.story .next .case-related {display:grid;gap:2px;text-align:right;line-height:1.6;max-width:32em;text-wrap:pretty}
+.story .case-related span {color:var(--muted);font-size:14px}
+.story .case-related strong {font-weight:600}
+@media(max-width:735px) {
+  .story .next {margin-top:36px;align-items:stretch;flex-direction:column;gap:8px;padding-top:10px}
+  .story .next .case-related {text-align:left;max-width:none;padding-block:4px}
+}

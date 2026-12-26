@@ -17,11 +17,11 @@
 <meta content="630" property="og:image:height"/>
 <meta content="Kai Chen · AI 研發工程師" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<link href="../assets/site.css?v=nav1" rel="stylesheet"/>
-<script defer="" src="../assets/site.js?v=nav1"></script>
-<link href="../assets/edition.css?v=nav1" rel="stylesheet"/>
-<script defer="" src="../assets/edition.js?v=nav1"></script>
-<link rel="stylesheet" href="../assets/shell.css">
+<link href="../assets/site.css?v=eng1" rel="stylesheet"/>
+<script defer="" src="../assets/site.js?v=eng1"></script>
+<link href="../assets/edition.css?v=eng1" rel="stylesheet"/>
+<script defer="" src="../assets/edition.js?v=eng1"></script>
+<link rel="stylesheet" href="../assets/shell.css?v=eng1">
 </head>
 <body class="portfolio edition" data-root="../" data-view="rd" id="top">
 <header class="site-head">
@@ -45,15 +45,15 @@
 <header class="introblock">
 <div><h1>AI 研發工程師</h1><p class="skillset">Python　Agent 評測　模型微調　地端推論</p><div class="quick"><a href="https://github.com/fagemx">GitHub ↗</a><a href="#opensource">Okou · 18 筆合併 PR</a><a href="#catalog">其他作品 ↓</a></div></div>
 <div><div class="bykai"><p>我從 2023 年開始做 AI 應用。在遊戲公司，我負責<a href="../cases/artbench/index.html?via=rd#guard">片場工作檯</a>和交件平台的 Python 後端、模型 API 串接、部署與維護。</p>
-<p>工作之外，我做 AI 代理評測和模型微調。換模型前，我會重跑同一批任務，把回答和系統紀錄逐筆對照，特別看哪些原本做對的事反而出錯了。</p></div>
+<p>工作之外，我和 AI 程式代理一起做模型評測。換模型時，我最在意的是原本做對的事，有哪些反而出錯了。</p></div>
 </div>
 </header>
 <section class="feature-area" id="cases"><div class="strip"><h2>模型選擇與代理評測</h2><a href="#more-rd">地端推論 ↓</a></div><section class="trial" id="tuning">
 <div class="trialtext">
 <p class="eyebrow">Character Runtime　／　個人實驗</p>
 <h2><a href="../cases/model-tuning/index.html?via=rd">角色記憶的微調</a></h2>
-<p>資料沒存成功，角色卻說「我記住了」。我用 180 筆合成對話做了三次 LoRA 微調。在 24 題記憶測試中，原模型誤報 15 題，表現最好的一版只錯了 2 題。</p>
-<p>但在模擬付款時，這一版還沒等系統確認，就說進階方案已開通。三版都出現了原本沒有的付款或訂閱誤判，<strong>我最後保留原模型。</strong></p>
+<p>資料沒存成功，角色卻說「我記住了」。我請 AI 代理用 180 筆合成對話跑了三次 LoRA 微調。在 24 題記憶測試中，原模型誤報 15 題，表現最好的一版只錯了 2 題。</p>
+<p>但在模擬付款時，這一版還沒等系統確認，就說進階方案已開通。三版都在付款或訂閱上犯了原本沒犯的錯。按事先訂好的標準，<strong>保留原模型。</strong></p>
 <div class="shortlinks"><a href="../cases/model-tuning/index.html?via=rd#decision">對照兩次回答 →</a><a href="https://github.com/fagemx/character-runtime-demo/blob/main/EVALUATION.md">逐題紀錄 ↗</a></div>
 </div>
 <div class="comparison">
@@ -86,14 +86,14 @@
 </div>
 </article>
 <div class="proofbar"><a href="../cases/sentinel-ops/index.html?via=rd#retrieval"><strong>檢索與重排</strong>同樣 10 題，混合檢索在第一段找對 4 題。加上重排後，第一段反而只找對 3 題。</a>
-<a href="../cases/sentinel-ops/index.html?via=rd#review"><strong>第二個代理複核</strong>14 張不該開的單，第二個代理標出 9 張，漏了 5 張。其中一題連跑三輪都漏掉。</a>
+<a href="../cases/sentinel-ops/index.html?via=rd#review"><strong>建單後請另一個代理複核</strong>另一次實驗把已經開出的單交給第二個代理。不該開的 14 張單裡，它標出 9 張，漏了 5 張。</a>
 <a href="../cases/sentinel-ops/index.html?via=rd#recovery"><strong>核准時服務重啟</strong>管理員按下核准卻沒等到確認。恢復時先查原單狀態，避免同一個動作做兩次。</a></div>
 </section>
 <div class="personal" id="more-rd"><div class="strip"><h2>地端推論與服務</h2><a href="#catalog">其他作品 ↓</a></div></div><section aria-label="評測與推論作品" class="works rd-works">
 <article class="work inference-entry">
 <a aria-hidden="true" class="cover sand" href="../cases/inference/index.html?via=rd" tabindex="-1"><img alt="" height="750" loading="lazy" src="../assets/covers/inference.webp" width="1200"/></a>
 <h2><a href="../cases/inference/index.html?via=rd">地端推論工作台</a><span>模型實測與執行紀錄</span><small class="stack">Next.js · TypeScript · Playwright</small></h2>
-<p>40 筆本機請求，伺服器都回了 HTTP 200。但我在用戶端看到，<strong>其中 7 筆還沒收完就逾時了</strong>。工作台把這 7 筆列為降級，缺少的推論時間就標「未量測」。</p>
+<p>40 筆本機請求裡，<strong>有 7 筆收到 HTTP 200，卻在回覆收完前逾時</strong>。工作台把這 7 筆列為降級，缺少的推論時間就標「未量測」。</p>
 <p>另外，我在租用的 H100 NVL 上讓兩款模型扮演同一個角色，各跑 24 輪，拿完整一輪的等待時間來選下一個測試對象。</p><div class="case-reads"><a class="read live" href="../cases/inference/index.html?via=rd">讀案例</a><a class="read" href="../cases/inference/index.html?via=rd#workbench">查看工作台實際畫面</a><a class="read" href="../cases/inference/index.html?via=rd#h100">遠端 H100 模型比較</a><a class="read" href="../cases/model-tuning/index.html?via=rd#serving">RTX 4090 單卡實測</a></div>
 </article>
 </section><div class="personal" id="more-tools"><div class="strip"><h2>個人產品與開發工具</h2><a href="#opensource">開源貢獻 ↓</a></div></div><div class="works"><article class="work" id="knoome">
@@ -144,12 +144,12 @@
 <div id="verify">
 <details><summary>查次數和查手冊</summary><div class="detail"><p>問「昨天發生幾次」得先固定時間範圍再查紀錄。問「接下來怎麼處理」才去找手冊。兩個結果分開看，排查時才知道要查哪個來源。</p><a href="../cases/sentinel-ops/index.html?via=rd#architecture">讀完整紀錄</a></div></details>
 <details><summary>多排一次，第一筆反而更差</summary><div class="detail"><p>同一組十題，看前兩段時，混合檢索和加了重排都找到九題。只看第一段，命中從四題降到三題。如果介面只顯示一段引文，重排反而少找到一題的依據。</p><a href="../cases/sentinel-ops/index.html?via=rd#retrieval">讀完整紀錄</a></div></details>
-<details><summary>八份分拍表，兩份能用</summary><div class="detail"><p>提示詞建議每拍一秒到一秒半。四秒鐘切成四拍，剛好每拍一秒，測試卻只收兩到三拍。八份分拍表有六份就這樣被扣了分。</p><a href="../cases/zerofield/index.html?via=rd#beats">讀完整紀錄</a></div></details>
+<details><summary>八份分拍表，為什麼有六份被扣分？</summary><div class="detail"><p>提示詞建議每拍一秒到一秒半。四秒鐘切成四拍，剛好每拍一秒，測試卻只收兩到三拍。八份分拍表有六份就這樣被扣了分。</p><a href="../cases/zerofield/index.html?via=rd#beats">讀完整紀錄</a></div></details>
 </div>
 </section>
 <section class="shelf upstream" id="opensource">
 <h2>開源協作</h2>
-<div><p>Okou（原 vm0）的維護者合併了我提交的 <a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">18 筆 PR</a>。以下四筆可以對照修改前後的程式碼。</p>
+<div><p>Okou（原 vm0）的維護者合併了我提交的 <a href="https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged">18 筆 PR</a>。<a href="../cases/okou/index.html?via=rd#queue">排隊中的任務該不該占用執行名額？</a>可以對照我改的判斷條件和測試。</p>
 <ul>
 <li><a href="https://github.com/okou-ai/okou/pull/2445"><b>#2445</b><span>修正排隊任務占用併發名額的計算</span></a></li>
 <li><a href="https://github.com/okou-ai/okou/pull/2501"><b>#2501</b><span>把清單頁最多三次查詢合成一次</span></a></li>
