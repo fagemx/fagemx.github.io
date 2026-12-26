@@ -16,55 +16,96 @@
 <meta property="og:image:alt" content="Kai Chen · AI Application Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="zh-Hant" href="../index.html">
-<link rel="stylesheet" href="../assets/site.css?v=kai-v17">
-<script defer src="../assets/site.js?v=kai-v17"></script>
+<link rel="stylesheet" href="../assets/site.css?v=nav1">
+<script defer src="../assets/site.js?v=nav1"></script>
+<link rel="stylesheet" href="../assets/edition.css?v=nav1">
+<script defer src="../assets/edition.js?v=nav1"></script>
+<link rel="stylesheet" href="../assets/enterprise.css">
+<link rel="stylesheet" href="../assets/shell.css">
 </head>
-<body class="portfolio" data-view="en" data-root="../" id="top">
-<header class="head"><div class="wrap">
-  <nav class="track-switch" aria-label="Language"><span class="track-name" aria-current="page">English</span><a class="switch-track" href="../index.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
-  <nav class="routes" aria-label="Selected work"><a href="#cases">Selected work</a><a href="#catalog">Projects</a><a href="#opensource">Open source</a></nav>
-  <nav class="jump" aria-label="Contact"><a href="#contact">Contact</a></nav>
-</div></header>
-<main class="wrap">
-<header class="mast">
-  <div class="identity">
-    <h1>Kai Chen</h1>
-    <div class="role"><strong>AI Application Engineer</strong><span>Python · TypeScript · Go</span></div>
-  </div>
-  <div class="intro">
-    <p>At a game studio in Taiwan, I built and deployed tools that designers use to storyboard ads and review rough cuts. I also worked with their manager to define what counts as a new delivery and built a dashboard to track weekly output and video generation costs.</p>
-    <p>Okou has merged <a href="#opensource">18 of my pull requests</a>.</p>
-    <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="../index.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+<body class="portfolio edition" data-view="en" data-root="../" id="top">
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../index.html"><span lang="zh-Hant">陳凱法</span> Kai Chen</a>
+    <nav class="site-roles" lang="zh-Hant" aria-label="Roles in Chinese">
+      <a data-route="home" href="../index.html" title="AI Applications" aria-label="AI Applications (Chinese)">AI 應用</a>
+      <a data-route="rd" href="../rd/index.html" title="AI Research" aria-label="AI Research (Chinese)">AI 研發</a>
+      <a data-route="fde" href="../fde/index.html" title="Forward Deployed Engineering" aria-label="Forward Deployed Engineering (Chinese)">FDE</a>
+      <a data-route="fullstack" href="../fullstack/index.html" title="Full Stack" aria-label="Full Stack (Chinese)">全端</a>
+      <a data-route="creative" href="../creative/index.html" title="Creative Technology" aria-label="Creative Technology (Chinese)">創意<span>技術</span></a>
+      <a data-route="game-dev" href="../game-dev/index.html" title="Game Development" aria-label="Game Development (Chinese)">遊戲<span>開發</span></a>
+    </nav>
+    <div class="site-actions">
+      <a data-route="en" lang="en" hreflang="en" href="../en/index.html" title="Selected work in English" aria-current="page">English</a>
+      <a href="mailto:synvoke@gmail.com">Contact ↗</a>
+    </div>
   </div>
 </header>
-<section id="cases" class="works" aria-label="Selected work">
+<main class="wrap">
+<header class="introblock">
+<div><h1>AI Application Engineer</h1><p class="skillset">Python · React · TypeScript · Go</p><div class="quick"><a href="https://github.com/fagemx">GitHub ↗</a><a href="#opensource">Okou · 18 merged PRs</a><a href="#replenishment">English demo ↓</a></div></div>
+<div><div class="bykai"><p>At a game studio in Taiwan, I built and deployed tools for designers to storyboard ads and review rough cuts. I worked with the team on requirements, taught them how to use the tools and maintained them after launch.</p>
+<p><strong>Five designers</strong> used my storyboard editor to handle <strong>108 video ad requests</strong> for two games in 12 weeks. Two managers used the reporting dashboard to track deliveries, revisions and video generation costs.</p></div></div>
+</header>
+<section class="team-section" id="cases" aria-labelledby="studio-tools">
+<div class="strip"><h2 id="studio-tools">Internal tools at the game studio</h2><a href="#catalog">Projects ↓</a></div>
+<nav class="team-jumps" aria-label="Jump to a studio tool">
+<a href="#adfactory">AdFactory</a><a href="#artbench">Storyboard editor</a><a href="#ad-growth">AD Growth</a>
+</nav>
+<div class="team-grid">
+<article class="team-case" id="adfactory">
+<h3><a href="../cases/adfactory/index.html?via=en" hreflang="zh-Hant">AdFactory</a><small>Python · MCP</small></h3>
+<figure class="screenproof honey">
+<a class="screenbox" href="../cases/adfactory/index.html?via=en" hreflang="zh-Hant" aria-label="AdFactory case study (Chinese)"><img src="../assets/covers/adfactory.webp" width="1200" height="811" fetchpriority="high" alt="Shot selection in AdFactory"></a>
+<figcaption>My short film about the Mona Lisa theft</figcaption>
+</figure>
+<div class="team-copy">
+<p>Designers can mark a frame in a rough cut for revision. I tied each note to a shot and a time within that shot, so the note stays in place when an earlier clip changes length.</p>
+<p>For one fashion ad, we kept four of five clips and added <strong>1.3 seconds</strong> of footage to show the model’s reaction.</p>
+</div>
+<div class="shortlinks"><a href="../cases/adfactory/index.html?via=en#cut" hreflang="zh-Hant">See the edit breakdown (Chinese) →</a></div>
+</article>
+<article class="team-case" id="artbench">
+<h3><a href="../cases/artbench/index.html?via=en" hreflang="zh-Hant">Storyboard editor</a><small>React · Python</small></h3>
+<figure class="screenproof mint">
+<a class="screenbox" href="../cases/artbench/index.html?via=en" hreflang="zh-Hant" aria-label="Storyboard editor case study (Chinese)"><img src="../cases/artbench/storyboard.png" width="1440" height="950" alt="A designer revising one shot in a storyboard"></a>
+<figcaption>Sample project in the AD Growth editor</figcaption>
+</figure>
+<div class="team-copy">
+<p>I built the editor inside AD Growth. Designers can redraw one shot without losing the images and dialogue they picked for the rest of the scene.</p>
+<p>When the AI returns a suggestion, the backend checks the saved prompt again. If someone edited it in the meantime, the editor keeps their version.</p>
+</div>
+<div class="shortlinks"><a href="../cases/artbench/index.html?via=en#race" hreflang="zh-Hant">Compare two save scenarios (Chinese) →</a></div>
+</article>
+<article class="team-case" id="ad-growth">
+<h3><a href="../cases/pgs-mis/index.html?via=en" hreflang="zh-Hant">AD Growth</a><small>Python · PostgreSQL · React</small></h3>
+<figure class="screenproof pistachio">
+<a class="screenbox" href="../cases/pgs-mis/index.html?via=en" hreflang="zh-Hant" aria-label="AD Growth case study (Chinese)"><img src="../assets/covers/ad-growth.webp" width="1050" height="730" alt="New deliveries and revisions in the weekly report"></a>
+<figcaption>Reporting dashboard with sample data</figcaption>
+</figure>
+<div class="team-copy">
+<p>Should a resized ad count as another delivery? A manager and I agreed to count images and videos separately for each ad ID. Only the first approved version of each counted. Resizes went into the revision history.</p>
+<p>The team kept its OneDrive sheets. The dashboard and AI assistant read the same snapshot. Before switching pipelines, I compared <strong>24 CSV files</strong>. Only paths and run times differed.</p>
+</div>
+<div class="shortlinks"><a href="../cases/pgs-mis/try/index.html?via=en" hreflang="zh-Hant">Try the weekly report (Chinese)</a><a href="../cases/pgs-mis/index.html?via=en#migration" hreflang="zh-Hant">See the migration checks (Chinese) →</a></div>
+</article>
+</div>
+</section>
+<section class="personal" id="catalog" aria-labelledby="project-title">
+<div class="strip"><h2 id="project-title">Personal projects</h2><a href="#evaluation-title">AI evaluation ↓</a></div>
+<div class="works">
 <article class="work" id="replenishment">
-  <a class="cover teal" href="../cases/replenishment/try/index.html?lang=en&amp;via=en" tabindex="-1" aria-hidden="true"><img src="../assets/covers/replenishment-en.webp" width="1400" height="926" fetchpriority="high" alt=""></a>
+  <a class="cover teal" href="../cases/replenishment/try/index.html?lang=en&amp;via=en" tabindex="-1" aria-hidden="true"><img src="../assets/covers/replenishment-en.webp" width="1400" height="926" loading="lazy" alt=""></a>
   <small class="shot-note">Actual interface. Historical sales, simulated purchasing terms</small>
   <h2><a href="../cases/replenishment/try/index.html?lang=en&amp;via=en" hreflang="en">Replenishment review</a><span>Purchasing decisions and shift handoff</span><small class="stack">Personal prototype · React, Python</small></h2>
   <p>A supplier wants to move a ship date and two products are running low. Which one can a bigger order fix, and which one needs a phone call? Change a quantity in the worksheet and see the day stock runs short and what it costs.</p>
   <p>Sales come from a UK online retailer in 2011. Suppliers and inventory are simulated, and no orders are placed.</p>
   <div class="case-reads"><a class="read live" href="../cases/replenishment/try/index.html?lang=en&amp;via=en" hreflang="en">Try it in English</a></div>
 </article>
-<article class="work">
-  <a class="cover sand" href="../cases/adfactory/index.html?via=en" tabindex="-1" aria-hidden="true"><img src="../assets/covers/adfactory.webp" width="1200" height="811" fetchpriority="high" alt=""></a>
-  <small class="shot-note">My own short film about the Mona Lisa theft, open in AdFactory</small>
-  <h2><a href="../cases/adfactory/index.html?via=en" hreflang="zh-Hant">AdFactory</a><span>Ad production and review</span><small class="stack">Internal tool · Python, MCP</small></h2>
-  <p>Designers start with ad copy, choose storyboard frames and check the cost before generating footage. They can mark a frame on the rough cut for revision. Each note stays with its shot, even when an earlier cut changes length.</p>
-  <p>In one fashion ad, the photographer snaps too early and catches the model facing away. We reused four of the five clips and added just <strong>1.3 seconds</strong> of new footage for her reaction. She turns and glares at the camera.</p>
-  <div class="case-reads"><a class="read" href="../cases/adfactory/index.html?via=en#cut" hreflang="zh-Hant">See the edit breakdown (Chinese) →</a></div>
-</article>
-<article class="work">
-  <a class="cover violet" href="../cases/pgs-mis/index.html?via=en" tabindex="-1" aria-hidden="true"><img src="../assets/covers/ad-growth.webp" width="1050" height="730" loading="lazy" alt=""></a>
-  <small class="shot-note">AD Growth dashboard with sample data</small>
-  <h2><a href="../cases/pgs-mis/index.html?via=en" hreflang="zh-Hant">AD Growth</a><span>Production reporting</span><small class="stack">Internal tool · Python, PostgreSQL, React</small></h2>
-  <p>It’s Monday and a designer has resized last week’s ad. Should it count toward this week’s total? The manager and I agreed to count each creative once, on its first accepted delivery.</p>
-  <p>The team kept editing its OneDrive sheets. A job took snapshots every half hour during business hours so the dashboard and AI assistant could read the same version. Before switching pipelines, I compared <strong>24 CSV outputs</strong>. Only paths and run times differed.</p>
-  <div class="case-reads"><a class="read live" href="../cases/pgs-mis/try/index.html?via=en" hreflang="zh-Hant">Try the weekly report (Chinese)</a><a class="read" href="../cases/pgs-mis/index.html?via=en#migration" hreflang="zh-Hant">See the migration checks (Chinese) →</a></div>
-</article>
-<article class="work">
+<article class="work" id="studio">
   <a class="cover night" href="../cases/studio-hub/index.html?via=en" tabindex="-1" aria-hidden="true"><img src="../assets/covers/studio-hub.webp" width="1200" height="837" loading="lazy" alt=""></a>
-  <h2><a href="../cases/studio-hub/index.html?via=en" hreflang="zh-Hant">studio-hub</a><span>Video job queue · Go, PostgreSQL, Redis</span></h2>
+  <small class="shot-note">Video production workspace with sample data</small>
+  <h2><a href="../cases/studio-hub/index.html?via=en" hreflang="zh-Hant">Studio Hub</a><span>Video generation queue and shared credits</span><small class="stack">Personal prototype · Go, PostgreSQL, Redis</small></h2>
   <p>I built a job queue for teams that share a balance of video generation credits. When a job enters the queue, a PostgreSQL transaction reserves the credits and records the amount in the ledger. If the job fails, the service returns the credits.</p>
       <p>In a concurrency test, <strong>50 requests</strong> each tried to reserve 7 credits from a balance of 100. Fourteen succeeded, 36 were declined, and 2 credits remained available.</p>
       <div class="linkrow">
@@ -72,9 +113,10 @@
         <a class="read" href="https://github.com/fagemx/studio-hub-demo">Go code and concurrency tests ↗</a>
       </div>
 </article>
+</div>
 </section>
-<section class="own" id="catalog" aria-labelledby="project-title">
-  <h2 id="project-title">Personal projects</h2>
+<section class="personal" aria-labelledby="evaluation-title">
+<div class="strip"><h2 id="evaluation-title">AI evaluation and testing</h2><a href="#opensource">Open source ↓</a></div>
       <article class="storyline product">
     <h2><a href="../cases/sentinel-ops/index.html?via=en" hreflang="zh-Hant">SentinelOps</a><span>Operations assistant · FastAPI, PostgreSQL, Ollama</span></h2>
     <div>
@@ -128,6 +170,6 @@
   </div>
 </section>
 </main>
-<footer id="contact" class="wrap signoff"><p>Kai Chen</p><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="https://github.com/fagemx">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap signoff" id="contact"><p>Kai Chen</p><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="https://github.com/fagemx">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

@@ -5,35 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Kai Chen · 遊戲開發與技術美術</title>
+<title>陳凱法 Kai Chen · 遊戲開發與技術美術</title>
 <meta name="description" content="Kai Chen 的個人遊戲開發作品。看《折返線》的雪山滑翔、房客立繪的去背檢查、《借潮》的雙鯨飛行和《光網》的節拍演出，或直接試玩 knoome 溜搭。">
-<meta property="og:title" content="Kai Chen · 遊戲開發與技術美術">
+<meta property="og:title" content="陳凱法 Kai Chen · 遊戲開發與技術美術">
 <meta property="og:description" content="《借潮》的雙鯨飛行、《折返線》的雪山滑翔，以及角色美術、節拍演出與 knoome 溜搭的公開試玩。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../assets/kc.svg">
 <meta property="og:image" content="https://fagemx.github.io/assets/share/game-dev.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kai Chen · 遊戲開發與技術美術">
+<meta property="og:image:alt" content="陳凱法 Kai Chen · 遊戲開發與技術美術">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/site.css?v=kai-v17">
+<link rel="stylesheet" href="../assets/site.css?v=nav1">
 <link rel="stylesheet" href="./games.css?v=whale-1">
-<script defer src="../assets/site.js?v=kai-v17"></script>
+<script defer src="../assets/site.js?v=nav1"></script>
 <script defer src="./games.js?v=whale-1"></script>
+<link rel="stylesheet" href="../assets/edition.css?v=nav1">
+<script defer src="../assets/edition.js?v=nav1"></script>
+<link rel="stylesheet" href="../assets/showcase.css">
+<link rel="stylesheet" href="../assets/shell.css">
 </head>
-<body class="portfolio" data-view="game-dev" data-root="../" id="top">
-<header class="head"><div class="wrap">
-  <nav class="track-switch" aria-label="作品集分組"><a class="switch-track" href="../index.html">企業工程</a><span class="track-name" aria-current="true">創意技術</span></nav>
-  <nav class="routes" aria-label="創意技術作品"><a href="../creative/index.html">廣告與影片製作</a><a aria-current="page" href="./index.html">遊戲開發與技術美術</a></nav>
-  <nav class="jump" aria-label="頁面導覽"><a href="#knoome">公開試玩</a><a href="#contact">聯絡</a></nav>
-</div></header>
+<body class="portfolio edition" data-view="game-dev" data-root="../" id="top">
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../index.html"><span lang="zh-Hant">陳凱法</span> Kai Chen</a>
+    <nav class="site-roles" lang="zh-Hant" aria-label="作品方向">
+      <a data-route="home" href="../index.html" title="AI Applications">AI 應用</a>
+      <a data-route="rd" href="../rd/index.html" title="AI Research">AI 研發</a>
+      <a data-route="fde" href="../fde/index.html" title="Forward Deployed Engineering">FDE</a>
+      <a data-route="fullstack" href="../fullstack/index.html" title="Full Stack">全端</a>
+      <a data-route="creative" href="../creative/index.html" title="Creative Technology">創意<span>技術</span></a>
+      <a data-route="game-dev" href="../game-dev/index.html" title="Game Development" aria-current="page">遊戲<span>開發</span></a>
+    </nav>
+    <div class="site-actions">
+      <a data-route="en" lang="en" hreflang="en" href="../en/index.html" title="Selected work in English">English</a>
+      <a href="mailto:synvoke@gmail.com">聯絡我 ↗</a>
+    </div>
+  </div>
+</header>
 
-<main id="cases" class="wrap game-book">
-  <header class="game-index" id="catalog">
-    <p class="name">Kai Chen</p>
-    <h1>遊戲開發<br>與技術美術</h1>
-    <p class="intro">和 AI 程式代理一起做的四款遊戲，還在開發中。可以看片段、比較兩版美術，也可以到最後的「溜搭」直接玩。</p>
-    <div class="contact-line"><a href="https://github.com/fagemx">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="../en/index.html" hreflang="en" lang="en">English</a></div>
+<main class="wrap">
+  <header class="introblock">
+    <div>
+      <h1>遊戲開發與技術美術</h1>
+      <p class="skillset">Three.js　Python　動作設計　美術工具</p>
+      <div class="quick"><a href="https://github.com/fagemx">GitHub ↗</a><a href="#knoome">試玩 8 款遊戲 ↓</a></div>
+    </div>
+    <div><div class="bykai">
+      <p>我設計了《折返線》的落地加速規則，也用 Python 替《這棟樓不對勁》切圖、去背，找出邊緣殘留的底色。這兩款和《借潮》《光網》都是我和 AI 程式代理一起開發的原型。</p>
+      <p>我還用 Three.js 做了《一吋里》的微縮街景。從 knoome 溜搭可以走進老街，也能直接試玩 <strong>8 款遊戲</strong>。</p>
+    </div></div>
+  </header>
+
+  <div id="cases" class="game-book">
+  <aside class="game-index" id="catalog">
+    <h2>遊戲目錄</h2>
     <nav aria-label="遊戲目錄">
       <a href="#wind">風之隘口<span>動作手感</span></a>
       <a href="#building">這棟樓不對勁<span>角色美術</span></a>
@@ -41,7 +67,7 @@
       <a href="#lightnet">光網<span>節拍演出</span></a>
       <a href="#knoome">溜搭<span>公開試玩</span></a>
     </nav>
-  </header>
+  </aside>
 
   <div class="game-pages">
     <article id="wind" aria-labelledby="wind-title">
@@ -65,11 +91,11 @@
       </figure>
       <div class="game-text">
         <h3>落地前，什麼時候按下滑行？</h3>
-        <p id="run-text">跳過第一道冰縫，下一段就要接上繩索。要是從起點一路按住滑行也能加速，玩家就不用看坡面了。所以我把加速留給落地前那一下。等角色開始下墜再按，就能帶著速度接上繩擺，鬆手後再開傘。</p>
+        <p id="run-text">要是從起點一路按住滑行也能加速，玩家就不用看坡面了。所以我把加速留給落地前那一下。等角色開始下墜再按，就能帶著速度接上繩擺，鬆手後再開傘。</p>
+        <p>我把物理模擬固定在<strong>每秒 120 步</strong>，讓程式分別以每秒 30、60、120 次的頻率送出操作。三次都接完跳躍、繩擺和滑翔，全程沒有墜落。</p>
         <details>
           <summary>怎麼測出按早了和按對了的差別？</summary>
           <p>在同一處落差分三次測試。全程按住和太早按，落地速度相同。等到下墜再按，才會觸發加速。落地後的下一步就能轉向。</p>
-          <p>另一組測試讓程式每秒送出 30、60、120 次操作，物理模擬固定每秒跑 120 步。三次都接完跳躍、繩擺和滑翔，全程沒有墜落。</p>
         </details>
       </div>
     </article>
@@ -176,7 +202,7 @@
         <h2 id="liuda-title">knoome 溜搭</h2>
         <p>手機遊戲 · 公開試玩</p>
       </header>
-      <p>溜搭是 knoome 的遊戲首頁。想隨手玩一局，可以從 11 款遊戲裡挑，白天先看到玻璃植物園，深夜換成雪夜秘湯。想接著逛昨天那條街，最上面永遠是一吋里。</p>
+      <p>溜搭收錄了 11 款遊戲，<strong>其中 8 款免登入就能玩</strong>。白天先看到玻璃植物園，深夜換成雪夜秘湯。想接著逛昨天那條街，最上面永遠是一吋里。</p>
       <div class="trio">
         <figure><a href="../cases/knoome/index.html?via=game-dev#games"><img src="../cases/knoome/liuda-1.png" width="780" height="1688" loading="lazy" alt="溜搭首頁記住一吋里的家門口，下方有隨便去一個、玻璃植物園和樹下棋桌。"><span>看溜搭首頁</span></a></figure>
         <figure><a href="https://knoome.app/games/greenhouse/"><img src="../cases/knoome/greenhouse.jpg?v=3a8a1953" width="780" height="1688" loading="lazy" alt="一株多肉連根拔起，還懸在盆栽上方。"><span>玩玻璃植物園 ↗</span></a></figure>
@@ -196,6 +222,7 @@
       </div>
     </article>
   </div>
+  </div>
 </main>
 <dialog class="game-viewer" aria-labelledby="image-title">
   <form method="dialog"><strong id="image-title"></strong><button autofocus>關閉</button></form>
@@ -205,10 +232,6 @@
   <a class="cross-track" href="../index.html"><strong>企業工程作品 <span aria-hidden="true">→</span></strong><span>AI 應用、FDE、AI 研發、全端</span></a>
   <a class="track-example" href="../cases/knoome/index.html?via=fullstack#receipts"><span>knoome</span><strong>收件匣只顯示三封信，後端為什麼讀了 88 封？</strong></a>
 </aside>
-<footer class="wrap game-end" id="contact">
-  <p>Kai Chen</p>
-  <a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a>
-  <nav aria-label="更多作品"><a href="../creative/index.html">廣告與影片製作</a><a href="https://github.com/fagemx">GitHub ↗</a><a href="#top">回頁首 ↑</a></nav>
-</footer>
+<footer class="wrap signoff" id="contact"><p>Kai Chen</p><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="https://github.com/fagemx">GitHub ↗</a><a href="#top">回頁首 ↑</a></footer>
 </body>
 </html>

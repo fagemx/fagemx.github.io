@@ -86,10 +86,6 @@
     modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
   }
   if(document.body.dataset.view==='artbench'){
-    const entry=document.body.dataset.entry;
-    const back=document.querySelector('.backlink');
-    if(entry==='home')back.hash='artbench';
-    document.querySelectorAll('.next a[data-return]').forEach(a=>{if(entry==='home')a.hash='artbench'});
     const intro=document.querySelector('.case-overview');
     if(intro){
       const name=intro.closest('section').id;
@@ -97,26 +93,5 @@
       intro.innerHTML='<b>片場工作檯 ↑</b>　5 人 · 12 週 · 108 筆需求';
       if(name==='editor'||name==='retake')intro.parentElement.lastChild.textContent='《雨夜月台》示例　／　'+(name==='editor'?'分鏡編輯':'局部重做');
     }
-    const jump=()=>{
-      const node=document.getElementById(location.hash.slice(1));
-      if(node?.matches('main.story section'))node.scrollIntoView({block:'start'});
-    };
-    if(location.hash){
-      const first=location.hash;
-      let user=false;
-      ['wheel','touchstart','keydown','pointerdown'].forEach(ev=>window.addEventListener(ev,()=>user=true,{once:true,passive:true}));
-      window.addEventListener('load',()=>requestAnimationFrame(()=>{if(!user&&location.hash===first)jump()}),{once:true});
-    }
   }
-})();
-
-(() => {
- const nav = document.querySelector('.directions');
- if (!nav) return;
- const summary = nav.querySelector('summary');
- document.addEventListener('click',e => { if(!nav.contains(e.target)) nav.open=false; });
- document.addEventListener('keydown',e => {
-   if(e.key==='Escape' && nav.open) {nav.open=false;summary.focus();}
- });
- document.addEventListener('focusin',e => { if(!nav.contains(e.target)) nav.open=false; });
 })();

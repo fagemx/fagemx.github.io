@@ -16,17 +16,31 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Character Runtime｜互動劇情後端 · Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
-<link rel="stylesheet" href="../../assets/products.css">
-<script defer src="../../assets/site.js?v=kai-v17-code"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=nav1">
+<link rel="stylesheet" href="../../assets/products.css?v=nav1">
+<script defer src="../../assets/site.js?v=nav1"></script>
 <script defer src="../../assets/products.js"></script>
+<link rel="stylesheet" href="../../assets/shell.css">
 </head>
-<body data-view="character-runtime" data-root="../../">
-<header class="head"><div class="wrap">
-  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
-</div></header>
-<main class="wrap story case-story" id="top">
+<body id="top" data-view="character-runtime" data-root="../../">
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../../index.html"><span lang="zh-Hant">陳凱法</span> Kai Chen</a>
+    <nav class="site-roles" lang="zh-Hant" aria-label="作品方向">
+      <a data-route="home" href="../../index.html" title="AI Applications">AI 應用</a>
+      <a data-route="rd" href="../../rd/index.html" title="AI Research">AI 研發</a>
+      <a data-route="fde" href="../../fde/index.html" title="Forward Deployed Engineering">FDE</a>
+      <a data-route="fullstack" href="../../fullstack/index.html" title="Full Stack">全端</a>
+      <a data-route="creative" href="../../creative/index.html" title="Creative Technology">創意<span>技術</span></a>
+      <a data-route="game-dev" href="../../game-dev/index.html" title="Game Development">遊戲<span>開發</span></a>
+    </nav>
+    <div class="site-actions">
+      <a data-route="en" lang="en" hreflang="en" href="../../en/index.html" title="Selected work in English">English</a>
+      <a href="mailto:synvoke@gmail.com">聯絡我 ↗</a>
+    </div>
+  </div>
+</header>
+<main class="wrap story case-story">
 <div class="product-page">
   <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
   <header class="case-top" style="--shot:#cfd3e6">
@@ -162,12 +176,8 @@ return RevealView(held=False, current_reveal=active_beat.reveal, locked_beats=fu
   <p>目前能確認的是，伺服器在第一輪不會把刻字送給演員。模型會不會自己編出一句刻字，還要再試玩才知道。</p>
   <p>還有一種情況剛好相反。玩家請角色記住一件事，角色答應得很快，後端卻沒存成功。另一組實驗專門測這件事。<a href="../model-tuning/index.html">看三次 LoRA 微調後，為什麼仍沿用原模型</a>。</p>
 </section>
-<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
 </main>
-<footer class="footer"><div class="wrap">
-  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
-  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
-</div></footer>
+<footer class="wrap signoff" id="contact"><p>Kai Chen</p><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="https://github.com/fagemx">GitHub ↗</a><a href="#top">回頁首 ↑</a></footer>
 </body>
 </html>
