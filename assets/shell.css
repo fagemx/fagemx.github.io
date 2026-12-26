@@ -21,7 +21,7 @@ body[data-view] main.story.k-story {max-width:var(--page-width)}
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   gap:0 20px;min-height:70px;border-bottom:1px solid var(--rule);
 }
-.site-head a {
+.site-head a,.role-picker>summary {
   display:inline-flex;align-items:center;min-height:44px;line-height:1.5;white-space:nowrap;
   font-size:15px;color:var(--muted);text-decoration:none;
 }
@@ -38,6 +38,35 @@ body[data-view] main.story.k-story {max-width:var(--page-width)}
 .site-head [aria-current]::after {background:currentColor}
 .site-head [data-route]:hover:not([aria-current])::after {background:var(--rule)}
 .site-head .site-actions a[href^=mailto]:hover {text-decoration:underline}
+.role-picker {position:relative;z-index:10}
+.role-picker>summary {
+  justify-content:center;min-width:calc(4em + 17px);gap:8px;padding:0;font-weight:400;
+}
+.role-picker>summary::after {
+  content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  color:inherit;transform:translateY(-2px) rotate(45deg);margin-inline:1px;
+}
+.role-picker[open]>summary::after {content:"";transform:translateY(2px) rotate(225deg)}
+.role-picker>summary:hover,.role-picker[open]>summary {color:var(--accent)}
+.role-picker:has([aria-current])>summary {color:var(--accent);font-weight:650}
+.role-picker:has([aria-current])>summary span {text-decoration:underline 2px;text-underline-offset:9px}
+.role-options {
+  position:absolute;inset-block-start:100%;inset-inline-end:0;min-width:9em;
+  padding:5px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  box-shadow:0 6px 18px rgb(0 0 0 / .12);
+}
+.site-head .role-options a {
+  display:flex;justify-content:flex-start;padding-inline:12px;border-radius:4px;color:var(--ink);
+}
+.site-head .role-options a::after {content:none}
+.site-head .role-options a:is(:hover,:focus-visible,[aria-current]) {
+  background:var(--tint);color:var(--accent);
+}
+.role-options a[aria-current] {font-weight:650}
+.role-options a[aria-current]::before {
+  content:"";position:absolute;right:12px;width:6px;height:11px;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);
+}
 body[data-view] .signoff {
   margin-block:clamp(42px,5vw,80px) 24px;padding:22px 0;border-top:1px solid var(--rule);
   gap:0 28px;font-size:15px;line-height:1.6;
@@ -89,12 +118,11 @@ body[data-view] main.story .product-page>.return,body[data-view] main.story>.ret
   .signoff a:not([href^=mailto]) {justify-self:end}
 }
 @media(max-width:460px) {
-  .site-roles a span {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
   .edition .story .workspace-view .product-tabs {justify-content:space-between;column-gap:7px}
 }
 @media(max-width:380px) {
   body[data-view] {--gutter:16px}
-  .site-roles a {font-size:14px}
+  .site-roles a,.role-picker>summary {font-size:14px}
   .site-head .site-actions {gap:11px}
   .site-head .site-name {font-size:16px}
   .edition .story .workspace-view .product-tabs button {font-size:13px}

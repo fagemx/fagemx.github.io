@@ -153,6 +153,27 @@
     });
   }
 
+  // Keep secondary roles visible when a shared case inherits its referring page.
+  const picker = document.querySelector('.site-roles .role-picker');
+  if (picker) {
+    const trigger = picker.querySelector('summary');
+    const selected = picker.querySelector('a[aria-current]');
+    if (selected) trigger.querySelector('span').textContent = selected.textContent;
+    const closeOutside = e => {
+      if (picker.open && !picker.contains(e.target)) picker.open = false;
+    };
+    document.addEventListener('click', closeOutside, true);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && picker.open) {
+        e.preventDefault();
+        picker.open = false;
+        trigger.focus();
+      }
+    });
+    window.addEventListener('pagehide', () => { picker.open = false; });
+  }
+
   // Tabs, drawers and diagrams change height while a linked chapter is loading.
   // Re-align after layout settles, unless the visitor has already taken control.
   const initialHash = location.hash;

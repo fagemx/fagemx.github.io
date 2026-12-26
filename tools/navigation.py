@@ -12,18 +12,23 @@ ROLES = {
     "creative": ("創意技術", "Creative Technology"),
     "game-dev": ("遊戲開發", "Game Development"),
 }
+MORE_ROLES = ("fullstack", "creative", "game-dev")
 
 
 def navigation(root, view):
     english = view == "en"
-    links = []
+    main_links, more_links = [], []
     for route, (name, title) in ROLES.items():
         current = ' aria-current="page"' if view == route else ''
         href = root + ('' if route == 'home' else route + '/') + 'index.html'
-        if route in ('creative', 'game-dev'):
-            name = name[:2] + '<span>' + name[2:] + '</span>'
         label = f' aria-label="{title} (Chinese)"' if english else ''
-        links.append(f'      <a data-route="{route}" href="{href}" title="{title}"{label}{current}>{name}</a>')
+        link = f'<a data-route="{route}" href="{href}" title="{title}"{label}{current}>{name}</a>'
+        if route in MORE_ROLES:
+            more_links.append('          ' + link)
+        else:
+            main_links.append('      ' + link)
+    picker_label = ROLES[view][0] if view in MORE_ROLES else '其他方向'
+    picker_hint = ' aria-label="其他方向 · Other roles (Chinese)"' if english else ''
     selected = ' aria-current="page"' if english else ''
     nav_label = 'Roles in Chinese' if english else '作品方向'
     contact = 'Contact' if english else '聯絡我'
@@ -32,7 +37,13 @@ def navigation(root, view):
         '  <div class="wrap">',
         f'    <a class="site-name" href="{root}index.html"><span lang="zh-Hant">陳凱法</span> Kai Chen</a>',
         f'    <nav class="site-roles" lang="zh-Hant" aria-label="{nav_label}">',
-        *links,
+        *main_links,
+        '      <details class="role-picker">',
+        f'        <summary{picker_hint}><span>{picker_label}</span></summary>',
+        '        <div class="role-options">',
+        *more_links,
+        '        </div>',
+        '      </details>',
         '    </nav>',
         '    <div class="site-actions">',
         f'      <a data-route="en" lang="en" hreflang="en" href="{root}en/index.html" title="Selected work in English"{selected}>English</a>',
