@@ -16,19 +16,33 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arch Skill｜AI 程式審查與測試設計 ｜ Kai Chen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/site.css?v=kai-v17">
-<link rel="stylesheet" href="../../assets/products.css">
-<script defer src="../../assets/site.js?v=kai-arch1"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=nav1">
+<link rel="stylesheet" href="../../assets/products.css?v=nav1">
+<script defer src="../../assets/site.js?v=nav1"></script>
 <script defer src="../../assets/products.js"></script>
 <link rel="stylesheet" href="arch.css">
 <script defer src="arch.js"></script>
+<link rel="stylesheet" href="../../assets/shell.css">
 </head>
-<body data-view="arch" data-root="../../">
-<header class="head"><div class="wrap">
-  <a href="../../index.html#top" data-return="#top" class="brand">Kai Chen</a>
-  <nav aria-label="導覽"><a href="../../index.html#cases" data-return="#cases">精選</a><a href="../../index.html#catalog" data-return="#catalog">其他作品</a><a href="../../index.html#notes" data-return="#notes">筆記</a><a href="../../index.html#contact" data-return="#contact">聯絡</a></nav>
-</div></header>
-<main class="wrap story case-story" id="top">
+<body id="top" data-view="arch" data-root="../../">
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../../index.html"><span lang="zh-Hant">陳凱法</span> Kai Chen</a>
+    <nav class="site-roles" lang="zh-Hant" aria-label="作品方向">
+      <a data-route="home" href="../../index.html" title="AI Applications">AI 應用</a>
+      <a data-route="rd" href="../../rd/index.html" title="AI Research">AI 研發</a>
+      <a data-route="fde" href="../../fde/index.html" title="Forward Deployed Engineering">FDE</a>
+      <a data-route="fullstack" href="../../fullstack/index.html" title="Full Stack">全端</a>
+      <a data-route="creative" href="../../creative/index.html" title="Creative Technology">創意<span>技術</span></a>
+      <a data-route="game-dev" href="../../game-dev/index.html" title="Game Development">遊戲<span>開發</span></a>
+    </nav>
+    <div class="site-actions">
+      <a data-route="en" lang="en" hreflang="en" href="../../en/index.html" title="Selected work in English">English</a>
+      <a href="mailto:synvoke@gmail.com">聯絡我 ↗</a>
+    </div>
+  </div>
+</header>
+<main class="wrap story case-story">
 <div class="product-page">
   <a href="../../index.html#cases" data-return="#cases" class="return">← 回到作品集</a>
   <header class="case-top" style="--shot:#dfe6c4">
@@ -124,13 +138,9 @@
   <p>如果只比對影片設定，想再做一支的使用者就下不了第二筆訂單。我會讓每次新下單都有自己的編號，重試時沿用原編號。後端在同一筆交易裡確認編號、建立任務和預扣點數。測試時分別數任務和帳本紀錄，兩邊都要對得上。</p>
   <div class="linkrow"><a href="https://github.com/fagemx/arch-skill-public/blob/main/evals/retry-review/graders/01-retry.md">公開練習的判讀條件 ↗</a><a href="../studio-hub/index.html#ledger">看 studio-hub 的實際併發測試 →</a></div>
 </section>
-<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a><a href="#top">回到頁首 ↑</a></div>
+<div class="next"><a href="../../index.html#cases" data-return="#cases">← 其他案例</a></div>
 </main>
-<footer class="footer"><div class="wrap">
-  <span>Kai Chen　/　<a href="https://github.com/fagemx" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-  <nav class="meta-links" aria-label="企業工程作品" data-track-only="engineering"><span class="track-name">企業工程</span><a href="../../index.html">AI 應用</a><a href="../../fde/index.html">FDE</a><a href="../../rd/index.html">AI 研發</a><a href="../../fullstack/index.html">全端</a><a class="cross-track" href="../../creative/index.html">創意技術作品 →</a></nav>
-  <nav class="meta-links" aria-label="創意技術作品" data-track-only="creative" hidden><span class="track-name">創意技術</span><a href="../../creative/index.html">廣告與影片製作</a><a href="../../game-dev/index.html">遊戲開發與技術美術</a><a class="cross-track" href="../../index.html">企業工程作品 →</a></nav>
-</div></footer>
+<footer class="wrap signoff" id="contact"><p>Kai Chen</p><a href="mailto:synvoke@gmail.com">synvoke@gmail.com</a><a href="https://github.com/fagemx">GitHub ↗</a><a href="#top">回頁首 ↑</a></footer>
 <dialog id="product-zoom" aria-label="檢視產品畫面">
   <form method="dialog"><span></span><button type="button" data-size>原始尺寸</button><button autofocus>關閉 ×</button></form>
   <div tabindex="0" aria-label="產品截圖"><img alt=""></div>

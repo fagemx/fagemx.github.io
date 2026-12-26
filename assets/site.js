@@ -77,27 +77,49 @@
         a.href = url.href;
       }
     });
+    const active = document.querySelector('.site-head [data-route="' + entry + '"]');
+    active.setAttribute('aria-current', 'location');
+    // Deep links and direct visits use the same deterministic return path.
+    const destinations = {
+      home: {adfactory:'adfactory',artbench:'artbench','pgs-mis':'ad-growth',replenishment:'replenishment',arch:'arch'},
+      rd: {'model-tuning':'tuning','sentinel-ops':'sentinel-ops',arch:'arch',inference:'more-rd'},
+      fde: {replenishment:'replenishment'},
+      fullstack: {'studio-hub':'studio'},
+      creative: {adfactory:'adfactory',artbench:'artbench','channel-studio':'cases'},
+      'game-dev': {},
+      en: {adfactory:'adfactory',artbench:'artbench','pgs-mis':'ad-growth','studio-hub':'studio',
+           'sentinel-ops':'catalog','character-runtime':'catalog','model-tuning':'catalog',arch:'catalog',replenishment:'replenishment'}
+    };
+    const destination = view === 'okou' && entry !== 'game-dev' ? 'opensource' :
+      view === 'knoome' && entry !== 'en' ? 'knoome' : destinations[entry][view];
+    const label = entry === 'en' ? 'English portfolio' : active.textContent + ' 作品';
     document.querySelectorAll('[data-return]').forEach(link => {
-      link.href = path(entry === 'home' ? '' : entry) + link.dataset.return;
+      link.href = path(entry === 'home' ? '' : entry) + (destination ? '#' + destination : link.dataset.return);
+      link.textContent = '← ' + label;
     });
-    if (entry === 'en') {
-      const labels = {'#cases':'Selected work', '#catalog':'Projects', '#notes':'Open source', '#contact':'Contact'};
-      document.querySelectorAll('.head nav [data-return]').forEach(link => {
-        if (labels[link.dataset.return]) link.textContent = labels[link.dataset.return];
-      });
-      document.querySelectorAll('.return, .next [data-return]').forEach(link => {
-        link.textContent = '← English portfolio';
-        if (['studio-hub', 'sentinel-ops', 'character-runtime', 'model-tuning', 'arch'].includes(view)) link.hash = 'catalog';
-      });
-      document.documentElement.classList.add('from-en');
+    if (entry === 'en') document.documentElement.classList.add('from-en');
+  }
+
+  // Tabs, drawers and diagrams change height while a linked chapter is loading.
+  // Re-align after layout settles, unless the visitor has already taken control.
+  const initialHash = location.hash;
+  const target = document.getElementById(initialHash.slice(1));
+  const historyVisit = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  if (target?.matches('main.story section, .portfolio main [id]') && !historyVisit && view !== 'knoome') {
+    const controller = new AbortController();
+    const stop = () => controller.abort();
+    for (const event of ['wheel','touchstart','keydown','pointerdown','hashchange','pagehide']) {
+      window.addEventListener(event, stop, {once:true, passive:true, signal:controller.signal});
     }
-    if (entry === 'game-dev') {
-      const nav = document.querySelector('.head nav');
-      const labels = {'#cases':'遊戲開發', '#catalog':'遊戲目錄', '#notes':'試作筆記'};
-      nav?.querySelectorAll('[data-return]').forEach(link => {
-        if (labels[link.dataset.return]) link.textContent = labels[link.dataset.return];
+    window.addEventListener('load', async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => {
+        if (!controller.signal.aborted && initialHash === location.hash && target.getClientRects().length) {
+          target.scrollIntoView({block:'start'});
+        }
+        stop();
       });
-    }
+    }, {once:true, signal:controller.signal});
   }
   // Each poster is also a regular clip link if the dialog API is unavailable.
   const player = document.querySelector('#player');

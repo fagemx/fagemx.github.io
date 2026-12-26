@@ -185,14 +185,6 @@
   const toggle = side.querySelector('.k-toggle');
   const links = [...side.querySelectorAll('#chapters a')];
   const sections = links.map(link => document.querySelector(link.hash));
-  const entry = document.body.dataset.entry;
-  const routes = new Map([['home','AI 應用'],['fde','FDE'],['rd','AI 研發'],['fullstack','全端'],['creative','廣告與影片製作'],['game-dev','遊戲開發與技術美術']]);
-  if (routes.has(entry)) {
-    for (const back of document.querySelectorAll('.return,.back-to-entry')) {
-      back.hash='knoome';
-      back.textContent=entry==='game-dev' ? '← 遊戲開發與技術美術' : '← '+routes.get(entry)+' 作品';
-    }
-  }
   const collapse = () => toggle.setAttribute('aria-expanded','false');
   toggle.addEventListener('click',()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true')));
   side.addEventListener('click',e=>{ if(e.target.closest('a')) collapse(); });

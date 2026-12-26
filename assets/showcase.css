@@ -1,0 +1,47 @@
+/* Keep the two film excerpts legible on their dark backdrop in either theme. */
+@media screen {
+  .edition .cut-feature {
+    --gold:#9be6cc;
+    --ink:#f4faf7;
+    --accent:var(--gold);
+    background:#102d28;
+    color:var(--ink);
+  }
+  .edition .cut-feature .film-start:hover span {background:var(--accent)}
+  .edition #player :is(a,button):hover {color:#9be6cc}
+}
+.edition .cut-feature h2 {font-family:inherit;font-size:clamp(30px,3.2vw,44px);letter-spacing:-.035em}
+.edition .cut-story .shortlinks a {margin-top:0}
+.edition .cut-story .shortlinks a + a {font-weight:400}
+.edition .cut-story,.edition .game-pages {font-size:clamp(16px,1.24vw,18px);line-height:1.8}
+.edition .game-pages :is(video,img,.run-start,.visit,.switch-bar button),.edition .still img,.edition .film-stage {border-radius:5px}
+.edition #tools {margin-top:clamp(32px,4vw,46px)}
+@media (min-width:901px) {
+  .edition #tools .team-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edition[data-view="game-dev"] .introblock h1 {font-size:min(3.7vw,50px)}
+}
+
+.edition .game-book {border-top:1px solid var(--rule);padding-block:24px 0}
+.edition .game-index h2 {font-size:clamp(18px,1.4vw,21px);color:var(--accent);letter-spacing:.015em}
+.edition .game-index nav {margin-top:12px}
+.edition .game-index nav a {min-height:44px;font-size:16px}
+.edition .game-title h2 {font-size:clamp(26px,2.3vw,35px);letter-spacing:-.025em}
+.edition .game-title p,.edition .game-pages figcaption {font-size:15px}
+.edition .game-pages h3 {font-size:clamp(20px,1.65vw,25px);margin-bottom:10px}
+.edition .game-pages article + article {border-top:1px solid var(--rule);margin-top:clamp(32px,4vw,55px);padding-top:clamp(24px,3vw,42px)}
+@media (max-width:850px) {
+  .edition .game-book {padding-top:8px}
+  .edition .game-index {display:block;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+  .edition .game-index h2 {display:none}
+  .edition .game-index nav {margin:0 0 7px}
+  .edition .game-index nav a {font-size:15px}
+}
+@media (max-width:560px) {
+  .edition .cut-story .shortlinks {margin-top:12px;gap:0 16px}
+  .edition .cut-story .shortlinks a {min-height:42px;display:inline-flex;align-items:center}
+  .edition .game-pages .film-strip {font-size:14px}
+}
+@media (max-width:355px) {
+  .edition[data-view="game-dev"] .introblock h1 {font-size:10vw}
+  .edition .game-index nav a {font-size:14px}
+}
