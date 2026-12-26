@@ -40,32 +40,4 @@
     showHash();
     window.addEventListener('hashchange',showHash);
   }
-  const modal = document.querySelector('#bench-zoom');
-  if (!modal || typeof modal.showModal !== 'function') return;
-  const viewport = modal.querySelector('.bench-scroll');
-  const photo = viewport.querySelector('img');
-  const scale = modal.querySelector('[data-scale]');
-  function resize(actual, x = .5, y = .5) {
-    viewport.dataset.actual = String(actual);
-    scale.textContent = actual ? '符合視窗' : '原始尺寸';
-    viewport.scrollLeft = photo.clientWidth * x - viewport.clientWidth/2;
-    viewport.scrollTop = photo.clientHeight * y - viewport.clientHeight/2;
-  }
-  for (const el of document.querySelectorAll('.bench-view a')) {
-    el.addEventListener('click', e => {
-      if (e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) return;
-      e.preventDefault();
-      const figure = el.closest('figure');
-      const src = figure.querySelector('img');
-      modal.querySelector('strong').textContent = figure.dataset.choice + ' · 示意資料';
-      photo.src = src.src;
-      photo.alt = src.alt;
-      modal.showModal();
-      resize(false);
-    });
-  }
-  scale.addEventListener('click', () => resize(viewport.dataset.actual !== 'true'));
-  photo.addEventListener('click',e => resize(viewport.dataset.actual !== 'true', e.offsetX/photo.clientWidth, e.offsetY/photo.clientHeight));
-  modal.querySelector('[data-close]').addEventListener('click',()=> modal.close());
-  modal.addEventListener('click',e=>{ if(e.target === modal) modal.close(); });
 })();
